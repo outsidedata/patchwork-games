@@ -38,7 +38,7 @@ test('plants grow at the greenhouse pace, faster held, and replant cuts them bac
   const before = new Map(plants().map(r => [r.id, r.data.grown]))
   press('hurry', 1)
   for (let i = 0; i < steps; i++) truth.step(DT)
-  for (const r of plants()) expect(r.data.grown).toBeCloseTo(Math.min(1, before.get(r.id)! + (steps * DT * defs.greenhouse.hurry) / seconds(r)))
+  for (const r of plants()) expect(r.data.grown).toBeCloseTo(before.get(r.id)! + (steps * DT * defs.greenhouse.hurry) / seconds(r))
   press('hurry', 0)
 
   const one = plants()[0]
