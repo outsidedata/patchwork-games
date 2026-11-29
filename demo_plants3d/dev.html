@@ -24,6 +24,8 @@
       import GUI from 'lil-gui'
       import { sim } from './demo_plants3d.sim.ts'
       import file from './demo_plants3d.scene.json'
+      import { layout, phase, prune } from '#plugins/plants3d/plants3d.sim.ts'
+      import { json } from '#plugins/loader/loader.sim.ts'
 
       // Every error the page throws or writes, the last five, shown under the readout.
       const errors = []
@@ -71,6 +73,36 @@
       const reload = (key, value) => { const url = new URL(location.href); url.searchParams.set(key, value); location.href = url.href }
       gui.add(chosen, 'scene', Object.keys(file.prefabs.scenemanager.scenes)).onChange(s => reload('scene', s))
       const room = () => window.__scenes.get(chosen.scene)
+
+      // A plant of the scene, chosen from its plants: how far it has grown, its phase, a cut and replanting, each
+      // written on its row, so plants3d lays it out again from the row as a game's rule would change it.
+      const plantRows = () => room().rows.filter(r => r.kind === 'specimen' || r.kind === 'plant')
+      if (plantRows().length) {
+        const label = r => `${r.data.plant} ${r.data.phase} #${r.id}`
+        const pick = { plant: label(plantRows()[0]), grown: plantRows()[0].data.grown, phase: plantRows()[0].data.phase }
+        const row = () => plantRows().find(r => label(r) === pick.plant) ?? plantRows().find(r => pick.plant.endsWith(`#${r.id}`))
+        const folder = gui.addFolder('plant')
+        const phases = () => sheetOf().plants[row().data.plant].phases
+        const sheetOf = () => window.__plants3dSheet
+        const grownCtl = folder.add(pick, 'grown', 0, 2, 0.01).name('grown (0 planted, 1 full)').onChange(v => { row().data.grown = v })
+        let phaseCtl
+        const choose = () => {
+          pick.grown = row().data.grown
+          pick.phase = row().data.phase
+          grownCtl.updateDisplay()
+          phaseCtl?.destroy()
+          phaseCtl = folder.add(pick, 'phase', phases()).name('phase').onChange(v => phase(row(), room(), v))
+        }
+        folder.add(pick, 'plant', plantRows().map(label)).name('plant').onChange(choose)
+        folder.add({ go: () => {
+          const cut = new Set(row().data.cuts.map(c => c.stem.join('.')))
+          const tallest = layout(room(), row()).stems.filter(s => s.id.length && s.length > 0 && !cut.has(s.id.join('.'))).sort((a, b) => a.id.length - b.id.length || b.length - a.length)[0]
+          if (tallest) prune(row(), room(), tallest.id, (tallest.length / tallest.full) / 2)
+        } }, 'go').name('prune its main stem at half')
+        folder.add({ go: () => { row().data.cuts = []; row().data.grown = 0; pick.grown = 0; grownCtl.updateDisplay() } }, 'go').name('replant')
+        window.__plants3dSheet = json(room(), room().world.plants3d.sheet)
+        choose()
+      }
 
       let last = performance.now(), owed = 0
       const loop = async now => {

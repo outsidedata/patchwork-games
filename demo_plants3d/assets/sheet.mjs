@@ -97,6 +97,7 @@ function pokeweed(own) {
   const spike = (set, phase, size, lean) => ({ set, on: 1, in: [phase], at: 'tip', count: [1, 1], size, lean, crossed: true, flat: false, lift: 0, from: 0, ripen: 0, small: 0.4, shade: [0.9, 1.1] })
   return {
     pictures,
+    form: 'stems',
     phases: ['seedling', ...after],
     grows: { seconds: 120 },
     stems: [
@@ -114,6 +115,64 @@ function pokeweed(own) {
       spike('ripe', 'ripe', [0.18, 0.25], [2.2, 2.7]),
     ],
   }
+}
+
+// Plants built of metamers (`plugins/metamer/metamer.plants3d.ts`), for the metamers scene, each with the pictures
+// of the plant of the kit it is: pokeweed, one stem forking twice into a spreading bush, a spike across from a leaf at
+// the upper nodes of its forks, buds, then flowers, then green and ripe berries; boston fern, a crown of fronds
+// unfurling from its middle; snake plant, a crown of upright straps; bigleaf maple, a trunk, limbs and twigs carrying
+// its sprigs; english ivy, a runner and its branches clinging to a wall, a leaf at each node lying on it.
+const leafOf = (set, more) => ({ set, petiole: [0, 0], stalk: 0.002, colour: '#5b6b2e', insert: [0.5, 0.9], size: [0.2, 0.3], small: 0.15, unfold: 2, flat: 0.5, droop: 0.2, shade: [0.85, 1.1], ...more })
+const metamered = {
+  pokeweed: () => {
+    const bark = '#a3305f', stalk = '#b8467a'
+    const leaf = size => leafOf('leaves', { petiole: [0.04, 0.07], stalk: 0.003, colour: stalk, insert: [0.7, 1], size, unfold: 2, flat: 0.6, droop: 0.25 })
+    const spike = { stalk: [0.02, 0.04], colour: stalk, looks: {
+      budding: { set: 'bud', size: [0.08, 0.12], hang: 0.1 },
+      flowering: { set: 'bloom', size: [0.12, 0.18], hang: 0.25 },
+      green: { set: 'green', size: [0.14, 0.2], hang: 0.6 },
+      ripe: { set: 'ripe', size: [0.16, 0.22], hang: 0.85 },
+    } }
+    const buds = [{ from: [0.3, 1], chance: 0.8, in: ['budding', 'flowering', 'green', 'ripe'], spike }]
+    return { pipe: 0.0035, axes: [
+      { nodes: [7, 9], internode: [0.09, 0.13], span: 0.45, elongate: 2, least: 0.004, lean: [0, 0.1], bend: 0.1, wobble: 0.06, bark, phyllotaxis: 2.4, leaves: 1, leaf: leaf([0.22, 0.32]),
+        seedleaves: leafOf('seedleaf', { in: ['seedling'], petiole: [0.004, 0.008], stalk: 0.0015, colour: stalk, insert: [1.3, 1.5], size: [0.03, 0.04], small: 1, unfold: 1, flat: 0.8, droop: 0 }),
+        ends: { into: 1, count: [2, 3], lean: [0.5, 0.8] }, cut: { wake: [2, 3], into: 1, lean: [0.5, 0.9] } },
+      { nodes: [5, 7], internode: [0.07, 0.1], span: 0.35, elongate: 2, least: 0.003, bend: 0.35, wobble: 0.08, bark, phyllotaxis: 2.4, leaves: 1, leaf: leaf([0.16, 0.26]), buds,
+        ends: { into: 2, count: [2, 2], lean: [0.4, 0.7] }, cut: { wake: [1, 2], into: 2, lean: [0.4, 0.8] } },
+      { nodes: [3, 5], internode: [0.05, 0.08], span: 0.25, elongate: 2, least: 0.002, bend: 0.4, wobble: 0.1, bark, phyllotaxis: 2.4, leaves: 1, leaf: leaf([0.12, 0.2]), buds },
+    ] }
+  },
+  boston_fern: () => ({ pipe: 0.004, axes: [
+    { nodes: [20, 28], internode: [0.002, 0.004], span: 0.9, elongate: 4, least: 0.015, lean: [0, 0.05], bend: 0, wobble: 0.02, bark: '#4a3b28', phyllotaxis: 2.4, leaves: 1,
+      leaf: leafOf('leaves', { petiole: [0.04, 0.08], colour: '#5b6b2e', insert: [0.3, 1], size: [0.4, 0.6], small: 0.08, unfold: 6, flat: 0.35, droop: 0.55 }) },
+  ] }),
+  snake_plant: () => ({ pipe: 0.003, axes: [
+    { nodes: [8, 12], internode: [0.004, 0.008], span: 0.9, elongate: 3, least: 0.02, lean: [0, 0.05], bend: 0, wobble: 0.02, bark: '#4f5a2e', phyllotaxis: 2.4, leaves: 1,
+      leaf: leafOf('leaves', { insert: [0.05, 0.35], size: [0.5, 0.8], small: 0.1, unfold: 3, flat: 0, droop: 0 }) },
+  ] }),
+  bigleaf_maple: () => {
+    const bark = '#5a4636'
+    return { pipe: 0.012, axes: [
+      { nodes: [10, 12], internode: [0.22, 0.3], span: 0.5, elongate: 2, least: 0.03, lean: [0, 0.06], bend: 0, wobble: 0.04, bark, phyllotaxis: 2.4, leaves: 0,
+        buds: [{ from: [0.45, 0.95], chance: 0.85, axis: 1, lean: [0.8, 1.1] }], ends: { into: 1, count: [2, 3], lean: [0.3, 0.5] } },
+      { nodes: [5, 8], internode: [0.14, 0.22], span: 0.35, elongate: 2, least: 0.01, bend: 0.3, wobble: 0.1, bark, phyllotaxis: 2.4, leaves: 0,
+        buds: [{ from: [0.2, 1], chance: 0.8, axis: 2, lean: [0.6, 1] }], ends: { into: 2, count: [2, 3], lean: [0.3, 0.6] } },
+      { nodes: [2, 4], internode: [0.08, 0.14], span: 0.2, elongate: 2, least: 0.004, bend: 0.2, wobble: 0.15, bark, phyllotaxis: Math.PI, leaves: 1,
+        leaf: leafOf('leaves', { insert: [0.3, 0.8], size: [0.4, 0.6], unfold: 2, flat: 0.3, droop: 0.2 }) },
+    ] }
+  },
+  english_ivy: () => {
+    const runner = { internode: [0.05, 0.08], elongate: 2, least: 0.002, bend: 0, wobble: 0.15, bark: '#5a4632', cling: true, phyllotaxis: Math.PI, leaves: 1,
+      leaf: leafOf('leaves', { petiole: [0.03, 0.05], colour: '#5a4632', insert: [0.8, 1.2], size: [0.06, 0.09], unfold: 3 }) }
+    return { pipe: 0.0012, axes: [
+      { ...runner, nodes: [30, 40], span: 0.8, buds: [{ from: [0.1, 0.9], chance: 0.25, axis: 1, lean: [0.6, 1] }] },
+      { ...runner, nodes: [10, 20], span: 0.4 },
+    ] }
+  },
+}
+function metamers(name, from) {
+  return { pictures: from.pictures, form: 'metamers', phases: from.phases, grows: from.grows, ...metamered[name]() }
 }
 
 const plants = {}
@@ -176,10 +235,12 @@ for (const f of walk(kit).filter(f => f.endsWith('.studio.defaults.json')).sort(
     }
     kinds[name] = 'ground'
   }
+  p.form = 'stems'
   p.phases = ['grown']
   plants[name] = p
 }
 plants.pokeweed = pokeweed(plants.pokeweed)
+for (const name of Object.keys(metamered)) plants[`${name}_metamers`] = metamers(name, plants[name])
 fs.writeFileSync(path.join(here, 'plants.json'), JSON.stringify({ plants }, null, 1) + '\n')
 
 // where each stands
@@ -219,5 +280,18 @@ const spacing = 0.8
 const bed = beds.find(b => b.row === 'front')
 const names = Object.keys(shown)
 const specimens = names.map((phase, i) => ({ is: 'specimen', plant: 'pokeweed', pos: [bed.at[0] + (i - (names.length - 1) / 2) * spacing, bed.height, bed.at[1]], yaw: 0, seed: 1, phase, grown: shown[phase], cuts: [] }))
+// The metamers scene's plants: pokeweed by its stems beside pokeweed of metamers in each of its phases across the
+// first front bed; the fern and the snake plant in the second front bed; the maple in the back bed; the ivy on the
+// greenhouse's west end wall.
+const second = beds.filter(b => b.row === 'front')[1], back = beds.find(b => b.row === 'back')
+const metamered_ = [
+  { is: 'specimen', plant: 'pokeweed', pos: [bed.at[0] - 3, bed.height, bed.at[1]], yaw: 0, seed: 1, phase: 'leafy', grown: 1, cuts: [] },
+  ...names.map((phase, i) => ({ is: 'specimen', plant: 'pokeweed_metamers', pos: [bed.at[0] - 1.8 + i * 0.9, bed.height, bed.at[1]], yaw: 0, seed: 1, phase, grown: shown[phase], cuts: [] })),
+  { is: 'specimen', plant: 'boston_fern_metamers', pos: [second.at[0] - 2, second.height, second.at[1]], yaw: 0, seed: 1, phase: 'grown', grown: 1, cuts: [] },
+  { is: 'specimen', plant: 'snake_plant_metamers', pos: [second.at[0] + 1, second.height, second.at[1]], yaw: 0, seed: 1, phase: 'grown', grown: 1, cuts: [] },
+  { is: 'specimen', plant: 'bigleaf_maple_metamers', pos: [back.at[0] - 6, back.height, back.at[1]], yaw: 0, seed: 1, phase: 'grown', grown: 1, cuts: [] },
+  { is: 'specimen', plant: 'english_ivy_metamers', pos: [-L / 2 + 0.05, 0, -3], yaw: 0, seed: 1, phase: 'grown', grown: 1, cuts: [], face: [1, 0, 0] },
+]
+fs.writeFileSync(path.join(here, '..', 'metamers.actors.json'), JSON.stringify(metamered_, null, 1) + '\n')
 fs.writeFileSync(path.join(here, '..', 'pokeweed.actors.json'), JSON.stringify(specimens, null, 1) + '\n')
 console.log(`pokeweed: ${specimens.length} placed`)
