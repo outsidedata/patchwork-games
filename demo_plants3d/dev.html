@@ -24,7 +24,7 @@
       import GUI from 'lil-gui'
       import { sim } from './demo_plants3d.sim.ts'
       import file from './demo_plants3d.scene.json'
-      import { layout, phase, prune } from '#plugins/plants3d/plants3d.sim.ts'
+      import { layout, measure, phase, prune } from '#plugins/plants3d/plants3d.sim.ts'
       import { json } from '#plugins/loader/loader.sim.ts'
 
       // Every error the page throws or writes, the last five, shown under the readout.
@@ -102,6 +102,24 @@
         folder.add({ go: () => { row().data.cuts = []; row().data.grown = 0; pick.grown = 0; grownCtl.updateDisplay() } }, 'go').name('replant')
         window.__plants3dSheet = json(room(), room().world.plants3d.sheet)
         choose()
+        // The chosen plant measured, beside the real plant's measures where its entry gives them (`real`).
+        let measured = { key: '', lines: [] }
+        window.__plantLines = () => {
+          const r = row(), key = JSON.stringify(r.data)
+          if (measured.key === key) return measured.lines
+          const m = measure(r.data.plant, layout(room(), r), json(room(), room().world.plants3d.atlas))
+          const real = sheetOf().plants[r.data.plant].real ?? {}
+          const span = v => v.map(x => x.toFixed(2)).join('–')
+          const beside = k => (real[k] ? `   real ${span(real[k])}` : '')
+          const lines = [
+            `${r.data.plant} ${r.data.phase} grown ${r.data.grown.toFixed(2)}`,
+            `height ${m.size[1].toFixed(2)} m${beside('height')}   across ${m.size[0].toFixed(2)} × ${m.size[2].toFixed(2)} m`,
+            `cards ${m.cards}   leaf area ${m.area.toFixed(2)} m²   cover front ${m.cover.front.toFixed(2)} side ${m.cover.side.toFixed(2)} top ${m.cover.top.toFixed(2)}`,
+            ...Object.entries(m.sets).map(([k, v]) => `${k} ${v.cards} × ${span(v.length)} m${beside(k)}`),
+          ]
+          measured = { key, lines }
+          return lines
+        }
       }
 
       let last = performance.now(), owed = 0
@@ -114,7 +132,7 @@
           while (owed >= dt) { truth.step(dt); owed -= dt }
           await page.frame(owed / dt)
         } catch (e) { caught(e) }
-        readout.textContent = [`${chosen.scene}  step ${truth.n}`, ...errors].join('\n')
+        readout.textContent = [`${chosen.scene}  step ${truth.n}`, ...(window.__plantLines?.() ?? []), ...errors].join('\n')
         requestAnimationFrame(loop)
       }
       requestAnimationFrame(loop)

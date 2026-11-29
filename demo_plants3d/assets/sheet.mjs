@@ -124,23 +124,35 @@ function pokeweed(own) {
 // its sprigs; english ivy, a runner and its branches clinging to a wall, a leaf at each node lying on it.
 const leafOf = (set, more) => ({ set, petiole: [0, 0], stalk: 0.002, colour: '#5b6b2e', insert: [0.5, 0.9], size: [0.2, 0.3], small: 0.15, unfold: 2, flat: 0.5, droop: 0.2, shade: [0.85, 1.1], ...more })
 const metamered = {
+  // Pokeweed as Flora of North America and the extension guides measure it (`real`, below): 1.2 to 2 m, up to 3; its
+  // stems branched again and again above, no one stem leading; its leaves alternate, blades 9 to 35 cm on petioles of
+  // 1 to 6 cm; its racemes across from the leaves, 6 to 30 cm, on peduncles to 15 cm, upright to drooping.
   pokeweed: () => {
     const bark = '#a3305f', stalk = '#b8467a'
-    const leaf = size => leafOf('leaves', { petiole: [0.04, 0.07], stalk: 0.003, colour: stalk, insert: [0.7, 1], size, unfold: 2, flat: 0.6, droop: 0.25 })
-    const spike = { stalk: [0.02, 0.04], colour: stalk, looks: {
-      budding: { set: 'bud', size: [0.08, 0.12], hang: 0.1 },
-      flowering: { set: 'bloom', size: [0.12, 0.18], hang: 0.25 },
-      green: { set: 'green', size: [0.14, 0.2], hang: 0.6 },
-      ripe: { set: 'ripe', size: [0.16, 0.22], hang: 0.85 },
+    const leaf = size => leafOf('leaves', { petiole: [0.02, 0.06], stalk: 0.003, colour: stalk, insert: [0.7, 1.1], size, unfold: 2, flat: 0.35, droop: 0.3 })
+    const spike = { stalk: [0.04, 0.12], colour: stalk, looks: {
+      budding: { set: 'bud', size: [0.08, 0.14], hang: 0.1 },
+      flowering: { set: 'bloom', size: [0.14, 0.24], hang: 0.25 },
+      green: { set: 'green', size: [0.16, 0.26], hang: 0.6 },
+      ripe: { set: 'ripe', size: [0.18, 0.3], hang: 0.85 },
     } }
-    const buds = [{ from: [0.3, 1], chance: 0.8, in: ['budding', 'flowering', 'green', 'ripe'], spike }]
-    return { pipe: 0.0035, axes: [
-      { nodes: [7, 9], internode: [0.09, 0.13], span: 0.45, elongate: 2, least: 0.004, lean: [0, 0.1], bend: 0.1, wobble: 0.06, bark, phyllotaxis: 2.4, leaves: 1, leaf: leaf([0.22, 0.32]),
+    const racemes = { from: [0.3, 1], chance: 0.8, in: ['budding', 'flowering', 'green', 'ripe'], spike }
+    return { pipe: 0.0035,
+      real: {
+        height: [1.2, 3], leaves: [0.09, 0.35], bud: [0.06, 0.3], bloom: [0.06, 0.3], green: [0.06, 0.3], ripe: [0.06, 0.3], petiole: [0.01, 0.06], peduncle: [0, 0.15],
+        sources: ['Flora of North America, Phytolacca americana: https://floranorthamerica.org/Phytolacca_americana',
+          'Wikipedia, Phytolacca americana: https://en.wikipedia.org/wiki/Phytolacca_americana',
+          'Michigan State University, pokeweed: https://www.canr.msu.edu/resources/pokeweed'],
+      },
+      axes: [
+      { nodes: [7, 9], internode: [0.09, 0.13], span: 0.45, elongate: 2, least: 0.004, lean: [0, 0.1], bend: 0.1, wobble: 0.06, bark, phyllotaxis: 2.4, leaves: 1, leaf: leaf([0.24, 0.34]),
         seedleaves: leafOf('seedleaf', { in: ['seedling'], petiole: [0.004, 0.008], stalk: 0.0015, colour: stalk, insert: [1.3, 1.5], size: [0.03, 0.04], small: 1, unfold: 1, flat: 0.8, droop: 0 }),
+        buds: [{ from: [0.5, 0.9], chance: 0.6, axis: 1, lean: [0.6, 0.9], delay: 0.1 }],
         ends: { into: 1, count: [2, 3], lean: [0.5, 0.8] }, cut: { wake: [2, 3], into: 1, lean: [0.5, 0.9] } },
-      { nodes: [5, 7], internode: [0.07, 0.1], span: 0.35, elongate: 2, least: 0.003, bend: 0.35, wobble: 0.08, bark, phyllotaxis: 2.4, leaves: 1, leaf: leaf([0.16, 0.26]), buds,
+      { nodes: [6, 8], internode: [0.07, 0.1], span: 0.35, elongate: 2, least: 0.003, bend: 0.35, wobble: 0.08, bark, phyllotaxis: 2.4, leaves: 1, leaf: leaf([0.18, 0.28]),
+        buds: [racemes, { from: [0.2, 0.8], chance: 0.5, axis: 2, lean: [0.6, 0.9], delay: 0.05 }],
         ends: { into: 2, count: [2, 2], lean: [0.4, 0.7] }, cut: { wake: [1, 2], into: 2, lean: [0.4, 0.8] } },
-      { nodes: [3, 5], internode: [0.05, 0.08], span: 0.25, elongate: 2, least: 0.002, bend: 0.4, wobble: 0.1, bark, phyllotaxis: 2.4, leaves: 1, leaf: leaf([0.12, 0.2]), buds },
+      { nodes: [3, 5], internode: [0.05, 0.08], span: 0.25, elongate: 2, least: 0.002, bend: 0.4, wobble: 0.1, bark, phyllotaxis: 2.4, leaves: 1, leaf: leaf([0.12, 0.22]), buds: [racemes] },
     ] }
   },
   boston_fern: () => ({ pipe: 0.004, axes: [

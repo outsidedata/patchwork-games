@@ -9653,6 +9653,45 @@
     "seconds": 120
    },
    "pipe": 0.0035,
+   "real": {
+    "height": [
+     1.2,
+     3
+    ],
+    "leaves": [
+     0.09,
+     0.35
+    ],
+    "bud": [
+     0.06,
+     0.3
+    ],
+    "bloom": [
+     0.06,
+     0.3
+    ],
+    "green": [
+     0.06,
+     0.3
+    ],
+    "ripe": [
+     0.06,
+     0.3
+    ],
+    "petiole": [
+     0.01,
+     0.06
+    ],
+    "peduncle": [
+     0,
+     0.15
+    ],
+    "sources": [
+     "Flora of North America, Phytolacca americana: https://floranorthamerica.org/Phytolacca_americana",
+     "Wikipedia, Phytolacca americana: https://en.wikipedia.org/wiki/Phytolacca_americana",
+     "Michigan State University, pokeweed: https://www.canr.msu.edu/resources/pokeweed"
+    ]
+   },
    "axes": [
     {
      "nodes": [
@@ -9678,23 +9717,23 @@
      "leaf": {
       "set": "leaves",
       "petiole": [
-       0.04,
-       0.07
+       0.02,
+       0.06
       ],
       "stalk": 0.003,
       "colour": "#b8467a",
       "insert": [
        0.7,
-       1
+       1.1
       ],
       "size": [
-       0.22,
-       0.32
+       0.24,
+       0.34
       ],
       "small": 0.15,
       "unfold": 2,
-      "flat": 0.6,
-      "droop": 0.25,
+      "flat": 0.35,
+      "droop": 0.3,
       "shade": [
        0.85,
        1.1
@@ -9728,6 +9767,21 @@
        "seedling"
       ]
      },
+     "buds": [
+      {
+       "from": [
+        0.5,
+        0.9
+       ],
+       "chance": 0.6,
+       "axis": 1,
+       "lean": [
+        0.6,
+        0.9
+       ],
+       "delay": 0.1
+      }
+     ],
      "ends": {
       "into": 1,
       "count": [
@@ -9753,8 +9807,8 @@
     },
     {
      "nodes": [
-      5,
-      7
+      6,
+      8
      ],
      "internode": [
       0.07,
@@ -9771,23 +9825,23 @@
      "leaf": {
       "set": "leaves",
       "petiole": [
-       0.04,
-       0.07
+       0.02,
+       0.06
       ],
       "stalk": 0.003,
       "colour": "#b8467a",
       "insert": [
        0.7,
-       1
+       1.1
       ],
       "size": [
-       0.16,
-       0.26
+       0.18,
+       0.28
       ],
       "small": 0.15,
       "unfold": 2,
-      "flat": 0.6,
-      "droop": 0.25,
+      "flat": 0.35,
+      "droop": 0.3,
       "shade": [
        0.85,
        1.1
@@ -9808,8 +9862,8 @@
        ],
        "spike": {
         "stalk": [
-         0.02,
-         0.04
+         0.04,
+         0.12
         ],
         "colour": "#b8467a",
         "looks": {
@@ -9817,36 +9871,49 @@
           "set": "bud",
           "size": [
            0.08,
-           0.12
+           0.14
           ],
           "hang": 0.1
          },
          "flowering": {
           "set": "bloom",
           "size": [
-           0.12,
-           0.18
+           0.14,
+           0.24
           ],
           "hang": 0.25
          },
          "green": {
           "set": "green",
           "size": [
-           0.14,
-           0.2
+           0.16,
+           0.26
           ],
           "hang": 0.6
          },
          "ripe": {
           "set": "ripe",
           "size": [
-           0.16,
-           0.22
+           0.18,
+           0.3
           ],
           "hang": 0.85
          }
         }
        }
+      },
+      {
+       "from": [
+        0.2,
+        0.8
+       ],
+       "chance": 0.5,
+       "axis": 2,
+       "lean": [
+        0.6,
+        0.9
+       ],
+       "delay": 0.05
       }
      ],
      "ends": {
@@ -9892,23 +9959,23 @@
      "leaf": {
       "set": "leaves",
       "petiole": [
-       0.04,
-       0.07
+       0.02,
+       0.06
       ],
       "stalk": 0.003,
       "colour": "#b8467a",
       "insert": [
        0.7,
-       1
+       1.1
       ],
       "size": [
        0.12,
-       0.2
+       0.22
       ],
       "small": 0.15,
       "unfold": 2,
-      "flat": 0.6,
-      "droop": 0.25,
+      "flat": 0.35,
+      "droop": 0.3,
       "shade": [
        0.85,
        1.1
@@ -9929,8 +9996,8 @@
        ],
        "spike": {
         "stalk": [
-         0.02,
-         0.04
+         0.04,
+         0.12
         ],
         "colour": "#b8467a",
         "looks": {
@@ -9938,31 +10005,31 @@
           "set": "bud",
           "size": [
            0.08,
-           0.12
+           0.14
           ],
           "hang": 0.1
          },
          "flowering": {
           "set": "bloom",
           "size": [
-           0.12,
-           0.18
+           0.14,
+           0.24
           ],
           "hang": 0.25
          },
          "green": {
           "set": "green",
           "size": [
-           0.14,
-           0.2
+           0.16,
+           0.26
           ],
           "hang": 0.6
          },
          "ripe": {
           "set": "ripe",
           "size": [
-           0.16,
-           0.22
+           0.18,
+           0.3
           ],
           "hang": 0.85
          }
