@@ -1,0 +1,592 @@
+{
+ "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+ "things": [
+  {
+   "thing": "dining room/front door",
+   "kind": "modern/diner/shell/diner_door",
+   "row": 1,
+   "clips": {
+    "swing": {
+     "about": "The glass front door swinging out to the street on its hinges, quick off its stops and slowing as its closer takes it, the blind riding on its glass.",
+     "how": "A player pushes the bar from inside or pulls the handle from the street; the scene may start it on.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.2,
+          -25.5
+         ],
+         [
+          0.7,
+          -68.0
+         ],
+         [
+          1.4,
+          -85.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "dining room/front door swing"
+    }
+   }
+  },
+  {
+   "thing": "dining room/kitchen door",
+   "kind": "modern/office/shell/office_door",
+   "row": 3,
+   "clips": {
+    "swing": {
+     "about": "The door's leaf swinging on its hinges: open 90 degrees when it starts shut, shut when it starts open.",
+     "how": "A player presses the lever and pushes or pulls the door.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.0,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.0,
+          -90.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "dining room/kitchen door swing"
+    }
+   }
+  },
+  {
+   "thing": "back of house/kitchen/front door",
+   "kind": "modern/office/shell/office_door",
+   "row": 214,
+   "clips": {
+    "swing": {
+     "about": "The door's leaf swinging on its hinges: open 90 degrees when it starts shut, shut when it starts open.",
+     "how": "A player presses the lever and pushes or pulls the door.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.0,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.0,
+          -90.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/kitchen/front door swing"
+    }
+   }
+  },
+  {
+   "thing": "back of house/kitchen/door",
+   "kind": "modern/office/shell/office_door",
+   "row": 215,
+   "clips": {
+    "swing": {
+     "about": "The door's leaf swinging on its hinges: open 90 degrees when it starts shut, shut when it starts open.",
+     "how": "A player presses the lever and pushes or pulls the door.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.0,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.0,
+          -90.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/kitchen/door swing"
+    }
+   }
+  },
+  {
+   "thing": "back of house/men's room/door",
+   "kind": "modern/office/shell/office_door",
+   "row": 242,
+   "clips": {
+    "swing": {
+     "about": "The door's leaf swinging on its hinges: open 90 degrees when it starts shut, shut when it starts open.",
+     "how": "A player presses the lever and pushes or pulls the door.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.0,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.0,
+          -90.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/men's room/door swing"
+    }
+   }
+  },
+  {
+   "thing": "back of house/women's room/door",
+   "kind": "modern/office/shell/office_door",
+   "row": 254,
+   "clips": {
+    "swing": {
+     "about": "The door's leaf swinging on its hinges: open 90 degrees when it starts shut, shut when it starts open.",
+     "how": "A player presses the lever and pushes or pulls the door.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.0,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.0,
+          -90.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/women's room/door swing"
+    }
+   }
+  },
+  {
+   "thing": "back of house/manager's office/door",
+   "kind": "modern/office/shell/office_door",
+   "row": 266,
+   "clips": {
+    "swing": {
+     "about": "The door's leaf swinging on its hinges: open 90 degrees when it starts shut, shut when it starts open.",
+     "how": "A player presses the lever and pushes or pulls the door.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.0,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.0,
+          -90.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/manager's office/door swing"
+    }
+   }
+  },
+  {
+   "thing": "back of house/manager's office/chair",
+   "kind": "modern/office/seating/task_chair",
+   "row": 268,
+   "clips": {
+    "swivel": {
+     "about": "The chair's seat, back and arms turning on its gas column, 35 degrees one way then the other, while its base and castors stand still.",
+     "how": "Plays while someone sits in the chair; a player sitting down or getting up starts and stops it.",
+     "start": "off",
+     "loop": true,
+     "seconds": 3.0,
+     "tracks": {
+      "seat": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.75,
+          35.0
+         ],
+         [
+          2.25,
+          -35.0
+         ],
+         [
+          3.0,
+          0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/manager's office/chair swivel"
+    }
+   }
+  },
+  {
+   "thing": "back of house/manager's office/filing cabinet 1",
+   "kind": "modern/office/storage/filing_cabinet",
+   "row": 269,
+   "clips": {
+    "open 1": {
+     "about": "Drawer 1 from the top sliding on its runners: out 0.36 m toward its front when it starts shut, back in when it starts out.",
+     "how": "A player pulls the drawer by its bar pull, or pushes it shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 0.6,
+     "tracks": {
+      "drawer 1": {
+       "slide": {
+        "way": [
+         0.0,
+         1.0,
+         0.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.6,
+          0.36
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/manager's office/filing cabinet 1 open 1"
+    },
+    "open 2": {
+     "about": "Drawer 2 from the top sliding on its runners: out 0.36 m toward its front when it starts shut, back in when it starts out.",
+     "how": "A player pulls the drawer by its bar pull, or pushes it shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 0.6,
+     "tracks": {
+      "drawer 2": {
+       "slide": {
+        "way": [
+         0.0,
+         1.0,
+         0.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.6,
+          -0.36
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/manager's office/filing cabinet 1 open 2"
+    },
+    "open 3": {
+     "about": "Drawer 3 from the top sliding on its runners: out 0.36 m toward its front when it starts shut, back in when it starts out.",
+     "how": "A player pulls the drawer by its bar pull, or pushes it shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 0.6,
+     "tracks": {
+      "drawer 3": {
+       "slide": {
+        "way": [
+         0.0,
+         1.0,
+         0.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.6,
+          0.36
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/manager's office/filing cabinet 1 open 3"
+    },
+    "open 4": {
+     "about": "Drawer 4 from the top sliding on its runners: out 0.36 m toward its front when it starts shut, back in when it starts out.",
+     "how": "A player pulls the drawer by its bar pull, or pushes it shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 0.6,
+     "tracks": {
+      "drawer 4": {
+       "slide": {
+        "way": [
+         0.0,
+         1.0,
+         0.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.6,
+          0.36
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/manager's office/filing cabinet 1 open 4"
+    }
+   }
+  },
+  {
+   "thing": "back of house/manager's office/filing cabinet 2",
+   "kind": "modern/office/storage/filing_cabinet",
+   "row": 270,
+   "clips": {
+    "open 1": {
+     "about": "Drawer 1 from the top sliding on its runners: out 0.36 m toward its front when it starts shut, back in when it starts out.",
+     "how": "A player pulls the drawer by its bar pull, or pushes it shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 0.6,
+     "tracks": {
+      "drawer 1": {
+       "slide": {
+        "way": [
+         0.0,
+         1.0,
+         0.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.6,
+          0.36
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/manager's office/filing cabinet 2 open 1"
+    },
+    "open 2": {
+     "about": "Drawer 2 from the top sliding on its runners: out 0.36 m toward its front when it starts shut, back in when it starts out.",
+     "how": "A player pulls the drawer by its bar pull, or pushes it shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 0.6,
+     "tracks": {
+      "drawer 2": {
+       "slide": {
+        "way": [
+         0.0,
+         1.0,
+         0.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.6,
+          -0.36
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/manager's office/filing cabinet 2 open 2"
+    },
+    "open 3": {
+     "about": "Drawer 3 from the top sliding on its runners: out 0.36 m toward its front when it starts shut, back in when it starts out.",
+     "how": "A player pulls the drawer by its bar pull, or pushes it shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 0.6,
+     "tracks": {
+      "drawer 3": {
+       "slide": {
+        "way": [
+         0.0,
+         1.0,
+         0.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.6,
+          0.36
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/manager's office/filing cabinet 2 open 3"
+    },
+    "open 4": {
+     "about": "Drawer 4 from the top sliding on its runners: out 0.36 m toward its front when it starts shut, back in when it starts out.",
+     "how": "A player pulls the drawer by its bar pull, or pushes it shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 0.6,
+     "tracks": {
+      "drawer 4": {
+       "slide": {
+        "way": [
+         0.0,
+         1.0,
+         0.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          0.6,
+          0.36
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/manager's office/filing cabinet 2 open 4"
+    }
+   }
+  },
+  {
+   "thing": "back of house/staff room/door",
+   "kind": "modern/office/shell/office_door",
+   "row": 282,
+   "clips": {
+    "swing": {
+     "about": "The door's leaf swinging on its hinges: open 90 degrees when it starts shut, shut when it starts open.",
+     "how": "A player presses the lever and pushes or pulls the door.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.0,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.0,
+          -90.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "back of house/staff room/door swing"
+    }
+   }
+  }
+ ],
+ "joints": []
+}
