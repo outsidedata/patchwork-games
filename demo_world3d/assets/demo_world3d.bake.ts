@@ -89,7 +89,7 @@ const merge = path.join(root, '.claude', 'skills', 'using-mixamo-assets', 'scrip
 // its override strings, `{ "<key chain>": value }`, handed to its solver in its asks: each one either resolves on
 // what the solvers placed or is refused in the run, by its key chain.
 // `yarn bake demo_world3d <scene>` bakes that scene's place alone (`main`, `village`, `tavern`, `spire`, `house`,
-// `lightlab`: its scene file's name), and not the bodies; `yarn bake demo_world3d` bakes every place and the bodies.
+// `lightlab`, `office`: its scene file's name), and not the bodies; `yarn bake demo_world3d` bakes every place and the bodies.
 // `lightlab.bake.ts` beside this file bakes the light lab alone, run by hand, with nothing else of the game's bake.
 export type Place = { pro?: string; stronghold?: string; folder: string; scene: string; field: string; at?: [number, number]; overrides?: string }
 export const PLACES: Place[] = [
@@ -99,6 +99,7 @@ export const PLACES: Place[] = [
   { stronghold: 'winterfell/spire', folder: 'spire', scene: 'spire.scene.json', field: 'spire/spire.field.json' },
   { stronghold: 'colonial/yard', folder: 'house', scene: 'house.scene.json', field: 'house/house.field.json' },
   { stronghold: 'lightlab', folder: 'lightlab', scene: 'lightlab.scene.json', field: 'lightlab/lightlab.field.json', overrides: 'lightlab/lightlab.overrides.json' },
+  { stronghold: 'officebuilding', folder: 'office', scene: 'office.scene.json', field: 'office/office.field.json' },
 ]
 const chosen = process.argv[3]
 const baked = chosen ? PLACES.filter(place => place.scene === `${chosen}.scene.json`) : PLACES
