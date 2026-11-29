@@ -579,6 +579,132 @@
         "charge": "move-rifle-charge",
         "check": "move-rifle-check"
       }
+    },
+    "glock17": {
+      "item": "glock17",
+      "anchor": "hand",
+      "damage": 1,
+      "carry": "ready",
+      "words": {
+        "aim": {
+          "eye": {}
+        },
+        "sights": {
+          "sight": {
+            "carry": "aim",
+            "point": "sight",
+            "fov": 45,
+            "in": 0.1
+          }
+        },
+        "trigger": {
+          "hold": {
+            "rounds": 1
+          }
+        },
+        "action": {
+          "cycle": {
+            "rpm": 600
+          }
+        },
+        "feed": {
+          "magazine": {
+            "size": 17,
+            "chamber": 1,
+            "fire": "shot",
+            "last": "shot last",
+            "reload": "reload",
+            "empty": "reload empty",
+            "count": "count"
+          }
+        },
+        "spread": {
+          "cone": {
+            "base": 0.45,
+            "per": 0.9,
+            "most": 4,
+            "settle": 5
+          }
+        },
+        "flight": {
+          "hitscan": {
+            "speed": 375,
+            "range": 50
+          }
+        },
+        "after": {
+          "kick": {
+            "up": 0.02,
+            "across": 0.006,
+            "back": 0.03
+          }
+        }
+      },
+      "look": {
+        "flash": {
+          "effect": "flash"
+        },
+        "smoke": {
+          "effect": "smoke"
+        },
+        "impact": {
+          "ground": "impact ground",
+          "body": "impact plate"
+        },
+        "mark": {
+          "ground": "hole"
+        }
+      },
+      "points": {
+        "muzzle": {
+          "at": [0, 0.19006, 0.12745]
+        },
+        "sight": {
+          "at": [0, 0.006, 0.1395]
+        },
+        "port": {
+          "at": [0.009, 0.09, 0.13]
+        },
+        "hand": {
+          "at": [0, 0.02, 0.075]
+        },
+        "grip": {
+          "at": [0.03, 0.03, 0.09],
+          "turn": [-90, -90, 0]
+        },
+        "support": {
+          "at": [-0.035, 0.035, 0.078],
+          "turn": [-90, 90, 0]
+        },
+        "magazine": {
+          "at": [0, 0.012, -0.01],
+          "bone": "magazine magazine",
+          "turn": [0, 0, 0]
+        },
+        "slide": {
+          "at": [-0.012, 0.025, 0.125],
+          "bone": "slide slide",
+          "turn": [0, 90, -90]
+        },
+        "slide stop": {
+          "at": [-0.012, 0.075, 0.112],
+          "bone": "slide stop slide_stop",
+          "turn": [0, 90, -90]
+        }
+      },
+      "moves": {
+        "ready": "move-pistol-ready",
+        "aim": "move-pistol-aim",
+        "low": "move-pistol-low",
+        "sprint": "move-pistol-sprint",
+        "shot": "move-pistol-shot",
+        "shot last": "move-pistol-shot-last",
+        "reload": "move-pistol-reload",
+        "reload empty": "move-pistol-reload-empty",
+        "inspect": "move-pistol-inspect",
+        "charge": "move-pistol-charge",
+        "check": "move-pistol-inspect"
+      }
     }
   },
   "holders": {
@@ -609,7 +735,14 @@
           0
         ]
       },
-      "poles": {
+"anchors": {
+        "hand": {
+          "bone": "RightShoulder",
+          "at": [0.05, 0.02, 0.41],
+          "turn": [0, 0, 0]
+        }
+      },
+            "poles": {
         "left": [
           1,
           -1,
@@ -746,6 +879,62 @@
         "middle": [[65, 0, 0], [75, 0, 0], [50, 0, 0]],
         "ring": [[70, 0, 0], [75, 0, 0], [50, 0, 0]],
         "pinky": [[75, 0, 0], [75, 0, 0], [50, 0, 0]]
+      }
+    },
+    "pistol": {
+      "right": {
+        "thumb": [
+          [0, 0, 0],
+          [0, 0, 0],
+          [0, 0, 0]
+        ],
+        "index": [
+          [-9, -2, 0],
+          [28, -4, -9],
+          [95, -20, -20]
+        ],
+        "middle": [
+          [65, 0, 0],
+          [75, 0, 0],
+          [50, 0, 0]
+        ],
+        "ring": [
+          [70, 0, 0],
+          [75, 0, 0],
+          [50, 0, 0]
+        ],
+        "pinky": [
+          [75, 0, 0],
+          [75, 0, 0],
+          [50, 0, 0]
+        ]
+      },
+      "left": {
+        "thumb": [
+          [0, 0, 0],
+          [0, 0, 0],
+          [0, 0, 0]
+        ],
+        "index": [
+          [73, 0, 0],
+          [28, 0, 0],
+          [31, 0, 0]
+        ],
+        "middle": [
+          [85, 0, 0],
+          [6, 0, 0],
+          [41, 0, 0]
+        ],
+        "ring": [
+          [75, 0, 0],
+          [19, 0, 0],
+          [34, 0, 0]
+        ],
+        "pinky": [
+          [65, 0, 0],
+          [29, 0, 0],
+          [25, 0, 0]
+        ]
       }
     }
   },

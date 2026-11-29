@@ -1,0 +1,2079 @@
+{
+ "item": "glock17",
+ "kind": "modern/firearms/pistols/glock17/glock17",
+ "keys": {
+  "Length": 4.49,
+  "Finish": "black",
+  "Frame": "black",
+  "Backstrap": "standard",
+  "Sights": "polymer",
+  "Marks": true
+ },
+ "materials": [
+  "firearm_spring",
+  "firearm_polymer_smooth",
+  "cartridge_brass",
+  "cartridge_jacket",
+  "cartridge_primer",
+  "sight_tritium_white",
+  "firearm_polycoat_black",
+  "firearm_polymer_glock_black",
+  "firearm_polymer_orange",
+  "firearm_ndlc_black"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [
+   {
+    "thing": "glock17",
+    "kind": "modern/firearms/pistols/glock17/glock17",
+    "row": 0,
+    "clips": {
+     "fire": {
+      "about": "One shot with rounds left in the magazine: the blade and the trigger, the slide and barrel, the case thrown, the next round fed, the trigger reset.",
+      "how": "Each shot; the game then plays the magazine's count.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.3,
+      "release": {
+       "seconds": 0.069,
+       "at": [
+        0.072,
+        0.013715999999999992,
+        0.16803600000000002
+       ],
+       "speed": [
+        2.4,
+        -0.7,
+        1.206
+       ]
+      },
+      "animation": "glock17 fire"
+     },
+     "fire_last": {
+      "about": "The shot that empties the magazine: the slide caught back on the slide stop.",
+      "how": "The last shot.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.3,
+      "release": {
+       "seconds": 0.069,
+       "at": [
+        0.072,
+        0.013715999999999992,
+        0.16803600000000002
+       ],
+       "speed": [
+        2.4,
+        -0.7,
+        1.206
+       ]
+      },
+      "animation": "glock17 fire_last"
+     },
+     "reload": {
+      "about": "The magazine dropped and a full one seated, a round still chambered.",
+      "how": "Reloading.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.62,
+      "release": {
+       "seconds": 0.42,
+       "at": [
+        -0.01,
+        -0.025424301564577725,
+        -0.09651086168521178
+       ],
+       "speed": [
+        -0.3,
+        -0.5142430156457772,
+        -1.5151086168521177
+       ]
+      },
+      "animation": "glock17 reload"
+     },
+     "reload_empty": {
+      "about": "The empty magazine dropped, a full one seated, the slide stop pressed and the slide run home chambering a round.",
+      "how": "Reloading an empty gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.62,
+      "release": {
+       "seconds": 0.42,
+       "at": [
+        -0.01,
+        -0.025424301564577725,
+        -0.09651086168521178
+       ],
+       "speed": [
+        -0.3,
+        -0.5142430156457772,
+        -1.5151086168521177
+       ]
+      },
+      "animation": "glock17 reload_empty"
+     },
+     "inspect": {
+      "about": "The slide pressed back to see the brass in the chamber, and let go.",
+      "how": "Checking the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.2,
+      "animation": "glock17 inspect"
+     },
+     "rack": {
+      "about": "The slide racked by hand: the chambered round thrown whole, the next fed.",
+      "how": "Clearing or loading the chamber; the game then plays the magazine's count.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1,
+      "release": {
+       "seconds": 0.4502849084720004,
+       "at": [
+        0.072,
+        0.01371589305939623,
+        0.16803600000000002
+       ],
+       "speed": [
+        2.4,
+        -0.7,
+        1.206
+       ]
+      },
+      "animation": "glock17 rack"
+     },
+     "draw": {
+      "about": "Drawn: nothing on a Glock moves.",
+      "how": "Drawing the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.42,
+      "animation": "glock17 draw"
+     },
+     "holster": {
+      "about": "Holstered: nothing on a Glock moves.",
+      "how": "Putting the gun away.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.42,
+      "animation": "glock17 holster"
+     },
+     "count 0": {
+      "about": "The magazine holding 0 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 0"
+     },
+     "count 1": {
+      "about": "The magazine holding 1 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 1"
+     },
+     "count 2": {
+      "about": "The magazine holding 2 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 2"
+     },
+     "count 3": {
+      "about": "The magazine holding 3 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 3"
+     },
+     "count 4": {
+      "about": "The magazine holding 4 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 4"
+     },
+     "count 5": {
+      "about": "The magazine holding 5 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 5"
+     },
+     "count 6": {
+      "about": "The magazine holding 6 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 6"
+     },
+     "count 7": {
+      "about": "The magazine holding 7 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 7"
+     },
+     "count 8": {
+      "about": "The magazine holding 8 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 8"
+     },
+     "count 9": {
+      "about": "The magazine holding 9 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 9"
+     },
+     "count 10": {
+      "about": "The magazine holding 10 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 10"
+     },
+     "count 11": {
+      "about": "The magazine holding 11 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 11"
+     },
+     "count 12": {
+      "about": "The magazine holding 12 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 12"
+     },
+     "count 13": {
+      "about": "The magazine holding 13 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 13"
+     },
+     "count 14": {
+      "about": "The magazine holding 14 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 14"
+     },
+     "count 15": {
+      "about": "The magazine holding 15 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 15"
+     },
+     "count 16": {
+      "about": "The magazine holding 16 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 16"
+     },
+     "count 17": {
+      "about": "The magazine holding 17 rounds.",
+      "how": "After each shot and reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17 count 17"
+     }
+    }
+   },
+   {
+    "thing": "glock17/slide",
+    "kind": "modern/firearms/pistols/glock17/slide",
+    "row": 2,
+    "clips": {
+     "fire": {
+      "about": "The slide driven back by the shot its full travel, throwing the case, and run home by its spring feeding the next round.",
+      "how": "Each shot: the game plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.3,
+      "animation": "glock17/slide fire"
+     },
+     "fire_last": {
+      "about": "The last shot: the slide back and caught by the slide stop, held open.",
+      "how": "The shot that empties the magazine.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.3,
+      "animation": "glock17/slide fire_last"
+     },
+     "reload_empty": {
+      "about": "Held open while the magazine is changed, then run home when the slide stop is pressed.",
+      "how": "Reloading an empty gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.62,
+      "animation": "glock17/slide reload_empty"
+     },
+     "inspect": {
+      "about": "The slide pressed back 12 mm to see the brass in the chamber, then let go.",
+      "how": "Checking the gun is loaded.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.2,
+      "animation": "glock17/slide inspect"
+     },
+     "rack": {
+      "about": "Pulled back its full travel by the hand over the rear serrations and let go: it runs home on its spring.",
+      "how": "Racking the slide: clearing the chamber or loading it.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1,
+      "animation": "glock17/slide rack"
+     },
+     "draw": {
+      "about": "Nothing on a Glock moves as it is drawn: the slide held still.",
+      "how": "Drawing the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.42,
+      "animation": "glock17/slide draw"
+     },
+     "holster": {
+      "about": "Nothing on a Glock moves as it is holstered: the slide held still.",
+      "how": "Putting the gun away.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.42,
+      "animation": "glock17/slide holster"
+     }
+    }
+   },
+   {
+    "thing": "glock17/barrel",
+    "kind": "modern/firearms/pistols/glock17/barrel",
+    "row": 3,
+    "clips": {
+     "fire": {
+      "about": "The barrel back with the slide and its breech dropped out of the port, unlocking; up and locked again as the slide comes home.",
+      "how": "Each shot.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.3,
+      "animation": "glock17/barrel fire"
+     },
+     "fire_last": {
+      "about": "Unlocked and left down with the slide held back.",
+      "how": "The shot that empties the magazine.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.3,
+      "animation": "glock17/barrel fire_last"
+     },
+     "reload_empty": {
+      "about": "Down with the slide held back, then up and locked as it runs home.",
+      "how": "Reloading an empty gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.62,
+      "animation": "glock17/barrel reload_empty"
+     },
+     "inspect": {
+      "about": "Back and down a little with the slide pressed back, and home.",
+      "how": "Checking the gun is loaded.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.2,
+      "animation": "glock17/barrel inspect"
+     },
+     "rack": {
+      "about": "Back with the slide and unlocked as the hand pulls it, up and locked as it runs home.",
+      "how": "Racking the slide.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1,
+      "animation": "glock17/barrel rack"
+     }
+    }
+   },
+   {
+    "thing": "glock17/guide rod",
+    "kind": "modern/firearms/pistols/glock17/guide_rod",
+    "row": 4,
+    "clips": {
+     "fire": {
+      "about": "The recoil spring squeezed as the slide goes back and let out as it runs home.",
+      "how": "Each shot: the game plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.3,
+      "animation": "glock17/guide rod fire"
+     },
+     "fire_last": {
+      "about": "The recoil spring squeezed as the slide goes back and let out as it runs home.",
+      "how": "The shot that empties the magazine.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.3,
+      "animation": "glock17/guide rod fire_last"
+     },
+     "reload_empty": {
+      "about": "The recoil spring squeezed as the slide goes back and let out as it runs home.",
+      "how": "Reloading an empty gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.62,
+      "animation": "glock17/guide rod reload_empty"
+     },
+     "inspect": {
+      "about": "The recoil spring squeezed as the slide goes back and let out as it runs home.",
+      "how": "Checking the gun is loaded.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.2,
+      "animation": "glock17/guide rod inspect"
+     },
+     "rack": {
+      "about": "The recoil spring squeezed as the slide goes back and let out as it runs home.",
+      "how": "Racking the slide: clearing the chamber or loading it.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1,
+      "animation": "glock17/guide rod rack"
+     },
+     "draw": {
+      "about": "The recoil spring squeezed as the slide goes back and let out as it runs home.",
+      "how": "Drawing the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.42,
+      "animation": "glock17/guide rod draw"
+     },
+     "holster": {
+      "about": "The recoil spring squeezed as the slide goes back and let out as it runs home.",
+      "how": "Putting the gun away.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.42,
+      "animation": "glock17/guide rod holster"
+     }
+    }
+   },
+   {
+    "thing": "glock17/trigger",
+    "kind": "modern/firearms/pistols/glock17/trigger",
+    "row": 5,
+    "clips": {
+     "fire": {
+      "about": "The finger presses the safety blade in flush with the trigger's face, then the trigger back 18.9 degrees about its pin, letting the striker go; let forward to reset, the blade springing out.",
+      "how": "Each shot: the player's finger.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.3,
+      "animation": "glock17/trigger fire"
+     },
+     "fire_last": {
+      "about": "Pressed and let go, the last shot.",
+      "how": "The shot that empties the magazine.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.3,
+      "animation": "glock17/trigger fire_last"
+     }
+    }
+   },
+   {
+    "thing": "glock17/slide stop",
+    "kind": "modern/firearms/pistols/glock17/slide_stop",
+    "row": 6,
+    "clips": {
+     "fire_last": {
+      "about": "Lifted by the empty magazine's follower into the slide's notch, holding it open.",
+      "how": "The shot that empties the magazine.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.3,
+      "animation": "glock17/slide stop fire_last"
+     },
+     "reload_empty": {
+      "about": "Held up through the change, pressed down by the thumb to let the slide run home.",
+      "how": "Reloading an empty gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.62,
+      "animation": "glock17/slide stop reload_empty"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine catch",
+    "kind": "modern/firearms/pistols/glock17/mag_catch",
+    "row": 8,
+    "clips": {
+     "reload": {
+      "about": "The magazine catch pressed in flush by the thumb to let the magazine fall, and let out.",
+      "how": "Reloading.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.62,
+      "animation": "glock17/magazine catch reload"
+     },
+     "reload_empty": {
+      "about": "Pressed in to drop the empty magazine, and let out.",
+      "how": "Reloading an empty gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.62,
+      "animation": "glock17/magazine catch reload_empty"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine",
+    "kind": "modern/firearms/pistols/glock17/magazine",
+    "row": 9,
+    "clips": {
+     "count 0": {
+      "about": "Holding 0 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 0; it comes up from holding 1 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 0"
+     },
+     "count 1": {
+      "about": "Holding 1 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 1; it comes up from holding 2 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 1"
+     },
+     "count 2": {
+      "about": "Holding 2 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 2; it comes up from holding 3 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 2"
+     },
+     "count 3": {
+      "about": "Holding 3 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 3; it comes up from holding 4 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 3"
+     },
+     "count 4": {
+      "about": "Holding 4 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 4; it comes up from holding 5 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 4"
+     },
+     "count 5": {
+      "about": "Holding 5 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 5; it comes up from holding 6 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 5"
+     },
+     "count 6": {
+      "about": "Holding 6 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 6; it comes up from holding 7 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 6"
+     },
+     "count 7": {
+      "about": "Holding 7 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 7; it comes up from holding 8 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 7"
+     },
+     "count 8": {
+      "about": "Holding 8 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 8; it comes up from holding 9 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 8"
+     },
+     "count 9": {
+      "about": "Holding 9 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 9; it comes up from holding 10 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 9"
+     },
+     "count 10": {
+      "about": "Holding 10 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 10; it comes up from holding 11 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 10"
+     },
+     "count 11": {
+      "about": "Holding 11 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 11; it comes up from holding 12 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 11"
+     },
+     "count 12": {
+      "about": "Holding 12 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 12; it comes up from holding 13 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 12"
+     },
+     "count 13": {
+      "about": "Holding 13 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 13; it comes up from holding 14 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 13"
+     },
+     "count 14": {
+      "about": "Holding 14 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 14; it comes up from holding 15 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 14"
+     },
+     "count 15": {
+      "about": "Holding 15 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 15; it comes up from holding 16 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 15"
+     },
+     "count 16": {
+      "about": "Holding 16 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 16; it comes up from holding 17 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 16"
+     },
+     "count 17": {
+      "about": "Holding 17 rounds: the follower risen under the lowest, the rest gone, the stack in the columns it stands in at 17; it comes up from holding 17 in a hundredth of a second, as the stack rises after a feed.",
+      "how": "Its gun plays the count it holds after each shot and each reload.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.012,
+      "animation": "glock17/magazine count 17"
+     },
+     "fire": {
+      "about": "The top round stripped forward and up into the chamber by the slide running home; the next one up takes its place.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.3,
+      "animation": "glock17/magazine fire"
+     },
+     "rack": {
+      "about": "The top round stripped into the chamber as the racked slide runs home; the next one up takes its place.",
+      "how": "Racking the slide.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1,
+      "animation": "glock17/magazine rack"
+     },
+     "reload": {
+      "about": "Let go by the catch and dropped clear of the grip; a full one brought up and seated with the heel of the hand.",
+      "how": "Reloading.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.62,
+      "release": {
+       "seconds": 0.42,
+       "at": [
+        -0.01,
+        -0.025424301564577725,
+        -0.09651086168521178
+       ],
+       "speed": [
+        -0.3,
+        -0.5142430156457772,
+        -1.5151086168521177
+       ]
+      },
+      "animation": "glock17/magazine reload"
+     },
+     "reload_empty": {
+      "about": "The empty one dropped; a full one seated.",
+      "how": "Reloading an empty gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.62,
+      "release": {
+       "seconds": 0.42,
+       "at": [
+        -0.01,
+        -0.025424301564577725,
+        -0.09651086168521178
+       ],
+       "speed": [
+        -0.3,
+        -0.5142430156457772,
+        -1.5151086168521177
+       ]
+      },
+      "animation": "glock17/magazine reload_empty"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 1",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 10,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 1 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 1 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 1 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 1 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 1 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 2",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 11,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 2 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 2 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 2 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 2 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 2 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 3",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 12,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 3 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 3 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 3 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 3 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 3 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 4",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 13,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 4 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 4 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 4 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 4 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 4 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 5",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 14,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 5 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 5 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 5 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 5 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 5 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 6",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 15,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 6 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 6 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 6 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 6 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 6 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 7",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 16,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 7 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 7 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 7 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 7 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 7 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 8",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 17,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 8 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 8 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 8 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 8 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 8 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 9",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 18,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 9 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 9 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 9 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 9 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 9 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 10",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 19,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 10 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 10 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 10 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 10 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 10 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 11",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 20,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 11 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 11 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 11 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 11 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 11 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 12",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 21,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 12 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 12 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 12 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 12 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 12 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 13",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 22,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 13 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 13 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 13 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 13 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 13 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 14",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 23,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 14 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 14 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 14 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 14 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 14 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 15",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 24,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 15 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 15 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 15 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 15 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 15 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 16",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 25,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 16 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 16 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 16 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 16 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 16 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/magazine/round 17",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 26,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 17 shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.13,
+      "release": {
+       "seconds": 0.03,
+       "at": [
+        0,
+        0,
+        -0.00441
+       ],
+       "speed": [
+        0,
+        0,
+        -0.294
+       ]
+      },
+      "animation": "glock17/magazine/round 17 shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.05,
+      "animation": "glock17/magazine/round 17 feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 17 load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/magazine/round 17 unload"
+     }
+    }
+   },
+   {
+    "thing": "glock17/chamber",
+    "kind": "modern/firearms/ammo/cartridge",
+    "row": 27,
+    "clips": {
+     "shot": {
+      "about": "Fired: the bullet gone down the bore, the case drawn back with the breech and thrown from the port tumbling, then the next round chambered in its place.",
+      "how": "Each shot: its gun plays fire on every piece.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.16,
+      "release": {
+       "seconds": 0.069,
+       "at": [
+        0.072,
+        -0.061114,
+        0.04059000000000001
+       ],
+       "speed": [
+        2.4,
+        -0.7,
+        1.206
+       ]
+      },
+      "animation": "glock17/chamber shot"
+     },
+     "shot_last": {
+      "about": "Fired, the last round: the bullet gone, the case thrown, nothing chambered after it.",
+      "how": "The shot that empties the gun.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.169,
+      "release": {
+       "seconds": 0.069,
+       "at": [
+        0.072,
+        -0.061114,
+        0.04059000000000001
+       ],
+       "speed": [
+        2.4,
+        -0.7,
+        1.206
+       ]
+      },
+      "animation": "glock17/chamber shot_last"
+     },
+     "feed": {
+      "about": "Fed: from where it lies to the chamber as the breech runs home, then back as it lay, the next round up.",
+      "how": "Each shot that leaves a round to feed.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.11,
+      "animation": "glock17/chamber feed"
+     },
+     "load": {
+      "about": "Loaded: there, where it was not.",
+      "how": "A round chambered or put in a chamber by hand.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/chamber load"
+     },
+     "unload": {
+      "about": "Unloaded: gone from where it was.",
+      "how": "A round taken out.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.1,
+      "animation": "glock17/chamber unload"
+     }
+    }
+   }
+  ],
+  "joints": []
+ },
+ "spawns": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}
