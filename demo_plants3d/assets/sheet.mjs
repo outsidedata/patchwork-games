@@ -155,6 +155,42 @@ const metamered = {
       { nodes: [3, 5], internode: [0.05, 0.08], span: 0.25, elongate: 2, least: 0.002, bend: 0.4, wobble: 0.1, bark, phyllotaxis: 2.4, leaves: 1, leaf: leaf([0.12, 0.22]), buds: [racemes] },
     ] }
   },
+  // Monstera as the sources describe it (`real`, below): a climber holding on with aerial roots, its thick stem marked
+  // by old leaf scars and hung with long cord-like aerial roots; its leaves change as it climbs (heteroblasty), whole
+  // when young, cut and holed when adult, to 0.9 m; each new leaf comes out rolled and opens on its stalk. This one is
+  // a young plant of a greenhouse, its first leaves whole and its later ones adult, its leaves two-ranked (alternate
+  // on opposite sides). Its young and rolled leaves are sets of this greenhouse's own, each the kit kind's prompt
+  // with its subject changed.
+  monstera: () => {
+    const d = JSON.parse(fs.readFileSync(path.join(kit, 'modern/houseplants/plants/monstera.studio.defaults.json'), 'utf8'))
+    const subject = 'A single mature leaf of Monstera deliciosa, the swiss cheese plant. A large heart-shaped deep green leaf cut into a comb of broad fingers by deep slits that run from its edge almost all the way to the midrib, an oval hole near the base of each slit.'
+    if (!d.Prompt.includes(subject)) throw new Error('sheet: the kit monstera prompt changed')
+    const adult = plants.monstera.pictures.leaves
+    const set = (file, seeds, aspect, words, negative) => ({ ...adult, file, seeds, aspect, prompt: d.Prompt.replace(subject, words), negative: d.Negative + negative })
+    return {
+      pictures: {
+        young: set('houseplant_leaves/monstera_young', [2010, 2011, 2012], d.Aspect, 'A single young leaf of Monstera deliciosa, the swiss cheese plant. A whole heart-shaped glossy-free fresh green leaf with a smooth unbroken edge, no slits and no holes at all, a pointed tip and a deep notch at its base.', ', slits, holes, fenestrations, splits'),
+        rolled: set('houseplant_leaves/monstera_rolled', [2020, 2021, 2022], '9:16 (Portrait Widescreen)', 'A single new leaf of Monstera deliciosa, the swiss cheese plant, still tightly rolled before it opens: a long slender pale yellow-green cylinder of leaf wound round itself, tapering to a sharp point at its tip, its edges spiralled round it.', ', open leaf, flat leaf, slits, holes'),
+      },
+      pipe: 0.006,
+      real: {
+        leaves: [0, 0.9], young: [0, 0.9],
+        sources: ['RHS, Monstera deliciosa: https://www.rhs.org.uk/plants/11192/wd/details',
+          'Wikipedia, Monstera deliciosa: https://en.wikipedia.org/wiki/Monstera_deliciosa',
+          'University of Florida IFAS, HS311: https://ask.ifas.ufl.edu/publication/hs311',
+          'Muir 2013, How did the swiss cheese plant get its holes?: https://doi.org/10.1086/668819'],
+      },
+      axes: [
+        { nodes: [10, 14], internode: [0.03, 0.06], span: 0.95, elongate: 2, least: 0.012, lean: [0.15, 0.35], bend: 0.15, wobble: 0.05, bark: '#4d5a2a', phyllotaxis: Math.PI, leaves: 1,
+          leaf: leafOf('leaves', { petiole: [0.25, 0.45], stalk: 0.005, colour: '#4f6a2a', insert: [0.7, 1.15], size: [0.35, 0.55], small: 0.4, unfold: 2, flat: 1, droop: 0.9,
+            stages: [{ from: 0, set: 'young', size: [0.15, 0.25] }, { from: 0.45, set: 'leaves', size: [0.35, 0.55] }],
+            rolled: { set: 'rolled', size: [0.18, 0.3], until: 0.45 } }),
+          buds: [{ from: [0.25, 1], chance: 0.45, axis: 1, lean: [1.7, 2.2] }] },
+        // an aerial root: no leaves, hanging toward the ground
+        { nodes: [6, 10], internode: [0.04, 0.07], span: 0.5, elongate: 1, least: 0.003, bend: 1.2, wobble: 0.12, bark: '#6b5434', phyllotaxis: 0, leaves: 0 },
+      ],
+    }
+  },
   boston_fern: () => ({ pipe: 0.004, axes: [
     { nodes: [20, 28], internode: [0.002, 0.004], span: 0.9, elongate: 4, least: 0.015, lean: [0, 0.05], bend: 0, wobble: 0.02, bark: '#4a3b28', phyllotaxis: 2.4, leaves: 1,
       leaf: leafOf('leaves', { petiole: [0.04, 0.08], colour: '#5b6b2e', insert: [0.3, 1], size: [0.4, 0.6], small: 0.08, unfold: 6, flat: 0.35, droop: 0.55 }) },
@@ -184,7 +220,8 @@ const metamered = {
   },
 }
 function metamers(name, from) {
-  return { pictures: from.pictures, form: 'metamers', phases: from.phases, grows: from.grows, ...metamered[name]() }
+  const own = metamered[name]()
+  return { form: 'metamers', phases: from.phases, grows: from.grows, ...own, pictures: { ...from.pictures, ...own.pictures } }
 }
 
 const plants = {}
@@ -299,7 +336,8 @@ const second = beds.filter(b => b.row === 'front')[1], back = beds.find(b => b.r
 const metamered_ = [
   { is: 'specimen', plant: 'pokeweed', pos: [bed.at[0] - 3, bed.height, bed.at[1]], yaw: 0, seed: 1, phase: 'leafy', grown: 1, cuts: [] },
   ...names.map((phase, i) => ({ is: 'specimen', plant: 'pokeweed_metamers', pos: [bed.at[0] - 1.8 + i * 0.9, bed.height, bed.at[1]], yaw: 0, seed: 1, phase, grown: shown[phase], cuts: [] })),
-  { is: 'specimen', plant: 'boston_fern_metamers', pos: [second.at[0] - 2, second.height, second.at[1]], yaw: 0, seed: 1, phase: 'grown', grown: 1, cuts: [] },
+  { is: 'specimen', plant: 'boston_fern_metamers', pos: [second.at[0] + 2.5, second.height, second.at[1] + 0.6], yaw: 0, seed: 1, phase: 'grown', grown: 1, cuts: [] },
+  ...[0.3, 0.6, 1].map((grown, i) => ({ is: 'specimen', plant: 'monstera_metamers', pos: [second.at[0] - 3.5 + i * 1.2, second.height, second.at[1] - 0.6], yaw: 0, seed: 1, phase: 'grown', grown, cuts: [] })),
   { is: 'specimen', plant: 'snake_plant_metamers', pos: [second.at[0] + 1, second.height, second.at[1]], yaw: 0, seed: 1, phase: 'grown', grown: 1, cuts: [] },
   { is: 'specimen', plant: 'bigleaf_maple_metamers', pos: [back.at[0] - 6, back.height, back.at[1]], yaw: 0, seed: 1, phase: 'grown', grown: 1, cuts: [] },
   { is: 'specimen', plant: 'english_ivy_metamers', pos: [-L / 2 + 0.05, 0, -3], yaw: 0, seed: 1, phase: 'grown', grown: 1, cuts: [], face: [1, 0, 0] },

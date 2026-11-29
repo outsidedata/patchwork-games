@@ -35,6 +35,12 @@
 //       flat       0 to 1: how far the spread blade turns from its petiole's way toward level
 //       droop      how far the blade's tip hangs toward the ground full grown, 0 none
 //       shade      [lo, hi]: the blade's picture's colour times it
+//       stages     the leaf as its node is placed up the axis (heteroblasty), each `{ from, set, size }`: from the node
+//                  whose share of the axis's nodes is `from`, its blade carries `set` at `size` [lo, hi]; left out, the
+//                  leaf's own `set` and `size` everywhere
+//       rolled     a new leaf before it opens, `{ set, size, until }`: until it is `until` of the way unfolded its card
+//                  carries `set` at `size` [lo, hi], standing along its petiole as the petiole lengthens; then the
+//                  blade opens over the rest of its unfolding
 //     seedleaves   the first node's leaves while the plant is a seedling, a `Leaf` with `in` (two, opposite)
 //     buds         what the buds in its leaves' axils become, each (`Bud`):
 //       from       [lo, hi]: the nodes whose buds these are, as shares of the axis's nodes from its base
@@ -63,6 +69,7 @@ type Range = [number, number]
 type Leaf = {
   set: string; in?: string[]; petiole: Range; stalk: number; colour: string; insert: Range; size: Range; small: number
   unfold: number; flat: number; droop: number; shade: Range
+  stages?: { from: number; set: string; size: Range }[]; rolled?: { set: string; size: Range; until: number }
 }
 type Bud = {
   from: Range; chance: number; in?: string[]; axis?: number; lean?: Range; delay?: number
@@ -130,11 +137,11 @@ function lay(name: string, entry: Entry, plant: Record<string, any>, _ways: unkn
       const unfold = (l: Leaf) => clamp((age - i) / l.unfold, 0, 1)
       let here = 0
       const round = turn0 + i * a.phyllotaxis
-      if (a.leaf && had(a.leaf, phase)) for (let k = 0; k < a.leaves; k++) here += leaf(a.leaf, at, way, round + (k * 2 * Math.PI) / a.leaves, unfold(a.leaf), own)
-      if (i === 0 && order === 0 && a.seedleaves && had(a.seedleaves, phase)) for (const k of [0.5, 1.5]) here += leaf(a.seedleaves, at, way, round + k * Math.PI, 1, own)
+      const share = full > 1 ? i / (full - 1) : 1
+      if (a.leaf && had(a.leaf, phase)) for (let k = 0; k < a.leaves; k++) here += leaf(a.leaf, at, way, round + (k * 2 * Math.PI) / a.leaves, unfold(a.leaf), share, own)
+      if (i === 0 && order === 0 && a.seedleaves && had(a.seedleaves, phase)) for (const k of [0.5, 1.5]) here += leaf(a.seedleaves, at, way, round + k * Math.PI, 1, share, own)
       for (const [b, bud] of (a.buds ?? []).entries()) {
         const bd = seeded(hash(seed, ...id, i, 7, b))
-        const share = full > 1 ? i / (full - 1) : 1
         if (share < bud.from[0] || share > bud.from[1] || bd() >= bud.chance || !had(bud, phase)) continue
         if (bud.spike) spike(bud.spike, at, way, round + Math.PI, bd)
         if (bud.axis !== undefined) {
@@ -172,12 +179,26 @@ function lay(name: string, entry: Entry, plant: Record<string, any>, _ways: unkn
     return carried.reduce((s, v) => s + v, 0)
   }
 
-  // A leaf at `node` on a stem going `stem`, at `round` radians round it, `u` of the way unfolded: its petiole as a
-  // stalk, its blade as a card at the petiole's end. Hands back the leaf's weight for the pipe model, `u`.
-  function leaf(l: Leaf, node: Vec, stem: Vec, round: number, u: number, own: () => number): number {
+  // A leaf at `node` on a stem going `stem`, at `round` radians round it, `u` of the way unfolded, its node `share` of
+  // the way up its axis: its petiole as a stalk, its blade as a card at the petiole's end, or its rolled leaf before it
+  // opens. Hands back the leaf's weight for the pipe model, `u`.
+  function leaf(l: Leaf, node: Vec, stem: Vec, round: number, u: number, share: number, own: () => number): number {
     const out = rotate(square(stem), stem, round)
-    const insert = roll(own, l.insert), reach = roll(own, l.petiole), size = roll(own, l.size), pick = own(), shade = roll(own, l.shade)
-    let petiole = unit(rotate(stem, unit(cross(stem, out)), insert * u))
+    const stage = l.stages ? [...l.stages].reverse().find(s => share >= s.from) ?? l.stages[0] : { set: l.set, size: l.size }
+    const insert = roll(own, l.insert), reach = roll(own, l.petiole), size = roll(own, stage.size), pick = own(), shade = roll(own, l.shade)
+    const furled = l.rolled ? roll(own, l.rolled.size) : 0
+    if (l.rolled && u < l.rolled.until) {
+      // still rolled: the spike stands along its petiole, the petiole lengthening under it
+      const petiole = unit(rotate(stem, unit(cross(stem, out)), insert * u))
+      const end = add(node, petiole, reach * (u / l.rolled.until))
+      if (reach > 0) stems.push({ id: [], level: -1, points: [node, end], radius: [l.stalk, l.stalk * 0.7], bark: l.colour, length: reach * (u / l.rolled.until), full: reach })
+      const height = furled * (0.4 + (0.6 * u) / l.rolled.until)
+      const which = Math.floor(pick * ask.pictures(l.rolled.set))
+      cards.push({ at: end, up: petiole, side: square(petiole), width: height * ask.aspect(l.rolled.set, which), height, set: l.rolled.set, which, shade })
+      return u
+    }
+    if (l.rolled) u = (u - l.rolled.until) / (1 - l.rolled.until)
+    let petiole = unit(rotate(stem, unit(cross(stem, out)), insert * Math.max(u, l.rolled ? 1 : 0)))
     let up: Vec
     let side: Vec
     if (face && entry.axes.some(a => a.cling)) {
@@ -191,11 +212,12 @@ function lay(name: string, entry: Entry, plant: Record<string, any>, _ways: unkn
       const s = cross(up, UP)
       side = math.hypot(...s) > 1e-6 ? unit(s) : square(up)
     }
-    const end = add(node, petiole, reach * u)
-    if (reach > 0) stems.push({ id: [], level: -1, points: [node, end], radius: [l.stalk, l.stalk * 0.7], bark: l.colour, length: reach * u, full: reach })
+    const stretched = l.rolled ? 1 : u
+    const end = add(node, petiole, reach * stretched)
+    if (reach > 0) stems.push({ id: [], level: -1, points: [node, end], radius: [l.stalk, l.stalk * 0.7], bark: l.colour, length: reach * stretched, full: reach })
     const height = size * (l.small + (1 - l.small) * u)
-    const which = Math.floor(pick * ask.pictures(l.set))
-    cards.push({ at: end, up, side, width: height * ask.aspect(l.set, which), height, set: l.set, which, shade })
+    const which = Math.floor(pick * ask.pictures(stage.set))
+    cards.push({ at: end, up, side, width: height * ask.aspect(stage.set, which), height, set: stage.set, which, shade })
     return u
   }
 
