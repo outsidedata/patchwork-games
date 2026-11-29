@@ -100,6 +100,7 @@ export const PLACES: Place[] = [
   { stronghold: 'colonial/yard', folder: 'house', scene: 'house.scene.json', field: 'house/house.field.json' },
   { stronghold: 'lightlab', folder: 'lightlab', scene: 'lightlab.scene.json', field: 'lightlab/lightlab.field.json', overrides: 'lightlab/lightlab.overrides.json' },
   { stronghold: 'officebuilding', folder: 'office', scene: 'office.scene.json', field: 'office/office.field.json' },
+  { stronghold: 'rome/countryside', folder: 'rome', scene: 'rome.scene.json', field: 'rome/rome.field.json', at: [-1050, 1050] },
 ]
 const chosen = process.argv[3]
 const baked = chosen ? PLACES.filter(place => place.scene === `${chosen}.scene.json`) : PLACES

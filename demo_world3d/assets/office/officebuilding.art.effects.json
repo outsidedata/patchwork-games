@@ -1,0 +1,852 @@
+{
+ "effects": {
+  "modern/office/meeting/wall_display/glow": [
+   {
+    "lamp": {
+     "tint": 14676223,
+     "intensity": 4,
+     "distance": 5,
+     "decay": 2,
+     "shadow": false,
+     "spot": {
+      "angle": 1.25,
+      "penumbra": 1
+     }
+    }
+   }
+  ],
+  "modern/office/breakroom/coffee_machine/steam": [
+   {
+    "n": [
+     1,
+     1
+    ],
+    "every": 0.2,
+    "life": [
+     1.6,
+     2.6
+    ],
+    "size": [
+     0.03,
+     0.05
+    ],
+    "grow": 3,
+    "speed": [
+     0.05,
+     0.1
+    ],
+    "spread": 0.3,
+    "g": -0.03,
+    "tint": 16777215,
+    "a0": 0.2,
+    "a1": 0
+   }
+  ],
+  "modern/office/breakroom/water_cooler/bubbles": [
+   {
+    "n": [
+     1,
+     3
+    ],
+    "every": 1.6,
+    "life": [
+     0.9,
+     1.3
+    ],
+    "size": [
+     0.012,
+     0.028
+    ],
+    "speed": [
+     0.22,
+     0.3
+    ],
+    "spread": 0.25,
+    "jitter": [
+     0.02,
+     0,
+     0.02
+    ],
+    "tint": 15663103,
+    "a0": 0.55,
+    "a1": 0,
+    "fade": 0.3
+   }
+  ],
+  "modern/office/breakroom/vending_machine/glow": [
+   {
+    "lamp": {
+     "tint": 16776440,
+     "intensity": 6,
+     "distance": 5,
+     "decay": 2,
+     "shadow": false,
+     "spot": {
+      "angle": 1.2,
+      "penumbra": 1
+     }
+    }
+   }
+  ],
+  "modern/office/breakroom/vending_machine_drinks/glow blue": [
+   {
+    "lamp": {
+     "tint": 4487935,
+     "intensity": 6,
+     "distance": 5,
+     "decay": 2,
+     "shadow": false,
+     "spot": {
+      "angle": 1.2,
+      "penumbra": 1
+     }
+    }
+   }
+  ],
+  "modern/office/breakroom/vending_machine_drinks/glow red": [
+   {
+    "lamp": {
+     "tint": 16729136,
+     "intensity": 6,
+     "distance": 5,
+     "decay": 2,
+     "shadow": false,
+     "spot": {
+      "angle": 1.2,
+      "penumbra": 1
+     }
+    }
+   }
+  ],
+  "modern/office/breakroom/vending_machine_drinks/glow green": [
+   {
+    "lamp": {
+     "tint": 3145600,
+     "intensity": 6,
+     "distance": 5,
+     "decay": 2,
+     "shadow": false,
+     "spot": {
+      "angle": 1.2,
+      "penumbra": 1
+     }
+    }
+   }
+  ],
+  "modern/office/it/server_rack/glow": [
+   {
+    "lamp": {
+     "tint": 6750080,
+     "intensity": 1.5,
+     "distance": 3,
+     "decay": 2,
+     "shadow": false,
+     "flicker": 0.3
+    }
+   }
+  ],
+  "modern/office/cubicle/task_light/light": [
+   {
+    "lamp": {
+     "tint": 16774630,
+     "intensity": 3,
+     "distance": 2.5,
+     "decay": 2,
+     "shadow": false,
+     "spot": {
+      "angle": 1.2,
+      "penumbra": 1
+     }
+    }
+   }
+  ]
+ },
+ "spawns": [
+  {
+   "thing": "floor 1/meeting room 1/table/display",
+   "effect": "modern/office/meeting/wall_display/glow",
+   "at": [
+    32.063,
+    1.5867,
+    -0.35
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "thing": "floor 1/break room/kitchenette/coffee machine",
+   "effect": "modern/office/breakroom/coffee_machine/steam",
+   "at": [
+    17.56,
+    1.115,
+    -18.695
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 1/break room/kitchenette/water cooler",
+   "effect": "modern/office/breakroom/water_cooler/bubbles",
+   "at": [
+    19.91,
+    1.092,
+    -18.74
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 1/break room/snack machine",
+   "effect": "modern/office/breakroom/vending_machine/glow",
+   "at": [
+    19.375,
+    1.105,
+    -9.75
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "thing": "floor 1/break room/drinks machine",
+   "effect": "modern/office/breakroom/vending_machine_drinks/glow blue",
+   "at": [
+    16.485,
+    1.12,
+    -9.78
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "thing": "floor 1/meeting room 2/table/display",
+   "effect": "modern/office/meeting/wall_display/glow",
+   "at": [
+    32.039,
+    1.5867,
+    -18.73
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "thing": "floor 2/meeting room 1/table/display",
+   "effect": "modern/office/meeting/wall_display/glow",
+   "at": [
+    4.3,
+    5.3767,
+    -17.662
+   ],
+   "dir": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 2/server room/rack 1",
+   "effect": "modern/office/it/server_rack/glow",
+   "at": [
+    26.6,
+    4.8334,
+    -17.73
+   ],
+   "dir": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "thing": "floor 2/server room/rack 2",
+   "effect": "modern/office/it/server_rack/glow",
+   "at": [
+    25.8,
+    4.8334,
+    -17.73
+   ],
+   "dir": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "thing": "floor 2/server room/rack 3",
+   "effect": "modern/office/it/server_rack/glow",
+   "at": [
+    27.4,
+    4.8334,
+    -17.73
+   ],
+   "dir": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "thing": "floor 2/break room/kitchenette/coffee machine",
+   "effect": "modern/office/breakroom/coffee_machine/steam",
+   "at": [
+    33.65,
+    4.905,
+    -18.695
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 2/break room/kitchenette/water cooler",
+   "effect": "modern/office/breakroom/water_cooler/bubbles",
+   "at": [
+    36.0,
+    4.882,
+    -18.74
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 2/break room/snack machine",
+   "effect": "modern/office/breakroom/vending_machine/glow",
+   "at": [
+    32.505,
+    4.895,
+    -9.75
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "thing": "floor 2/break room/drinks machine",
+   "effect": "modern/office/breakroom/vending_machine_drinks/glow blue",
+   "at": [
+    35.415,
+    4.91,
+    -9.78
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 1/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    15.865,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 2/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    15.175,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 3/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    14.125,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 4/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    13.435,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 5/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    12.385,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 6/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    11.695,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 7/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    10.645,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 8/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    9.955,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 9/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    8.905,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 10/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    8.215,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 11/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    7.165,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 12/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    6.475,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 13/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    5.425,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 14/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    4.735,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 15/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    19.105,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 16/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    18.415,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 17/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    20.845,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 18/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    20.155,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 19/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    22.585,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 20/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    21.895,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 21/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    24.325,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 22/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    23.635,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 23/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    26.065,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 24/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    25.375,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 25/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    27.805,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 26/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    27.115,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 27/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    29.545,
+    8.791,
+    -0.335
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/open plan/cubicle 28/workstation/task light",
+   "effect": "modern/office/cubicle/task_light/light",
+   "at": [
+    28.855,
+    8.791,
+    -5.305
+   ],
+   "dir": [
+    0.0,
+    -1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/break room/kitchenette/coffee machine",
+   "effect": "modern/office/breakroom/coffee_machine/steam",
+   "at": [
+    10.53,
+    8.715,
+    -18.695
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/break room/kitchenette/water cooler",
+   "effect": "modern/office/breakroom/water_cooler/bubbles",
+   "at": [
+    12.88,
+    8.692,
+    -18.74
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "floor 3/break room/snack machine",
+   "effect": "modern/office/breakroom/vending_machine/glow",
+   "at": [
+    12.345,
+    8.705,
+    -9.75
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "thing": "floor 3/break room/drinks machine",
+   "effect": "modern/office/breakroom/vending_machine_drinks/glow blue",
+   "at": [
+    9.455,
+    8.72,
+    -9.78
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "thing": "floor 3/meeting room 1/table/display",
+   "effect": "modern/office/meeting/wall_display/glow",
+   "at": [
+    25.013,
+    9.1867,
+    -18.73
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "thing": "floor 3/server room/rack 1",
+   "effect": "modern/office/it/server_rack/glow",
+   "at": [
+    35.62,
+    8.6434,
+    -17.73
+   ],
+   "dir": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "thing": "floor 3/server room/rack 2",
+   "effect": "modern/office/it/server_rack/glow",
+   "at": [
+    34.82,
+    8.6434,
+    -17.73
+   ],
+   "dir": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  }
+ ]
+}

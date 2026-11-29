@@ -1,0 +1,63 @@
+{
+  "program": {
+    "world": 4096,
+    "hscale": 30,
+    "sea": 0.5,
+    "flood": false,
+    "out": "ground",
+    "nodes": [
+      {
+        "id": "broad",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 12,
+        "seed": 7
+      },
+      {
+        "id": "fine",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 48,
+        "seed": 19
+      },
+      {
+        "id": "fineLow",
+        "op": "scale",
+        "input": "fine",
+        "by": 0.15
+      },
+      {
+        "id": "ground",
+        "op": "combine",
+        "a": "broad",
+        "b": "fineLow",
+        "mode": "add"
+      }
+    ]
+  },
+  "analysis": {
+    "slopeStep": 0.5,
+    "curveStep": 2,
+    "positionRadius": 10,
+    "occlusionRadius": 20,
+    "occlusionSteps": 6,
+    "cliffProbe": 4,
+    "cliffSlope": 0.6,
+    "cliffDrop": 4,
+    "flatAngle": 0.03,
+    "records": 50000
+  },
+  "ground": {
+    "roughness": 0.95,
+    "layers": [
+      {
+        "name": "grass",
+        "map": "grass",
+        "normal": "grassNormal",
+        "scale": 4
+      }
+    ]
+  },
+  "surfaces": {},
+  "layers": []
+}

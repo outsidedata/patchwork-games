@@ -1,0 +1,30 @@
+{
+ "rooms": [
+  {"name":"stairwell/level 1/building","shape":"box","centre":[1.975,1.905,-11.29],"size":[3.95,3.81,10.12],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 1/corridor","stairwell/level 2/building"]},
+  {"name":"stairwell/level 2/building","shape":"box","centre":[1.975,5.715,-11.29],"size":[3.95,3.81,10.12],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["stairwell/level 1/building","floor 2/corridor","stairwell/level 3/building"]},
+  {"name":"stairwell/level 3/building","shape":"box","centre":[1.975,9.525,-11.29],"size":[3.95,3.81,10.12],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["stairwell/level 2/building","floor 3/corridor","stairwell/level 4/building"]},
+  {"name":"stairwell/level 4/building","shape":"box","centre":[1.975,13.335,-11.29],"size":[3.95,3.81,10.12],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["stairwell/level 3/building","roof/parapet"]},
+  {"name":"floor 1/reception/building","shape":"box","centre":[14.5,1.905,-3.315],"size":[21.1,3.81,6.63],"turn":0,"parent":null,"depth":0,"outside":true,"connected":["floor 1/corridor"]},
+  {"name":"floor 1/meeting room 1/building","shape":"box","centre":[32.08,1.905,-3.315],"size":[14.06,3.81,6.63],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 1/corridor"]},
+  {"name":"floor 1/copy room/building","shape":"box","centre":[7.465,1.905,-13.855],"size":[7.03,3.81,10.45],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 1/corridor"]},
+  {"name":"floor 1/break room/building","shape":"box","centre":[18.01,1.905,-13.855],"size":[14.06,3.81,10.45],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 1/corridor"]},
+  {"name":"floor 1/meeting room 2/building","shape":"box","centre":[32.075,1.905,-13.855],"size":[14.07,3.81,10.45],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 1/corridor"]},
+  {"name":"floor 1/corridor","shape":"box","centre":[21.53,1.905,-7.63],"size":[35.16,3.81,2],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["stairwell/level 1/building","floor 1/reception/building","floor 1/meeting room 1/building","floor 1/copy room/building","floor 1/break room/building","floor 1/meeting room 2/building"]},
+  {"name":"floor 2/manager's office 1/building","shape":"box","centre":[8.345,5.715,-3.315],"size":[8.79,3.81,6.63],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 2/corridor"]},
+  {"name":"floor 2/manager's office 2/building","shape":"box","centre":[17.135,5.715,-3.315],"size":[8.79,3.81,6.63],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 2/corridor"]},
+  {"name":"floor 2/manager's office 3/building","shape":"box","centre":[25.925,5.715,-3.315],"size":[8.79,3.81,6.63],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 2/corridor"]},
+  {"name":"floor 2/manager's office 4/building","shape":"box","centre":[34.715,5.715,-3.315],"size":[8.79,3.81,6.63],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 2/corridor"]},
+  {"name":"floor 2/meeting room 1/building","shape":"box","centre":[8.975,5.715,-13.855],"size":[10.05,3.81,10.45],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 2/corridor"]},
+  {"name":"floor 2/manager's office 5/building","shape":"box","centre":[19.025,5.715,-13.855],"size":[10.05,3.81,10.45],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 2/corridor"]},
+  {"name":"floor 2/server room/building","shape":"box","centre":[26.56,5.715,-13.855],"size":[5.02,3.81,10.45],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 2/corridor"]},
+  {"name":"floor 2/break room/building","shape":"box","centre":[34.09,5.715,-13.855],"size":[10.04,3.81,10.45],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 2/corridor"]},
+  {"name":"floor 2/corridor","shape":"box","centre":[21.53,5.715,-7.63],"size":[35.16,3.81,2],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["stairwell/level 2/building","floor 2/manager's office 1/building","floor 2/manager's office 2/building","floor 2/manager's office 3/building","floor 2/manager's office 4/building","floor 2/meeting room 1/building","floor 2/manager's office 5/building","floor 2/server room/building","floor 2/break room/building"]},
+  {"name":"floor 3/open plan/building","shape":"box","centre":[17.135,9.525,-3.315],"size":[26.37,3.81,6.63],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 3/corridor"]},
+  {"name":"floor 3/manager's office 1/building","shape":"box","centre":[34.715,9.525,-3.315],"size":[8.79,3.81,6.63],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 3/corridor"]},
+  {"name":"floor 3/break room/building","shape":"box","centre":[10.98,9.525,-13.855],"size":[14.06,3.81,10.45],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 3/corridor"]},
+  {"name":"floor 3/meeting room 1/building","shape":"box","centre":[25.04,9.525,-13.855],"size":[14.06,3.81,10.45],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 3/corridor"]},
+  {"name":"floor 3/server room/building","shape":"box","centre":[35.59,9.525,-13.855],"size":[7.04,3.81,10.45],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["floor 3/corridor"]},
+  {"name":"floor 3/corridor","shape":"box","centre":[21.53,9.525,-7.63],"size":[35.16,3.81,2],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["stairwell/level 3/building","floor 3/open plan/building","floor 3/manager's office 1/building","floor 3/break room/building","floor 3/meeting room 1/building","floor 3/server room/building"]},
+  {"name":"roof/parapet","shape":"box","centre":[21.53,11.945,-9.54],"size":[35.16,1.03,19.08],"turn":0,"parent":null,"depth":0,"outside":false,"connected":["stairwell/level 4/building"]}
+ ]
+}
