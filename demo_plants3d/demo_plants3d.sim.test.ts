@@ -107,3 +107,29 @@ test('the monstera grows into a clump of stems, and a stem cut back shoots again
   expect(count(after.str, 'W')).toBe(0)
   expect(count(after.str, 'A')).toBe(4)
 })
+
+test('the ostrich fern: green fronds gone in winter round the standing spore fronds, which fall next spring; a cut frond is gone past the cut', async () => {
+  const truth = boot(file as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get('main')! as any
+  truth.step(DT)
+  const fern = { id: 997, kind: 'plant', data: { plant: 'ostrich_fern', pos: [0, 0, 0], age: 0, planted: 0, cuts: [] } } as any
+  const at = (age: number) => { fern.data.age = age; return layout(room, fern) }
+  const sets = (l: ReturnType<typeof layout>, ...s: string[]) => l.cards.filter(c => s.includes(c.set)).length
+  // late summer of its second year: green fronds and spore fronds
+  expect(sets(at(520), 'pinna')).toBeGreaterThan(0)
+  expect(sets(at(520), 'fertile', 'fertile_brown')).toBeGreaterThan(0)
+  // its second winter: no green frond, the spore fronds standing
+  const winter = at(680)
+  expect(sets(winter, 'pinna', 'autumn')).toBe(0)
+  expect(sets(winter, 'fertile_brown')).toBeGreaterThan(0)
+  // next spring, once the new ring is up, they fall
+  expect(sets(at(760), 'pinna')).toBeGreaterThan(0)
+  expect(sets(at(780), 'fertile', 'fertile_brown')).toBe(0)
+  // a frond cut through its middle in summer: what is past the cut is gone, a stub is left
+  const whole = at(1170)
+  const middle = whole.str.find(m => m.s === 'I' && m.p.i === 12)!
+  fern.data.cuts = [{ id: middle.id, age: 1170 }]
+  const cut = layout(room, fern)
+  expect(sets(cut, 'pinna')).toBeLessThan(sets(whole, 'pinna'))
+  expect(count(cut.str, 'X')).toBe(count(whole.str, 'X') + 1)
+})

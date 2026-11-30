@@ -9,7 +9,7 @@ through the seat's keys.
   in its first winter).
 - R replants it at the age the scene began with, uncut.
 
-The sheet holds three plants: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
+The sheet holds six plants. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
 leaves and grapes through the seasons), an amaryllis (leaves from the bulb, rest, a flower stalk in winter) and a
 monstera (a clump of stems, each leaf on a long stalk of its own that rises and leans out as it ages, rolled leaves
 opening into heart-shaped ones and then split ones, aerial roots, and a new shoot from under a cut).
@@ -41,6 +41,22 @@ and die, and the runners go brown and wither away, leaving each baby on its own 
 only a few small dark leaves stay, lying flat on the ground. Next spring the mother and every baby that stayed come up
 as plants of their own, each flowering and sending out runners. A runner cut through is gone past the cut with its
 babies on it, a stump left at the crown, and the plant grows on.
+It also holds an ostrich fern. What gives the whole ostrich fern its shape, written before its rules: it has no stem
+above ground, only a short dark crown on the soil, rough with the stubs of old fronds. In spring a ring of
+fiddleheads comes up out of the crown, all within a few weeks: each one a frond rolled up tight into a fat green
+coil, which lifts on its stalk and unrolls from the bottom up, so for days each frond is a straight lower part
+carrying a coil at its top that gets smaller as it opens, until the tip is out. Each frond, once open, is a long
+narrow feather: a short bare stalk, then pairs of narrow leaflets out to both sides all the way up, tiny at the
+bottom and getting longer up the frond until about two thirds of the way, then quickly shorter to a short point at
+the tip. The fronds stand out of the crown leaning outward a little and arch over toward their tips, each turned
+round from the last, so the whole plant is a vase or a shuttlecock: narrow at the crown, wide and open at the top,
+hollow in the middle. In its first year the fern is small, with a few short fronds; each year after it is taller,
+with more fronds. In late summer two or three quite different fronds come up in the middle of the vase: short,
+stiff and upright, their leaflets small, tight and beaded, held close up along the stalk, dark green going brown.
+In autumn the green fronds go yellow and then tan, sag outward and collapse, and are gone by winter, but the brown
+spore fronds stay standing in the middle of the empty crown all winter and fall in spring once the new ring of
+fiddleheads is up. A frond cut through is gone past the cut, its stub left on the crown; no new frond comes that
+year, and next spring the crown sends up its ring as before.
 
 `dev.html?plant=<name>&age=<days>` shows any of them at any age, with every field of the sheet, its rules among them,
 editable live.
@@ -54,9 +70,7 @@ demo_plants3d`, then `/games/demo_plants3d/client.html`.
 
 ## Remaking the art
 
-`yarn bake demo_plants3d` reads the library's generated pictures (`textures/generated/sprigs/grapevine_*`,
-`textures/generated/houseplant_leaves/amaryllis*`,
-`textures/generated/houseplant_leaves/monstera*`,
-`textures/generated/houseplant_leaves/pokeweed*`,
-`textures/generated/houseplant_leaves/strawberry*`) and writes `assets/plants/main.atlas.json` and
+`yarn bake demo_plants3d` reads the generated pictures the library's `pro-ng/generated/make.mjs` made into the shared
+cache (`~/patchwork-cache/generated/`: `sprigs/grapevine_*` and, in `houseplant_leaves/`, `amaryllis*`, `monstera*`,
+`pokeweed*`, `strawberry*` and `ostrich_fern_*`) and writes `assets/plants/main.atlas.json` and
 `assets/plants/main.pages.ktx2`.

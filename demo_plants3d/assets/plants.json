@@ -928,6 +928,253 @@
           }
         }
       }
+    },
+    "ostrich_fern": {
+      "pictures": {
+        "pinna": {
+          "file": "houseplant_leaves/ostrich_fern_pinna",
+          "letters": "abcd",
+          "pixels": 384,
+          "rough": 0.6,
+          "fold": 0.15
+        },
+        "autumn": {
+          "file": "houseplant_leaves/ostrich_fern_pinna_autumn",
+          "letters": "abc",
+          "pixels": 384,
+          "rough": 0.75,
+          "fold": 0.15,
+          "curl": 0.4
+        },
+        "fertile": {
+          "file": "houseplant_leaves/ostrich_fern_fertile",
+          "letters": "ab",
+          "pixels": 256,
+          "rough": 0.6,
+          "fold": 0,
+          "crossed": 2
+        },
+        "fertile_brown": {
+          "file": "houseplant_leaves/ostrich_fern_fertile_brown",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.8,
+          "fold": 0,
+          "crossed": 2
+        }
+      },
+      "seed": "C(k:0) C(k:1) K(yr:-1, n:0, f:0)",
+      "step": 2,
+      "year": {
+        "days": 360,
+        "seasons": [
+          [
+            "spring",
+            0
+          ],
+          [
+            "summer",
+            90
+          ],
+          [
+            "autumn",
+            180
+          ],
+          [
+            "winter",
+            270
+          ]
+        ]
+      },
+      "rules": [
+        {
+          "of": "K",
+          "if": "yr != year",
+          "to": "K(yr:year, n:0, f:0)"
+        },
+        {
+          "of": "K",
+          "if": "day >= 8 + 4 * n && day < 80 && n < (year == 0 ? 4 : year == 1 ? 6 : year == 2 ? 8 : 9)",
+          "to": "[ O(a:n * 137 + 20) V(a:16 + 4 * (n % 3)) F(i:0, z:(year == 0 ? 0.4 : year == 1 ? 0.65 : year == 2 ? 0.85 : 1) * (1 - 0.03 * n)) ] K(n:n + 1)"
+        },
+        {
+          "of": "K",
+          "if": "day >= 120 + 6 * f && day < 160 && f < (year == 0 ? 0 : year == 1 ? 2 : 3)",
+          "to": "[ Y(a:f * 120 + 60) Z(a:5) Q(i:0, z:(year == 0 ? 0.4 : year == 1 ? 0.65 : year == 2 ? 0.85 : 1)) ] K(f:f + 1)"
+        },
+        {
+          "of": "F",
+          "if": "day >= 270",
+          "to": ""
+        },
+        {
+          "of": "F",
+          "to": "E(i:0) I(i:0, z:z) [ +(a:78) P(i:0, z:z) ] [ -(a:78) P(i:0, z:z) ] E(i:1) I(i:1, z:z) [ +(a:78) P(i:1, z:z) ] [ -(a:78) P(i:1, z:z) ] E(i:2) I(i:2, z:z) [ +(a:78) P(i:2, z:z) ] [ -(a:78) P(i:2, z:z) ] E(i:3) I(i:3, z:z) [ +(a:78) P(i:3, z:z) ] [ -(a:78) P(i:3, z:z) ] E(i:4) I(i:4, z:z) [ +(a:78) P(i:4, z:z) ] [ -(a:78) P(i:4, z:z) ] E(i:5) I(i:5, z:z) [ +(a:78) P(i:5, z:z) ] [ -(a:78) P(i:5, z:z) ] E(i:6) I(i:6, z:z) [ +(a:78) P(i:6, z:z) ] [ -(a:78) P(i:6, z:z) ] E(i:7) I(i:7, z:z) [ +(a:78) P(i:7, z:z) ] [ -(a:78) P(i:7, z:z) ] E(i:8) I(i:8, z:z) [ +(a:78) P(i:8, z:z) ] [ -(a:78) P(i:8, z:z) ] E(i:9) I(i:9, z:z) [ +(a:78) P(i:9, z:z) ] [ -(a:78) P(i:9, z:z) ] E(i:10) I(i:10, z:z) [ +(a:78) P(i:10, z:z) ] [ -(a:78) P(i:10, z:z) ] E(i:11) I(i:11, z:z) [ +(a:78) P(i:11, z:z) ] [ -(a:78) P(i:11, z:z) ] E(i:12) I(i:12, z:z) [ +(a:78) P(i:12, z:z) ] [ -(a:78) P(i:12, z:z) ] E(i:13) I(i:13, z:z) [ +(a:78) P(i:13, z:z) ] [ -(a:78) P(i:13, z:z) ] E(i:14) I(i:14, z:z) [ +(a:78) P(i:14, z:z) ] [ -(a:78) P(i:14, z:z) ] E(i:15) I(i:15, z:z) [ +(a:78) P(i:15, z:z) ] [ -(a:78) P(i:15, z:z) ] E(i:16) I(i:16, z:z) [ +(a:78) P(i:16, z:z) ] [ -(a:78) P(i:16, z:z) ] E(i:17) I(i:17, z:z) [ +(a:78) P(i:17, z:z) ] [ -(a:78) P(i:17, z:z) ] E(i:18) I(i:18, z:z) [ +(a:78) P(i:18, z:z) ] [ -(a:78) P(i:18, z:z) ] E(i:19) I(i:19, z:z) [ +(a:78) P(i:19, z:z) ] [ -(a:78) P(i:19, z:z) ] E(i:20) I(i:20, z:z) [ +(a:78) P(i:20, z:z) ] [ -(a:78) P(i:20, z:z) ] E(i:21) I(i:21, z:z) [ +(a:78) P(i:21, z:z) ] [ -(a:78) P(i:21, z:z) ] E(i:22) I(i:22, z:z) [ +(a:78) P(i:22, z:z) ] [ -(a:78) P(i:22, z:z) ] E(i:23) I(i:23, z:z) [ +(a:78) P(i:23, z:z) ] [ -(a:78) P(i:23, z:z) ] E(i:24) I(i:24, z:z) [ +(a:78) P(i:24, z:z) ] [ -(a:78) P(i:24, z:z) ] E(i:25) I(i:25, z:z) [ +(a:78) P(i:25, z:z) ] [ -(a:78) P(i:25, z:z) ] E(i:26) I(i:26, z:z) [ +(a:78) P(i:26, z:z) ] [ -(a:78) P(i:26, z:z) ] E(i:27) I(i:27, z:z) [ +(a:78) P(i:27, z:z) ] [ -(a:78) P(i:27, z:z) ] E(i:28) I(i:28, z:z) [ +(a:78) P(i:28, z:z) ] [ -(a:78) P(i:28, z:z) ] E(i:29) I(i:29, z:z) [ +(a:78) P(i:29, z:z) ] [ -(a:78) P(i:29, z:z) ] E(i:30) I(i:30, z:z) [ +(a:78) P(i:30, z:z) ] [ -(a:78) P(i:30, z:z) ] E(i:31) I(i:31, z:z) [ +(a:78) P(i:31, z:z) ] [ -(a:78) P(i:31, z:z) ] E(i:32) I(i:32, z:z) [ +(a:78) P(i:32, z:z) ] [ -(a:78) P(i:32, z:z) ] E(i:33) I(i:33, z:z) [ +(a:78) P(i:33, z:z) ] [ -(a:78) P(i:33, z:z) ] E(i:34) I(i:34, z:z) [ +(a:78) P(i:34, z:z) ] [ -(a:78) P(i:34, z:z) ] E(i:35) I(i:35, z:z) [ +(a:78) P(i:35, z:z) ] [ -(a:78) P(i:35, z:z) ] E(i:36) I(i:36, z:z) [ +(a:78) P(i:36, z:z) ] [ -(a:78) P(i:36, z:z) ] E(i:37) I(i:37, z:z) [ +(a:78) P(i:37, z:z) ] [ -(a:78) P(i:37, z:z) ] E(i:38) I(i:38, z:z) [ +(a:78) P(i:38, z:z) ] [ -(a:78) P(i:38, z:z) ] E(i:39) I(i:39, z:z) [ +(a:78) P(i:39, z:z) ] [ -(a:78) P(i:39, z:z) ]"
+        },
+        {
+          "of": "Q",
+          "if": "i >= 18 || (age > 200 && day >= 50 && day < 270)",
+          "to": ""
+        },
+        {
+          "of": "Q",
+          "to": "G(i:i + 0) J(i:i + 0, z:z) [ S(a:35) D(i:i + 0, z:z) ] [ S(a:-35) D(i:i + 0, z:z) ] G(i:i + 1) J(i:i + 1, z:z) [ S(a:35) D(i:i + 1, z:z) ] [ S(a:-35) D(i:i + 1, z:z) ] Q(i:i + 2)"
+        },
+        {
+          "of": "I",
+          "if": "day >= 270 && i == 0",
+          "to": "X(s:1)"
+        },
+        {
+          "of": "I",
+          "if": "day >= 270",
+          "to": ""
+        },
+        {
+          "of": "E",
+          "if": "day >= 270",
+          "to": ""
+        },
+        {
+          "of": "P",
+          "if": "day >= 270",
+          "to": ""
+        },
+        {
+          "of": "+",
+          "if": "day >= 270",
+          "to": ""
+        },
+        {
+          "of": "-",
+          "if": "day >= 270",
+          "to": ""
+        },
+        {
+          "of": "S",
+          "if": "age > 200 && day >= 50 && day < 270",
+          "to": ""
+        },
+        {
+          "of": "G",
+          "if": "age > 200 && day >= 50 && day < 270",
+          "to": ""
+        },
+        {
+          "of": "J",
+          "if": "age > 200 && day >= 50 && day < 270",
+          "to": ""
+        },
+        {
+          "of": "D",
+          "if": "age > 200 && day >= 50 && day < 270",
+          "to": ""
+        },
+        {
+          "of": "Y",
+          "if": "age > 200 && day >= 50 && day < 270",
+          "to": ""
+        },
+        {
+          "of": "Z",
+          "if": "age > 200 && day >= 50 && day < 270",
+          "to": ""
+        },
+        {
+          "of": "X",
+          "if": "age > 720",
+          "to": ""
+        }
+      ],
+      "cut": {
+        "after": "I",
+        "leaves": "X(s:0)"
+      },
+      "draw": {
+        "C": {
+          "stem": {
+            "length": 0.007,
+            "radius": "k == 0 ? min(year, 3) * 0.008 + 0.008 : 0.002",
+            "colour": "'#4a3624'"
+          }
+        },
+        "O": {
+          "roll": "a"
+        },
+        "V": {
+          "pitch": "a"
+        },
+        "Y": {
+          "roll": "a"
+        },
+        "Z": {
+          "pitch": "a"
+        },
+        "+": {
+          "turn": "a"
+        },
+        "-": {
+          "turn": "-a"
+        },
+        "E": {
+          "pitch": "0.1 + 2.6 * i / 40 * i / 40 + (day >= 215 && day < 270 ? min(day - 215, 50) : 0) * 0.045 - (6 + 24 * i / 40) * (1 - clamp((age - 3 - 0.36 * i) / 5, 0, 1))"
+        },
+        "I": {
+          "stem": {
+            "length": "z * (i < 3 ? 0.055 : 0.0225) * (0.12 + 0.88 * clamp((age - 2 - 0.36 * i) / 6, 0, 1))",
+            "radius": "z * (0.0042 - 0.003 * i / 40) + z * 0.0025 * (1 - clamp((age - 0 - 0.36 * i) / 8, 0, 1))",
+            "colour": "day >= 215 ? '#a08a52' : day >= 195 ? '#9a9a48' : '#5f8a35'"
+          }
+        },
+        "P": {
+          "card": {
+            "set": "day >= 195 ? 'autumn' : 'pinna'",
+            "length": "z * 0.15 * (i < 3 ? 0 : i / 40 < 0.65 ? 0.12 + 0.88 * i / 40 / 0.65 : 1 - 0.85 * (i / 40 - 0.65) / 0.35) * clamp((age - 3 - 0.36 * i) / 7, 0, 1)",
+            "stalk": {
+              "length": 0,
+              "radius": 0.001,
+              "colour": "'#4e7a2e'",
+              "arch": 0
+            },
+            "knee": "8 + (day >= 215 && day < 270 ? min(day - 215, 50) : 0) * 0.8",
+            "face": "'turtle'"
+          }
+        },
+        "G": {
+          "pitch": "0.4 - 40 * clamp(1 - age / 10, 0, 1)"
+        },
+        "J": {
+          "stem": {
+            "length": "z * 0.03 * min(1, 0.2 + age / 12)",
+            "radius": "z * 0.004 * (1 - 0.5 * i / 18)",
+            "colour": "age < 50 ? '#55682c' : '#4a3220'"
+          }
+        },
+        "D": {
+          "card": {
+            "set": "age < 45 ? 'fertile' : 'fertile_brown'",
+            "length": "z * 0.055 * (i < 2 ? 0 : i < 14 ? 1 : 1 - (i - 14) / 6) * min(1, age / 10)",
+            "stalk": {
+              "length": 0,
+              "radius": 0.001,
+              "colour": "'#55682c'",
+              "arch": 0
+            },
+            "knee": 0,
+            "face": "'turtle'"
+          }
+        },
+        "X": {
+          "stem": {
+            "length": 0.025,
+            "radius": 0.004,
+            "colour": "'#6b4e2e'"
+          }
+        },
+        "S": {
+          "turn": "a"
+        }
+      }
     }
   }
 }
