@@ -2023,6 +2023,192 @@
           }
         }
       }
+    },
+    "norway_spruce": {
+      "pictures": {
+        "spray": {
+          "file": "houseplant_leaves/norway_spruce",
+          "letters": "abcd",
+          "pixels": 384,
+          "rough": 0.7,
+          "fold": 0.1,
+          "crossed": 2
+        },
+        "new": {
+          "file": "houseplant_leaves/norway_spruce_new",
+          "letters": "abc",
+          "pixels": 384,
+          "rough": 0.65,
+          "fold": 0.1,
+          "crossed": 2
+        },
+        "leader": {
+          "file": "houseplant_leaves/norway_spruce",
+          "letters": "abcd",
+          "pixels": 256,
+          "rough": 0.7,
+          "fold": 0,
+          "crossed": 2
+        },
+        "leader_new": {
+          "file": "houseplant_leaves/norway_spruce_new",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.65,
+          "fold": 0,
+          "crossed": 2
+        },
+        "seedleaf": {
+          "file": "houseplant_leaves/norway_spruce_seedleaf",
+          "letters": "ab",
+          "pixels": 128,
+          "rough": 0.6,
+          "fold": 0.2
+        }
+      },
+      "seed": "I(o:0, s:0.03, y:0) [ Cr(a:0) Cp(a:72) C ] [ Cr(a:51) Cp(a:72) C ] [ Cr(a:103) Cp(a:72) C ] [ Cr(a:154) Cp(a:72) C ] [ Cr(a:206) Cp(a:72) C ] [ Cr(a:257) Cp(a:72) C ] [ Cr(a:309) Cp(a:72) C ] T(yr:-1)",
+      "step": 3,
+      "year": {
+        "days": 360,
+        "seasons": [
+          [
+            "spring",
+            0
+          ],
+          [
+            "summer",
+            90
+          ],
+          [
+            "autumn",
+            180
+          ],
+          [
+            "winter",
+            270
+          ]
+        ]
+      },
+      "rules": [
+        {
+          "of": "T",
+          "if": "yr != year && day >= 36 && year < 2",
+          "to": "[ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] T(yr:year)"
+        },
+        {
+          "of": "T",
+          "if": "yr != year && day >= 36 && year == 2",
+          "to": "[ Wr(a:year * 37 + 0) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 120) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 240) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] T(yr:year)"
+        },
+        {
+          "of": "T",
+          "if": "yr != year && day >= 36 && year == 3",
+          "to": "[ Wr(a:year * 37 + 0) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 90) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 180) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 270) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] T(yr:year)"
+        },
+        {
+          "of": "T",
+          "if": "yr != year && day >= 36",
+          "to": "[ Wr(a:year * 37 + 0) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 72) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 144) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 216) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 288) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ Wr(a:year * 37 + 36) Wp(a:60) B(o:1, v:0.45, yr:-1, k:0) ] [ Wr(a:year * 37 + 216) Wp(a:60) B(o:1, v:0.45, yr:-1, k:0) ] [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] T(yr:year)"
+        },
+        {
+          "of": "B",
+          "if": "yr != year && day >= 42 && k >= 1 && v >= 0.42",
+          "to": "[ St(a:52) Q(o:o + 1, v:v * 0.6) ] [ St(a:-52) Q(o:o + 1, v:v * 0.6) ] [ N(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2) ] I(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2, y:year) [ N(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2) ] I(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2, y:year) B(yr:year, k:k + 1)"
+        },
+        {
+          "of": "B",
+          "if": "yr != year && day >= 42",
+          "to": "[ N(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2) ] I(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2, y:year) [ N(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2) ] I(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2, y:year) B(yr:year, k:k + 1)"
+        },
+        {
+          "of": "Q",
+          "to": "B(o:o, v:v, yr:-1, k:0)"
+        },
+        {
+          "of": "N",
+          "if": "age >= 1800",
+          "to": ""
+        },
+        {
+          "of": "C",
+          "if": "age >= 420",
+          "to": ""
+        },
+        {
+          "of": "Cr",
+          "if": "age >= 420",
+          "to": ""
+        },
+        {
+          "of": "Cp",
+          "if": "age >= 420",
+          "to": ""
+        }
+      ],
+      "cut": {
+        "after": "I",
+        "leaves": "X"
+      },
+      "draw": {
+        "I": {
+          "stem": {
+            "length": "s * clamp(age / 30, 0.1, 1)",
+            "radius": "(o == 0 ? 0.0004 : 0.0008) + 0.0006 * pow(carries('I') + 1, 0.5)",
+            "colour": "age < 90 ? '#9a7a45' : age < 700 ? '#8a5a35' : '#6e5e50'",
+            "bend": "o == 0 ? 0 : o == 1 ? 25 + min(80, 0.5 * carries('I')) : 10 + min(60, 1.5 * carries('I'))",
+            "rise": "o == 0 ? 0 : along * along * 45"
+          }
+        },
+        "Wr": {
+          "roll": "a"
+        },
+        "Wp": {
+          "pitch": "a"
+        },
+        "St": {
+          "turn": "a"
+        },
+        "Cr": {
+          "roll": "a"
+        },
+        "Cp": {
+          "pitch": "a"
+        },
+        "N": {
+          "card": {
+            "set": "o == 0 ? (age < 50 ? 'leader_new' : 'leader') : age < 50 ? 'new' : 'spray'",
+            "length": "o == 0 ? 0.01 + 1.0 * s * clamp(age / 30, 0.1, 1) : 0.02 + 1.4 * s * clamp(age / 30, 0.1, 1)",
+            "stalk": {
+              "length": 0,
+              "radius": 0.001,
+              "colour": "'#8a5a35'",
+              "arch": 0
+            },
+            "knee": 0,
+            "face": "'turtle'"
+          }
+        },
+        "C": {
+          "card": {
+            "set": "'seedleaf'",
+            "length": "0.016 * min(1, 0.3 + age / 15)",
+            "stalk": {
+              "length": 0,
+              "radius": 0.0006,
+              "colour": "'#6a8a3a'",
+              "arch": 0
+            },
+            "knee": 0
+          }
+        },
+        "X": {
+          "stem": {
+            "length": 0.005,
+            "radius": 0.003,
+            "colour": "'#7a6a58'"
+          }
+        }
+      }
     }
   }
 }

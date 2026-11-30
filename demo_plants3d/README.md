@@ -9,7 +9,7 @@ through the seat's keys.
   in its first winter).
 - R replants it at the age the scene began with, uncut.
 
-The sheet holds nine plants. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
+The sheet holds ten plants. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
 leaves and grapes through the seasons), an amaryllis (leaves from the bulb, rest, a flower stalk in winter) and a
 monstera (a clump of stems, each leaf on a long stalk of its own that rises and leans out as it ages, rolled leaves
 opening into heart-shaped ones and then split ones, aerial roots, and a new shoot from under a cut).
@@ -104,6 +104,23 @@ hanging from the weaker shoots of older trees; the leaves go fresh green, and ea
 winged seeds hanging under the leaves. In autumn the leaves turn orange and then scarlet, the outer twigs' first, the
 seeds go brown, and then all fall, leaving the bare branches all winter. A branch cut through is gone past the cut, a
 stub left, and at the next spring the stub breaks into two shoots that grow on from there.
+It also holds a Norway spruce, the first evergreen and the first tree shaped as a cone. What gives the whole spruce its
+shape, written before its rules: one straight trunk going up and never forking, and round it tiers of branches, a
+whorl of them each year standing out all round it, each tier turned round from the one below, with two smaller
+branches between each tier and the next. Each spring the trunk's tip grows one shoot, longer each year the tree is
+older, and the next whorl breaks at its foot, so the lowest tier is the oldest and longest and each tier above is
+younger and shorter: the tree is a narrow cone ending in one upright leader. Each branch grows on from its tip every
+spring and puts out a side shoot to either side, flat, so a branch is a flat fishbone of twigs; the side twigs fork
+again the same way, and their side twigs grow on without forking. A branch leaves the trunk climbing, and as it grows
+longer and carries more it droops, its tip turning up. Every twig is covered in short stiff dark green needles, so the
+foliage lies in layered sprays along the branches. In late spring every tip breaks bud into a tuft of soft pale
+yellow-green new shoot, which darkens to the old green by midsummer, so in spring the whole tree is tipped with pale
+green. Needles stay on for five years and then fall, so the old wood near the trunk is bare and the foliage is a shell
+on the outside of the cone. Nothing else changes with the seasons: it stays green all winter. Its trunk is grey-brown
+and thicker the more it carries, its twigs orange-brown. In its first year it is a seedling: a short stem with a star
+of seven thin seed leaves and a tuft of needles growing up from their middle. The seed leaves die in its second year,
+which is a single shoot clothed in needles; the first whorl comes in its third. A young tree makes no cones. A stem cut
+through is gone past the cut, a stub left; with its leader cut the tree grows no taller, and its branches grow on.
 
 `dev.html?plant=<name>&age=<days>` shows any of them at any age, with every field of the sheet, its rules among them,
 editable live.
@@ -119,5 +136,5 @@ demo_plants3d`, then `/games/demo_plants3d/client.html`.
 
 `yarn bake demo_plants3d` reads the generated pictures the library's `pro-ng/generated/make.mjs` made into the shared
 cache (`~/patchwork-cache/generated/`: `sprigs/grapevine_*` and, in `houseplant_leaves/`, `amaryllis*`, `monstera*`,
-`pokeweed*`, `strawberry*`, `ostrich_fern_*`, `sunflower*`, `lily_of_the_valley*` and `japanese_maple*`) and writes `assets/plants/main.atlas.json` and
+`pokeweed*`, `strawberry*`, `ostrich_fern_*`, `sunflower*`, `lily_of_the_valley*`, `japanese_maple*` and `norway_spruce*`) and writes `assets/plants/main.atlas.json` and
 `assets/plants/main.pages.ktx2`.
