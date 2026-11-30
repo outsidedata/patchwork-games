@@ -9,7 +9,7 @@ through the seat's keys.
   in its first winter).
 - R replants it at the age the scene began with, uncut.
 
-The sheet holds seven plants. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
+The sheet holds eight plants. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
 leaves and grapes through the seasons), an amaryllis (leaves from the bulb, rest, a flower stalk in winter) and a
 monstera (a clump of stems, each leaf on a long stalk of its own that rises and leans out as it ages, rolled leaves
 opening into heart-shaped ones and then split ones, aerial roots, and a new shoot from under a cut).
@@ -73,6 +73,19 @@ through winter, and at the end of winter it falls and is gone: it lives one year
 up next spring round where it stood, each a sunflower of its own, a little smaller; from then on each of those drops a
 seed that comes up in its own place the spring after. A stalk cut through is gone past the cut, its stub left; cut
 before high summer, a side shoot grows out from under the cut, upward, and makes a smaller head of its own.
+It also holds a lily of the valley, the plant that shows a curved stem. What gives the whole lily of the valley its
+shape, written before its rules: it spreads by a creeping root under the soil, so above ground it is a patch, not one
+plant. Each spring shoots come up from the root at different places, one in its first year, three in its second and
+five after that, each further out. A shoot is two broad, upright, pointed leaves on short sheathing stalks, facing
+each other, leaning outward a little and curving over as they age. From the second year, between the leaves rises one
+thin bare flower stalk, shorter than the leaves. Its lower part is straight; its upper part curves over in a smooth
+arch to one side. Along the underside of the arch hang seven small white bells on thread-thin stalks, smallest and
+still green buds toward the tip, opening from the bottom up. The arch deepens as the bells open, and deepens more as
+the few bells that set fruit swell into green berries that ripen orange-red by late summer; the rest of the bells
+drop. In autumn the leaves go straw yellow and flop outward to the ground, and the stalk goes pale. By winter nothing
+is left above ground, and next spring more shoots come up. A flower stalk cut through is gone past the cut, a stub
+left. Its flower stalk and leaf sheaths are curved stems: their `bend` is an expression of `along`, and the flower
+stalk's of `carries('B')` and `oldest('B')`, so it bends under its bells and berries.
 
 `dev.html?plant=<name>&age=<days>` shows any of them at any age, with every field of the sheet, its rules among them,
 editable live.
@@ -88,5 +101,5 @@ demo_plants3d`, then `/games/demo_plants3d/client.html`.
 
 `yarn bake demo_plants3d` reads the generated pictures the library's `pro-ng/generated/make.mjs` made into the shared
 cache (`~/patchwork-cache/generated/`: `sprigs/grapevine_*` and, in `houseplant_leaves/`, `amaryllis*`, `monstera*`,
-`pokeweed*`, `strawberry*`, `ostrich_fern_*` and `sunflower*`) and writes `assets/plants/main.atlas.json` and
+`pokeweed*`, `strawberry*`, `ostrich_fern_*`, `sunflower*` and `lily_of_the_valley*`) and writes `assets/plants/main.atlas.json` and
 `assets/plants/main.pages.ktx2`.
