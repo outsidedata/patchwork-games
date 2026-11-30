@@ -1,0 +1,83 @@
+// demo_plants3d: the manager booted as its page boots it and main loaded; a seat joins and tends the grapevine through
+// its keys, as a grower does: pruned back to two buds every winter, a stump left at each cut; each spring the shoots
+// break from the buds under that winter's cuts, and every cut stays; replanting sets it back.
+// The amaryllis, from the same plugin and other rules, goes through its year: leaves, rest, a stalk with its flower
+// at the tip, leaves again.
+import { expect, test } from 'vitest'
+import { boot, type Scene } from '#engine/engine.ts'
+import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
+import { layout } from '#plugins/plants3d/plants3d.sim.ts'
+import { sim } from './demo_plants3d.sim.ts'
+import file from './demo_plants3d.scene.json' with { type: 'json' }
+
+const DT = file.prefabs.engine.dt
+const count = (str: { s: string }[], s: string) => str.filter(m => m.s === s).length
+
+test('the vine grows, is spur pruned in winter, shoots from under its cuts in spring, and is replanted', async () => {
+  const truth = boot(file as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get('main')! as any
+  const heard: Down[] = []
+  const seat = connection(manager(truth), d => heard.push(d))
+  truth.step(DT)
+  let seq = 0
+  const send = (action: string, ...args: number[]) => {
+    const last = heard[heard.length - 1]
+    const me = last.packet.rows.find(r => r.kind === 'player')!
+    seat.take({ scene: last.scene, seat: last.seat, msg: { seq: ++seq, n: last.packet.n, id: me.id, action, args } })
+    truth.step(DT)
+  }
+  const vine = room.rows.find((r: any) => r.kind === 'plant')
+  expect(layout(room, vine)).toEqual(layout(room, vine))
+
+  const to = (age: number) => {
+    send('grow', 1)
+    while (vine.data.age < age) truth.step(DT)
+    send('grow', 0)
+  }
+  // its first winter: only the trunk, cut back to two buds
+  vine.data.age = 300
+  vine.data.planted = 300
+  send('prune')
+  expect(vine.data.cuts).toHaveLength(1)
+  expect(count(layout(room, vine).str, 'I')).toBe(2)
+  // spring: the two buds under the cut break
+  to(400)
+  expect(count(layout(room, vine).str, 'A')).toBe(2)
+  // its second winter: each of the two canes cut back to two buds, the stumps of every cut still there
+  to(660)
+  const before = layout(room, vine)
+  expect(count(before.str, 'L')).toBe(0)
+  send('prune')
+  expect(vine.data.cuts).toHaveLength(3)
+  const cut = layout(room, vine)
+  expect(count(cut.str, 'X')).toBe(3)
+  expect(count(cut.str, 'I')).toBeLessThan(count(before.str, 'I'))
+  // spring: two shoots from under each of this winter's two cuts
+  to(760)
+  const spring = layout(room, vine)
+  expect(count(spring.str, 'X')).toBe(3)
+  expect(count(spring.str, 'A')).toBe(4)
+  expect(count(spring.str, 'L')).toBeGreaterThan(0)
+
+  send('replant')
+  expect(vine.data.cuts).toEqual([])
+  expect(vine.data.age).toBe(vine.data.planted)
+})
+
+test('the amaryllis goes through its year: leaves, rest, a stalk with its flower at the tip, leaves again', async () => {
+  const truth = boot(file as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get('main')! as any
+  truth.step(DT)
+  const bulb = { id: 999, kind: 'plant', data: { plant: 'amaryllis', pos: [0, 0, 0], age: 200, planted: 200, cuts: [] } } as any
+  const at = (age: number) => { bulb.data.age = age; return layout(room, bulb) }
+  expect(at(200).cards.filter(c => c.set === 'leaf')).toHaveLength(6)
+  expect(at(340).cards).toHaveLength(0)
+  const bloom = at(410)
+  const flower = bloom.cards.filter(c => c.set === 'flower')
+  expect(flower).toHaveLength(1)
+  expect(flower[0].at[1]).toBeGreaterThan(0.5)
+  expect(bloom.cards.filter(c => c.set === 'leaf')).toHaveLength(0)
+  const after = at(500)
+  expect(after.cards.filter(c => c.set === 'flower')).toHaveLength(0)
+  expect(after.cards.filter(c => c.set === 'leaf').length).toBeGreaterThan(0)
+})

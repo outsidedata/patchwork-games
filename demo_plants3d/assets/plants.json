@@ -1,0 +1,311 @@
+{
+  "plants": {
+    "grapevine": {
+      "pictures": {
+        "young": {
+          "file": "sprigs/grapevine_young",
+          "letters": "abc",
+          "pixels": 384,
+          "rough": 0.6,
+          "fold": 0.15
+        },
+        "leaf": {
+          "file": "sprigs/grapevine_leaf",
+          "letters": "abcd",
+          "pixels": 512,
+          "rough": 0.6,
+          "fold": 0.15
+        },
+        "autumn": {
+          "file": "sprigs/grapevine_autumn",
+          "letters": "abcd",
+          "pixels": 512,
+          "rough": 0.7,
+          "fold": 0.15
+        },
+        "flower": {
+          "file": "sprigs/grapevine_flower",
+          "letters": "ab",
+          "pixels": 384,
+          "rough": 0.7,
+          "fold": 0,
+          "crossed": 2
+        },
+        "green": {
+          "file": "sprigs/grapevine_green",
+          "letters": "abc",
+          "pixels": 384,
+          "rough": 0.5,
+          "fold": 0,
+          "crossed": 2
+        },
+        "veraison": {
+          "file": "sprigs/grapevine_veraison",
+          "letters": "abc",
+          "pixels": 384,
+          "rough": 0.5,
+          "fold": 0,
+          "crossed": 2
+        },
+        "ripe": {
+          "file": "sprigs/grapevine_ripe",
+          "letters": "abc",
+          "pixels": 384,
+          "rough": 0.6,
+          "fold": 0,
+          "crossed": 2
+        }
+      },
+      "seed": "A(n:0)",
+      "step": 4,
+      "year": {
+        "days": 360,
+        "seasons": [
+          [
+            "spring",
+            0
+          ],
+          [
+            "summer",
+            60
+          ],
+          [
+            "autumn",
+            150
+          ],
+          [
+            "winter",
+            240
+          ]
+        ]
+      },
+      "cut": {
+        "after": "I",
+        "leaves": "X"
+      },
+      "rules": [
+        {
+          "of": "A",
+          "if": "(season == 'spring' || season == 'summer') && n < 20",
+          "to": "I(l:0.004, full:0.05 + 0.04 * min(1, n / 4), r:0.003, w:0, d:n * 0.8) [ +(a:80) L ] [ -(a:80) K(c:n >= 3 && n <= 4) ] B(y:year) /(a:180) A(n:n + 1)"
+        },
+        {
+          "of": "A",
+          "if": "season == 'autumn' || season == 'winter' || n >= 20",
+          "to": ""
+        },
+        {
+          "of": "I",
+          "to": "I(l:min(full, l + full * step / 16), r:r + (w == 1 && season == 'summer' ? 0.0001 * step : 0) + (w == 0 ? 0.00001 * step : 0), w:w == 1 || season == 'autumn' ? 1 : 0)"
+        },
+        {
+          "of": "L",
+          "if": "season == 'winter'",
+          "to": ""
+        },
+        {
+          "of": "K",
+          "if": "season == 'winter' || c == 0",
+          "to": ""
+        },
+        {
+          "of": "B",
+          "if": "day < step && y == year - 1 && count('B') < 2",
+          "to": "[ /(a:90) +(a:40) A(n:0) ]"
+        }
+      ],
+      "draw": {
+        "I": {
+          "stem": {
+            "length": "l",
+            "radius": "r",
+            "colour": "w == 1 ? '#6e5038' : '#7fa047'",
+            "down": "d * l / 0.09"
+          }
+        },
+        "+": {
+          "turn": "a"
+        },
+        "-": {
+          "turn": "-a"
+        },
+        "/": {
+          "roll": "a"
+        },
+        "U": {
+          "up": "a"
+        },
+        "L": {
+          "card": {
+            "set": "season == 'autumn' ? 'autumn' : age < 16 ? 'young' : 'leaf'",
+            "length": "0.02 + 0.14 * min(1, age / 24)",
+            "stalk": {
+              "length": "0.09 * min(1, age / 20)",
+              "radius": 0.0015,
+              "colour": "'#8aa64e'",
+              "arch": 50
+            },
+            "knee": 75
+          }
+        },
+        "K": {
+          "card": {
+            "set": "age < 36 ? 'flower' : day < 150 ? 'green' : day < 190 ? 'veraison' : 'ripe'",
+            "length": "0.06 + 0.1 * min(1, age / 60)",
+            "stalk": {
+              "length": 0.04,
+              "radius": 0.0015,
+              "colour": "'#8aa64e'",
+              "arch": 120
+            },
+            "knee": 90
+          }
+        }
+      }
+    },
+    "amaryllis": {
+      "pictures": {
+        "leaf": {
+          "file": "houseplant_leaves/amaryllis",
+          "letters": "ab",
+          "pixels": 512,
+          "rough": 0.5,
+          "fold": 0.25,
+          "curl": 0.8
+        },
+        "flower": {
+          "file": "houseplant_leaves/amaryllis_flower",
+          "letters": "abc",
+          "pixels": 512,
+          "rough": 0.6,
+          "fold": 0,
+          "crossed": 2
+        }
+      },
+      "seed": "Q(n:0, k:0)",
+      "step": 4,
+      "year": {
+        "days": 360,
+        "seasons": [
+          [
+            "winter",
+            0
+          ],
+          [
+            "spring",
+            60
+          ],
+          [
+            "summer",
+            150
+          ],
+          [
+            "autumn",
+            240
+          ],
+          [
+            "rest",
+            300
+          ]
+        ]
+      },
+      "cut": {
+        "after": "S",
+        "leaves": "X"
+      },
+      "rules": [
+        {
+          "of": "Q",
+          "if": "day < step && year >= 1",
+          "to": "[ S(l:0.01) ] Q(n:0, k:0)"
+        },
+        {
+          "of": "Q",
+          "if": "season == 'rest'",
+          "to": "Q(n:0, k:0)"
+        },
+        {
+          "of": "Q",
+          "if": "n < 6 && k % 3 == 2 && (season == 'spring' || season == 'summer' || (season == 'winter' && year == 0))",
+          "to": "[ /(a:180 * n + 8 * n) +(a:10 + 4 * n) L ] Q(n:n + 1, k:k + 1)"
+        },
+        {
+          "of": "Q",
+          "to": "Q(k:k + 1)"
+        },
+        {
+          "of": "L",
+          "if": "season == 'rest'",
+          "to": ""
+        },
+        {
+          "of": "S",
+          "if": "season == 'spring' && last('F')",
+          "to": ""
+        },
+        {
+          "of": "S",
+          "if": "l >= 0.5 && last('F')",
+          "to": "S F"
+        },
+        {
+          "of": "S",
+          "to": "S(l:min(0.5, l + 0.02 * step))"
+        },
+        {
+          "of": "F",
+          "if": "age > 44",
+          "to": ""
+        }
+      ],
+      "draw": {
+        "Q": {
+          "stem": {
+            "length": 0.06,
+            "radius": 0.04,
+            "colour": "'#b48a62'"
+          }
+        },
+        "/": {
+          "roll": "a"
+        },
+        "+": {
+          "turn": "a"
+        },
+        "S": {
+          "stem": {
+            "length": "l",
+            "radius": 0.009,
+            "colour": "'#5f8c3c'"
+          }
+        },
+        "L": {
+          "card": {
+            "set": "'leaf'",
+            "length": "0.05 + 0.5 * min(1, age / 50)",
+            "stalk": {
+              "length": 0,
+              "radius": 0.003,
+              "colour": "'#5d8a3a'",
+              "arch": 0
+            },
+            "knee": 0
+          }
+        },
+        "F": {
+          "card": {
+            "set": "'flower'",
+            "length": "0.1 + 0.2 * min(1, age / 12)",
+            "stalk": {
+              "length": 0.02,
+              "radius": 0.006,
+              "colour": "'#5f8c3c'",
+              "arch": 0
+            },
+            "knee": 0
+          }
+        }
+      }
+    }
+  }
+}
