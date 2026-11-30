@@ -25,6 +25,22 @@ early winter the bare stems stand dead and pale, then the whole top dies down, l
 spring the root sends up new shoots: several of them, from the second year on, taller and thicker, each forking as
 the first did, so an older plant is a clump of forking stems, a bigger and rounder bush. A branch cut through is
 gone, its stump left, and the bud under the cut breaks into a new shoot that grows on and forks from there.
+It also holds a strawberry. What gives the whole strawberry its shape, written before its rules: it has almost no
+stem. Its crown sits on the ground, and every leaf comes straight out of it on a long, thin, hairy stalk of its own,
+three toothed leaflets at the end held out flat to the sky. A new leaf comes up in the middle every week or so,
+turned round from the last, upright; as it ages its stalk leans out and down, so the plant is a low, round mound of
+leaves, wider than it is tall, newest in the middle, oldest lying out at the edge. In spring short flower stalks come
+out of the crown, lower than the leaves, each forking into a few white flowers with yellow middles; each flower
+becomes a small green berry, which swells and goes white and then red, and the weight bends its stalk over until the
+ripe berries lie on the ground at the edge of the mound, half hidden under the leaves. In summer the crown sends out
+runners: thin bare red stems that lie flat along the ground and run straight out away from the plant, each one a
+different way. A hand's length out, a runner makes a baby plant on the ground, a little crown with a few small leaves
+of its own, and runs on past it to make another one further out. So by late summer the mother is the middle of a star
+of runners with baby plants strung along them, the babies smallest at the far ends. In autumn the old leaves go red
+and die, and the runners go brown and wither away, leaving each baby on its own where it was set down. Through winter
+only a few small dark leaves stay, lying flat on the ground. Next spring the mother and every baby that stayed come up
+as plants of their own, each flowering and sending out runners. A runner cut through is gone past the cut with its
+babies on it, a stump left at the crown, and the plant grows on.
 
 `dev.html?plant=<name>&age=<days>` shows any of them at any age, with every field of the sheet, its rules among them,
 editable live.
@@ -41,5 +57,6 @@ demo_plants3d`, then `/games/demo_plants3d/client.html`.
 `yarn bake demo_plants3d` reads the library's generated pictures (`textures/generated/sprigs/grapevine_*`,
 `textures/generated/houseplant_leaves/amaryllis*`,
 `textures/generated/houseplant_leaves/monstera*`,
-`textures/generated/houseplant_leaves/pokeweed*`) and writes `assets/plants/main.atlas.json` and
+`textures/generated/houseplant_leaves/pokeweed*`,
+`textures/generated/houseplant_leaves/strawberry*`) and writes `assets/plants/main.atlas.json` and
 `assets/plants/main.pages.ktx2`.

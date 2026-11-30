@@ -718,6 +718,216 @@
           }
         }
       }
+    },
+    "strawberry": {
+      "pictures": {
+        "leaf": {
+          "file": "houseplant_leaves/strawberry",
+          "letters": "abcd",
+          "pixels": 512,
+          "rough": 0.6,
+          "fold": 0,
+          "curl": 0.1
+        },
+        "autumn": {
+          "file": "houseplant_leaves/strawberry_autumn",
+          "letters": "abc",
+          "pixels": 512,
+          "rough": 0.65,
+          "fold": 0,
+          "curl": 0.2
+        },
+        "winter": {
+          "file": "houseplant_leaves/strawberry_winter",
+          "letters": "ab",
+          "pixels": 384,
+          "rough": 0.7,
+          "fold": 0
+        },
+        "flower": {
+          "file": "houseplant_leaves/strawberry_flower",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.6,
+          "fold": 0
+        },
+        "green": {
+          "file": "houseplant_leaves/strawberry_green",
+          "letters": "ab",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0,
+          "crossed": 2
+        },
+        "white": {
+          "file": "houseplant_leaves/strawberry_white",
+          "letters": "ab",
+          "pixels": 256,
+          "rough": 0.45,
+          "fold": 0,
+          "crossed": 2
+        },
+        "ripe": {
+          "file": "houseplant_leaves/strawberry_ripe",
+          "letters": "abc",
+          "pixels": 384,
+          "rough": 0.35,
+          "fold": 0,
+          "crossed": 2
+        }
+      },
+      "seed": "H C M(v:0, y:0, n:0, nt:0, f:0, fy:0, r:0)",
+      "step": 3,
+      "year": {
+        "days": 360,
+        "seasons": [
+          [
+            "spring",
+            0
+          ],
+          [
+            "summer",
+            90
+          ],
+          [
+            "autumn",
+            180
+          ],
+          [
+            "winter",
+            270
+          ]
+        ]
+      },
+      "rules": [
+        {
+          "of": "M",
+          "if": "fy != year",
+          "to": "M(f:0, r:0, fy:year)"
+        },
+        {
+          "of": "M",
+          "if": "day >= 12 + 10 * f && day < 70 && f < (v == 0 ? (year == 0 ? 3 : 5) : (year > y ? 3 : 0))",
+          "to": "[ H /(a:f * 137 + 60) &(a:45) S S [ &(a:35) W F ] [ /(a:120) &(a:35) W F ] [ /(a:240) &(a:35) W F ] ] M(f:f + 1)"
+        },
+        {
+          "of": "M",
+          "if": "day >= 100 + 20 * r && day < 200 && r < (v == 0 ? (year == 0 ? 3 : 5) : (year > y ? 2 : 0))",
+          "to": "[ H /(a:r * 137 + 30 + v * 50) &(a:86) N(k:0, y:year, at:0) ] M(r:r + 1)"
+        },
+        {
+          "of": "M",
+          "if": "day < 270 && age >= nt + (n < 4 ? 1 : day >= 200 ? 12 : v == 0 ? 4 : 6)",
+          "to": "[ H /(a:n * 137) E(b:day) L(b:day, z:(v == 0 ? (year == 0 ? 0.85 : 1) : (year > y ? 0.9 : 0.55)) * (day >= 200 ? 0.7 : 1)) ] M(n:n + 1, nt:age)"
+        },
+        {
+          "of": "L",
+          "if": "age >= (b >= 200 ? 150 : 95)",
+          "to": ""
+        },
+        {
+          "of": "S",
+          "if": "age >= 58",
+          "to": ""
+        },
+        {
+          "of": "F",
+          "if": "age >= 58",
+          "to": ""
+        },
+        {
+          "of": "N",
+          "if": "day >= 240",
+          "to": ""
+        },
+        {
+          "of": "N",
+          "if": "age - at >= 4 && (k == 2 || k == 5)",
+          "to": "I(y:y, k:k) [ H C M(v:1, y:year, n:0, nt:0, f:0, fy:year, r:0) ] N(k:k + 1, at:age)"
+        },
+        {
+          "of": "N",
+          "if": "age - at >= 4 && k < 6",
+          "to": "I(y:y, k:k) N(k:k + 1, at:age)"
+        }
+      ],
+      "cut": {
+        "after": "I",
+        "leaves": "X"
+      },
+      "draw": {
+        "H": {
+          "up": 180
+        },
+        "/": {
+          "roll": "a"
+        },
+        "&": {
+          "pitch": "a"
+        },
+        "E": {
+          "pitch": "b >= 200 && (day >= 270 || day < 30) ? 70 : 8 + min(age / 90, 1) * 62"
+        },
+        "C": {
+          "stem": {
+            "length": 0.012,
+            "radius": 0.007,
+            "colour": "'#6b4a2b'"
+          }
+        },
+        "X": {
+          "stem": {
+            "length": 0.006,
+            "radius": 0.002,
+            "colour": "'#c9b48a'"
+          }
+        },
+        "I": {
+          "stem": {
+            "length": "min(age / 6, 1) * 0.07",
+            "radius": "year > y || day >= 240 ? 0 : 0.0016",
+            "colour": "day >= 215 ? '#7a5a3a' : '#b8433a'",
+            "down": "k == 0 ? 20 : 4"
+          }
+        },
+        "S": {
+          "stem": {
+            "length": "min(age / 8, 1) * 0.045",
+            "radius": 0.0016,
+            "colour": "'#7f9a45'",
+            "down": "clamp((age - 18) * 3, 0, 45)"
+          }
+        },
+        "W": {
+          "up": "age < 14 ? 50 : 0"
+        },
+        "L": {
+          "card": {
+            "set": "b >= 200 && (day >= 270 || day < 60) ? 'winter' : age >= 85 || (day >= 180 && age >= 60) ? 'autumn' : 'leaf'",
+            "length": "z * min(age / 25, 1) * 0.11",
+            "stalk": {
+              "length": "z * (0.03 + min(age / 50, 1) * 0.12)",
+              "radius": 0.0018,
+              "colour": "'#6f8f3a'",
+              "arch": "min(age / 90, 1) * 40"
+            },
+            "knee": "max(0, 92 - (b >= 200 && (day >= 270 || day < 30) ? 70 : 8 + min(age / 90, 1) * 62) - min(age / 90, 1) * 40)"
+          }
+        },
+        "F": {
+          "card": {
+            "set": "age < 14 ? 'flower' : age < 24 ? 'green' : age < 30 ? 'white' : age < 52 ? 'ripe' : ''",
+            "length": "age < 14 ? 0.026 : age < 24 ? 0.012 + (age - 14) * 0.0012 : age < 30 ? 0.028 : 0.034",
+            "stalk": {
+              "length": 0.025,
+              "radius": 0.001,
+              "colour": "'#7f9a45'",
+              "arch": "age < 14 ? 0 : 60"
+            },
+            "knee": "age < 14 ? 80 : 170"
+          }
+        }
+      }
     }
   }
 }
