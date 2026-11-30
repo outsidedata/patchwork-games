@@ -9,7 +9,7 @@ through the seat's keys.
   in its first winter).
 - R replants it at the age the scene began with, uncut.
 
-The sheet holds eight plants. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
+The sheet holds nine plants. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
 leaves and grapes through the seasons), an amaryllis (leaves from the bulb, rest, a flower stalk in winter) and a
 monstera (a clump of stems, each leaf on a long stalk of its own that rises and leans out as it ages, rolled leaves
 opening into heart-shaped ones and then split ones, aerial roots, and a new shoot from under a cut).
@@ -86,6 +86,24 @@ drop. In autumn the leaves go straw yellow and flop outward to the ground, and t
 is left above ground, and next spring more shoots come up. A flower stalk cut through is gone past the cut, a stub
 left. Its flower stalk and leaf sheaths are curved stems: their `bend` is an expression of `along`, and the flower
 stalk's of `carries('B')` and `oldest('B')`, so it bends under its bells and berries.
+It also holds a Japanese maple, the first tree. What gives the whole Japanese maple its shape, written before its
+rules: a small tree as wide as it is tall or wider, its shape made by its branches. In its first year it is a single
+thin red whip with two strap shaped seed leaves at its foot and a few pairs of leaves up it, each pair facing each
+other and turned a quarter round from the pair below. From its second year the trunk divides low, a little way off
+the ground, into many limbs, a few more each year for its first few years, each leaning out a different way all round
+it, so that from above the tree is round. Each spring every shoot tip grows on a short way with a few pairs of leaves,
+and a strong tip leaves a bud on either side of its end bud, so next spring the branch forks: the middle shoot goes on
+and the two side shoots go out flat to either side. The further a shoot is from the trunk, the weaker it grows; the
+weakest stop lengthening. A limb climbs at first, then arches over as it grows longer and heavier, its tip turning up
+a little, so the crown is a low dome of layered twigs. A maple leafs only on new wood, but the old wood is set all
+along with short spur shoots, each putting out a pair of leaves every spring for a few years, so the limbs are leafy
+all along and not only at their tips. This year's shoots are red, older wood grey green, the trunk a smooth grey, and
+every stem is thicker the more it carries. The leaves are small, on long thin red stalks, palmate, cut deep into seven
+narrow toothed lobes. In spring the new leaves come out soft and copper red, with small clusters of dark red flowers
+hanging from the weaker shoots of older trees; the leaves go fresh green, and each flower cluster becomes a pair of red
+winged seeds hanging under the leaves. In autumn the leaves turn orange and then scarlet, the outer twigs' first, the
+seeds go brown, and then all fall, leaving the bare branches all winter. A branch cut through is gone past the cut, a
+stub left, and at the next spring the stub breaks into two shoots that grow on from there.
 
 `dev.html?plant=<name>&age=<days>` shows any of them at any age, with every field of the sheet, its rules among them,
 editable live.
@@ -101,5 +119,5 @@ demo_plants3d`, then `/games/demo_plants3d/client.html`.
 
 `yarn bake demo_plants3d` reads the generated pictures the library's `pro-ng/generated/make.mjs` made into the shared
 cache (`~/patchwork-cache/generated/`: `sprigs/grapevine_*` and, in `houseplant_leaves/`, `amaryllis*`, `monstera*`,
-`pokeweed*`, `strawberry*`, `ostrich_fern_*`, `sunflower*` and `lily_of_the_valley*`) and writes `assets/plants/main.atlas.json` and
+`pokeweed*`, `strawberry*`, `ostrich_fern_*`, `sunflower*`, `lily_of_the_valley*` and `japanese_maple*`) and writes `assets/plants/main.atlas.json` and
 `assets/plants/main.pages.ktx2`.

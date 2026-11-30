@@ -3,7 +3,8 @@
 // break from the buds under that winter's cuts, and every cut stays; replanting sets it back.
 // The amaryllis, from the same plugin and other rules, goes through its year: leaves, rest, a stalk with its flower
 // at the tip, leaves again. The monstera grows into a clump of stems, every leaf on a stalk of its own; a stem cut
-// back grows a new shoot from the bud under the cut.
+// back grows a new shoot from the bud under the cut. The Japanese maple is in leaf in summer and bare in winter, and a
+// limb cut through shoots again from its stub.
 import { expect, test } from 'vitest'
 import { boot, type Scene } from '#engine/engine.ts'
 import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
@@ -132,4 +133,28 @@ test('the ostrich fern: green fronds gone in winter round the standing spore fro
   const cut = layout(room, fern)
   expect(sets(cut, 'pinna')).toBeLessThan(sets(whole, 'pinna'))
   expect(count(cut.str, 'X')).toBe(count(whole.str, 'X') + 1)
+})
+
+test('the Japanese maple: in leaf in summer and bare in winter; a limb cut through is gone past the cut, a stub left, and the stub shoots next spring', async () => {
+  const truth = boot(file as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get('main')! as any
+  truth.step(DT)
+  const tree = { id: 996, kind: 'plant', data: { plant: 'japanese_maple', pos: [0, 0, 0], age: 2280, planted: 2280, cuts: [] } } as any
+  const summer = layout(room, tree)
+  expect(summer.cards.filter(c => c.set === 'leaf').length).toBeGreaterThan(0)
+  tree.data.age = 2440
+  const winter = layout(room, tree)
+  expect(winter.cards).toHaveLength(0)
+  // a limb cut near the trunk in winter
+  const limb = winter.str.find(m => m.s === 'I' && m.p.o === 1)!
+  tree.data.cuts = [{ id: limb.id, age: 2440 }]
+  const cut = layout(room, tree)
+  expect(count(cut.str, 'I')).toBeLessThan(count(winter.str, 'I'))
+  expect(count(cut.str, 'X')).toBe(1)
+  // next spring the stub breaks into shoots
+  tree.data.age = 2600
+  const spring = layout(room, tree)
+  const stub = spring.str.findIndex(m => m.s === 'X')
+  expect(spring.str[stub].p.s).toBe(1)
+  expect(spring.str.slice(stub).some(m => m.s === 'L')).toBe(true)
 })
