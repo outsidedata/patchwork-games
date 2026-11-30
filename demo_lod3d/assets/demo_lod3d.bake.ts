@@ -8,7 +8,7 @@
 //                        the scene's one looks file and its pictures, by the bake's `looks` tool: every material
 //                        the items are drawn in, their cards' too; its pictures' stack listed in the scene's
 //                        catalogue (`main.scene.json`), the entry of an earlier bake taken out first
-// The other glbs of `assets/` (firs, trees, clumps, rocks) are not made here.
+// The other glbs of `assets/` (firs) are not made here.
 import fs from 'node:fs'
 import path from 'node:path'
 import type { Tools } from '#scripts/bake.ts'
