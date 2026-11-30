@@ -13,6 +13,8 @@ import { sim } from './demo_plants3d.sim.ts'
 import file from './demo_plants3d.scene.json' with { type: 'json' }
 
 const DT = file.prefabs.engine.dt
+// A truth read as a rule's `w` is: its world and its rows, which shapes3d's mod reads the trellis off.
+const reading = (t: any) => ({ world: t.world, scene: t.scene, all: (kind: string) => t.rows.filter((r: any) => r.kind === kind) }) as any
 const count = (str: { s: string }[], s: string) => str.filter(m => m.s === s).length
 
 test('the vine grows, is spur pruned in winter, shoots from under its cuts in spring, and is replanted', async () => {
@@ -29,7 +31,7 @@ test('the vine grows, is spur pruned in winter, shoots from under its cuts in sp
     truth.step(DT)
   }
   const vine = room.rows.find((r: any) => r.kind === 'plant')
-  expect(layout(room, vine)).toEqual(layout(room, vine))
+  expect(layout(reading(room), vine)).toEqual(layout(reading(room), vine))
 
   const to = (age: number) => {
     send('grow', 1)
@@ -41,22 +43,22 @@ test('the vine grows, is spur pruned in winter, shoots from under its cuts in sp
   vine.data.planted = 300
   send('prune')
   expect(vine.data.cuts).toHaveLength(1)
-  expect(count(layout(room, vine).str, 'I')).toBe(2)
+  expect(count(layout(reading(room), vine).str, 'I')).toBe(2)
   // spring: the two buds under the cut break
   to(400)
-  expect(count(layout(room, vine).str, 'A')).toBe(2)
+  expect(count(layout(reading(room), vine).str, 'A')).toBe(2)
   // its second winter: each of the two canes cut back to two buds, the stumps of every cut still there
   to(660)
-  const before = layout(room, vine)
+  const before = layout(reading(room), vine)
   expect(count(before.str, 'L')).toBe(0)
   send('prune')
   expect(vine.data.cuts).toHaveLength(3)
-  const cut = layout(room, vine)
+  const cut = layout(reading(room), vine)
   expect(count(cut.str, 'X')).toBe(3)
   expect(count(cut.str, 'I')).toBeLessThan(count(before.str, 'I'))
   // spring: two shoots from under each of this winter's two cuts
   to(760)
-  const spring = layout(room, vine)
+  const spring = layout(reading(room), vine)
   expect(count(spring.str, 'X')).toBe(3)
   expect(count(spring.str, 'A')).toBe(4)
   expect(count(spring.str, 'L')).toBeGreaterThan(0)
@@ -71,7 +73,7 @@ test('the amaryllis goes through its year: leaves, rest, a stalk with its flower
   const room = (await load(truth, import.meta.url)).get('main')! as any
   truth.step(DT)
   const bulb = { id: 999, kind: 'plant', data: { plant: 'amaryllis', pos: [0, 0, 0], age: 200, planted: 200, cuts: [] } } as any
-  const at = (age: number) => { bulb.data.age = age; return layout(room, bulb) }
+  const at = (age: number) => { bulb.data.age = age; return layout(reading(room), bulb) }
   expect(at(200).cards.filter(c => c.set === 'leaf')).toHaveLength(6)
   expect(at(340).cards).toHaveLength(0)
   const bloom = at(410)
@@ -89,7 +91,7 @@ test('the monstera grows into a clump of stems, and a stem cut back shoots again
   const room = (await load(truth, import.meta.url)).get('main')! as any
   truth.step(DT)
   const plant = { id: 998, kind: 'plant', data: { plant: 'monstera', pos: [0, 0, 0], age: 720, planted: 720, cuts: [] } } as any
-  const grown = layout(room, plant)
+  const grown = layout(reading(room), plant)
   expect(count(grown.str, 'A')).toBe(4)
   expect(grown.cards.filter(c => c.set === 'leaf').length).toBeGreaterThan(count(grown.str, 'A'))
   // every leaf is at the end of its own stalk, standing off the ground
@@ -98,12 +100,12 @@ test('the monstera grows into a clump of stems, and a stem cut back shoots again
   const stem = grown.str.filter(m => m.s === 'I')
   plant.data.cuts = [{ id: stem[stem.length - 4].id, age: 720 }]
   plant.data.age = 724
-  const cut = layout(room, plant)
+  const cut = layout(reading(room), plant)
   expect(count(cut.str, 'X')).toBe(1)
   expect(count(cut.str, 'A')).toBe(3)
   expect(count(cut.str, 'W')).toBe(1)
   plant.data.age = 800
-  const after = layout(room, plant)
+  const after = layout(reading(room), plant)
   expect(count(after.str, 'X')).toBe(1)
   expect(count(after.str, 'W')).toBe(0)
   expect(count(after.str, 'A')).toBe(4)
@@ -114,7 +116,7 @@ test('the ostrich fern: green fronds gone in winter round the standing spore fro
   const room = (await load(truth, import.meta.url)).get('main')! as any
   truth.step(DT)
   const fern = { id: 997, kind: 'plant', data: { plant: 'ostrich_fern', pos: [0, 0, 0], age: 0, planted: 0, cuts: [] } } as any
-  const at = (age: number) => { fern.data.age = age; return layout(room, fern) }
+  const at = (age: number) => { fern.data.age = age; return layout(reading(room), fern) }
   const sets = (l: ReturnType<typeof layout>, ...s: string[]) => l.cards.filter(c => s.includes(c.set)).length
   // late summer of its second year: green fronds and spore fronds
   expect(sets(at(520), 'pinna')).toBeGreaterThan(0)
@@ -130,7 +132,7 @@ test('the ostrich fern: green fronds gone in winter round the standing spore fro
   const whole = at(1170)
   const middle = whole.str.find(m => m.s === 'I' && m.p.i === 12)!
   fern.data.cuts = [{ id: middle.id, age: 1170 }]
-  const cut = layout(room, fern)
+  const cut = layout(reading(room), fern)
   expect(sets(cut, 'pinna')).toBeLessThan(sets(whole, 'pinna'))
   expect(count(cut.str, 'X')).toBe(count(whole.str, 'X') + 1)
 })
@@ -140,20 +142,20 @@ test('the Japanese maple: in leaf in summer and bare in winter; a limb cut throu
   const room = (await load(truth, import.meta.url)).get('main')! as any
   truth.step(DT)
   const tree = { id: 996, kind: 'plant', data: { plant: 'japanese_maple', pos: [0, 0, 0], age: 2280, planted: 2280, cuts: [] } } as any
-  const summer = layout(room, tree)
+  const summer = layout(reading(room), tree)
   expect(summer.cards.filter(c => c.set === 'leaf').length).toBeGreaterThan(0)
   tree.data.age = 2440
-  const winter = layout(room, tree)
+  const winter = layout(reading(room), tree)
   expect(winter.cards).toHaveLength(0)
   // a limb cut near the trunk in winter
   const limb = winter.str.find(m => m.s === 'I' && m.p.o === 1)!
   tree.data.cuts = [{ id: limb.id, age: 2440 }]
-  const cut = layout(room, tree)
+  const cut = layout(reading(room), tree)
   expect(count(cut.str, 'I')).toBeLessThan(count(winter.str, 'I'))
   expect(count(cut.str, 'X')).toBe(1)
   // next spring the stub breaks into shoots
   tree.data.age = 2600
-  const spring = layout(room, tree)
+  const spring = layout(reading(room), tree)
   const stub = spring.str.findIndex(m => m.s === 'X')
   expect(spring.str[stub].p.s).toBe(1)
   expect(spring.str.slice(stub).some(m => m.s === 'L')).toBe(true)

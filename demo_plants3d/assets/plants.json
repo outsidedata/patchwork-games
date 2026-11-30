@@ -87,7 +87,7 @@
         {
           "of": "A",
           "if": "(season == 'spring' || season == 'summer') && n < 20",
-          "to": "I(l:0.004, full:0.05 + 0.04 * min(1, n / 4), r:0.003, w:0, d:n * 0.8) [ +(a:80) L ] [ -(a:80) K(c:n >= 3 && n <= 4) ] B(y:year) /(a:180) A(n:n + 1)"
+          "to": "I(l:0.004, full:0.05 + 0.04 * min(1, n / 4), r:0.003, w:0, d:gap < 0.15 ? 0 : n * 0.8) [ +(a:80) L ] [ -(a:80) K(c:n >= 3 && n <= 4) ] B(y:year) /(a:180) A(n:n + 1)"
         },
         {
           "of": "A",
@@ -120,8 +120,13 @@
             "length": "l",
             "radius": "r",
             "colour": "w == 1 ? '#6e5038' : '#7fa047'",
-            "down": "d * l / 0.09"
+            "down": "d * l / 0.09",
+            "seek": "gap > 0.02 && gap < 0.5 ? 240 : 0",
+            "cling": "climb < -0.2 ? 0 : 0.03"
           }
+        },
+        "A": {
+          "sense": {}
         },
         "+": {
           "turn": "a"

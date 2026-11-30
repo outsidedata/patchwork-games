@@ -122,6 +122,10 @@ of seven thin seed leaves and a tuft of needles growing up from their middle. Th
 which is a single shoot clothed in needles; the first whorl comes in its third. A young tree makes no cones. A stem cut
 through is gone past the cut, a stub left; with its leader cut the tree grows no taller, and its branches grow on.
 
+The scene has a trellis beside the plant: three posts and two wires, shapes3d's shapes, which plants3d keeps every
+plant out of. The grapevine grows on it: its shoot finds the post next to it, climbs it, arches over the top and
+hangs, and in its second year the shoots that break from that cane drape the post and the wires.
+
 `dev.html?plant=<name>&age=<days>` shows any of them at any age, with every field of the sheet, its rules among them,
 editable live.
 

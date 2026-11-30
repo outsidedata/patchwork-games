@@ -18,10 +18,18 @@
       "cut": 0.5,
       "stems": { "sides": 8, "rough": 0.85, "steps": 12 },
       "workers": 2,
-      "bake": { "page": 2048, "gutter": 8 }
-    }
+      "bake": { "page": 2048, "gutter": 8 },
+      "mods": { "solids": ["shapes3d"], "seen": ["shapes3d"], "behaviors": ["shapes3d"] }
+    },
+    "shapes3d": {
+      "kinds": {
+        "post": { "shape": { "cylinder": { "radius": 0.035, "height": 1.25 } }, "look": { "colour": "#7a6046", "roughness": 0.9, "sides": 10 } },
+        "wire": { "shape": { "box": { "size": [0.006, 0.006, 2.4] } }, "look": { "colour": "#9a9a96", "roughness": 0.4 } }
+      }
+    },
+    "solids": { "mods": { "models": "shapes3d" } }
   },
-  "plugins": ["loader", "scenemanager", "player", "plants3d", "environment3d", "render3d", "chasecamera3d", "stats"],
+  "plugins": ["loader", "scenemanager", "player", "plants3d", "environment3d", "solids", "render3d", "chasecamera3d", "stats"],
   "seats": 1,
   "prefabs": {
     "engine": { "dt": 0.016666666666666666, "width": 1280, "height": 720 },
@@ -42,12 +50,19 @@
     },
     "start": { "slot": 0, "pos": [0, 0.9, 0], "yaw": 3.14159, "pitch": 0.12, "dist": 3.4 },
     "player": { "seat": 0, "stood": false, "pos": [0, 0, 0], "look": { "yaw": 0, "pitch": 0, "dist": 2 }, "lift": 0, "growing": false },
-    "plant": { "plant": "", "pos": [0, 0, 0], "age": 0, "planted": 0, "cuts": [] }
+    "plant": { "plant": "", "pos": [0, 0, 0], "age": 0, "planted": 0, "cuts": [] },
+    "post": { "pos": [0, 0, 0], "yaw": 0 },
+    "wire": { "pos": [0, 0, 0], "yaw": 0 }
   },
   "actors": [
     { "is": "scenemanager" },
     { "is": "loader" },
     { "is": "start", "slot": 0, "pos": [0, 0.9, 0], "yaw": 3.14159, "pitch": 0.12, "dist": 3.4 },
-    { "is": "plant", "plant": "grapevine", "pos": [0, 0, 0], "age": 120, "planted": 120, "cuts": [] }
+    { "is": "plant", "plant": "grapevine", "pos": [0, 0, 0], "age": 120, "planted": 120, "cuts": [] },
+    { "is": "post", "pos": [0.07, 0, -1.2], "yaw": 0 },
+    { "is": "post", "pos": [0.07, 0, 0], "yaw": 0 },
+    { "is": "post", "pos": [0.07, 0, 1.2], "yaw": 0 },
+    { "is": "wire", "pos": [0.07, 0.55, 0], "yaw": 0 },
+    { "is": "wire", "pos": [0.07, 0.95, 0], "yaw": 0 }
   ]
 }
