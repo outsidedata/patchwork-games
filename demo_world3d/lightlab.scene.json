@@ -127,10 +127,28 @@
     "world3d": {
       "place": "lightlab.art",
       "people": "person",
-      "rooms": true
+      "rooms": true,
+      "sunbeam": {
+        "map": 2048,
+        "reach": 20,
+        "bias": -0.0003,
+        "normalBias": 0.02
+      },
+      "mods": {
+        "sky": "skydome3d"
+      }
     },
     "particle3d": {
       "effects": "effects"
+    },
+    "chasecamera3d": {
+      "radius": 0.2,
+      "step": 1,
+      "mods": {
+        "reach": [
+          "shapes3d"
+        ]
+      }
     },
     "supershader3d": {
       "mods": {
