@@ -9,7 +9,7 @@ through the seat's keys.
   in its first winter).
 - R replants it at the age the scene began with, uncut.
 
-The sheet holds six plants. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
+The sheet holds seven plants. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
 leaves and grapes through the seasons), an amaryllis (leaves from the bulb, rest, a flower stalk in winter) and a
 monstera (a clump of stems, each leaf on a long stalk of its own that rises and leans out as it ages, rolled leaves
 opening into heart-shaped ones and then split ones, aerial roots, and a new shoot from under a cut).
@@ -57,6 +57,22 @@ In autumn the green fronds go yellow and then tan, sag outward and collapse, and
 spore fronds stay standing in the middle of the empty crown all winter and fall in spring once the new ring of
 fiddleheads is up. A frond cut through is gone past the cut, its stub left on the crown; no new frond comes that
 year, and next spring the crown sends up its ring as before.
+It also holds a sunflower. What gives the whole sunflower its shape, written before its rules: one thick, rough,
+hairy stalk going straight up, never branching, thickest at the ground and thinner toward the top. It comes up in
+spring as two oval seed leaves on a short stem, then makes a leaf every few days up the stalk: the first few in pairs
+facing each other, then one at a time, each turned round from the last. Each leaf is a big rough toothed heart on a
+long stalk of its own, held out from the stalk, its blade drooping. The leaves low and in the middle of the stalk are
+the biggest; those near the top get smaller. By midsummer it is taller than a man, and its top makes one bud: a tight
+green star of pointed bracts facing the sky. The bud swells, and its neck, the top of the stalk, starts to bend, so
+the head turns to face out sideways as it opens: a big flat disc as wide as a dinner plate, a ring of golden petals
+round a broad brown middle, its back a green dome rimmed with pointed bracts. A few weeks on, the petals wither and
+droop, the middle swells with seed and goes dark, and the head grows heavy: the neck bends over further until the ripe
+head hangs facing the ground. From midsummer the leaves go yellow and then brown from the bottom of the stalk up,
+hanging shrivelled on their stalks, until by autumn the whole plant is dry and brown, its head hanging. It stands dead
+through winter, and at the end of winter it falls and is gone: it lives one year. Of the seeds it dropped, three come
+up next spring round where it stood, each a sunflower of its own, a little smaller; from then on each of those drops a
+seed that comes up in its own place the spring after. A stalk cut through is gone past the cut, its stub left; cut
+before high summer, a side shoot grows out from under the cut, upward, and makes a smaller head of its own.
 
 `dev.html?plant=<name>&age=<days>` shows any of them at any age, with every field of the sheet, its rules among them,
 editable live.
@@ -72,5 +88,5 @@ demo_plants3d`, then `/games/demo_plants3d/client.html`.
 
 `yarn bake demo_plants3d` reads the generated pictures the library's `pro-ng/generated/make.mjs` made into the shared
 cache (`~/patchwork-cache/generated/`: `sprigs/grapevine_*` and, in `houseplant_leaves/`, `amaryllis*`, `monstera*`,
-`pokeweed*`, `strawberry*` and `ostrich_fern_*`) and writes `assets/plants/main.atlas.json` and
+`pokeweed*`, `strawberry*`, `ostrich_fern_*` and `sunflower*`) and writes `assets/plants/main.atlas.json` and
 `assets/plants/main.pages.ktx2`.

@@ -1175,6 +1175,350 @@
           "turn": "a"
         }
       }
+    },
+    "sunflower": {
+      "pictures": {
+        "seedleaf": {
+          "file": "houseplant_leaves/sunflower_seedleaf",
+          "letters": "ab",
+          "pixels": 256,
+          "rough": 0.6,
+          "fold": 0.1
+        },
+        "leaf": {
+          "file": "houseplant_leaves/sunflower",
+          "letters": "abcd",
+          "pixels": 512,
+          "rough": 0.75,
+          "fold": 0.15,
+          "curl": 0.25
+        },
+        "yellow": {
+          "file": "houseplant_leaves/sunflower_yellow",
+          "letters": "ab",
+          "pixels": 512,
+          "rough": 0.8,
+          "fold": 0.15,
+          "curl": 0.3
+        },
+        "dead": {
+          "file": "houseplant_leaves/sunflower_dead",
+          "letters": "abc",
+          "pixels": 384,
+          "rough": 0.85,
+          "fold": 0.3,
+          "curl": 0.6
+        },
+        "bud": {
+          "file": "houseplant_leaves/sunflower_bud",
+          "letters": "ab",
+          "pixels": 256,
+          "rough": 0.7,
+          "fold": 0
+        },
+        "bloom": {
+          "file": "houseplant_leaves/sunflower_bloom",
+          "letters": "abc",
+          "pixels": 512,
+          "rough": 0.7,
+          "fold": 0
+        },
+        "fading": {
+          "file": "houseplant_leaves/sunflower_fading",
+          "letters": "ab",
+          "pixels": 512,
+          "rough": 0.75,
+          "fold": 0
+        },
+        "seeds": {
+          "file": "houseplant_leaves/sunflower_seeds",
+          "letters": "ab",
+          "pixels": 512,
+          "rough": 0.8,
+          "fold": 0
+        },
+        "bracts": {
+          "file": "houseplant_leaves/sunflower_bracts",
+          "letters": "ab",
+          "pixels": 384,
+          "rough": 0.7,
+          "fold": 0
+        },
+        "bracts_dry": {
+          "file": "houseplant_leaves/sunflower_bracts_dry",
+          "letters": "ab",
+          "pixels": 384,
+          "rough": 0.85,
+          "fold": 0
+        }
+      },
+      "seed": "G(v:0, sent:-1, k:0, z:1, r:149)",
+      "step": 3,
+      "year": {
+        "days": 360,
+        "seasons": [
+          [
+            "spring",
+            0
+          ],
+          [
+            "summer",
+            90
+          ],
+          [
+            "autumn",
+            180
+          ],
+          [
+            "winter",
+            270
+          ]
+        ]
+      },
+      "rules": [
+        {
+          "of": "G",
+          "if": "day >= 330 && k == 0",
+          "to": "G(k:1) [ V(a:40) W(a:90) S(l:0.38) G(v:1, sent:year, k:1, z:0.85, r:109) ] [ V(a:160) W(a:90) S(l:0.5) G(v:1, sent:year, k:1, z:0.85, r:-11) ] [ V(a:275) W(a:90) S(l:0.44) G(v:1, sent:year, k:1, z:0.85, r:-126) ]"
+        },
+        {
+          "of": "G",
+          "if": "sent < year && day >= 18 && (v == 1 || year == 0)",
+          "to": "G(sent:year) [ Y(a:r) I(n:0, f:0, z:z, u:90) [ Cr(a:0) Cp(a:65) C ] [ Cr(a:180) Cp(a:65) C ] A(n:1, top:26, p:4, c:0, z:z) ]"
+        },
+        {
+          "of": "A",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "A",
+          "if": "n >= top",
+          "to": "K(z:z) K(z:z) K(z:z) K(z:z) K(z:z) Q(z:z) [ Hp(a:90) O(z:z, w:0.42) Hp(a:180) B(z:z) ] R(z:z) [ Hp(a:90) O(z:z, w:0.5) Hp(a:180) F(z:z) ]"
+        },
+        {
+          "of": "A",
+          "if": "n < p",
+          "to": "I(n:n, f:n / top, z:z, u:n == 0 ? 90 : c) [ /(a:n * 90) &(a:60 - 25 * n / top) L(f:n / top, e:60 - 25 * n / top, z:z, d:max(115 + 95 * n / top, day + 45)) ] [ /(a:n * 90 + 180) &(a:60 - 25 * n / top) L(f:n / top, e:60 - 25 * n / top, z:z, d:max(115 + 95 * n / top, day + 45)) ] A(n:n + 1)"
+        },
+        {
+          "of": "A",
+          "to": "I(n:n, f:n / top, z:z, u:n == 0 ? 90 : c) [ /(a:n * 137.5) &(a:60 - 25 * n / top) L(f:n / top, e:60 - 25 * n / top, z:z, d:max(115 + 95 * n / top, day + 45)) ] A(n:n + 1)"
+        },
+        {
+          "of": "X",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "X",
+          "if": "s == 0 && age >= 6 && day < 150",
+          "to": "X(s:1) [ /(a:70) &(a:30) A(n:0, top:7, p:0, c:10, z:0.55) ]"
+        },
+        {
+          "of": "I",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "L",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "/",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "&",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "Y",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "K",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "Q",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "R",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "B",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "F",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "Hp",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "O",
+          "if": "day >= 330",
+          "to": ""
+        },
+        {
+          "of": "C",
+          "if": "age >= 36 || day >= 330",
+          "to": ""
+        },
+        {
+          "of": "Cr",
+          "if": "age >= 36 || day >= 330",
+          "to": ""
+        },
+        {
+          "of": "Cp",
+          "if": "age >= 36 || day >= 330",
+          "to": ""
+        }
+      ],
+      "cut": {
+        "after": "I",
+        "leaves": "X(s:0)"
+      },
+      "draw": {
+        "Y": {
+          "roll": "a"
+        },
+        "/": {
+          "roll": "a"
+        },
+        "&": {
+          "pitch": "a"
+        },
+        "Cr": {
+          "roll": "a"
+        },
+        "Cp": {
+          "pitch": "a"
+        },
+        "V": {
+          "roll": "a"
+        },
+        "W": {
+          "pitch": "a"
+        },
+        "Hp": {
+          "pitch": "a"
+        },
+        "S": {
+          "stem": {
+            "length": "l",
+            "radius": 0,
+            "colour": "'#5b4a36'"
+          }
+        },
+        "I": {
+          "stem": {
+            "length": "z * (0.035 + 0.06 * clamp(f / 0.3, 0, 1) - 0.02 * clamp((f - 0.7) / 0.3, 0, 1)) * min(1, 0.15 + age / 15)",
+            "radius": "z * (0.022 - 0.013 * f) * (0.15 + 0.85 * min(age / 50, 1))",
+            "colour": "day >= 215 ? '#7d6a45' : day >= 185 ? '#8f8a4a' : '#6a8a3a'",
+            "up": "u"
+          }
+        },
+        "K": {
+          "stem": {
+            "length": "z * 0.04 * min(1, 0.3 + age / 20)",
+            "radius": "z * 0.0095",
+            "colour": "(day >= 200 || age >= 95) ? '#7d6a45' : '#6a8a3a'",
+            "down": "((age < 18 ? 0 : min(age - 18, 22) * 3) + (age < 50 ? 0 : min(age - 50, 40) * 2.2)) / 5"
+          }
+        },
+        "Q": {
+          "stem": {
+            "length": "age < 22 ? 0.45 * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20))) : z * (0.02 + 0.03 * min(age / 30, 1))",
+            "radius": "0.36 * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20)))",
+            "colour": "(day >= 200 || age >= 95) ? '#8a7448' : '#5d7d2e'"
+          }
+        },
+        "R": {
+          "stem": {
+            "length": "age < 22 ? 0.35 * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20))) : z * 0.012 + 0.02 * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20)))",
+            "radius": "(age < 22 ? 0.12 : 0.36) * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20)))",
+            "colour": "(day >= 200 || age >= 95) ? '#8a7448' : '#5d7d2e'"
+          }
+        },
+        "O": {
+          "stem": {
+            "length": "w * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20)))",
+            "radius": 0,
+            "colour": "'#5d7d2e'"
+          }
+        },
+        "B": {
+          "card": {
+            "set": "(day >= 200 || age >= 95) ? 'bracts_dry' : 'bracts'",
+            "length": "0.84 * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20)))",
+            "stalk": {
+              "length": 0,
+              "radius": 0.001,
+              "colour": "'#5d7d2e'",
+              "arch": 0
+            },
+            "knee": 0,
+            "face": "'turtle'"
+          }
+        },
+        "F": {
+          "card": {
+            "set": "age < 22 ? 'bud' : age < 48 ? 'bloom' : age < 62 ? 'fading' : 'seeds'",
+            "length": "z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20)))",
+            "stalk": {
+              "length": 0,
+              "radius": 0.001,
+              "colour": "'#5d7d2e'",
+              "arch": 0
+            },
+            "knee": 0,
+            "face": "'turtle'"
+          }
+        },
+        "C": {
+          "card": {
+            "set": "'seedleaf'",
+            "length": "0.045 * min(1, 0.4 + age / 10)",
+            "stalk": {
+              "length": 0.008,
+              "radius": 0.0015,
+              "colour": "'#7a9a45'",
+              "arch": 0
+            },
+            "knee": 27
+          }
+        },
+        "L": {
+          "card": {
+            "set": "(day >= d + 14 || day >= 270) ? 'dead' : day >= d ? 'yellow' : 'leaf'",
+            "length": "z * (0.14 + 0.26 * clamp(f / 0.35, 0, 1) - 0.22 * clamp((f - 0.55) / 0.45, 0, 1)) * min(1, 0.15 + age / 18) * ((day >= d + 14 || day >= 270) ? 0.8 : 1)",
+            "stalk": {
+              "length": "z * (0.07 + 0.14 * clamp(f / 0.35, 0, 1) - 0.13 * clamp((f - 0.55) / 0.45, 0, 1)) * min(1, 0.2 + age / 18)",
+              "radius": "z * 0.0035",
+              "colour": "(day >= d + 14 || day >= 270) ? '#7a6040' : '#6a8a3a'",
+              "arch": "(day >= d + 14 || day >= 270) ? 70 : 20"
+            },
+            "knee": "(day >= d + 14 || day >= 270) ? 170 : max(0, 120 - e - 20)"
+          }
+        }
+      }
     }
   }
 }
