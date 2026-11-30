@@ -2,7 +2,8 @@
 // its keys, as a grower does: pruned back to two buds every winter, a stump left at each cut; each spring the shoots
 // break from the buds under that winter's cuts, and every cut stays; replanting sets it back.
 // The amaryllis, from the same plugin and other rules, goes through its year: leaves, rest, a stalk with its flower
-// at the tip, leaves again.
+// at the tip, leaves again. The monstera grows into a clump of stems, every leaf on a stalk of its own; a stem cut
+// back grows a new shoot from the bud under the cut.
 import { expect, test } from 'vitest'
 import { boot, type Scene } from '#engine/engine.ts'
 import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
@@ -80,4 +81,29 @@ test('the amaryllis goes through its year: leaves, rest, a stalk with its flower
   const after = at(500)
   expect(after.cards.filter(c => c.set === 'flower')).toHaveLength(0)
   expect(after.cards.filter(c => c.set === 'leaf').length).toBeGreaterThan(0)
+})
+
+test('the monstera grows into a clump of stems, and a stem cut back shoots again from the bud under the cut', async () => {
+  const truth = boot(file as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get('main')! as any
+  truth.step(DT)
+  const plant = { id: 998, kind: 'plant', data: { plant: 'monstera', pos: [0, 0, 0], age: 720, planted: 720, cuts: [] } } as any
+  const grown = layout(room, plant)
+  expect(count(grown.str, 'A')).toBe(4)
+  expect(grown.cards.filter(c => c.set === 'leaf').length).toBeGreaterThan(count(grown.str, 'A'))
+  // every leaf is at the end of its own stalk, standing off the ground
+  expect(count(grown.str, 'J')).toBe(6 * count(grown.str, 'P'))
+  expect(Math.max(...grown.cards.map(c => c.at[1]))).toBeGreaterThan(0.5)
+  const stem = grown.str.filter(m => m.s === 'I')
+  plant.data.cuts = [{ id: stem[stem.length - 4].id, age: 720 }]
+  plant.data.age = 724
+  const cut = layout(room, plant)
+  expect(count(cut.str, 'X')).toBe(1)
+  expect(count(cut.str, 'A')).toBe(3)
+  expect(count(cut.str, 'W')).toBe(1)
+  plant.data.age = 800
+  const after = layout(room, plant)
+  expect(count(after.str, 'X')).toBe(1)
+  expect(count(after.str, 'W')).toBe(0)
+  expect(count(after.str, 'A')).toBe(4)
 })

@@ -9,8 +9,10 @@ through the seat's keys.
   in its first winter).
 - R replants it at the age the scene began with, uncut.
 
-The sheet holds two plants: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
-leaves and grapes through the seasons) and an amaryllis (leaves from the bulb, rest, a flower stalk in winter).
+The sheet holds three plants: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
+leaves and grapes through the seasons), an amaryllis (leaves from the bulb, rest, a flower stalk in winter) and a
+monstera (a clump of stems, each leaf on a long stalk of its own that rises and leans out as it ages, rolled leaves
+opening into heart-shaped ones and then split ones, aerial roots, and a new shoot from under a cut).
 `dev.html?plant=<name>&age=<days>` shows either at any age, with every field of the sheet, its rules among them,
 editable live.
 
@@ -24,5 +26,6 @@ demo_plants3d`, then `/games/demo_plants3d/client.html`.
 ## Remaking the art
 
 `yarn bake demo_plants3d` reads the library's generated pictures (`textures/generated/sprigs/grapevine_*`,
-`textures/generated/houseplant_leaves/amaryllis*`) and writes `assets/plants/main.atlas.json` and
+`textures/generated/houseplant_leaves/amaryllis*`,
+`textures/generated/houseplant_leaves/monstera*`) and writes `assets/plants/main.atlas.json` and
 `assets/plants/main.pages.ktx2`.

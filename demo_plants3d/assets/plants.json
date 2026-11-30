@@ -306,6 +306,184 @@
           }
         }
       }
+    },
+    "monstera": {
+      "pictures": {
+        "rolled": {
+          "file": "houseplant_leaves/monstera_rolled",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0,
+          "crossed": 2
+        },
+        "young": {
+          "file": "houseplant_leaves/monstera_young",
+          "letters": "abc",
+          "pixels": 512,
+          "rough": 0.45,
+          "fold": 0.2
+        },
+        "leaf": {
+          "file": "houseplant_leaves/monstera",
+          "letters": "abcd",
+          "pixels": 512,
+          "rough": 0.4,
+          "fold": 0.2,
+          "curl": 0.3
+        }
+      },
+      "seed": "C(m:0, k:1000)",
+      "step": 4,
+      "year": {
+        "days": 360,
+        "seasons": [
+          [
+            "spring",
+            0
+          ],
+          [
+            "summer",
+            90
+          ],
+          [
+            "autumn",
+            180
+          ],
+          [
+            "winter",
+            270
+          ]
+        ]
+      },
+      "cut": {
+        "after": "I",
+        "leaves": "X"
+      },
+      "rules": [
+        {
+          "of": "C",
+          "if": "k >= 160 && m < 4 && (season == 'spring' || season == 'summer')",
+          "to": "[ /(a:100 * m + 20) +(a:m == 0 ? 4 : 22 + 6 * m) A(n:m == 0 ? 0 : 2, k:100) ] C(m:m + 1, k:0)"
+        },
+        {
+          "of": "C",
+          "to": "C(k:k + step)"
+        },
+        {
+          "of": "A",
+          "if": "k >= (season == 'winter' ? 60 : season == 'autumn' ? 40 : 24)",
+          "to": "I(l:0.003, full:min(0.03, 0.012 + 0.0015 * n), r:min(0.02, 0.006 + 0.001 * n)) [ T(a:20) J(l:0.002, f:min(0.11, 0.025 + 0.0085 * n), r:min(0.008, 0.0035 + 0.0004 * n)) J(l:0.002, f:min(0.11, 0.025 + 0.0085 * n), r:min(0.008, 0.0035 + 0.0004 * n)) J(l:0.002, f:min(0.11, 0.025 + 0.0085 * n), r:min(0.008, 0.0035 + 0.0004 * n)) J(l:0.002, f:min(0.11, 0.025 + 0.0085 * n), r:min(0.008, 0.0035 + 0.0004 * n)) J(l:0.002, f:min(0.11, 0.025 + 0.0085 * n), r:min(0.008, 0.0035 + 0.0004 * n)) J(l:0.002, f:min(0.11, 0.025 + 0.0085 * n), r:min(0.008, 0.0035 + 0.0004 * n)) P(n:n) ] [ G(n:n) ] B(n:n) /(a:150) A(n:n + 1, k:0)"
+        },
+        {
+          "of": "A",
+          "to": "A(k:k + step)"
+        },
+        {
+          "of": "I",
+          "to": "I(l:min(full, l + full * step / 20), r:r + 0.000004 * step)"
+        },
+        {
+          "of": "J",
+          "if": "age > 560",
+          "to": ""
+        },
+        {
+          "of": "J",
+          "to": "J(l:min(f, l + f * step / 18))"
+        },
+        {
+          "of": "P",
+          "if": "age > 560",
+          "to": ""
+        },
+        {
+          "of": "G",
+          "if": "n >= 6 && n % 3 == 0 && age > 90 && (season == 'spring' || season == 'summer')",
+          "to": "/(a:90) +(a:70) R(l:0.005, i:0)"
+        },
+        {
+          "of": "R",
+          "if": "last('R') && l >= 0.08 && i < 7",
+          "to": "R(l:0.08) R(l:0.005, i:i + 1)"
+        },
+        {
+          "of": "R",
+          "if": "last('R') && l < 0.08 && (season == 'spring' || season == 'summer')",
+          "to": "R(l:l + 0.002 * step)"
+        },
+        {
+          "of": "B",
+          "if": "ahead('X', 3) && count('A') == 0",
+          "to": "W(n:n, k:0)"
+        },
+        {
+          "of": "W",
+          "if": "k >= 40",
+          "to": "[ /(a:90) +(a:35) A(n:n + 1, k:100) ]"
+        },
+        {
+          "of": "W",
+          "to": "W(k:k + step)"
+        }
+      ],
+      "draw": {
+        "C": {
+          "stem": {
+            "length": 0.01,
+            "radius": 0.012,
+            "colour": "'#6b5a3a'"
+          }
+        },
+        "I": {
+          "stem": {
+            "length": "l",
+            "radius": "r",
+            "colour": "age > 300 ? '#6f6a3e' : '#5e8a3a'",
+            "down": "min(2.5, age / 100)",
+            "up": "age < 90 ? 6 : 0"
+          }
+        },
+        "J": {
+          "stem": {
+            "length": "l",
+            "radius": "r",
+            "colour": "'#5f8f3c'",
+            "down": "min(4, age / 60)",
+            "up": "max(3, 12 - age / 20)"
+          }
+        },
+        "R": {
+          "stem": {
+            "length": "l",
+            "radius": 0.003,
+            "colour": "'#6b5033'",
+            "down": 25
+          }
+        },
+        "+": {
+          "turn": "a"
+        },
+        "/": {
+          "roll": "a"
+        },
+        "P": {
+          "card": {
+            "set": "age < 12 ? 'rolled' : n < 5 ? 'young' : 'leaf'",
+            "length": "(age < 12 ? 0.6 : 1) * min(0.5, 0.09 + 0.035 * n) * min(1, 0.3 + age / 24)",
+            "stalk": {
+              "length": 0,
+              "radius": 0.003,
+              "colour": "'#5f8f3c'",
+              "arch": 0
+            },
+            "knee": "age < 12 ? 0 : 80"
+          }
+        },
+        "T": {
+          "turn": "a + min(25, age / 12)"
+        }
+      }
     }
   }
 }
