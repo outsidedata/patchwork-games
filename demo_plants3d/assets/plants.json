@@ -484,6 +484,240 @@
           "turn": "a + min(25, age / 12)"
         }
       }
+    },
+    "pokeweed": {
+      "pictures": {
+        "seedleaf": {
+          "file": "houseplant_leaves/pokeweed_seedleaf",
+          "letters": "ab",
+          "pixels": 256,
+          "rough": 0.6,
+          "fold": 0.1
+        },
+        "leaf": {
+          "file": "houseplant_leaves/pokeweed",
+          "letters": "acd",
+          "pixels": 512,
+          "rough": 0.6,
+          "fold": 0.2,
+          "curl": 0.25
+        },
+        "autumn": {
+          "file": "houseplant_leaves/pokeweed_autumn",
+          "letters": "abc",
+          "pixels": 512,
+          "rough": 0.7,
+          "fold": 0.2,
+          "curl": 0.35
+        },
+        "bud": {
+          "file": "houseplant_leaves/pokeweed_bud",
+          "letters": "abc",
+          "pixels": 384,
+          "rough": 0.6,
+          "fold": 0,
+          "crossed": 2
+        },
+        "bloom": {
+          "file": "houseplant_leaves/pokeweed_bloom",
+          "letters": "abc",
+          "pixels": 384,
+          "rough": 0.6,
+          "fold": 0,
+          "crossed": 2
+        },
+        "green": {
+          "file": "houseplant_leaves/pokeweed_green",
+          "letters": "abd",
+          "pixels": 384,
+          "rough": 0.5,
+          "fold": 0,
+          "crossed": 2
+        },
+        "ripe": {
+          "file": "houseplant_leaves/pokeweed_ripe",
+          "letters": "abcd",
+          "pixels": 384,
+          "rough": 0.45,
+          "fold": 0,
+          "crossed": 2
+        }
+      },
+      "seed": "G(sent:-1)",
+      "step": 3,
+      "year": {
+        "days": 360,
+        "seasons": [
+          [
+            "spring",
+            0
+          ],
+          [
+            "summer",
+            90
+          ],
+          [
+            "autumn",
+            180
+          ],
+          [
+            "winter",
+            270
+          ]
+        ]
+      },
+      "rules": [
+        {
+          "of": "G",
+          "if": "sent < year && day >= 3 && year == 0",
+          "to": "G(sent:year) [ I(lv:0, v:0) [ &(a:80) C ] [ /(a:180) &(a:80) C ] A(n:1, lv:0, at:0, v:0) ]"
+        },
+        {
+          "of": "G",
+          "if": "sent < year && day >= 3 && year == 1",
+          "to": "G(sent:year) [ /(a:0) &(a:24) I(lv:0, v:1) [ &(a:55) L(lv:0, v:1) ] A(n:1, lv:0, at:0, v:1) ] [ /(a:120) &(a:24) I(lv:0, v:1) [ &(a:55) L(lv:0, v:1) ] A(n:1, lv:0, at:0, v:1) ] [ /(a:240) &(a:24) I(lv:0, v:1) [ &(a:55) L(lv:0, v:1) ] A(n:1, lv:0, at:0, v:1) ]"
+        },
+        {
+          "of": "G",
+          "if": "sent < year && day >= 3 && year >= 2",
+          "to": "G(sent:year) [ /(a:0) &(a:28) I(lv:0, v:2) [ &(a:55) L(lv:0, v:2) ] A(n:1, lv:0, at:0, v:2) ] [ /(a:72) &(a:28) I(lv:0, v:2) [ &(a:55) L(lv:0, v:2) ] A(n:1, lv:0, at:0, v:2) ] [ /(a:144) &(a:28) I(lv:0, v:2) [ &(a:55) L(lv:0, v:2) ] A(n:1, lv:0, at:0, v:2) ] [ /(a:216) &(a:28) I(lv:0, v:2) [ &(a:55) L(lv:0, v:2) ] A(n:1, lv:0, at:0, v:2) ] [ /(a:288) &(a:28) I(lv:0, v:2) [ &(a:55) L(lv:0, v:2) ] A(n:1, lv:0, at:0, v:2) ]"
+        },
+        {
+          "of": "A",
+          "if": "season == 'winter' && day >= 300",
+          "to": ""
+        },
+        {
+          "of": "A",
+          "if": "day < 170 && age - at >= 9 && n >= (lv == 0 ? 4 + v : lv == 1 ? 1 : 2) && lv < 4 + min(v, 1)",
+          "to": "I(lv:lv, v:v) /(a:90) [ &(a:(lv == 0 ? 24 : lv == 1 ? 36 : 30)) A(n:0, lv:lv + 1, at:age) ] [ &(a:(lv == 0 ? -24 : lv == 1 ? -36 : -30)) A(n:0, lv:lv + 1, at:0, v:v) ] [ /(a:90) &(a:30) U R ]"
+        },
+        {
+          "of": "A",
+          "if": "day < 170 && age - at >= 9 && lv >= 2 && n % 2 == 1 && n < (lv >= 4 + min(v, 1) ? 3 : 99)",
+          "to": "I(lv:lv, v:v) [ /(a:n * 137) &(a:60) L(lv:lv, v:v) ] [ /(a:n * 137 + 180) &(a:30) U R ] A(n:n + 1, at:age)"
+        },
+        {
+          "of": "A",
+          "if": "day < 170 && age - at >= 9 && n < (lv >= 4 + min(v, 1) ? 3 : 99)",
+          "to": "I(lv:lv, v:v) [ /(a:n * 137) &(a:60) L(lv:lv, v:v) ] A(n:n + 1, at:age)"
+        },
+        {
+          "of": "I",
+          "if": "season == 'winter' && day >= 300",
+          "to": ""
+        },
+        {
+          "of": "L",
+          "if": "day >= 262 - lv * 4",
+          "to": ""
+        },
+        {
+          "of": "C",
+          "if": "age >= 45 || day >= 255",
+          "to": ""
+        },
+        {
+          "of": "R",
+          "if": "season == 'winter' && day >= 300",
+          "to": ""
+        },
+        {
+          "of": "X",
+          "if": "season == 'winter' && day >= 300",
+          "to": ""
+        },
+        {
+          "of": "X",
+          "if": "s == 0 && age >= 9 && day < 160",
+          "to": "X(s:1) [ &(a:35) A(n:0, lv:2, at:0, v:min(year, 2)) ]"
+        },
+        {
+          "of": "/",
+          "if": "season == 'winter' && day >= 300",
+          "to": ""
+        },
+        {
+          "of": "&",
+          "if": "season == 'winter' && day >= 300",
+          "to": ""
+        },
+        {
+          "of": "U",
+          "if": "season == 'winter' && day >= 300",
+          "to": ""
+        }
+      ],
+      "cut": {
+        "after": "I",
+        "leaves": "X(s:0)"
+      },
+      "draw": {
+        "I": {
+          "stem": {
+            "length": "min(age / 12, 1) * (lv == 0 ? 0.11 : lv == 1 ? 0.09 : lv == 2 ? 0.08 : lv == 3 ? 0.07 : 0.06) * (1 + 0.25 * v)",
+            "radius": "(lv == 0 ? 0.013 : lv == 1 ? 0.009 : lv == 2 ? 0.0065 : lv == 3 ? 0.0048 : 0.0036) * (1 + 0.4 * v) * clamp(age / 60, 0.35, 1)",
+            "colour": "season == 'winter' ? '#a89484' : age < 12 ? '#d4588a' : lv == 0 ? '#9c1f48' : lv == 1 ? '#b0255a' : '#c4336a'",
+            "up": "lv == 0 && v == 0 ? 2 : 0",
+            "down": "lv >= 1 ? 2.5 : 0"
+          }
+        },
+        "/": {
+          "roll": "a"
+        },
+        "&": {
+          "pitch": "a"
+        },
+        "U": {
+          "up": "clamp(40 - age, 0, 40)"
+        },
+        "L": {
+          "card": {
+            "set": "day >= 205 - lv * 6 ? 'autumn' : 'leaf'",
+            "length": "min(age / 18, 1) * (lv >= 4 ? 0.15 : 0.2) * (1 + 0.15 * v)",
+            "stalk": {
+              "length": 0.035,
+              "radius": 0.0024,
+              "colour": "'#c04a78'",
+              "arch": 10
+            },
+            "knee": 8
+          }
+        },
+        "C": {
+          "card": {
+            "set": "'seedleaf'",
+            "length": "min(age / 6, 1) * 0.035",
+            "stalk": {
+              "length": 0.006,
+              "radius": 0.0015,
+              "colour": "'#d4588a'",
+              "arch": 0
+            },
+            "knee": 30
+          }
+        },
+        "R": {
+          "card": {
+            "set": "age < 12 ? 'bud' : age < 30 ? 'bloom' : age < 55 ? 'green' : 'ripe'",
+            "length": "0.08 + min(age / 30, 1) * 0.16",
+            "stalk": {
+              "length": 0.04,
+              "radius": 0.0028,
+              "colour": "'#c02a62'",
+              "arch": "clamp((age - 20) * 2.5, 0, 80)"
+            },
+            "knee": "clamp((age - 25) * 2.5, 0, 120)"
+          }
+        },
+        "X": {
+          "stem": {
+            "length": 0.01,
+            "radius": 0.008,
+            "colour": "'#d8c09a'"
+          }
+        }
+      }
     }
   }
 }
