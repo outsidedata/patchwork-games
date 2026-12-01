@@ -2214,6 +2214,206 @@
           }
         }
       }
+    },
+    "jasmine": {
+      "pictures": {
+        "young": {
+          "file": "sprigs/jasmine_young",
+          "letters": "ab",
+          "pixels": 384,
+          "rough": 0.55,
+          "fold": 0.1
+        },
+        "leaf": {
+          "file": "sprigs/jasmine_leaf",
+          "letters": "abcd",
+          "pixels": 512,
+          "rough": 0.5,
+          "fold": 0.12
+        },
+        "bud": {
+          "file": "sprigs/jasmine_bud",
+          "letters": "ab",
+          "pixels": 384,
+          "rough": 0.6,
+          "fold": 0,
+          "crossed": 2
+        },
+        "bloom": {
+          "file": "sprigs/jasmine_bloom",
+          "letters": "abc",
+          "pixels": 512,
+          "rough": 0.55,
+          "fold": 0,
+          "crossed": 2
+        },
+        "dry": {
+          "file": "sprigs/jasmine_dry",
+          "letters": "ab",
+          "pixels": 384,
+          "rough": 0.8,
+          "fold": 0,
+          "crossed": 2
+        }
+      },
+      "seed": "Z [ /(a:0) &(a:20) A(n:0, g:0, top:22) ] [ /(a:130) &(a:25) A(n:0, g:0, top:20) ] [ /(a:250) &(a:30) A(n:0, g:0, top:18) ]",
+      "step": 4,
+      "year": {
+        "days": 360,
+        "seasons": [
+          [
+            "spring",
+            0
+          ],
+          [
+            "summer",
+            90
+          ],
+          [
+            "autumn",
+            180
+          ],
+          [
+            "winter",
+            270
+          ]
+        ]
+      },
+      "rules": [
+        {
+          "of": "A",
+          "if": "day < 200 && n < top && g < 1 && n % 4 == 3",
+          "to": "I(full:0.03 + 0.03 * min(1, n / 5), d:gap < 0.15 ? 0 : n * 0.9, t:(n % 3 - 1) * 22) [ P(a:78) L ] [ P(a:-78) L ] B(y:year, g:g) /(a:90) A(n:n + 1) [ /(a:90) +(a:55) A(n:0, g:g + 1, top:10) ]"
+        },
+        {
+          "of": "A",
+          "if": "day < 200 && n < top",
+          "to": "I(full:0.03 + 0.03 * min(1, n / 5), d:gap < 0.15 ? 0 : n * 0.9, t:(n % 3 - 1) * 22) [ P(a:78) L ] [ P(a:-78) L ] B(y:year, g:g) /(a:90) A(n:n + 1)"
+        },
+        {
+          "of": "A",
+          "if": "n >= top",
+          "to": "T(y:year, g:g) [ R(a:0) Q(a:40) F ] [ R(a:120) Q(a:40) F ] [ R(a:240) Q(a:40) F ] [ R(a:60) Q(a:70) F ]"
+        },
+        {
+          "of": "T",
+          "if": "day < step && y < year",
+          "to": "A(n:0, g:g, top:14)"
+        },
+        {
+          "of": "B",
+          "if": "day < step && y == year - 1 && g < 2 && count('B') < 2",
+          "to": "[ /(a:90) +(a:40) A(n:0, g:g + 1, top:12) ]"
+        },
+        {
+          "of": "L",
+          "if": "age >= 620",
+          "to": ""
+        },
+        {
+          "of": "P",
+          "if": "age >= 620",
+          "to": ""
+        },
+        {
+          "of": "F",
+          "if": "age >= 110",
+          "to": ""
+        },
+        {
+          "of": "Q",
+          "if": "age >= 110",
+          "to": ""
+        },
+        {
+          "of": "R",
+          "if": "age >= 110",
+          "to": ""
+        },
+        {
+          "of": "X",
+          "if": "s == 0 && age >= 8 && day < 200",
+          "to": "X(s:1) [ /(a:90) &(a:40) A(n:0, g:1, top:12) ]"
+        }
+      ],
+      "cut": {
+        "after": "I",
+        "leaves": "X(s:0)"
+      },
+      "draw": {
+        "A": {
+          "sense": {}
+        },
+        "Z": {
+          "stem": {
+            "length": 0.05,
+            "radius": 0.007,
+            "colour": "'#6a5038'"
+          }
+        },
+        "X": {
+          "stem": {
+            "length": 0.008,
+            "radius": 0.002,
+            "colour": "'#8a7050'"
+          }
+        },
+        "I": {
+          "stem": {
+            "length": "full * min(1, age / 12)",
+            "radius": "0.0018 + min(age / 720, 1) * 0.0038",
+            "colour": "age >= 140 ? '#755a3c' : age >= 60 ? '#7e8a45' : '#5f8f3c'",
+            "down": "d * min(1, age / 12)",
+            "seek": "gap > 0.02 && gap < 0.5 ? 200 : 0",
+            "cling": "climb < -0.2 ? 0 : 0.03",
+            "turn": "t * min(1, age / 12)"
+          }
+        },
+        "/": {
+          "roll": "a"
+        },
+        "&": {
+          "pitch": "a"
+        },
+        "+": {
+          "turn": "a"
+        },
+        "P": {
+          "turn": "a"
+        },
+        "Q": {
+          "pitch": "a"
+        },
+        "R": {
+          "roll": "a"
+        },
+        "L": {
+          "card": {
+            "set": "age < 14 ? 'young' : 'leaf'",
+            "length": "0.05 + 0.075 * min(1, age / 28)",
+            "stalk": {
+              "length": "0.015 * min(1, age / 14)",
+              "radius": 0.0008,
+              "colour": "'#6f9a4a'",
+              "arch": "20 + min(age / 60, 1) * 25"
+            },
+            "knee": 20
+          }
+        },
+        "F": {
+          "card": {
+            "set": "age < 18 ? 'bud' : age < 75 ? 'bloom' : 'dry'",
+            "length": "age < 18 ? 0.08 + age * 0.002 : age < 75 ? 0.13 : 0.1",
+            "stalk": {
+              "length": 0.03,
+              "radius": 0.0007,
+              "colour": "'#7a9a4a'",
+              "arch": "age < 18 ? 0 : 35"
+            },
+            "knee": "age < 18 ? 10 : 60"
+          }
+        }
+      }
     }
   }
 }
