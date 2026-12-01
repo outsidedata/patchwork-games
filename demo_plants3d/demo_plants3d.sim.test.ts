@@ -38,7 +38,8 @@ test('the vine grows, is spur pruned in winter, shoots from under its cuts in sp
     while (vine.data.age < age) truth.step(DT)
     send('grow', 0)
   }
-  // its first winter: only the trunk, cut back to two buds
+  // its first winter, grown from its seed: only the trunk, cut back to two buds
+  delete vine.data.grown
   vine.data.age = 300
   vine.data.planted = 300
   send('prune')
@@ -66,6 +67,19 @@ test('the vine grows, is spur pruned in winter, shoots from under its cuts in sp
   send('replant')
   expect(vine.data.cuts).toEqual([])
   expect(vine.data.age).toBe(vine.data.planted)
+})
+
+test('the vine the scene loads from its grown file is the vine grown from its seed, and grows on the same', async () => {
+  const truth = boot(file as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get('main')! as any
+  truth.step(DT)
+  const vine = room.rows.find((r: any) => r.kind === 'plant')
+  expect(vine.data.grown).toBe('grapevine_480')
+  const seeded = { ...vine, data: { ...vine.data, grown: undefined } }
+  delete seeded.data.grown
+  expect(layout(reading(room), vine)).toEqual(layout(reading(room), seeded))
+  vine.data.age = seeded.data.age = 600
+  expect(layout(reading(room), vine)).toEqual(layout(reading(room), seeded))
 })
 
 test('the amaryllis goes through its year: leaves, rest, a stalk with its flower at the tip, leaves again', async () => {

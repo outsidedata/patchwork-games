@@ -126,6 +126,11 @@ The scene has a trellis beside the plant: three posts and two wires, shapes3d's 
 plant out of. The grapevine grows on it: its shoot finds the post next to it, climbs it, arches over the top and
 hangs, and in its second year the shoots that break from that cane drape the post and the wires.
 
+The grapevine is not grown from its seed when the scene starts: it is loaded already 480 days old from
+`assets/grown/grapevine_480.json`, which its row names as `grown`, and grown on from there. That file was grown offline
+among the trellis with `yarn grow-plant games/demo_plants3d/main.scene.json grapevine 480
+games/demo_plants3d/assets/grown/grapevine_480.json`; run it again after changing the grapevine's rules.
+
 `dev.html?plant=<name>&age=<days>` shows any of them at any age, with every field of the sheet, its rules among them,
 editable live.
 
