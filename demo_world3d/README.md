@@ -52,6 +52,8 @@ definitions, the player on the start place its metadata marks, the visitors on i
 `dev.html?scene=house` the house (stronghold's `colonial/yard`): each a place stronghold's solvers build, baked into
 `assets/<scene>/` and drawn by world3d the way the village is, with the place's people.
 
+`dev.html?scene=mansion` is stronghold's Victorian `mansion`, baked into `assets/mansion/` the way the others are: 38 rooms on four levels (cellar, ground, bedroom floor, attic), each furnished by its own solver from the library's `victorian_mansion` kit, and you start at `hall/inside the front door`.
+
 Where you start in a stronghold place is the scene's `world.world3d.playerStart`: the name of a place of the place's
 nav graph, as the solver output names it, the placed thing and then its place (the spire's `drum 1/outside the door`,
 the house's `house/patio`). The bake hands it to the place's build as an override, and you start on the place that
