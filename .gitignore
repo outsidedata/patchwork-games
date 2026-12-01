@@ -49,5 +49,7 @@
 /demo_world3d/assets/mansion/*
 /demo_world3d/assets/cathedral/*
 !/demo_world3d/assets/*/*.field.json
+# no glb under any game's assets is committed: every one is made again by its game's bake
+**/assets/**/*.glb
 __pycache__/
 .DS_Store
