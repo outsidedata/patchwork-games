@@ -1,0 +1,46 @@
+{
+  "world": {
+    "defs": "demo_environment3d",
+    "loader": {
+      "assets": {
+        "demo_environment3d": {
+          "type": "json",
+          "url": "/games/demo_environment3d/assets/demo_environment3d.json",
+          "preload": true
+        },
+        "kloofendal": {
+          "type": "texture",
+          "url": "/games/demo_environment3d/assets/hdri/kloofendal_48d_partly_cloudy.hdr"
+        }
+      }
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "environment3d", "render3d", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": { "dt": 0.016666666666666666, "width": 1280, "height": 720 },
+    "scenemanager": { "out": {} },
+    "loader": {},
+    "player": { "seat": 0 },
+    "environment3d": {
+      "hdri": { "asset": "kloofendal", "light": 1, "background": 1 },
+      "sun": {
+        "at": [0.5427, 0.742, 0.3936], "color": "#fcfff5", "power": 3,
+        "shadow": { "map": 2048, "half": 14, "near": 1, "far": 60, "distance": 30, "bias": -0.0004, "normalBias": 0.02 }
+      }
+    },
+    "render3d": {
+      "camera": { "fov": 50, "near": 0.1, "far": 100, "at": [0, 2, 9], "look": [0, 0.9, -0.8] },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "shadows": "soft"
+    },
+    "stage": {}
+  },
+  "actors": [
+    { "is": "scenemanager" },
+    { "is": "loader" },
+    { "is": "stage" }
+  ]
+}
