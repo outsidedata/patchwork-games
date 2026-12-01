@@ -1,34 +1,5 @@
 {
   "world": {
-    "environment3d": {
-      "sun": {
-        "color": "#fff3e0",
-        "power": 2.4,
-        "at": [
-          -3,
-          6,
-          5
-        ],
-        "shadow": {
-          "map": 2048,
-          "half": 3,
-          "near": 0.5,
-          "far": 20,
-          "distance": 10,
-          "bias": -0.0002,
-          "normalBias": 0.01
-        }
-      },
-      "sky": {
-        "color": "#e6eef5",
-        "ground": "#8a7f6c",
-        "power": 1.2
-      },
-      "floor": {
-        "size": 25,
-        "color": "#8c7d62"
-      }
-    },
     "predict": {
       "epsilon": 0.000001,
       "cutoff": 60,
@@ -202,6 +173,35 @@
       "out": {}
     },
     "loader": {},
+    "environment3d": {
+      "sun": {
+        "color": "#fff3e0",
+        "power": 2.4,
+        "at": [
+          -3,
+          6,
+          5
+        ],
+        "shadow": {
+          "map": 2048,
+          "half": 3,
+          "near": 0.5,
+          "far": 20,
+          "distance": 10,
+          "bias": -0.0002,
+          "normalBias": 0.01
+        }
+      },
+      "sky": {
+        "color": "#e6eef5",
+        "ground": "#8a7f6c",
+        "power": 1.2
+      },
+      "floor": {
+        "size": 25,
+        "color": "#8c7d62"
+      }
+    },
     "render3d": {
       "camera": {
         "fov": 45,

@@ -1,10 +1,5 @@
 {
   "world": {
-    "environment3d": {
-      "sun": { "color": "#fff3e0", "power": 2.4, "at": [-3, 6, 5], "shadow": { "map": 2048, "half": 3, "near": 0.5, "far": 20, "distance": 10, "bias": -0.0002, "normalBias": 0.01 } },
-      "sky": { "color": "#e6eef5", "ground": "#8a7f6c", "power": 1.2 },
-      "floor": { "size": 16, "color": "#8c7d62" }
-    },
     "predict": { "epsilon": 0.000001, "cutoff": 60, "halflife": 100, "snap": 5, "below": 0.0001 },
     "defs": "demo_plants3d",
     "loader": {
@@ -41,6 +36,11 @@
     "engine": { "dt": 0.016666666666666666, "width": 1280, "height": 720 },
     "scenemanager": { "out": {} },
     "loader": {},
+    "environment3d": {
+      "sun": { "color": "#fff3e0", "power": 2.4, "at": [-3, 6, 5], "shadow": { "map": 2048, "half": 3, "near": 0.5, "far": 20, "distance": 10, "bias": -0.0002, "normalBias": 0.01 } },
+      "sky": { "color": "#e6eef5", "ground": "#8a7f6c", "power": 1.2 },
+      "floor": { "size": 16, "color": "#8c7d62" }
+    },
     "render3d": {
       "camera": { "fov": 45, "near": 0.02, "far": 100, "at": [0, 1, 3], "look": [0, 0.8, 0] },
       "pixelRatio": 2,
