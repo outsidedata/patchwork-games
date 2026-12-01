@@ -17,7 +17,8 @@
       // them, and over each plant's age. A change is made to this page's own copy of the sheet in place and every plant
       // is grown and drawn again (`plants3d.again()`); the truth keeps the file's. `copy JSON` copies the sheet as the
       // panel has it, for `assets/plants.json`. `?plant=<name>&age=<days>` puts that plant of the sheet in the scene at
-      // that age, before the boot reads it, grown from its seed, not from a grown file. The readout gives each plant's age, year and season. The truths are on
+      // that age, before the boot reads it, grown from its seed, not from a grown file; `?scene=<scene>` enters that scene (a
+      // bench scene, README). The readout gives each plant's age, year and season. The truths are on
       // `window.__scenes`, the page on `window.__page`; an error stops the loop and is written over the readout and kept
       // on `window.__error`.
       import { boot } from '#engine/engine.ts'
@@ -29,6 +30,7 @@
       import { scene as main } from './main.sim.ts'
       import file from './demo_plants3d.scene.json'
       const params = new URLSearchParams(location.search)
+      file.prefabs.scenemanager.entry = params.get('scene') ?? file.prefabs.scenemanager.entry
 
       if (params.get('plant') || params.get('age')) {
         const one = main.actors.find(a => a.is === 'plant')
@@ -79,7 +81,7 @@
           else if (v && typeof v === 'object') walk(f.addFolder(key).close(), v, again)
         }
       }
-      const plantRows = () => window.__scenes.get('main').rows.filter(r => r.kind === 'plant')
+      const plantRows = () => window.__scenes.get(file.prefabs.scenemanager.entry).rows.filter(r => r.kind === 'plant')
       let shown = null
       function panel(me) {
         const p3 = me.plugins.plants3d
