@@ -58,10 +58,10 @@
 //                 the people of every scene: the player, castle_walker, drawn by anim, and every visitor,
 //                 castle_woman, drawn by crowd3d, each with every clip of `player.rig.json` (idle, walk, run,
 //                 jump, the torch stance's tcidle, tcwalk, tcrun, tcjump, and every clip the crowd files' verbs play)
-//                 baked onto it by anim's export
-//                 (`plugins/anim/anim.export.py`). crowd3d plays idle, walk and run; anim plays by the table
-//                 the export measures on castle_walker, the rig's first body, written back into the rig in
-//                 the rig's own layout (`.claude/skills/using-mixamo-assets/scripts/merge-table.mjs`).
+//                 baked onto it by anim's bake (`bakeRig`, `plugins/anim/anim.bake.ts`, which runs
+//                 `plugins/anim/anim.export.py`). crowd3d plays idle, walk and run; anim plays by the table
+//                 the export measures on castle_walker, the rig's first body, which `bakeRig` writes back into the rig.
+//                 The crowd files' verbs and people are checked against the rig by anim's `playable` and `drawable`.
 // The rig's clips are read from ~/troupe-collection, its bodies from the paths its `bodies` give.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -70,12 +70,12 @@ import { pathToFileURL } from 'node:url'
 import type { Looks, Tools } from '#scripts/bake.ts'
 import { packLooks } from '#scripts/pack-looks.ts'
 import { PARTS, ROOMS } from '#plugins/world3d/world3d.sim.ts'
-import player from './player.rig.json' with { type: 'json' }
+import { bakeRig, drawable, playable } from '#plugins/anim/anim.bake.ts'
 
 const here = import.meta.dirname
 const root = path.join(here, '..', '..', '..')
-const exporter = path.join(root, 'plugins', 'anim', 'anim.export.py')
-const merge = path.join(root, '.claude', 'skills', 'using-mixamo-assets', 'scripts', 'merge-table.mjs')
+// the rig anim bakes the people's bodies from and plays by, and the bake of it is anim's (`plugins/anim/anim.bake.ts`)
+const rig = path.join(here, 'player.rig.json')
 // The places baked, each made into a scene of the game: a scene of the library's pro-ng/scenes (`pro`, without its
 // `.json`) built by pro-ng's build, or a stronghold solver's run (`stronghold`, the solver's key) built by stronghold's
 // (`stronghold/build.mjs`: the run, compiled into a pro-ng scene, then pro-ng's steps); its files written into
@@ -113,12 +113,7 @@ const MADE = ['.glb', '.looks.json', '.clips.json', '.shapes3d.json', '.nav.json
 export default async (tools: Tools) => {
   for (const place of baked) await bakePlace(place, tools)
   if (chosen) return
-  const file = path.join(here, 'player.rig.json'), table = tools.scratch('player.table.json')
-  const bodies = Object.keys(player.bodies).map(body => `${body}=${path.join(here, `${body}.glb`)}`)
-  await tools.blender(['--factory-startup', '--python-exit-code', '1', '--python', exporter, '--', file, table, ...bodies])
-  for (const body of Object.keys(player.bodies)) console.log('wrote', path.relative(root, path.join(here, `${body}.glb`)))
-  execFileSync(process.execPath, [merge, file, table, file], { stdio: 'inherit' })
-  console.log('wrote', path.relative(root, file), 'its table')
+  await bakeRig(tools, { rig, into: here, merge: true })
 }
 
 // one place made into every file a game boots from by the library's pro-ng (`pro-ng/build.mjs`), on core's Blender,
@@ -168,13 +163,13 @@ export const bakePlace = async (place: Place, { blender, scratch, library, stack
     for (const verb of crowd.verbs) {
       const clips = table.verbs[verb.id]
       if (!clips) throw new Error(`demo_world3d's bake: the solver sends the verb ${verb.id}, which demo_world3d.verbs.json has no clips for`)
-      for (const clip of clips) if (!(clip in player.clips)) throw new Error(`demo_world3d's bake: the verb ${verb.id} plays ${clip}, which no clip of player.rig.json is`)
+      playable(rig, `the verb ${verb.id}`, clips)
       verb.clips = clips
     }
     for (const person of crowd.people) {
       const body = table.people[person.person]
       if (!body) throw new Error(`demo_world3d's bake: the solver sends the person ${person.person}, which demo_world3d.verbs.json has no body for`)
-      if (!(body in player.bodies)) throw new Error(`demo_world3d's bake: the person ${person.person} is ${body}, which no body of player.rig.json is`)
+      drawable(rig, `the person ${person.person}`, body)
       person.model = body
     }
     fs.writeFileSync(crowdFile, JSON.stringify(crowd))
