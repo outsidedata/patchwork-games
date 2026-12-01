@@ -1,0 +1,82 @@
+{
+  "program": {
+    "world": 4096,
+    "hscale": 1,
+    "sea": 0.5,
+    "flood": false,
+    "out": "ground",
+    "nodes": [
+      {
+        "id": "ground",
+        "op": "const",
+        "value": 0
+      }
+    ]
+  },
+  "analysis": {
+    "slopeStep": 0.5,
+    "curveStep": 2,
+    "positionRadius": 10,
+    "occlusionRadius": 20,
+    "occlusionSteps": 6,
+    "cliffProbe": 4,
+    "cliffSlope": 0.6,
+    "cliffDrop": 4,
+    "flatAngle": 0.03,
+    "records": 50000
+  },
+  "ground": {
+    "roughness": 0.95,
+    "layers": [
+      {
+        "name": "grass",
+        "map": "grass",
+        "normal": "grassNormal",
+        "scale": 4
+      }
+    ]
+  },
+  "surfaces": {},
+  "layers": [
+    {
+      "at": [
+        46.96,
+        -47.922
+      ],
+      "size": 74,
+      "px": 74,
+      "strokes": [
+        {
+          "verb": "erase",
+          "radius": 0,
+          "hardness": 0,
+          "strength": 0,
+          "level": 0,
+          "surface": "",
+          "path": [],
+          "box": [
+            46.96,
+            -32.15,
+            66.92,
+            40.3
+          ]
+        },
+        {
+          "verb": "erase",
+          "radius": 0,
+          "hardness": 0,
+          "strength": 0,
+          "level": 0,
+          "surface": "",
+          "path": [],
+          "box": [
+            62.92,
+            -72.07,
+            23.55,
+            23.55
+          ]
+        }
+      ]
+    }
+  ]
+}

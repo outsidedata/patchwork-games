@@ -35,11 +35,10 @@
 //   smallville.town.nav.json
 //                 the town's ways, nav3d's graph of shapes, from its files' metadata (`pro-ng/town_nav.py`, no Blender)
 //   smallville.town.crowd.json
-//                 the place's people, which town_nav.py writes beside the nav graph: `verbs` (`{id, clips, type}`),
+//                 the place's people, which town_nav.py writes beside the nav graph: `verbs` (`{id, type}`),
 //                 `activities` (`{id, verbs}`), `landmarks` (`{<whole name>: {at, yaw, activities}}`) and `people`
-//                 (`{person, model, chains, activities?}`); each verb's clips and each person's model, files in
-//                 ~/troupe-collection, written as the names player.rig.json gives the clips and the bodies of those
-//                 files
+//                 (`{person, chains, activities?}`); the bake adds each verb's `clips` and each person's `model` from
+//                 demo_world3d.verbs.json, the names player.rig.json gives the clips and the bodies
 //   smallville.town.terrain3d_layers.json
 //                 terrain3d's painted layer that flattens the ground under the whole town to 0, one flatten stroke,
 //                 which procedural.py writes beside the glb; for a place laid on the land (`at`, below), what its
@@ -103,6 +102,7 @@ export const PLACES: Place[] = [
   { stronghold: 'rome/countryside', folder: 'rome', scene: 'rome.scene.json', field: 'rome/rome.field.json', at: [-1050, 1050] },
   { stronghold: 'diner', folder: 'diner', scene: 'diner.scene.json', field: 'diner/diner.field.json' },
   { stronghold: 'mansion', folder: 'mansion', scene: 'mansion.scene.json', field: 'mansion/mansion.field.json' },
+  { stronghold: 'gothic/cathedral', folder: 'cathedral', scene: 'cathedral.scene.json', field: 'cathedral/cathedral.field.json', at: [0, 0] },
 ]
 const chosen = process.argv[3]
 const baked = chosen ? PLACES.filter(place => place.scene === `${chosen}.scene.json`) : PLACES
@@ -159,21 +159,22 @@ export const bakePlace = async (place: Place, { blender, scratch, library, stack
       fs.copyFileSync(path.join(out, name + suffix), path.join(into, name + suffix))
       console.log('wrote', path.relative(root, path.join(into, name + suffix)))
     }
-    // the crowd file's verbs, each clip named as the rig names the clip of that file, the name its bodies play it by
+    // the crowd file's verbs and people carry only what the solver says (a verb's id and type, a person's word and chains);
+    // the game's table, `demo_world3d.verbs.json`, gives each verb its clips, named as player.rig.json names them, and each
+    // person the body the game draws them by, a body of player.rig.json
     const crowdFile = path.join(into, `${name}.crowd.json`)
     const crowd = JSON.parse(fs.readFileSync(crowdFile, 'utf8'))
-    const clipOf = new Map(Object.entries(player.clips).map(([clip, c]) => [c.file, clip]))
+    const table: { verbs: Record<string, string[]>, people: Record<string, string> } = JSON.parse(fs.readFileSync(path.join(here, 'demo_world3d.verbs.json'), 'utf8'))
     for (const verb of crowd.verbs) {
-      verb.clips = verb.clips.map((file: string) => {
-        const clip = clipOf.get(file)
-        if (!clip) throw new Error(`demo_world3d's bake: the verb ${verb.id} plays ${file}, which no clip of player.rig.json is`)
-        return clip
-      })
+      const clips = table.verbs[verb.id]
+      if (!clips) throw new Error(`demo_world3d's bake: the solver sends the verb ${verb.id}, which demo_world3d.verbs.json has no clips for`)
+      for (const clip of clips) if (!(clip in player.clips)) throw new Error(`demo_world3d's bake: the verb ${verb.id} plays ${clip}, which no clip of player.rig.json is`)
+      verb.clips = clips
     }
-    // each person's model named as the rig names the body of that file, the name the game draws it by
     for (const person of crowd.people) {
-      const body = Object.entries(player.bodies).find(([, file]) => file.endsWith(`/${person.model}`))?.[0]
-      if (!body) throw new Error(`demo_world3d's bake: the person ${person.person} is ${person.model}, which no body of player.rig.json is`)
+      const body = table.people[person.person]
+      if (!body) throw new Error(`demo_world3d's bake: the solver sends the person ${person.person}, which demo_world3d.verbs.json has no body for`)
+      if (!(body in player.bodies)) throw new Error(`demo_world3d's bake: the person ${person.person} is ${body}, which no body of player.rig.json is`)
       person.model = body
     }
     fs.writeFileSync(crowdFile, JSON.stringify(crowd))

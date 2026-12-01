@@ -54,6 +54,8 @@ definitions, the player on the start place its metadata marks, the visitors on i
 
 `dev.html?scene=mansion` is stronghold's Victorian `mansion`, baked into `assets/mansion/` the way the others are: 38 rooms on four levels (cellar, ground, bedroom floor, attic), each furnished by its own solver from the library's `victorian_mansion` kit, and you start at `hall/inside the front door`.
 
+`dev.html?scene=cathedral` is stronghold's High Gothic `gothic/cathedral`, baked into `assets/cathedral/` the way the others are: the west front, eight nave bays with their aisles and flying buttresses, the choir and apse, the chapter house, and its priest, canons, father and old woman; you start at `inside the west door`. Its verbs' clips and its people's bodies are `assets/demo_world3d.verbs.json`'s.
+
 Where you start in a stronghold place is the scene's `world.world3d.playerStart`: the name of a place of the place's
 nav graph, as the solver output names it, the placed thing and then its place (the spire's `drum 1/outside the door`,
 the house's `house/patio`). The bake hands it to the place's build as an override, and you start on the place that

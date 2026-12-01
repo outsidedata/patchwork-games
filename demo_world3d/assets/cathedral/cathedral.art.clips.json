@@ -1,0 +1,125 @@
+{
+ "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+ "things": [
+  {
+   "thing": "chapter house/doorway",
+   "kind": "historical/gothic/walls/doorway",
+   "row": 1299,
+   "clips": {
+    "open": {
+     "about": "The doors opening: both oak leaves swinging in on their strap hinges from where they stand to 100 degrees, slowing as they come round.",
+     "how": "A player pushes a leaf from outside, or lifts its ring; or the game opens the door.",
+     "start": "off",
+     "loop": false,
+     "seconds": 2.4,
+     "tracks": {
+      "left leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.6,
+          -90.0
+         ],
+         [
+          2.4,
+          -100.0
+         ]
+        ]
+       }
+      },
+      "right leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.6,
+          90.0
+         ],
+         [
+          2.4,
+          100.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "chapter house/doorway open"
+    },
+    "shut": {
+     "about": "The doors shutting: both leaves swinging out from where they stand until their meeting edges close in the middle of the doorway.",
+     "how": "A player pulls a leaf to by its ring from inside; or the game shuts the door.",
+     "start": "off",
+     "loop": false,
+     "seconds": 2.0,
+     "tracks": {
+      "left leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.4,
+          0.0
+         ],
+         [
+          2.0,
+          0.0
+         ]
+        ]
+       }
+      },
+      "right leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.4,
+          -0.0
+         ],
+         [
+          2.0,
+          -0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "chapter house/doorway shut"
+    }
+   }
+  }
+ ],
+ "joints": []
+}
