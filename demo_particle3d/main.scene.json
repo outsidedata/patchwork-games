@@ -1,9 +1,5 @@
 {
   "world": {
-    "environment3d": {
-      "sun": { "color": "#ffe6c8", "power": 1.8, "at": [-30, 50, -40], "shadow": { "map": 4096, "half": 24, "near": 1, "far": 200, "distance": 100, "bias": -0.0002, "normalBias": 0.02 } },
-      "sky": { "color": "#9fb2d6", "ground": "#4a4038", "power": 1 }
-    },
     "defs": "demo_particle3d",
     "seed": 7,
     "player": { "deadzone": 0.2, "resolution": 32 },
@@ -75,6 +71,10 @@
       "background": "#3a4250",
       "ao": { "on": false, "radius": 0.6, "thickness": 0.5, "falloff": 1, "scale": 1, "intensity": 1, "samples": 16 },
       "bloom": { "strength": 0.6, "radius": 0.4, "threshold": 1 }
+    },
+    "environment3d": {
+      "sun": { "color": "#ffe6c8", "power": 1.8, "at": [-30, 50, -40], "shadow": { "map": 4096, "half": 24, "near": 1, "far": 200, "distance": 100, "bias": -0.0002, "normalBias": 0.02 } },
+      "sky": { "color": "#9fb2d6", "ground": "#4a4038", "power": 1 }
     },
     "start": { "slot": 0, "pos": [0, 0], "yaw": 0 },
     "player": {

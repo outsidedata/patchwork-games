@@ -1,13 +1,5 @@
 {
   "world": {
-    "environment3d": {
-      "sun": {
-        "at": [14, 24, -10], "color": "#fff3df", "power": 2.6,
-        "shadow": { "map": 2048, "half": 28, "near": 1, "far": 140, "distance": 60, "bias": -0.0004, "normalBias": 0.03 }
-      },
-      "sky": { "color": "#cfe0f2", "ground": "#5a5048", "power": 0.9 },
-      "ambient": { "color": "#ffffff", "power": 0.15 }
-    },
     "defs": "demo_box3d",
     "loader": {
       "assets": {
@@ -142,6 +134,14 @@
       "background": "#9fb8cf",
       "ao": { "on": false, "radius": 0.6, "thickness": 0.3, "falloff": 1, "scale": 1.2, "intensity": 0.8, "samples": 16 },
       "bloom": { "strength": 0.25, "radius": 0.4, "threshold": 2 }
+    },
+    "environment3d": {
+      "sun": {
+        "at": [14, 24, -10], "color": "#fff3df", "power": 2.6,
+        "shadow": { "map": 2048, "half": 28, "near": 1, "far": 140, "distance": 60, "bias": -0.0004, "normalBias": 0.03 }
+      },
+      "sky": { "color": "#cfe0f2", "ground": "#5a5048", "power": 0.9 },
+      "ambient": { "color": "#ffffff", "power": 0.15 }
     },
     "box3d": {},
     "arena": {},

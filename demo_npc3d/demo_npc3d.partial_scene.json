@@ -1,14 +1,5 @@
 {
   "world": {
-    "environment3d": {
-      "sun": {
-        "at": [8, 20, 6],
-        "color": "#ffe9d6",
-        "power": 2.2,
-        "shadow": { "map": 2048, "half": 24, "near": 1, "far": 80, "distance": 40, "bias": -0.0004, "normalBias": 0.03 }
-      },
-      "sky": { "color": "#b8c8e0", "ground": "#404040", "power": 1 }
-    },
     "seed": 7,
     "defs": "demo_npc3d",
     "loader": {
@@ -107,6 +98,15 @@
       "out": {}
     },
     "loader": {},
+    "environment3d": {
+      "sun": {
+        "at": [8, 20, 6],
+        "color": "#ffe9d6",
+        "power": 2.2,
+        "shadow": { "map": 2048, "half": 24, "near": 1, "far": 80, "distance": 40, "bias": -0.0004, "normalBias": 0.03 }
+      },
+      "sky": { "color": "#b8c8e0", "ground": "#404040", "power": 1 }
+    },
     "render3d": {
       "camera": { "fov": 60, "near": 0.1, "far": 400, "at": [0, 9, -12], "look": [0, 0, 4] },
       "pixelRatio": 2,

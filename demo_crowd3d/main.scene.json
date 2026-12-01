@@ -1,14 +1,5 @@
 {
   "world": {
-    "environment3d": {
-      "sun": {
-        "at": [30, 50, 20],
-        "color": "#fff1dc",
-        "power": 2.6,
-        "shadow": { "map": 2048, "half": 40, "near": 1, "far": 220, "distance": 110, "bias": -0.0004, "normalBias": 0.03 }
-      },
-      "sky": { "color": "#cfe0ff", "ground": "#6f6253", "power": 1.1 }
-    },
     "seed": 7,
     "defs": "demo_crowd3d",
     "loader": {
@@ -76,6 +67,15 @@
       "background": "#a9c4e0",
       "ao": { "on": false, "radius": 0.5, "thickness": 1, "falloff": 1, "scale": 1, "intensity": 1, "samples": 16 },
       "bloom": { "strength": 0.15, "radius": 0.4, "threshold": 1.5 }
+    },
+    "environment3d": {
+      "sun": {
+        "at": [30, 50, 20],
+        "color": "#fff1dc",
+        "power": 2.6,
+        "shadow": { "map": 2048, "half": 40, "near": 1, "far": 220, "distance": 110, "bias": -0.0004, "normalBias": 0.03 }
+      },
+      "sky": { "color": "#cfe0ff", "ground": "#6f6253", "power": 1.1 }
     },
     "ground": {},
     "player": {

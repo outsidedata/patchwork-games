@@ -1,13 +1,5 @@
 {
   "world": {
-    "environment3d": {
-      "sun": {
-        "at": [200, 300, -150], "color": "#fff3df", "power": 2.6,
-        "shadow": { "map": 2048, "half": 60, "near": 1, "far": 800, "distance": 400, "bias": -0.0004, "normalBias": 0.03 }
-      },
-      "sky": { "color": "#cfe0f2", "ground": "#5a5048", "power": 0.9 },
-      "ambient": { "color": "#ffffff", "power": 0.15 }
-    },
     "defs": "demo_supershader3d",
     "loader": {
       "assets": {
@@ -58,6 +50,14 @@
       "exposure": 1,
       "shadows": "soft",
       "background": "#9fb8cf"
+    },
+    "environment3d": {
+      "sun": {
+        "at": [200, 300, -150], "color": "#fff3df", "power": 2.6,
+        "shadow": { "map": 2048, "half": 60, "near": 1, "far": 800, "distance": 400, "bias": -0.0004, "normalBias": 0.03 }
+      },
+      "sky": { "color": "#cfe0f2", "ground": "#5a5048", "power": 0.9 },
+      "ambient": { "color": "#ffffff", "power": 0.15 }
     },
     "start": { "slot": 0, "at": [0, 0], "up": 10, "yaw": 0, "pitch": 0.2 },
     "player": {
