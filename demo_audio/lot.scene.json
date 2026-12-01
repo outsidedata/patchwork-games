@@ -1,5 +1,25 @@
 {
   "world": {
+    "environment3d": {
+      "sun": {
+        "at": [
+          30,
+          60,
+          20
+        ],
+        "color": "#fff4e0",
+        "power": 2.4
+      },
+      "sky": {
+        "color": "#cfe3ff",
+        "ground": "#3a3f33",
+        "power": 1.1
+      },
+      "floor": {
+        "size": 800,
+        "color": "#5a5f55"
+      }
+    },
     "defs": "demo_audio",
     "player": {
       "actions": {
@@ -3487,26 +3507,6 @@
         "strength": 0.35,
         "radius": 0.25,
         "threshold": 1
-      }
-    },
-    "environment3d": {
-      "sun": {
-        "at": [
-          30,
-          60,
-          20
-        ],
-        "color": "#fff4e0",
-        "power": 2.4
-      },
-      "sky": {
-        "color": "#cfe3ff",
-        "ground": "#3a3f33",
-        "power": 1.1
-      },
-      "floor": {
-        "size": 800,
-        "color": "#5a5f55"
       }
     },
     "box3d": {},

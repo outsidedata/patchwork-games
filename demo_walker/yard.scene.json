@@ -1,5 +1,14 @@
 {
   "world": {
+    "environment3d": {
+      "sun": {
+        "color": "#fff3e0",
+        "power": 2.6,
+        "at": [-30, 60, -40],
+        "shadow": { "map": 4096, "half": 40, "near": 1, "far": 200, "distance": 100, "bias": -0.0002, "normalBias": 0.02 }
+      },
+      "sky": { "color": "#dbe8f5", "ground": "#6b6252", "power": 1.1 }
+    },
     "defs": "demo_walker",
     "seed": 7,
     "player": { "deadzone": 0.2, "resolution": 32 },
@@ -153,15 +162,6 @@
       "background": "#bcd4e8",
       "ao": { "on": false, "radius": 0.6, "thickness": 0.5, "falloff": 1, "scale": 1, "intensity": 1, "samples": 16 },
       "bloom": { "strength": 0.15, "radius": 0.4, "threshold": 1.5 }
-    },
-    "environment3d": {
-      "sun": {
-        "color": "#fff3e0",
-        "power": 2.6,
-        "at": [-30, 60, -40],
-        "shadow": { "map": 4096, "half": 40, "near": 1, "far": 200, "distance": 100, "bias": -0.0002, "normalBias": 0.02 }
-      },
-      "sky": { "color": "#dbe8f5", "ground": "#6b6252", "power": 1.1 }
     },
     "start": { "slot": 0, "pos": [0, 0], "yaw": 0 },
     "player": {

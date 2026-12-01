@@ -1,5 +1,9 @@
 {
   "world": {
+    "environment3d": {
+      "sun": { "color": "#fff3e0", "power": 2.6, "at": [-20, 40, 25], "shadow": { "map": 2048, "half": 20, "near": 1, "far": 120, "distance": 60, "bias": -0.0002, "normalBias": 0.02 } },
+      "sky": { "color": "#dbe8f5", "ground": "#6b6252", "power": 1.1 }
+    },
     "defs": "demo_cutscene",
     "loader": {
       "assets": {
@@ -53,10 +57,6 @@
       "exposure": 1,
       "shadows": "soft",
       "background": "#bcd4e8"
-    },
-    "environment3d": {
-      "sun": { "color": "#fff3e0", "power": 2.6, "at": [-20, 40, 25], "shadow": { "map": 2048, "half": 20, "near": 1, "far": 120, "distance": 60, "bias": -0.0002, "normalBias": 0.02 } },
-      "sky": { "color": "#dbe8f5", "ground": "#6b6252", "power": 1.1 }
     },
     "player": {
       "seat": 0

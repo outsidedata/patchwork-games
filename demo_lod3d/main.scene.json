@@ -1,5 +1,30 @@
 {
   "world": {
+    "environment3d": {
+      "sun": {
+        "color": "#fff3e0",
+        "power": 2.6,
+        "at": [
+          -60,
+          120,
+          -80
+        ],
+        "shadow": {
+          "map": 4096,
+          "half": 60,
+          "near": 1,
+          "far": 400,
+          "distance": 160,
+          "bias": -0.0002,
+          "normalBias": 0.02
+        }
+      },
+      "sky": {
+        "color": "#dbe8f5",
+        "ground": "#6b6252",
+        "power": 1.1
+      }
+    },
     "predict": {
       "epsilon": 0.000001,
       "cutoff": 60,
@@ -407,31 +432,6 @@
         "strength": 0.15,
         "radius": 0.4,
         "threshold": 1.5
-      }
-    },
-    "environment3d": {
-      "sun": {
-        "color": "#fff3e0",
-        "power": 2.6,
-        "at": [
-          -60,
-          120,
-          -80
-        ],
-        "shadow": {
-          "map": 4096,
-          "half": 60,
-          "near": 1,
-          "far": 400,
-          "distance": 160,
-          "bias": -0.0002,
-          "normalBias": 0.02
-        }
-      },
-      "sky": {
-        "color": "#dbe8f5",
-        "ground": "#6b6252",
-        "power": 1.1
       }
     },
     "start": {

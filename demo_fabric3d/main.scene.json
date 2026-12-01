@@ -1,5 +1,9 @@
 {
   "world": {
+    "environment3d": {
+      "sun": { "color": "#fff3e0", "power": 2.6, "at": [-30, 60, -40], "shadow": { "map": 4096, "half": 40, "near": 1, "far": 200, "distance": 100, "bias": -0.0002, "normalBias": 0.02 } },
+      "sky": { "color": "#dbe8f5", "ground": "#6b6252", "power": 1.1 }
+    },
     "defs": "demo_fabric3d",
     "seed": 7,
     "player": { "deadzone": 0.2, "resolution": 32 },
@@ -143,10 +147,6 @@
       "exposure": 1,
       "shadows": "soft",
       "background": "#bcd4e8"
-    },
-    "environment3d": {
-      "sun": { "color": "#fff3e0", "power": 2.6, "at": [-30, 60, -40], "shadow": { "map": 4096, "half": 40, "near": 1, "far": 200, "distance": 100, "bias": -0.0002, "normalBias": 0.02 } },
-      "sky": { "color": "#dbe8f5", "ground": "#6b6252", "power": 1.1 }
     },
     "start": { "slot": 0, "pos": [0, 0], "yaw": 0 },
     "player": {

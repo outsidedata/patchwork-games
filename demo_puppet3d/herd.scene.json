@@ -1,5 +1,14 @@
 {
   "world": {
+    "environment3d": {
+      "sun": {
+        "at": [30, 50, 20],
+        "color": "#fff1dc",
+        "power": 2.6,
+        "shadow": { "map": 2048, "half": 30, "near": 1, "far": 200, "distance": 90, "bias": -0.0004, "normalBias": 0.03 }
+      },
+      "sky": { "color": "#cfe0ff", "ground": "#6f6253", "power": 1.1 }
+    },
     "defs": "demo_puppet3d",
     "loader": {
       "assets": {
@@ -39,15 +48,6 @@
       "exposure": 1,
       "shadows": "soft",
       "background": "#a9c4e0"
-    },
-    "environment3d": {
-      "sun": {
-        "at": [30, 50, 20],
-        "color": "#fff1dc",
-        "power": 2.6,
-        "shadow": { "map": 2048, "half": 30, "near": 1, "far": 200, "distance": 90, "bias": -0.0004, "normalBias": 0.03 }
-      },
-      "sky": { "color": "#cfe0ff", "ground": "#6f6253", "power": 1.1 }
     },
     "drover": { "time": 0 },
     "meadow": {},

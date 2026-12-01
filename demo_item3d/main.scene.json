@@ -1,5 +1,30 @@
 {
   "world": {
+    "environment3d": {
+      "sun": {
+        "color": "#fff3e0",
+        "power": 2.6,
+        "at": [
+          -30,
+          60,
+          -40
+        ],
+        "shadow": {
+          "map": 4096,
+          "half": 12,
+          "near": 1,
+          "far": 200,
+          "distance": 100,
+          "bias": -0.0002,
+          "normalBias": 0.02
+        }
+      },
+      "sky": {
+        "color": "#dbe8f5",
+        "ground": "#6b6252",
+        "power": 1.1
+      }
+    },
     "defs": "demo_item3d",
     "seed": 7,
     "loader": {
@@ -1265,31 +1290,6 @@
         "strength": 0.15,
         "radius": 0.4,
         "threshold": 1.5
-      }
-    },
-    "environment3d": {
-      "sun": {
-        "color": "#fff3e0",
-        "power": 2.6,
-        "at": [
-          -30,
-          60,
-          -40
-        ],
-        "shadow": {
-          "map": 4096,
-          "half": 12,
-          "near": 1,
-          "far": 200,
-          "distance": 100,
-          "bias": -0.0002,
-          "normalBias": 0.02
-        }
-      },
-      "sky": {
-        "color": "#dbe8f5",
-        "ground": "#6b6252",
-        "power": 1.1
       }
     },
     "start": {
