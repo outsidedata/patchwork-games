@@ -25,10 +25,10 @@
 //                 the town's one shader, supershader3d's file, and the pictures it reads, which pack.mjs writes
 //                 beside the glb (`pro-ng/look_bake.mjs`) from the library's looks and `pro-ng/materials.json`: every
 //                 material the town draws, its settings then moved out of uniforms into supershader3d's settings
-//                 table by core's `packLooks` (`scripts/pack-looks.ts`), and its pictures made one KTX2 array, its
-//                 `stack`, by core's bake's `stack`. The stack alone is listed in main's catalogue (`main.scene.json`),
-//                 as `smallville.town_pictures`, the entries of an earlier bake's pictures and stack taken out first;
-//                 supershader3d binds it and never asks for the pictures one by one.
+//                 table and its pictures made one KTX2 array, its `stack`, by supershader3d's `bakeLooks`
+//                 (`plugins/supershader3d/supershader3d.bake.ts`). The stack alone is listed in main's catalogue
+//                 (`main.scene.json`), as `smallville.town_pictures`, by its `listStack`, the entries of an earlier bake's
+//                 pictures and stack taken out first; supershader3d binds it and never asks for the pictures one by one.
 //   smallville.town.shapes3d.json
 //                 what a walker stands on and bumps into, shapes3d's shapes file, which procedural.py writes beside the
 //                 glb (`pro-ng/shapes.py`): `kinds`, every kind's shape, and `shapes`, each one's `kind`, `pos` and `yaw`
@@ -67,10 +67,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
-import type { Looks, Tools } from '#scripts/bake.ts'
-import { packLooks } from '#scripts/pack-looks.ts'
+import type { Tools } from '#scripts/bake.ts'
 import { PARTS, ROOMS } from '#plugins/world3d/world3d.sim.ts'
 import { bakeRig, drawable, playable } from '#plugins/anim/anim.bake.ts'
+import { bakeLooks, listStack } from '#plugins/supershader3d/supershader3d.bake.ts'
 
 const here = import.meta.dirname
 const root = path.join(here, '..', '..', '..')
@@ -118,7 +118,8 @@ export default async (tools: Tools) => {
 
 // one place made into every file a game boots from by the library's pro-ng (`pro-ng/build.mjs`), on core's Blender,
 // copied in, and named in its scene's catalogue and its field
-export const bakePlace = async (place: Place, { blender, scratch, library, stack }: Tools) => {
+export const bakePlace = async (place: Place, tools: Tools) => {
+  const { blender, scratch, library } = tools
   const { build } = await import(pathToFileURL(path.join(library, 'pro-ng', 'build.mjs')).href)
   {
     // a stronghold run's scene is named after its solver's last word, `<word>.art`
@@ -173,21 +174,9 @@ export const bakePlace = async (place: Place, { blender, scratch, library, stack
       person.model = body
     }
     fs.writeFileSync(crowdFile, JSON.stringify(crowd))
-    // the looks file made supershader3d's, its settings in the table, not uniforms (`packLooks`)
-    const looksFile = path.join(into, `${name}.looks.json`)
-    const looks: Looks = packLooks(JSON.parse(fs.readFileSync(looksFile, 'utf8')))
-    fs.writeFileSync(looksFile, JSON.stringify(looks, null, 1) + '\n')
-    // the looks' pictures, the folder made again so no picture of an earlier bake is left
-    fs.rmSync(path.join(into, 'looks'), { recursive: true, force: true })
-    fs.mkdirSync(path.join(into, 'looks'))
-    for (const p of looks.pictures) {
-      fs.copyFileSync(path.join(out, 'looks', p.file), path.join(into, 'looks', p.file))
-      console.log('wrote', path.relative(root, path.join(into, 'looks', p.file)))
-    }
-    // the looks' pictures as one GPU-compressed KTX2 array beside them, the looks file written again with its `stack`
-    const stacked: Looks = await stack(looks, path.join(into, 'looks'), looksFile)
-    fs.writeFileSync(looksFile, JSON.stringify(stacked, null, 1) + '\n')
-    if (stacked.stack) console.log('wrote', path.relative(root, path.join(into, 'looks', stacked.stack.file)))
+    // the looks file made supershader3d's, its pictures copied and made one stack (`bakeLooks`,
+    // `plugins/supershader3d/supershader3d.bake.ts`)
+    const stacked = await bakeLooks(tools, { from: out, name, into })
     // the place world3d's: its name, and each part of it an entry named as world3d reads it, standing where the entry of
     // its file stood in the catalogue, or after the rest
     const folder = `/games/demo_world3d/assets/${place.folder ? `${place.folder}/` : ''}`
@@ -209,10 +198,7 @@ export const bakePlace = async (place: Place, { blender, scratch, library, stack
     scene.world.loader.assets = catalogued
     // the pictures' stack in the scene's catalogue, the one entry supershader3d binds, in place of every earlier bake's
     // pictures and stack
-    const url = `${folder}looks/`
-    const assets: Record<string, { url: string }> = scene.world.loader.assets
-    for (const [asset, a] of Object.entries(assets)) if (a.url.startsWith(url)) delete assets[asset]
-    if (stacked.stack) assets[stacked.stack.asset] = { type: 'texture', url: `${url}${stacked.stack.file}`, preload: true } as any
+    listStack(scene.world.loader.assets, `${folder}looks/`, stacked)
     fs.writeFileSync(sceneFile, JSON.stringify(scene, null, 2) + '\n')
     console.log('wrote', path.relative(root, sceneFile), `world3d's place ${name}, its catalogue's ${PARTS.length} parts and its pictures' stack`)
     // the place's flatten laid into its field, its one painted layer
