@@ -166,8 +166,9 @@ Three scenes hold every plant of the sheet, each loaded grown from its file, for
 grown: `bench_young` at 120 days, `bench_grown` at 840 and `bench_old` at 1920, each plant's row set at the age its
 file was grown to, so the workers grow no step of it (plants3d grows on from a grown file only past its age). The
 strawberry in `bench_old` is at 840 days: at 1920 its runners and their daughters' runners make 1.8 million modules,
-a 68 MB file. Their definitions are `assets/bench.json`, main's with `growing` 0, so holding G ages nothing. Each has
-the trellis by its grapevine, and its own atlas and pages, which the bake writes for every scene. Their files are
+a 68 MB file. The jasmine in `bench_old` is at 840 days too: at 840 it is already 30,602 modules. Their definitions
+are `assets/bench.json`, main's with `growing` 0, so holding G ages nothing. Each has a trellis by its grapevine and
+one by its jasmine, and its own atlas and pages, which the bake writes for every scene. Their files are
 grown with `sh games/demo_plants3d/assets/bench.grow.sh` from core's root, which grows each plant actor of each scene
 to its age into the file it names; run it again after changing a plant's rules. `dev.html?scene=<scene>` enters one,
 and the benchmark: `node .claude/skills/benchmarking-a-game/bench.mjs <server> demo_plants3d bench_young bench_grown
