@@ -1,0 +1,1104 @@
+{
+  "bugs": {
+    "monarch": {
+      "wing": {
+        "picture": "monarch_wing",
+        "file": "bugs_experiment/set_monarch",
+        "root": [0.178, 0.48],
+        "pixels": 512,
+        "size": 0.055,
+        "rough": 0.85
+      },
+      "body": {
+        "length": 0.0303,
+        "radii": [
+          [0, 0],
+          [0.04, 0.0015],
+          [0.12, 0.0017],
+          [0.18, 0.0014],
+          [0.3, 0.0028],
+          [0.42, 0.0022],
+          [0.5, 0.0024],
+          [0.8, 0.0017],
+          [1, 0]
+        ],
+        "colour": "#1d1712",
+        "rough": 0.9,
+        "sides": 12,
+        "stand": 0.00583,
+        "hinge": [0.0014, 0.0061],
+        "bands": []
+      },
+      "eyes": {
+        "at": [0.08, 0.0012, 0.00024],
+        "r": 0.00096,
+        "sides": 8,
+        "colour": "#16120e"
+      },
+      "antennae": {
+        "at": [0.03, 0.00056, 0.00088],
+        "length": 0.01818,
+        "spread": 18,
+        "rise": 30,
+        "bend": 8,
+        "thick": 0.00018,
+        "club": [0.00042, 0.2],
+        "feather": 0,
+        "sides": 5,
+        "colour": "#141110"
+      },
+      "legs": {
+        "pairs": [
+          [0.3, 0.00364],
+          [0.36, -0.00545]
+        ],
+        "knee": [0.00644, 0.00091],
+        "foot": 0.01128,
+        "thick": [0.00036, 0.00018],
+        "sides": 5,
+        "colour": "#1d1712"
+      },
+      "flap": {
+        "rate": 8,
+        "low": -20,
+        "high": 80
+      },
+      "rest": {
+        "rate": 0.3,
+        "low": 25,
+        "high": 88
+      },
+      "flight": {
+        "speed": 0.9,
+        "turn": 3,
+        "near": 0.2,
+        "range": 1.6,
+        "height": [0.25, 1.6],
+        "every": [4, 9],
+        "bob": 0.12,
+        "bobs": 2.5
+      },
+      "perch": {
+        "speed": 0.5,
+        "turn": 9,
+        "reach": 0.01,
+        "flat": 0.7,
+        "tries": 6,
+        "stay": [4, 12]
+      },
+      "scare": {
+        "reach": 0.5
+      }
+    },
+    "swallowtail": {
+      "wing": {
+        "picture": "swallowtail_wing",
+        "file": "bugs_experiment/set_swallowtail",
+        "root": [0.205, 0.361],
+        "pixels": 512,
+        "size": 0.06,
+        "rough": 0.85
+      },
+      "body": {
+        "length": 0.033,
+        "radii": [
+          [0, 0],
+          [0.04, 0.0017],
+          [0.12, 0.0018],
+          [0.18, 0.0015],
+          [0.3, 0.003],
+          [0.42, 0.0024],
+          [0.5, 0.0026],
+          [0.8, 0.0018],
+          [1, 0]
+        ],
+        "colour": "#231f18",
+        "rough": 0.9,
+        "sides": 12,
+        "stand": 0.0063,
+        "hinge": [0.0015, 0.0066],
+        "bands": []
+      },
+      "eyes": {
+        "at": [0.08, 0.00131, 0.00026],
+        "r": 0.00105,
+        "sides": 8,
+        "colour": "#16120e"
+      },
+      "antennae": {
+        "at": [0.03, 0.00061, 0.00096],
+        "length": 0.0198,
+        "spread": 18,
+        "rise": 30,
+        "bend": 8,
+        "thick": 0.0002,
+        "club": [0.00046, 0.2],
+        "feather": 0,
+        "sides": 5,
+        "colour": "#161310"
+      },
+      "legs": {
+        "pairs": [
+          [0.24, 0.00726],
+          [0.3, 0],
+          [0.36, -0.0066]
+        ],
+        "knee": [0.00696, 0.00099],
+        "foot": 0.01224,
+        "thick": [0.0004, 0.0002],
+        "sides": 5,
+        "colour": "#231f18"
+      },
+      "flap": {
+        "rate": 8,
+        "low": -20,
+        "high": 80
+      },
+      "rest": {
+        "rate": 0.3,
+        "low": 25,
+        "high": 88
+      },
+      "flight": {
+        "speed": 0.9,
+        "turn": 3,
+        "near": 0.2,
+        "range": 1.6,
+        "height": [0.25, 1.6],
+        "every": [4, 9],
+        "bob": 0.12,
+        "bobs": 2.5
+      },
+      "perch": {
+        "speed": 0.5,
+        "turn": 9,
+        "reach": 0.01,
+        "flat": 0.7,
+        "tries": 6,
+        "stay": [4, 12]
+      },
+      "scare": {
+        "reach": 0.5
+      }
+    },
+    "painted_lady": {
+      "wing": {
+        "picture": "painted_lady_wing",
+        "file": "bugs_experiment/set_painted_lady",
+        "root": [0.107, 0.486],
+        "pixels": 512,
+        "size": 0.035,
+        "rough": 0.85
+      },
+      "body": {
+        "length": 0.0193,
+        "radii": [
+          [0, 0],
+          [0.04, 0.0012],
+          [0.12, 0.0013],
+          [0.18, 0.0011],
+          [0.3, 0.0021],
+          [0.42, 0.0017],
+          [0.5, 0.0018],
+          [0.8, 0.0013],
+          [1, 0]
+        ],
+        "colour": "#4a3a2a",
+        "rough": 0.9,
+        "sides": 12,
+        "stand": 0.00403,
+        "hinge": [0.0011, 0.0039],
+        "bands": []
+      },
+      "eyes": {
+        "at": [0.08, 0.00094, 0.00019],
+        "r": 0.00075,
+        "sides": 8,
+        "colour": "#16120e"
+      },
+      "antennae": {
+        "at": [0.03, 0.00044, 0.00069],
+        "length": 0.01158,
+        "spread": 18,
+        "rise": 30,
+        "bend": 8,
+        "thick": 0.00012,
+        "club": [0.00027, 0.2],
+        "feather": 0,
+        "sides": 5,
+        "colour": "#2a2420"
+      },
+      "legs": {
+        "pairs": [
+          [0.3, 0.00232],
+          [0.36, -0.00347]
+        ],
+        "knee": [0.00442, 0.00058],
+        "foot": 0.0075,
+        "thick": [0.00023, 0.00012],
+        "sides": 5,
+        "colour": "#4a3a2a"
+      },
+      "flap": {
+        "rate": 8,
+        "low": -20,
+        "high": 80
+      },
+      "rest": {
+        "rate": 0.3,
+        "low": 25,
+        "high": 88
+      },
+      "flight": {
+        "speed": 0.9,
+        "turn": 3,
+        "near": 0.2,
+        "range": 1.6,
+        "height": [0.25, 1.6],
+        "every": [4, 9],
+        "bob": 0.12,
+        "bobs": 2.5
+      },
+      "perch": {
+        "speed": 0.5,
+        "turn": 9,
+        "reach": 0.01,
+        "flat": 0.7,
+        "tries": 6,
+        "stay": [4, 12]
+      },
+      "scare": {
+        "reach": 0.5
+      }
+    },
+    "red_admiral": {
+      "wing": {
+        "picture": "red_admiral_wing",
+        "file": "bugs_experiment/set_red_admiral",
+        "root": [0.155, 0.527],
+        "pixels": 512,
+        "size": 0.036,
+        "rough": 0.85
+      },
+      "body": {
+        "length": 0.0198,
+        "radii": [
+          [0, 0],
+          [0.04, 0.0012],
+          [0.12, 0.0013],
+          [0.18, 0.0011],
+          [0.3, 0.0022],
+          [0.42, 0.0018],
+          [0.5, 0.0019],
+          [0.8, 0.0013],
+          [1, 0]
+        ],
+        "colour": "#1a1614",
+        "rough": 0.9,
+        "sides": 12,
+        "stand": 0.00418,
+        "hinge": [0.0011, 0.004],
+        "bands": []
+      },
+      "eyes": {
+        "at": [0.08, 0.00094, 0.00019],
+        "r": 0.00075,
+        "sides": 8,
+        "colour": "#16120e"
+      },
+      "antennae": {
+        "at": [0.03, 0.00044, 0.00069],
+        "length": 0.01188,
+        "spread": 18,
+        "rise": 30,
+        "bend": 8,
+        "thick": 0.00012,
+        "club": [0.00028, 0.2],
+        "feather": 0,
+        "sides": 5,
+        "colour": "#141110"
+      },
+      "legs": {
+        "pairs": [
+          [0.3, 0.00238],
+          [0.36, -0.00356]
+        ],
+        "knee": [0.00458, 0.00059],
+        "foot": 0.00774,
+        "thick": [0.00024, 0.00012],
+        "sides": 5,
+        "colour": "#1a1614"
+      },
+      "flap": {
+        "rate": 8,
+        "low": -20,
+        "high": 80
+      },
+      "rest": {
+        "rate": 0.3,
+        "low": 25,
+        "high": 88
+      },
+      "flight": {
+        "speed": 0.9,
+        "turn": 3,
+        "near": 0.2,
+        "range": 1.6,
+        "height": [0.25, 1.6],
+        "every": [4, 9],
+        "bob": 0.12,
+        "bobs": 2.5
+      },
+      "perch": {
+        "speed": 0.5,
+        "turn": 9,
+        "reach": 0.01,
+        "flat": 0.7,
+        "tries": 6,
+        "stay": [4, 12]
+      },
+      "scare": {
+        "reach": 0.5
+      }
+    },
+    "peacock": {
+      "wing": {
+        "picture": "peacock_wing",
+        "file": "bugs_experiment/set_peacock",
+        "root": [0.165, 0.524],
+        "pixels": 512,
+        "size": 0.034,
+        "rough": 0.85
+      },
+      "body": {
+        "length": 0.0187,
+        "radii": [
+          [0, 0],
+          [0.04, 0.0011],
+          [0.12, 0.0012],
+          [0.18, 0.001],
+          [0.3, 0.002],
+          [0.42, 0.0016],
+          [0.5, 0.0017],
+          [0.8, 0.0012],
+          [1, 0]
+        ],
+        "colour": "#2a1e1a",
+        "rough": 0.9,
+        "sides": 12,
+        "stand": 0.00387,
+        "hinge": [0.001, 0.0037],
+        "bands": []
+      },
+      "eyes": {
+        "at": [0.08, 0.00086, 0.00017],
+        "r": 0.00069,
+        "sides": 8,
+        "colour": "#16120e"
+      },
+      "antennae": {
+        "at": [0.03, 0.0004, 0.00063],
+        "length": 0.01122,
+        "spread": 18,
+        "rise": 30,
+        "bend": 8,
+        "thick": 0.00011,
+        "club": [0.00026, 0.2],
+        "feather": 0,
+        "sides": 5,
+        "colour": "#221a16"
+      },
+      "legs": {
+        "pairs": [
+          [0.3, 0.00224],
+          [0.36, -0.00337]
+        ],
+        "knee": [0.00424, 0.00056],
+        "foot": 0.00724,
+        "thick": [0.00022, 0.00011],
+        "sides": 5,
+        "colour": "#2a1e1a"
+      },
+      "flap": {
+        "rate": 8,
+        "low": -20,
+        "high": 80
+      },
+      "rest": {
+        "rate": 0.3,
+        "low": 25,
+        "high": 88
+      },
+      "flight": {
+        "speed": 0.9,
+        "turn": 3,
+        "near": 0.2,
+        "range": 1.6,
+        "height": [0.25, 1.6],
+        "every": [4, 9],
+        "bob": 0.12,
+        "bobs": 2.5
+      },
+      "perch": {
+        "speed": 0.5,
+        "turn": 9,
+        "reach": 0.01,
+        "flat": 0.7,
+        "tries": 6,
+        "stay": [4, 12]
+      },
+      "scare": {
+        "reach": 0.5
+      }
+    },
+    "cabbage_white": {
+      "wing": {
+        "picture": "cabbage_white_wing",
+        "file": "bugs_experiment/set_cabbage_white",
+        "root": [0.199, 0.473],
+        "pixels": 512,
+        "size": 0.03,
+        "rough": 0.85
+      },
+      "body": {
+        "length": 0.0165,
+        "radii": [
+          [0, 0],
+          [0.04, 0.001],
+          [0.12, 0.0011],
+          [0.18, 0.0009],
+          [0.3, 0.0018],
+          [0.42, 0.0014],
+          [0.5, 0.0015],
+          [0.8, 0.0011],
+          [1, 0]
+        ],
+        "colour": "#3a3a36",
+        "rough": 0.9,
+        "sides": 12,
+        "stand": 0.00345,
+        "hinge": [0.0009, 0.0033],
+        "bands": [
+          [0.42, 1, "#c8c8c0"]
+        ]
+      },
+      "eyes": {
+        "at": [0.08, 0.00079, 0.00016],
+        "r": 0.00063,
+        "sides": 8,
+        "colour": "#16120e"
+      },
+      "antennae": {
+        "at": [0.03, 0.00037, 0.00058],
+        "length": 0.0099,
+        "spread": 18,
+        "rise": 30,
+        "bend": 8,
+        "thick": 0.0001,
+        "club": [0.00023, 0.2],
+        "feather": 0,
+        "sides": 5,
+        "colour": "#2e2e2a"
+      },
+      "legs": {
+        "pairs": [
+          [0.24, 0.00363],
+          [0.3, 0],
+          [0.36, -0.0033]
+        ],
+        "knee": [0.00378, 0.00049],
+        "foot": 0.00642,
+        "thick": [0.0002, 0.0001],
+        "sides": 5,
+        "colour": "#3a3a36"
+      },
+      "flap": {
+        "rate": 8,
+        "low": -20,
+        "high": 80
+      },
+      "rest": {
+        "rate": 0.3,
+        "low": 25,
+        "high": 88
+      },
+      "flight": {
+        "speed": 0.9,
+        "turn": 3,
+        "near": 0.2,
+        "range": 1.6,
+        "height": [0.25, 1.6],
+        "every": [4, 9],
+        "bob": 0.12,
+        "bobs": 2.5
+      },
+      "perch": {
+        "speed": 0.5,
+        "turn": 9,
+        "reach": 0.01,
+        "flat": 0.7,
+        "tries": 6,
+        "stay": [4, 12]
+      },
+      "scare": {
+        "reach": 0.5
+      }
+    },
+    "morpho": {
+      "wing": {
+        "picture": "morpho_wing",
+        "file": "bugs_experiment/set_morpho",
+        "root": [0.249, 0.541],
+        "pixels": 512,
+        "size": 0.075,
+        "rough": 0.85
+      },
+      "body": {
+        "length": 0.0413,
+        "radii": [
+          [0, 0],
+          [0.04, 0.0021],
+          [0.12, 0.0023],
+          [0.18, 0.0019],
+          [0.3, 0.0038],
+          [0.42, 0.003],
+          [0.5, 0.0032],
+          [0.8, 0.0023],
+          [1, 0]
+        ],
+        "colour": "#2a2520",
+        "rough": 0.9,
+        "sides": 12,
+        "stand": 0.00793,
+        "hinge": [0.0019, 0.0083],
+        "bands": []
+      },
+      "eyes": {
+        "at": [0.08, 0.00165, 0.00033],
+        "r": 0.00132,
+        "sides": 8,
+        "colour": "#16120e"
+      },
+      "antennae": {
+        "at": [0.03, 0.00077, 0.00121],
+        "length": 0.02478,
+        "spread": 18,
+        "rise": 30,
+        "bend": 8,
+        "thick": 0.00025,
+        "club": [0.00058, 0.2],
+        "feather": 0,
+        "sides": 5,
+        "colour": "#221e1a"
+      },
+      "legs": {
+        "pairs": [
+          [0.3, 0.00496],
+          [0.36, -0.00743]
+        ],
+        "knee": [0.00876, 0.00124],
+        "foot": 0.01536,
+        "thick": [0.0005, 0.00025],
+        "sides": 5,
+        "colour": "#2a2520"
+      },
+      "flap": {
+        "rate": 8,
+        "low": -20,
+        "high": 80
+      },
+      "rest": {
+        "rate": 0.3,
+        "low": 25,
+        "high": 88
+      },
+      "flight": {
+        "speed": 0.9,
+        "turn": 3,
+        "near": 0.2,
+        "range": 1.6,
+        "height": [0.25, 1.6],
+        "every": [4, 9],
+        "bob": 0.12,
+        "bobs": 2.5
+      },
+      "perch": {
+        "speed": 0.5,
+        "turn": 9,
+        "reach": 0.01,
+        "flat": 0.7,
+        "tries": 6,
+        "stay": [4, 12]
+      },
+      "scare": {
+        "reach": 0.5
+      }
+    },
+    "luna": {
+      "wing": {
+        "picture": "luna_wing",
+        "file": "bugs_experiment/set_luna",
+        "root": [0.183, 0.589],
+        "pixels": 512,
+        "size": 0.065,
+        "rough": 0.85
+      },
+      "body": {
+        "length": 0.0358,
+        "radii": [
+          [0, 0],
+          [0.04, 0.0029],
+          [0.12, 0.0031],
+          [0.18, 0.0026],
+          [0.3, 0.0052],
+          [0.42, 0.0042],
+          [0.5, 0.0044],
+          [0.8, 0.0031],
+          [1, 0]
+        ],
+        "colour": "#e8ecd0",
+        "rough": 0.9,
+        "sides": 12,
+        "stand": 0.00878,
+        "hinge": [0.0026, 0.0072],
+        "bands": []
+      },
+      "eyes": {
+        "at": [0.08, 0.00225, 0.00045],
+        "r": 0.0018,
+        "sides": 8,
+        "colour": "#2b1d12"
+      },
+      "antennae": {
+        "at": [0.03, 0.00105, 0.00165],
+        "length": 0.01432,
+        "spread": 38,
+        "rise": 18,
+        "bend": 22,
+        "thick": 0.00025,
+        "club": [0.00011, 0.3],
+        "feather": 0.00161,
+        "sides": 5,
+        "colour": "#c9a85a"
+      },
+      "legs": {
+        "pairs": [
+          [0.24, 0.00788],
+          [0.3, 0],
+          [0.36, -0.00716]
+        ],
+        "knee": [0.0095, 0.00107],
+        "foot": 0.01522,
+        "thick": [0.00057, 0.00029],
+        "sides": 5,
+        "colour": "#b57a8e"
+      },
+      "flap": {
+        "rate": 11,
+        "low": -15,
+        "high": 60
+      },
+      "rest": {
+        "rate": 0.2,
+        "low": 4,
+        "high": 14
+      },
+      "flight": {
+        "speed": 0.7,
+        "turn": 3,
+        "near": 0.2,
+        "range": 1.6,
+        "height": [0.25, 1.6],
+        "every": [4, 9],
+        "bob": 0.06,
+        "bobs": 3
+      },
+      "perch": {
+        "speed": 0.5,
+        "turn": 9,
+        "reach": 0.01,
+        "flat": 0.7,
+        "tries": 6,
+        "stay": [4, 12]
+      },
+      "scare": {
+        "reach": 0.5
+      }
+    },
+    "atlas": {
+      "wing": {
+        "picture": "atlas_wing",
+        "file": "bugs_experiment/set_atlas",
+        "root": [0.033, 0.533],
+        "pixels": 512,
+        "size": 0.13,
+        "rough": 0.85
+      },
+      "body": {
+        "length": 0.0715,
+        "radii": [
+          [0, 0],
+          [0.04, 0.0057],
+          [0.12, 0.0062],
+          [0.18, 0.0052],
+          [0.3, 0.0104],
+          [0.42, 0.0083],
+          [0.5, 0.0088],
+          [0.8, 0.0062],
+          [1, 0]
+        ],
+        "colour": "#8a4a2a",
+        "rough": 0.9,
+        "sides": 12,
+        "stand": 0.01755,
+        "hinge": [0.0052, 0.0143],
+        "bands": [
+          [0.56, 0.6, "#e8dcc8"],
+          [0.68, 0.72, "#e8dcc8"],
+          [0.8, 0.84, "#e8dcc8"]
+        ]
+      },
+      "eyes": {
+        "at": [0.08, 0.00446, 0.00089],
+        "r": 0.00357,
+        "sides": 8,
+        "colour": "#2b1d12"
+      },
+      "antennae": {
+        "at": [0.03, 0.00208, 0.00327],
+        "length": 0.0286,
+        "spread": 38,
+        "rise": 18,
+        "bend": 22,
+        "thick": 0.0005,
+        "club": [0.00021, 0.3],
+        "feather": 0.00322,
+        "sides": 5,
+        "colour": "#7a4a28"
+      },
+      "legs": {
+        "pairs": [
+          [0.24, 0.01573],
+          [0.3, 0],
+          [0.36, -0.0143]
+        ],
+        "knee": [0.01898, 0.00214],
+        "foot": 0.03042,
+        "thick": [0.00114, 0.00057],
+        "sides": 5,
+        "colour": "#6e3a20"
+      },
+      "flap": {
+        "rate": 11,
+        "low": -15,
+        "high": 60
+      },
+      "rest": {
+        "rate": 0.2,
+        "low": 4,
+        "high": 14
+      },
+      "flight": {
+        "speed": 0.7,
+        "turn": 3,
+        "near": 0.2,
+        "range": 1.6,
+        "height": [0.25, 1.6],
+        "every": [4, 9],
+        "bob": 0.06,
+        "bobs": 3
+      },
+      "perch": {
+        "speed": 0.5,
+        "turn": 9,
+        "reach": 0.01,
+        "flat": 0.7,
+        "tries": 6,
+        "stay": [4, 12]
+      },
+      "scare": {
+        "reach": 0.5
+      }
+    },
+    "rosy_maple": {
+      "wing": {
+        "picture": "rosy_maple_wing",
+        "file": "bugs_experiment/set_rosy_maple",
+        "root": [0.113, 0.459],
+        "pixels": 512,
+        "size": 0.025,
+        "rough": 0.85
+      },
+      "body": {
+        "length": 0.0138,
+        "radii": [
+          [0, 0],
+          [0.04, 0.0013],
+          [0.12, 0.0014],
+          [0.18, 0.0012],
+          [0.3, 0.0023],
+          [0.42, 0.0018],
+          [0.5, 0.002],
+          [0.8, 0.0014],
+          [1, 0]
+        ],
+        "colour": "#f2d24a",
+        "rough": 0.9,
+        "sides": 12,
+        "stand": 0.00368,
+        "hinge": [0.0012, 0.0028],
+        "bands": [
+          [0.42, 1, "#f0c890"]
+        ]
+      },
+      "eyes": {
+        "at": [0.08, 0.00101, 0.0002],
+        "r": 0.00081,
+        "sides": 8,
+        "colour": "#2b1d12"
+      },
+      "antennae": {
+        "at": [0.03, 0.00047, 0.00074],
+        "length": 0.00552,
+        "spread": 38,
+        "rise": 18,
+        "bend": 22,
+        "thick": 0.0001,
+        "club": [4e-05, 0.3],
+        "feather": 0.00035,
+        "sides": 5,
+        "colour": "#d8a890"
+      },
+      "legs": {
+        "pairs": [
+          [0.24, 0.00304],
+          [0.3, 0],
+          [0.36, -0.00276]
+        ],
+        "knee": [0.00396, 0.00041],
+        "foot": 0.00616,
+        "thick": [0.00022, 0.00011],
+        "sides": 5,
+        "colour": "#e07a9a"
+      },
+      "flap": {
+        "rate": 11,
+        "low": -15,
+        "high": 60
+      },
+      "rest": {
+        "rate": 0.2,
+        "low": 4,
+        "high": 14
+      },
+      "flight": {
+        "speed": 0.7,
+        "turn": 3,
+        "near": 0.2,
+        "range": 1.6,
+        "height": [0.25, 1.6],
+        "every": [4, 9],
+        "bob": 0.06,
+        "bobs": 3
+      },
+      "perch": {
+        "speed": 0.5,
+        "turn": 9,
+        "reach": 0.01,
+        "flat": 0.7,
+        "tries": 6,
+        "stay": [4, 12]
+      },
+      "scare": {
+        "reach": 0.5
+      }
+    },
+    "polyphemus": {
+      "wing": {
+        "picture": "polyphemus_wing",
+        "file": "bugs_experiment/set_polyphemus",
+        "root": [0.112, 0.389],
+        "pixels": 512,
+        "size": 0.07,
+        "rough": 0.85
+      },
+      "body": {
+        "length": 0.0385,
+        "radii": [
+          [0, 0],
+          [0.04, 0.0035],
+          [0.12, 0.0038],
+          [0.18, 0.0032],
+          [0.3, 0.0063],
+          [0.42, 0.005],
+          [0.5, 0.0054],
+          [0.8, 0.0038],
+          [1, 0]
+        ],
+        "colour": "#a8834e",
+        "rough": 0.9,
+        "sides": 12,
+        "stand": 0.01015,
+        "hinge": [0.0032, 0.0077],
+        "bands": []
+      },
+      "eyes": {
+        "at": [0.08, 0.00274, 0.00055],
+        "r": 0.00219,
+        "sides": 8,
+        "colour": "#2b1d12"
+      },
+      "antennae": {
+        "at": [0.03, 0.00128, 0.00201],
+        "length": 0.0154,
+        "spread": 38,
+        "rise": 18,
+        "bend": 22,
+        "thick": 0.00027,
+        "club": [0.00012, 0.3],
+        "feather": 0.00173,
+        "sides": 5,
+        "colour": "#8a6a3a"
+      },
+      "legs": {
+        "pairs": [
+          [0.24, 0.00847],
+          [0.3, 0],
+          [0.36, -0.0077]
+        ],
+        "knee": [0.01092, 0.00115],
+        "foot": 0.01708,
+        "thick": [0.00062, 0.00031],
+        "sides": 5,
+        "colour": "#8a6a3a"
+      },
+      "flap": {
+        "rate": 11,
+        "low": -15,
+        "high": 60
+      },
+      "rest": {
+        "rate": 0.2,
+        "low": 4,
+        "high": 14
+      },
+      "flight": {
+        "speed": 0.7,
+        "turn": 3,
+        "near": 0.2,
+        "range": 1.6,
+        "height": [0.25, 1.6],
+        "every": [4, 9],
+        "bob": 0.06,
+        "bobs": 3
+      },
+      "perch": {
+        "speed": 0.5,
+        "turn": 9,
+        "reach": 0.01,
+        "flat": 0.7,
+        "tries": 6,
+        "stay": [4, 12]
+      },
+      "scare": {
+        "reach": 0.5
+      }
+    },
+    "garden_tiger": {
+      "wing": {
+        "picture": "garden_tiger_wing",
+        "file": "bugs_experiment/set_garden_tiger",
+        "root": [0.164, 0.489],
+        "pixels": 512,
+        "size": 0.036,
+        "rough": 0.85
+      },
+      "body": {
+        "length": 0.0198,
+        "radii": [
+          [0, 0],
+          [0.04, 0.0018],
+          [0.12, 0.0019],
+          [0.18, 0.0016],
+          [0.3, 0.0032],
+          [0.42, 0.0026],
+          [0.5, 0.0027],
+          [0.8, 0.0019],
+          [1, 0]
+        ],
+        "colour": "#6b4a32",
+        "rough": 0.9,
+        "sides": 12,
+        "stand": 0.00518,
+        "hinge": [0.0016, 0.004],
+        "bands": [
+          [0.44, 1, "#c8462a"],
+          [0.58, 0.62, "#1a1410"],
+          [0.72, 0.76, "#1a1410"],
+          [0.86, 0.9, "#1a1410"]
+        ]
+      },
+      "eyes": {
+        "at": [0.08, 0.00139, 0.00028],
+        "r": 0.00111,
+        "sides": 8,
+        "colour": "#2b1d12"
+      },
+      "antennae": {
+        "at": [0.03, 0.00065, 0.00102],
+        "length": 0.00792,
+        "spread": 38,
+        "rise": 18,
+        "bend": 22,
+        "thick": 0.00014,
+        "club": [6e-05, 0.3],
+        "feather": 0.0,
+        "sides": 5,
+        "colour": "#241d1a"
+      },
+      "legs": {
+        "pairs": [
+          [0.24, 0.00436],
+          [0.3, 0],
+          [0.36, -0.00396]
+        ],
+        "knee": [0.00558, 0.00059],
+        "foot": 0.00874,
+        "thick": [0.00032, 0.00016],
+        "sides": 5,
+        "colour": "#3a2a20"
+      },
+      "flap": {
+        "rate": 11,
+        "low": -15,
+        "high": 60
+      },
+      "rest": {
+        "rate": 0.2,
+        "low": 4,
+        "high": 14
+      },
+      "flight": {
+        "speed": 0.7,
+        "turn": 3,
+        "near": 0.2,
+        "range": 1.6,
+        "height": [0.25, 1.6],
+        "every": [4, 9],
+        "bob": 0.06,
+        "bobs": 3
+      },
+      "perch": {
+        "speed": 0.5,
+        "turn": 9,
+        "reach": 0.01,
+        "flat": 0.7,
+        "tries": 6,
+        "stay": [4, 12]
+      },
+      "scare": {
+        "reach": 0.5
+      }
+    }
+  }
+}
