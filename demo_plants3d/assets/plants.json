@@ -56,7 +56,7 @@
           "crossed": 2
         }
       },
-      "seed": "A(n:0)",
+      "seed": "A(n:0, pinched:0)",
       "step": 4,
       "year": {
         "days": 360,
@@ -79,11 +79,30 @@
           ]
         ]
       },
-      "cut": {
-        "after": "I",
-        "leaves": "X"
+      "orders": {
+        "cut": {
+          "cut": {
+            "at": "I",
+            "after": "I",
+            "leaves": "X"
+          }
+        },
+        "pinch": {
+          "mark": {
+            "at": "I",
+            "on": "A",
+            "set": {
+              "pinched": 1
+            }
+          }
+        }
       },
       "rules": [
+        {
+          "of": "A",
+          "if": "pinched == 1",
+          "to": "[ +(a:45) A(n:n, pinched:0) ] [ -(a:45) A(n:n, pinched:0) ]"
+        },
         {
           "of": "A",
           "if": "(season == 'spring' || season == 'summer') && n < 20",
@@ -111,7 +130,7 @@
         {
           "of": "B",
           "if": "day < step && y == year - 1 && count('B') < 2",
-          "to": "[ /(a:90) +(a:40) A(n:0) ]"
+          "to": "[ /(a:90) +(a:40) A(n:0, pinched:0) ]"
         }
       ],
       "draw": {
@@ -214,9 +233,14 @@
           ]
         ]
       },
-      "cut": {
-        "after": "S",
-        "leaves": "X"
+      "orders": {
+        "cut": {
+          "cut": {
+            "at": "I",
+            "after": "S",
+            "leaves": "X"
+          }
+        }
       },
       "rules": [
         {
@@ -361,9 +385,14 @@
           ]
         ]
       },
-      "cut": {
-        "after": "I",
-        "leaves": "X"
+      "orders": {
+        "cut": {
+          "cut": {
+            "at": "I",
+            "after": "I",
+            "leaves": "X"
+          }
+        }
       },
       "rules": [
         {
@@ -653,9 +682,14 @@
           "to": ""
         }
       ],
-      "cut": {
-        "after": "I",
-        "leaves": "X(s:0)"
+      "orders": {
+        "cut": {
+          "cut": {
+            "at": "I",
+            "after": "I",
+            "leaves": "X(s:0)"
+          }
+        }
       },
       "draw": {
         "I": {
@@ -806,6 +840,16 @@
       },
       "rules": [
         {
+          "of": "L",
+          "if": "plucked == 1",
+          "to": ""
+        },
+        {
+          "of": "F",
+          "if": "plucked == 1",
+          "to": ""
+        },
+        {
           "of": "M",
           "if": "fy != year",
           "to": "M(f:0, r:0, fy:year)"
@@ -813,7 +857,7 @@
         {
           "of": "M",
           "if": "day >= 12 + 10 * f && day < 70 && f < (v == 0 ? (year == 0 ? 3 : 5) : (year > y ? 3 : 0))",
-          "to": "[ H /(a:f * 137 + 60) &(a:45) S S [ &(a:35) W F ] [ /(a:120) &(a:35) W F ] [ /(a:240) &(a:35) W F ] ] M(f:f + 1)"
+          "to": "[ H /(a:f * 137 + 60) &(a:45) S S [ &(a:35) W F(plucked:0) ] [ /(a:120) &(a:35) W F(plucked:0) ] [ /(a:240) &(a:35) W F(plucked:0) ] ] M(f:f + 1)"
         },
         {
           "of": "M",
@@ -823,7 +867,7 @@
         {
           "of": "M",
           "if": "day < 270 && age >= nt + (n < 4 ? 1 : day >= 200 ? 12 : v == 0 ? 4 : 6)",
-          "to": "[ H /(a:n * 137) E(b:day) L(b:day, z:(v == 0 ? (year == 0 ? 0.85 : 1) : (year > y ? 0.9 : 0.55)) * (day >= 200 ? 0.7 : 1)) ] M(n:n + 1, nt:age)"
+          "to": "[ H /(a:n * 137) E(b:day) L(plucked:0, b:day, z:(v == 0 ? (year == 0 ? 0.85 : 1) : (year > y ? 0.9 : 0.55)) * (day >= 200 ? 0.7 : 1)) ] M(n:n + 1, nt:age)"
         },
         {
           "of": "L",
@@ -856,9 +900,23 @@
           "to": "I(y:y, k:k) N(k:k + 1, at:age)"
         }
       ],
-      "cut": {
-        "after": "I",
-        "leaves": "X"
+      "orders": {
+        "cut": {
+          "cut": {
+            "at": "I",
+            "after": "I",
+            "leaves": "X"
+          }
+        },
+        "pluck": {
+          "mark": {
+            "at": "L F",
+            "on": "L F",
+            "set": {
+              "plucked": 1
+            }
+          }
+        }
       },
       "draw": {
         "H": {
@@ -1091,9 +1149,14 @@
           "to": ""
         }
       ],
-      "cut": {
-        "after": "I",
-        "leaves": "X(s:0)"
+      "orders": {
+        "cut": {
+          "cut": {
+            "at": "I",
+            "after": "I",
+            "leaves": "X(s:0)"
+          }
+        }
       },
       "draw": {
         "C": {
@@ -1396,9 +1459,14 @@
           "to": ""
         }
       ],
-      "cut": {
-        "after": "I",
-        "leaves": "X(s:0)"
+      "orders": {
+        "cut": {
+          "cut": {
+            "at": "I",
+            "after": "I",
+            "leaves": "X(s:0)"
+          }
+        }
       },
       "draw": {
         "Y": {
@@ -1662,9 +1730,14 @@
           "to": ""
         }
       ],
-      "cut": {
-        "after": "I",
-        "leaves": "X"
+      "orders": {
+        "cut": {
+          "cut": {
+            "at": "I",
+            "after": "I",
+            "leaves": "X"
+          }
+        }
       },
       "draw": {
         "/": {
@@ -1930,9 +2003,14 @@
           "to": "X(s:1) [ +(a:40) A(o:1, v:0.55, b:-1, yr:year, k:0, z:year - 1) ] [ -(a:40) A(o:1, v:0.55, b:-1, yr:year, k:0, z:year - 1) ]"
         }
       ],
-      "cut": {
-        "after": "I",
-        "leaves": "X(s:0)"
+      "orders": {
+        "cut": {
+          "cut": {
+            "at": "I",
+            "after": "I",
+            "leaves": "X(s:0)"
+          }
+        }
       },
       "draw": {
         "I": {
@@ -2150,9 +2228,14 @@
           "to": ""
         }
       ],
-      "cut": {
-        "after": "I",
-        "leaves": "X"
+      "orders": {
+        "cut": {
+          "cut": {
+            "at": "I",
+            "after": "I",
+            "leaves": "X"
+          }
+        }
       },
       "draw": {
         "I": {
@@ -2336,9 +2419,14 @@
           "to": "X(s:1) [ /(a:90) &(a:40) A(n:0, g:1, top:12) ]"
         }
       ],
-      "cut": {
-        "after": "I",
-        "leaves": "X(s:0)"
+      "orders": {
+        "cut": {
+          "cut": {
+            "at": "I",
+            "after": "I",
+            "leaves": "X(s:0)"
+          }
+        }
       },
       "draw": {
         "A": {
@@ -2505,9 +2593,14 @@
           "to": ""
         }
       ],
-      "cut": {
-        "after": "I",
-        "leaves": "X"
+      "orders": {
+        "cut": {
+          "cut": {
+            "at": "I",
+            "after": "I",
+            "leaves": "X"
+          }
+        }
       },
       "draw": {
         "K": {

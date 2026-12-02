@@ -9,11 +9,16 @@
 //   prune                spur pruning, as a grower prunes a vine in winter: every stem but the trunk that has more
 //                        than two internodes is cut back above its second, so two buds are left on it; a plant that is
 //                        only its trunk has its trunk cut so
-//   replant              every plant back to its `planted` age, uncut
+//   replant              every plant back to its `planted` age, untended
+//   hold(tool)           the hand holds the definition's `tools` at `tool`: the row's `tool`
+//   tend(row, id)        gives the plant `row` the order of the tool held, at its module `id`
+//                        (what the page's mouse is over, plants3d's `pick`); one the plant cannot take there is
+//                        refused. A card whose picture set the definition's `harvest` names, given the order, is one
+//                        more on the row's `harvest`: a ripe strawberry plucked is picked
 // A seat's message arrives from outside the program, so each act refuses arguments of the wrong kind.
 import type { Kind } from '#engine/engine.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
-import { grow, layout, prune } from '#plugins/plants3d/plants3d.sim.ts'
+import { grow, layout, refusal, tend } from '#plugins/plants3d/plants3d.sim.ts'
 import type { Str } from '#plugins/plants3d/plants3d.rules.ts'
 
 const finite = (...v: unknown[]) => v.every(x => typeof x === 'number' && Number.isFinite(x))
@@ -66,14 +71,28 @@ export const player: Kind = {
           const all = axes(layout(w, p).str)
           const long = (all.length > 1 ? all.slice(1) : all).find(a => a.length > 2)
           if (!long) break
-          prune(p, w, long[1])
+          tend(p, w, 'cut', long[1])
         }
       }
+    },
+    hold(me, w, _seat, tool: number) {
+      if (!finite(tool) || def(w, me.kind).tools[tool] === undefined) return
+      me.data.tool = tool
+    },
+    tend(me, w, _seat, row: number, id: number) {
+      if (!finite(row, id)) return
+      const k = def(w, me.kind)
+      const order: string = k.tools[me.data.tool]
+      const plant = w.get(row)
+      if (!plant || plant.kind !== 'plant' || refusal(w, plant, order, id)) return
+      const card = layout(w, plant).cards.find(c => c.id === id)
+      tend(plant, w, order, id)
+      if (card && k.harvest.includes(card.set)) me.data.harvest += 1
     },
     replant(_me, w) {
       for (const p of w.all('plant')) {
         p.data.age = p.data.planted
-        p.data.cuts = []
+        p.data.tends = []
       }
     },
   },
