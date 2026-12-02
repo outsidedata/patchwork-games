@@ -6,7 +6,7 @@
 // the tool's colour of `handles`, drawn over the plant; the handle nearest the
 // mouse on the canvas, within `reach` pixels, is the one held, drawn `hovered` times as big, and what the order would
 // do there glows in the tool's colour at `glow` (plants3d's `affects` and `glow`): what a cut takes away, the leaf a
-// pluck takes. A click sends where the mouse meets the floor, `floor` metres up, and the handle held (`use`), and the
+// pluck takes. A tool that lifts (`{ lift }`) has a handle at the root of each row of its kind. A click sends where the mouse meets the floor, `floor` metres up, and the handle held (`use`), and the
 // row decides what the hand does with them. While the hand holds a cutting or a shape, no handle is drawn and it
 // follows the mouse over the floor (`carry`).
 // Each frame chasecamera3d follows the row.
@@ -61,7 +61,10 @@ export function tick(row: Row, plugins: Plugins) {
   const order: string | undefined = k.tools[tool].order
   holding = row.data.holding !== 0
   const shown: { row: number; part: Part }[] = []
+  const lift: string | undefined = k.tools[tool].lift
   if (!holding && order) for (const r of plugins.wire.rows) if (r.kind === 'plant') for (const part of plugins.plants3d.parts(r.id) as Part[]) if (part.orders.includes(order)) shown.push({ row: r.id, part })
+  // a tool that lifts has one handle on each row of its kind, at its root
+  if (!holding && lift) for (const r of plugins.wire.rows) if (r.kind === lift) shown.push({ row: r.id, part: { id: -1, symbol: '', at: r.data.pos, orders: [] } })
   // the handle nearest the mouse on the canvas, within reach
   let best: { row: number; part: Part } | undefined, far = k.reach * k.reach
   if (mouse) for (const s of shown) {
@@ -90,7 +93,7 @@ export function tick(row: Row, plugins: Plugins) {
   const now = best && { row: best.row, id: best.part.id, tool, parts: plugins.plants3d.parts(best.row) }
   if (now?.row === glowing?.row && now?.id === glowing?.id && now?.tool === glowing?.tool && now?.parts === glowing?.parts) return
   glowing = now
-  if (!best) { plugins.plants3d.glow(); return }
+  if (!best || !order) { plugins.plants3d.glow(); return }
   const a = plugins.plants3d.affects(best.row, order!, best.part.id)
   if ('why' in a) plugins.plants3d.glow()
   else plugins.plants3d.glow(best.row, a.ids, { colour: k.handles[tool], opacity: k.glow })
