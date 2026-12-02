@@ -1,0 +1,125 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>demo_bugs3d dev</title>
+    <style>
+      body { margin: 0; background: #0b0b0e; display: grid; place-items: center; height: 100vh }
+      canvas { grid-area: 1 / 1 }
+      .lil-gui.root { max-height: 100vh; overflow-y: auto }
+      #readout { position: fixed; left: 8px; bottom: 8px; color: #e8e8e8; font: 13px monospace; white-space: pre; background: #000a; padding: 6px 8px; pointer-events: none }
+    </style>
+  </head>
+  <body>
+    <div id="readout"></div>
+    <script type="module">
+      // The testbed: index.html, the manager truth and the scenes its row names all in this tab, one
+      // seat on them over a loopback, stepped on the page's clock. `?scene=<scene>` enters that scene.
+      // The truths are kept on `window.__scenes` and the page on `window.__page` for the profilers
+      // (benchmarking-a-game). The frame rate is the stats plugin's panel at the top left. The readout
+      // shows the scene and the step, how many bugs are flying, landing and perched, each swarm the page holds with its
+      // members and what its row is doing, the frames drawn in the last second, and the last five
+      // errors the page threw or wrote. The panel's `paused` (or the backquote key) stops the truth and the
+      // page where they are, and `one step` (or n) steps once; `window.__step(n)` pauses and steps n steps.
+      import { boot } from '#engine/engine.ts'
+      import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
+      import { loopback } from '#addons/loopback/loopback.addon.ts'
+      import GUI from 'lil-gui'
+      import { sim } from './demo_bugs3d.sim.ts'
+      import file from './demo_bugs3d.scene.json'
+
+      // Every error the page throws or writes, the last five, shown under the readout.
+      const errors = []
+      const caught = e => {
+        errors.push(String(e?.message ?? e))
+        if (errors.length > 5) errors.shift()
+      }
+      addEventListener('error', e => caught(e.error ?? e.message))
+      addEventListener('unhandledrejection', e => caught(e.reason))
+      const written = console.error.bind(console)
+      console.error = (...a) => { caught(a.map(x => x?.message ?? x).join(' ')); written(...a) }
+
+      file.prefabs.scenemanager.entry = new URLSearchParams(location.search).get('scene') ?? file.prefabs.scenemanager.entry
+
+      const dt = file.prefabs.engine.dt
+      const truth = boot(file, sim)
+      window.__scenes = await load(truth, import.meta.url)
+      const page = view(link(loopback(accept(manager(truth)))), file, import.meta.url, (me, scene) => {
+        for (const surface of [me.plugins.render3d ?? me.plugins.render2d, me.plugins.ui]) {
+          if (!surface) continue
+          const canvas = document.createElement('canvas')
+          canvas.width = scene.prefabs.engine.width
+          canvas.height = scene.prefabs.engine.height
+          document.body.appendChild(canvas)
+          surface.mount(canvas)
+        }
+        me.plugins.stats?.mount(document.body)
+      })
+      window.__page = page
+      const readout = document.getElementById('readout')
+
+      // The panel. A press on it stops at it, a release never does, and after a click the focus goes
+      // back to the page unless it went into a number to type or a list to pick from (section 5).
+      const gui = new GUI({ title: 'demo_bugs3d dev' })
+      for (const type of ['keydown', 'keyup', 'click', 'mousedown', 'contextmenu', 'wheel'])
+        gui.domElement.addEventListener(type, e => e.stopPropagation())
+      gui.domElement.addEventListener('pointerup', () => requestAnimationFrame(() => {
+        const at = document.activeElement
+        if (gui.domElement.contains(at) && at.tagName !== 'SELECT' && !(at.tagName === 'INPUT' && (at.type === 'text' || at.type === 'number'))) at.blur()
+      }))
+      addEventListener('change', e => { if (gui.domElement.contains(e.target)) e.target.blur() })
+
+      // The scene, chosen from the manager's table, the page loaded again on it.
+      const chosen = { scene: file.prefabs.scenemanager.entry }
+      const reload = (key, value) => { const url = new URL(location.href); url.searchParams.set(key, value); location.href = url.href }
+      gui.add(chosen, 'scene', Object.keys(file.prefabs.scenemanager.scenes)).onChange(s => reload('scene', s))
+      const room = () => window.__scenes.get(chosen.scene)
+
+      // Paused, nothing steps and the page draws the newest step where it stands.
+      const clock = { paused: false }
+      const stepOnce = n => { for (let i = 0; i < n; i++) truth.step(dt) }
+      window.__step = (n = 1) => { clock.paused = true; stepOnce(n) }
+      const time = gui.addFolder('time')
+      time.add(clock, 'paused').name('paused (`)').listen()
+      time.add({ step: () => window.__step(1) }, 'step').name('one step (n)')
+      addEventListener('keydown', e => { if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === '`') clock.paused = !clock.paused; else if (e.key === 'n') window.__step(1) })
+
+      const states = () => {
+        const n = { fly: 0, land: 0, perch: 0 }
+        for (const r of room()?.rows ?? []) if (r.kind === 'bug') n[r.data.state]++
+        return `bugs: ${n.fly} flying, ${n.land} landing, ${n.perch} perched   drag to turn, wheel to zoom, w a s d to walk`
+      }
+
+      // Each swarm the page holds, its species, its members and what its row is doing, and every member in all; the
+      // frames drawn in the last second.
+      const swarms = () => {
+        const b = page.client?.plugins?.bugs3d
+        if (!b) return []
+        const held = b.swarms()
+        const rows = room()?.rows ?? []
+        const lines = held.map(s => `  ${s.swarm} ${s.id}: ${s.count} members, ${rows.find(r => r.id === s.id)?.data.state ?? ''}`)
+        return held.length ? [`swarms: ${held.length}, ${held.reduce((a, s) => a + s.count, 0)} members   ${fps} frames a second`, ...lines] : [`${fps} frames a second`]
+      }
+      const drawn = []
+      let fps = 0
+
+      let last = performance.now(), owed = 0
+      const loop = async now => {
+        owed = clock.paused ? 0 : owed + Math.min((now - last) / 1000, 0.25)
+        last = now
+        // A frame that throws is shown, and the next frame goes on.
+        try {
+          page.input()
+          while (owed >= dt) { truth.step(dt); owed -= dt }
+          await page.frame(clock.paused ? 1 : owed / dt)
+        } catch (e) { caught(e) }
+        drawn.push(now)
+        while (drawn[0] < now - 1000) drawn.shift()
+        fps = drawn.length
+        readout.textContent = [`${chosen.scene}  step ${truth.n}`, states(), ...swarms(), ...errors].join('\n')
+        requestAnimationFrame(loop)
+      }
+      requestAnimationFrame(loop)
+    </script>
+  </body>
+</html>
