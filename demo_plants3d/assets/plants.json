@@ -2414,6 +2414,154 @@
           }
         }
       }
+    },
+    "sago_palm": {
+      "pictures": {
+        "new": {
+          "file": "houseplant_leaves/sago_palm_new",
+          "letters": "abc",
+          "pixels": 384,
+          "rough": 0.55,
+          "fold": 0.15,
+          "curl": 0.05
+        },
+        "leaf": {
+          "file": "houseplant_leaves/sago_palm",
+          "letters": "abc",
+          "pixels": 512,
+          "rough": 0.45,
+          "fold": 0.25,
+          "curl": 0.3
+        },
+        "yellow": {
+          "file": "houseplant_leaves/sago_palm_yellow",
+          "letters": "ab",
+          "pixels": 384,
+          "rough": 0.7,
+          "fold": 0.2,
+          "curl": 0.6
+        },
+        "dead": {
+          "file": "houseplant_leaves/sago_palm_dead",
+          "letters": "ab",
+          "pixels": 384,
+          "rough": 0.85,
+          "fold": 0.1,
+          "curl": 0.9
+        }
+      },
+      "seed": "K(y:0) [ /(a:0) Wp(a:70) W E I(s:0.25) F(s:0.25) ] [ /(a:120) Wp(a:70) W E I(s:0.25) F(s:0.25) ] [ /(a:240) Wp(a:70) W E I(s:0.25) F(s:0.25) ] T(y:0)",
+      "step": 3,
+      "year": {
+        "days": 360,
+        "seasons": [
+          [
+            "spring",
+            0
+          ],
+          [
+            "summer",
+            90
+          ],
+          [
+            "autumn",
+            180
+          ],
+          [
+            "winter",
+            270
+          ]
+        ]
+      },
+      "rules": [
+        {
+          "of": "T",
+          "if": "y != year && day >= 60 && year == 1",
+          "to": "K(y:year) [ /(a:year * 37 + 0) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 60) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 120) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 180) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 240) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 300) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] T(y:year)"
+        },
+        {
+          "of": "T",
+          "if": "y != year && day >= 60 && year == 2",
+          "to": "K(y:year) [ /(a:year * 37 + 0) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 40) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 80) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 120) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 160) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 200) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 240) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 280) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 320) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] T(y:year)"
+        },
+        {
+          "of": "T",
+          "if": "y != year && day >= 60",
+          "to": "K(y:year) [ /(a:year * 37 + 0) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 30) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 60) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 90) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 120) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 150) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 180) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 210) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 240) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 270) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 300) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 330) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] T(y:year)"
+        },
+        {
+          "of": "F",
+          "if": "age >= 1080",
+          "to": ""
+        },
+        {
+          "of": "I",
+          "if": "age >= 1080",
+          "to": ""
+        },
+        {
+          "of": "E",
+          "if": "age >= 1080",
+          "to": ""
+        }
+      ],
+      "cut": {
+        "after": "I",
+        "leaves": "X"
+      },
+      "draw": {
+        "K": {
+          "stem": {
+            "length": "y == 0 ? 0.03 : 0.07 * min(1, age / 40)",
+            "radius": "0.03 + min(age / 1440, 1) * 0.045",
+            "colour": "age < 120 ? '#8a7a4a' : '#5a4632'"
+          }
+        },
+        "/": {
+          "roll": "a"
+        },
+        "Wp": {
+          "pitch": "a"
+        },
+        "W": {
+          "stem": {
+            "length": "0.05 + min(age / 1440, 1) * 0.045",
+            "radius": 0.018,
+            "colour": "'#6b5638'"
+          }
+        },
+        "E": {
+          "pitch": "(age < 40 ? 5 + age * 0.4 : age < 960 ? 21 + (age - 40) * 0.07 : 85 + min(age - 960, 60)) - 70"
+        },
+        "I": {
+          "stem": {
+            "length": "s * 0.2 * min(1, 0.2 + age / 40)",
+            "radius": "0.004 + 0.005 * s",
+            "colour": "age < 40 ? '#a8b858' : age < 960 ? '#5e6e34' : age < 1020 ? '#9a8a40' : '#7a6040'",
+            "bend": "min(age / 900, 1) * 25"
+          }
+        },
+        "F": {
+          "card": {
+            "set": "age < 40 ? 'new' : age < 960 ? 'leaf' : age < 1020 ? 'yellow' : 'dead'",
+            "length": "s * 0.8 * min(1, 0.25 + age / 40)",
+            "stalk": {
+              "length": 0,
+              "radius": 0.001,
+              "colour": "'#5e6e34'",
+              "arch": 0
+            },
+            "knee": "age < 40 ? 0 : min(age / 900, 1) * 10"
+          }
+        },
+        "X": {
+          "stem": {
+            "length": 0.01,
+            "radius": 0.006,
+            "colour": "'#6b5638'"
+          }
+        }
+      }
     }
   }
 }

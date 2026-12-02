@@ -9,7 +9,7 @@ through the seat's keys.
   in its first winter).
 - R replants it at the age the scene began with, uncut.
 
-The sheet holds ten plants. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
+The sheet holds twelve plants. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
 leaves and grapes through the seasons), an amaryllis (leaves from the bulb, rest, a flower stalk in winter) and a
 monstera (a clump of stems, each leaf on a long stalk of its own that rises and leans out as it ages, rolled leaves
 opening into heart-shaped ones and then split ones, aerial roots, and a new shoot from under a cut).
@@ -121,6 +121,30 @@ and thicker the more it carries, its twigs orange-brown. In its first year it is
 of seven thin seed leaves and a tuft of needles growing up from their middle. The seed leaves die in its second year,
 which is a single shoot clothed in needles; the first whorl comes in its third. A young tree makes no cones. A stem cut
 through is gone past the cut, a stub left; with its leader cut the tree grows no taller, and its branches grow on.
+It also holds a jasmine, a second climber. What gives the whole jasmine its shape, written from its rules: three thin
+green shoots go up from a short woody base, each a different way, laying a pair of small leaves facing each other at
+every node, each pair turned a quarter round from the last, and a side shoot at every fourth node. Like the
+grapevine, each shoot tip senses how far it is from the trellis: it turns toward a post or wire within half a metre,
+holds to it within 3 cm, and lets go heading down. A node made near support does not droop. Away from it, the shoots
+droop more the longer they get. Each shoot grows until late summer, and when it has made enough nodes it ends in a
+cluster of four flowers: green buds that open white, stay open for about two months, then dry brown and fall. Next
+spring a new shoot grows on from where each ended, and the last two buds of last year's wood break into side shoots,
+so by its third year the jasmine is a mound smothering its post, draped over the wire and running out along the
+ground. Its stems go from green to olive to woody brown over their first months. Its leaves stay on through winter
+and fall at about twenty months. A shoot cut through is gone past the cut, its stub left, and the stub breaks into a
+new shoot before late summer.
+It also holds a sago palm. What gives the whole sago palm its shape, written before its rules: one short, thick trunk
+that never branches, dark brown and rough with the stubs of old leaves, and on top of it a crown of long, stiff,
+feather-shaped fronds standing out all round. The fronds make the shape. They come in flushes: once a year, in late
+spring, a ring of new fronds comes up together out of the middle of the crown, straight up, soft and pale yellow-green
+and short. Over a few weeks they lengthen, harden, darken to the old glossy dark green and lean out to join the
+crown. Each ring leans further out every year it ages, so an old crown is layered: the newest ring upright in the
+middle, last year's leaning out, the oldest nearly level with their tips arched down. A frond lives three years, then
+goes yellow, then brown, hangs down along the trunk and falls, leaving its stub. Each flush sits on top of the last,
+so the trunk grows a little taller every year, thickest at the bottom. In its first year it is a swelling at the
+ground with three small fronds; the next year's ring is six, then nine, then twelve every year after, each ring's
+fronds longer, up to a metre. It stays green all winter. A frond cut through is gone past its stalk, a stub left on
+the trunk.
 
 The scene has a trellis beside the plant: three posts and two wires, shapes3d's shapes, which plants3d keeps every
 plant out of. The grapevine grows on it: its shoot finds the post next to it, climbs it, arches over the top and
@@ -157,6 +181,7 @@ demo_plants3d`, then `/games/demo_plants3d/client.html`.
 ## Remaking the art
 
 `yarn bake demo_plants3d` reads the generated pictures the library's `pro-ng/generated/make.mjs` made into the shared
-cache (`~/patchwork-cache/generated/`: `sprigs/grapevine_*` and, in `houseplant_leaves/`, `amaryllis*`, `monstera*`,
-`pokeweed*`, `strawberry*`, `ostrich_fern_*`, `sunflower*`, `lily_of_the_valley*`, `japanese_maple*` and `norway_spruce*`) and writes `assets/plants/main.atlas.json` and
-`assets/plants/main.pages.ktx2`.
+cache (`~/patchwork-cache/generated/`: `sprigs/grapevine_*` and `sprigs/jasmine_*` and, in `houseplant_leaves/`,
+`amaryllis*`, `monstera*`, `pokeweed*`, `strawberry*`, `ostrich_fern_*`, `sunflower*`, `lily_of_the_valley*`,
+`japanese_maple*`, `norway_spruce*` and `sago_palm*`) and writes `assets/plants/main.atlas.json` and
+`assets/plants/main.pages.ktx2`, and each bench scene's atlas and pages beside them.
