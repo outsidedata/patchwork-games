@@ -1,0 +1,117 @@
+{
+ "item": "stag_beetle_fly",
+ "kind": "bugs/beetle",
+ "keys": {
+  "State": "fly"
+ },
+ "materials": [
+  "bug_skin",
+  "bug_membrane"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [
+   {
+    "thing": "stag_beetle_fly",
+    "kind": "bugs/beetle",
+    "row": 0,
+    "clips": {
+     "lift": {
+      "about": "Its wing cases standing open",
+      "how": "Always on in fly",
+      "loop": true,
+      "start": "on",
+      "seconds": 1,
+      "animation": "stag_beetle_fly lift"
+     },
+     "beat": {
+      "about": "Its wings beating",
+      "how": "Always on in fly",
+      "loop": true,
+      "start": "on",
+      "seconds": 0.09090909090909091,
+      "animation": "stag_beetle_fly beat"
+     },
+     "still": {
+      "about": "Its wings held still",
+      "how": "Always on in any state but fly",
+      "loop": true,
+      "start": "off",
+      "seconds": 1,
+      "animation": "stag_beetle_fly still"
+     },
+     "step": {
+      "about": "Its legs walking, the pairs and sides by turns",
+      "how": "Always on in settle",
+      "loop": true,
+      "start": "off",
+      "seconds": 0.3333333333333333,
+      "animation": "stag_beetle_fly step"
+     }
+    }
+   }
+  ],
+  "joints": [
+   {
+    "thing": "stag_beetle_fly",
+    "bone": "left case",
+    "joint": 1,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     0,
+     65
+    ]
+   },
+   {
+    "thing": "stag_beetle_fly",
+    "bone": "right case",
+    "joint": 2,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -65,
+     0
+    ]
+   },
+   {
+    "thing": "stag_beetle_fly",
+    "bone": "left wing",
+    "joint": 3,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -5,
+     50
+    ]
+   },
+   {
+    "thing": "stag_beetle_fly",
+    "bone": "right wing",
+    "joint": 4,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -50,
+     5
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

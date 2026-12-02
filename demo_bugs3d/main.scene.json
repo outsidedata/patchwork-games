@@ -14,89 +14,406 @@
           "url": "/games/demo_bugs3d/assets/bugs.json",
           "preload": true
         },
-        "monarch_wing": {
-          "type": "texture",
-          "url": "/games/demo_bugs3d/assets/bugs/monarch_wing.ktx2",
-          "preload": true,
-          "anisotropy": 4
+        "monarch_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/monarch_fly.glb",
+          "preload": true
         },
-        "swallowtail_wing": {
-          "type": "texture",
-          "url": "/games/demo_bugs3d/assets/bugs/swallowtail_wing.ktx2",
-          "preload": true,
-          "anisotropy": 4
+        "monarch_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/monarch_fly.item.json",
+          "preload": true
         },
-        "painted_lady_wing": {
-          "type": "texture",
-          "url": "/games/demo_bugs3d/assets/bugs/painted_lady_wing.ktx2",
-          "preload": true,
-          "anisotropy": 4
+        "monarch_perch-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/monarch_perch.glb",
+          "preload": true
         },
-        "red_admiral_wing": {
-          "type": "texture",
-          "url": "/games/demo_bugs3d/assets/bugs/red_admiral_wing.ktx2",
-          "preload": true,
-          "anisotropy": 4
+        "monarch_perch-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/monarch_perch.item.json",
+          "preload": true
         },
-        "peacock_wing": {
-          "type": "texture",
-          "url": "/games/demo_bugs3d/assets/bugs/peacock_wing.ktx2",
-          "preload": true,
-          "anisotropy": 4
+        "swallowtail_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/swallowtail_fly.glb",
+          "preload": true
         },
-        "cabbage_white_wing": {
-          "type": "texture",
-          "url": "/games/demo_bugs3d/assets/bugs/cabbage_white_wing.ktx2",
-          "preload": true,
-          "anisotropy": 4
+        "swallowtail_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/swallowtail_fly.item.json",
+          "preload": true
         },
-        "morpho_wing": {
-          "type": "texture",
-          "url": "/games/demo_bugs3d/assets/bugs/morpho_wing.ktx2",
-          "preload": true,
-          "anisotropy": 4
+        "swallowtail_perch-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/swallowtail_perch.glb",
+          "preload": true
         },
-        "luna_wing": {
-          "type": "texture",
-          "url": "/games/demo_bugs3d/assets/bugs/luna_wing.ktx2",
-          "preload": true,
-          "anisotropy": 4
+        "swallowtail_perch-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/swallowtail_perch.item.json",
+          "preload": true
         },
-        "atlas_wing": {
-          "type": "texture",
-          "url": "/games/demo_bugs3d/assets/bugs/atlas_wing.ktx2",
-          "preload": true,
-          "anisotropy": 4
+        "painted_lady_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/painted_lady_fly.glb",
+          "preload": true
         },
-        "rosy_maple_wing": {
-          "type": "texture",
-          "url": "/games/demo_bugs3d/assets/bugs/rosy_maple_wing.ktx2",
-          "preload": true,
-          "anisotropy": 4
+        "painted_lady_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/painted_lady_fly.item.json",
+          "preload": true
         },
-        "polyphemus_wing": {
-          "type": "texture",
-          "url": "/games/demo_bugs3d/assets/bugs/polyphemus_wing.ktx2",
-          "preload": true,
-          "anisotropy": 4
+        "painted_lady_perch-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/painted_lady_perch.glb",
+          "preload": true
         },
-        "garden_tiger_wing": {
+        "painted_lady_perch-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/painted_lady_perch.item.json",
+          "preload": true
+        },
+        "red_admiral_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/red_admiral_fly.glb",
+          "preload": true
+        },
+        "red_admiral_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/red_admiral_fly.item.json",
+          "preload": true
+        },
+        "red_admiral_perch-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/red_admiral_perch.glb",
+          "preload": true
+        },
+        "red_admiral_perch-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/red_admiral_perch.item.json",
+          "preload": true
+        },
+        "peacock_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/peacock_fly.glb",
+          "preload": true
+        },
+        "peacock_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/peacock_fly.item.json",
+          "preload": true
+        },
+        "peacock_perch-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/peacock_perch.glb",
+          "preload": true
+        },
+        "peacock_perch-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/peacock_perch.item.json",
+          "preload": true
+        },
+        "cabbage_white_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/cabbage_white_fly.glb",
+          "preload": true
+        },
+        "cabbage_white_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/cabbage_white_fly.item.json",
+          "preload": true
+        },
+        "cabbage_white_perch-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/cabbage_white_perch.glb",
+          "preload": true
+        },
+        "cabbage_white_perch-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/cabbage_white_perch.item.json",
+          "preload": true
+        },
+        "morpho_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/morpho_fly.glb",
+          "preload": true
+        },
+        "morpho_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/morpho_fly.item.json",
+          "preload": true
+        },
+        "morpho_perch-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/morpho_perch.glb",
+          "preload": true
+        },
+        "morpho_perch-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/morpho_perch.item.json",
+          "preload": true
+        },
+        "luna_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/luna_fly.glb",
+          "preload": true
+        },
+        "luna_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/luna_fly.item.json",
+          "preload": true
+        },
+        "luna_perch-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/luna_perch.glb",
+          "preload": true
+        },
+        "luna_perch-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/luna_perch.item.json",
+          "preload": true
+        },
+        "atlas_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/atlas_fly.glb",
+          "preload": true
+        },
+        "atlas_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/atlas_fly.item.json",
+          "preload": true
+        },
+        "atlas_perch-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/atlas_perch.glb",
+          "preload": true
+        },
+        "atlas_perch-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/atlas_perch.item.json",
+          "preload": true
+        },
+        "rosy_maple_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/rosy_maple_fly.glb",
+          "preload": true
+        },
+        "rosy_maple_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/rosy_maple_fly.item.json",
+          "preload": true
+        },
+        "rosy_maple_perch-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/rosy_maple_perch.glb",
+          "preload": true
+        },
+        "rosy_maple_perch-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/rosy_maple_perch.item.json",
+          "preload": true
+        },
+        "polyphemus_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/polyphemus_fly.glb",
+          "preload": true
+        },
+        "polyphemus_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/polyphemus_fly.item.json",
+          "preload": true
+        },
+        "polyphemus_perch-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/polyphemus_perch.glb",
+          "preload": true
+        },
+        "polyphemus_perch-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/polyphemus_perch.item.json",
+          "preload": true
+        },
+        "garden_tiger_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/garden_tiger_fly.glb",
+          "preload": true
+        },
+        "garden_tiger_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/garden_tiger_fly.item.json",
+          "preload": true
+        },
+        "garden_tiger_perch-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/garden_tiger_perch.glb",
+          "preload": true
+        },
+        "garden_tiger_perch-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/garden_tiger_perch.item.json",
+          "preload": true
+        },
+        "honeybee_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/honeybee_fly.glb",
+          "preload": true
+        },
+        "honeybee_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/honeybee_fly.item.json",
+          "preload": true
+        },
+        "honeybee_settle-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/honeybee_settle.glb",
+          "preload": true
+        },
+        "honeybee_settle-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/honeybee_settle.item.json",
+          "preload": true
+        },
+        "honeybee_rest-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/honeybee_rest.glb",
+          "preload": true
+        },
+        "honeybee_rest-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/honeybee_rest.item.json",
+          "preload": true
+        },
+        "gnat_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/gnat_fly.glb",
+          "preload": true
+        },
+        "gnat_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/gnat_fly.item.json",
+          "preload": true
+        },
+        "gnat_settle-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/gnat_settle.glb",
+          "preload": true
+        },
+        "gnat_settle-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/gnat_settle.item.json",
+          "preload": true
+        },
+        "gnat_rest-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/gnat_rest.glb",
+          "preload": true
+        },
+        "gnat_rest-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/gnat_rest.item.json",
+          "preload": true
+        },
+        "stag_beetle_fly-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/stag_beetle_fly.glb",
+          "preload": true
+        },
+        "stag_beetle_fly-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/stag_beetle_fly.item.json",
+          "preload": true
+        },
+        "stag_beetle_settle-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/stag_beetle_settle.glb",
+          "preload": true
+        },
+        "stag_beetle_settle-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/stag_beetle_settle.item.json",
+          "preload": true
+        },
+        "stag_beetle_rest-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/stag_beetle_rest.glb",
+          "preload": true
+        },
+        "stag_beetle_rest-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/stag_beetle_rest.item.json",
+          "preload": true
+        },
+        "army_ant_walk-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/army_ant_walk.glb",
+          "preload": true
+        },
+        "army_ant_walk-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/army_ant_walk.item.json",
+          "preload": true
+        },
+        "army_ant_fall-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/army_ant_fall.glb",
+          "preload": true
+        },
+        "army_ant_fall-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/army_ant_fall.item.json",
+          "preload": true
+        },
+        "wood_ant_walk-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/wood_ant_walk.glb",
+          "preload": true
+        },
+        "wood_ant_walk-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/wood_ant_walk.item.json",
+          "preload": true
+        },
+        "wood_ant_fall-glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/items/wood_ant_fall.glb",
+          "preload": true
+        },
+        "wood_ant_fall-item": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/items/wood_ant_fall.item.json",
+          "preload": true
+        },
+        "bugs_looks": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/bugs.looks.json",
+          "preload": true
+        },
+        "bugs_pictures": {
           "type": "texture",
-          "url": "/games/demo_bugs3d/assets/bugs/garden_tiger_wing.ktx2",
-          "preload": true,
-          "anisotropy": 4
+          "url": "/games/demo_bugs3d/assets/looks/bugs.pictures.ktx2",
+          "preload": true
         }
       }
     },
     "bugs3d": {
       "sheet": "bugs",
-      "kinds": ["bug"],
+      "kinds": [
+        "bug"
+      ],
       "swarms": [],
-      "scare": ["player"],
+      "scare": [
+        "player"
+      ],
       "cut": 0.5,
       "mods": {
-        "perches": ["shapes3d"],
-        "behaviors": ["shapes3d"]
+        "perches": [
+          "shapes3d"
+        ],
+        "behaviors": [
+          "shapes3d"
+        ],
+        "items": "item3d"
       }
     },
     "shapes3d": {
@@ -104,7 +421,11 @@
         "crate": {
           "shape": {
             "box": {
-              "size": [0.6, 0.5, 0.6]
+              "size": [
+                0.6,
+                0.5,
+                0.6
+              ]
             }
           },
           "look": {
@@ -115,7 +436,11 @@
         "table": {
           "shape": {
             "box": {
-              "size": [1.1, 0.72, 0.6]
+              "size": [
+                1.1,
+                0.72,
+                0.6
+              ]
             }
           },
           "look": {
@@ -139,7 +464,10 @@
         "board": {
           "shape": {
             "plane": {
-              "size": [0.5, 0.9],
+              "size": [
+                0.5,
+                0.9
+              ],
               "tilt": 0.35
             }
           },
@@ -155,9 +483,176 @@
       "mods": {
         "models": "shapes3d"
       }
+    },
+    "supershader3d": {
+      "looks": "bugs_looks"
+    },
+    "item3d": {
+      "items": {
+        "monarch_fly": {
+          "glb": "monarch_fly-glb",
+          "file": "monarch_fly-item"
+        },
+        "monarch_perch": {
+          "glb": "monarch_perch-glb",
+          "file": "monarch_perch-item"
+        },
+        "swallowtail_fly": {
+          "glb": "swallowtail_fly-glb",
+          "file": "swallowtail_fly-item"
+        },
+        "swallowtail_perch": {
+          "glb": "swallowtail_perch-glb",
+          "file": "swallowtail_perch-item"
+        },
+        "painted_lady_fly": {
+          "glb": "painted_lady_fly-glb",
+          "file": "painted_lady_fly-item"
+        },
+        "painted_lady_perch": {
+          "glb": "painted_lady_perch-glb",
+          "file": "painted_lady_perch-item"
+        },
+        "red_admiral_fly": {
+          "glb": "red_admiral_fly-glb",
+          "file": "red_admiral_fly-item"
+        },
+        "red_admiral_perch": {
+          "glb": "red_admiral_perch-glb",
+          "file": "red_admiral_perch-item"
+        },
+        "peacock_fly": {
+          "glb": "peacock_fly-glb",
+          "file": "peacock_fly-item"
+        },
+        "peacock_perch": {
+          "glb": "peacock_perch-glb",
+          "file": "peacock_perch-item"
+        },
+        "cabbage_white_fly": {
+          "glb": "cabbage_white_fly-glb",
+          "file": "cabbage_white_fly-item"
+        },
+        "cabbage_white_perch": {
+          "glb": "cabbage_white_perch-glb",
+          "file": "cabbage_white_perch-item"
+        },
+        "morpho_fly": {
+          "glb": "morpho_fly-glb",
+          "file": "morpho_fly-item"
+        },
+        "morpho_perch": {
+          "glb": "morpho_perch-glb",
+          "file": "morpho_perch-item"
+        },
+        "luna_fly": {
+          "glb": "luna_fly-glb",
+          "file": "luna_fly-item"
+        },
+        "luna_perch": {
+          "glb": "luna_perch-glb",
+          "file": "luna_perch-item"
+        },
+        "atlas_fly": {
+          "glb": "atlas_fly-glb",
+          "file": "atlas_fly-item"
+        },
+        "atlas_perch": {
+          "glb": "atlas_perch-glb",
+          "file": "atlas_perch-item"
+        },
+        "rosy_maple_fly": {
+          "glb": "rosy_maple_fly-glb",
+          "file": "rosy_maple_fly-item"
+        },
+        "rosy_maple_perch": {
+          "glb": "rosy_maple_perch-glb",
+          "file": "rosy_maple_perch-item"
+        },
+        "polyphemus_fly": {
+          "glb": "polyphemus_fly-glb",
+          "file": "polyphemus_fly-item"
+        },
+        "polyphemus_perch": {
+          "glb": "polyphemus_perch-glb",
+          "file": "polyphemus_perch-item"
+        },
+        "garden_tiger_fly": {
+          "glb": "garden_tiger_fly-glb",
+          "file": "garden_tiger_fly-item"
+        },
+        "garden_tiger_perch": {
+          "glb": "garden_tiger_perch-glb",
+          "file": "garden_tiger_perch-item"
+        },
+        "honeybee_fly": {
+          "glb": "honeybee_fly-glb",
+          "file": "honeybee_fly-item"
+        },
+        "honeybee_settle": {
+          "glb": "honeybee_settle-glb",
+          "file": "honeybee_settle-item"
+        },
+        "honeybee_rest": {
+          "glb": "honeybee_rest-glb",
+          "file": "honeybee_rest-item"
+        },
+        "gnat_fly": {
+          "glb": "gnat_fly-glb",
+          "file": "gnat_fly-item"
+        },
+        "gnat_settle": {
+          "glb": "gnat_settle-glb",
+          "file": "gnat_settle-item"
+        },
+        "gnat_rest": {
+          "glb": "gnat_rest-glb",
+          "file": "gnat_rest-item"
+        },
+        "stag_beetle_fly": {
+          "glb": "stag_beetle_fly-glb",
+          "file": "stag_beetle_fly-item"
+        },
+        "stag_beetle_settle": {
+          "glb": "stag_beetle_settle-glb",
+          "file": "stag_beetle_settle-item"
+        },
+        "stag_beetle_rest": {
+          "glb": "stag_beetle_rest-glb",
+          "file": "stag_beetle_rest-item"
+        },
+        "army_ant_walk": {
+          "glb": "army_ant_walk-glb",
+          "file": "army_ant_walk-item"
+        },
+        "army_ant_fall": {
+          "glb": "army_ant_fall-glb",
+          "file": "army_ant_fall-item"
+        },
+        "wood_ant_walk": {
+          "glb": "wood_ant_walk-glb",
+          "file": "wood_ant_walk-item"
+        },
+        "wood_ant_fall": {
+          "glb": "wood_ant_fall-glb",
+          "file": "wood_ant_fall-item"
+        }
+      }
     }
   },
-  "plugins": ["loader", "scenemanager", "player", "bugs3d", "environment3d", "solids", "render3d", "chasecamera3d", "stats"],
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "supershader3d",
+    "item3d",
+    "bugs3d",
+    "environment3d",
+    "solids",
+    "render3d",
+    "chasecamera3d",
+    "stats"
+  ],
   "seats": 1,
   "prefabs": {
     "engine": {
@@ -173,7 +668,11 @@
       "sun": {
         "color": "#fff3e0",
         "power": 2.4,
-        "at": [-3, 6, 5],
+        "at": [
+          -3,
+          6,
+          5
+        ],
         "shadow": {
           "map": 2048,
           "half": 3,
@@ -199,8 +698,16 @@
         "fov": 45,
         "near": 0.01,
         "far": 100,
-        "at": [0, 1, 3],
-        "look": [0, 0.5, 0]
+        "at": [
+          0,
+          1,
+          3
+        ],
+        "look": [
+          0,
+          0.5,
+          0
+        ]
       },
       "pixelRatio": 2,
       "tone": "neutral",
@@ -210,7 +717,11 @@
     },
     "start": {
       "slot": 0,
-      "pos": [0, 0, 0],
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "yaw": 0,
       "pitch": 0,
       "dist": 3
@@ -218,20 +729,44 @@
     "player": {
       "seat": 0,
       "stood": false,
-      "pos": [0, 0, 0],
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "look": {
         "yaw": 0,
         "pitch": 0,
         "dist": 3
       },
-      "stick": [0, 0], "lift": 0
+      "stick": [
+        0,
+        0
+      ],
+      "lift": 0
     },
     "bug": {
       "bug": "",
-      "home": [0, 0, 0],
-      "pos": [0, 0, 0],
-      "head": [0, 0, 1],
-      "up": [0, 1, 0],
+      "home": [
+        0,
+        0,
+        0
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "fly",
       "aim": null,
       "spot": null,
@@ -242,19 +777,35 @@
       "on": null
     },
     "crate": {
-      "pos": [0, 0, 0],
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "yaw": 0
     },
     "table": {
-      "pos": [0, 0, 0],
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "yaw": 0
     },
     "stump": {
-      "pos": [0, 0, 0],
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "yaw": 0
     },
     "board": {
-      "pos": [0, 0, 0],
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "yaw": 0
     }
   },
@@ -268,179 +819,395 @@
     {
       "is": "start",
       "slot": 0,
-      "pos": [0, 0.5, 0],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
       "yaw": 3.14159,
       "pitch": 0.3,
       "dist": 3.2
     },
     {
       "is": "crate",
-      "pos": [-0.9, 0, -0.4],
+      "pos": [
+        -0.9,
+        0,
+        -0.4
+      ],
       "yaw": 0.4
     },
     {
       "is": "table",
-      "pos": [0.7, 0, 0.3],
+      "pos": [
+        0.7,
+        0,
+        0.3
+      ],
       "yaw": -0.2
     },
     {
       "is": "stump",
-      "pos": [0.1, 0, -1],
+      "pos": [
+        0.1,
+        0,
+        -1
+      ],
       "yaw": 0
     },
     {
       "is": "stump",
-      "pos": [-0.3, 0, 0.9],
+      "pos": [
+        -0.3,
+        0,
+        0.9
+      ],
       "yaw": 0
     },
     {
       "is": "board",
-      "pos": [1.2, 0.25, -0.9],
+      "pos": [
+        1.2,
+        0.25,
+        -0.9
+      ],
       "yaw": 2.2
     },
     {
       "is": "bug",
       "bug": "monarch",
-      "home": [0.4, 0, 0],
-      "pos": [0.4, 0.8, 0]
+      "home": [
+        0.4,
+        0,
+        0
+      ],
+      "pos": [
+        0.4,
+        0.8,
+        0
+      ]
     },
     {
       "is": "bug",
       "bug": "monarch",
-      "home": [-0.35, 0, 0.32],
-      "pos": [-0.35, 0.8, 0.32]
+      "home": [
+        -0.35,
+        0,
+        0.32
+      ],
+      "pos": [
+        -0.35,
+        0.8,
+        0.32
+      ]
     },
     {
       "is": "bug",
       "bug": "swallowtail",
-      "home": [0.05, 0, -0.56],
-      "pos": [0.05, 0.8, -0.56]
+      "home": [
+        0.05,
+        0,
+        -0.56
+      ],
+      "pos": [
+        0.05,
+        0.8,
+        -0.56
+      ]
     },
     {
       "is": "bug",
       "bug": "swallowtail",
-      "home": [0.39, 0, 0.51],
-      "pos": [0.39, 0.8, 0.51]
+      "home": [
+        0.39,
+        0,
+        0.51
+      ],
+      "pos": [
+        0.39,
+        0.8,
+        0.51
+      ]
     },
     {
       "is": "bug",
       "bug": "painted_lady",
-      "home": [-0.71, 0, -0.12],
-      "pos": [-0.71, 0.8, -0.12]
+      "home": [
+        -0.71,
+        0,
+        -0.12
+      ],
+      "pos": [
+        -0.71,
+        0.8,
+        -0.12
+      ]
     },
     {
       "is": "bug",
       "bug": "painted_lady",
-      "home": [0.67, 0, -0.43],
-      "pos": [0.67, 0.8, -0.43]
+      "home": [
+        0.67,
+        0,
+        -0.43
+      ],
+      "pos": [
+        0.67,
+        0.8,
+        -0.43
+      ]
     },
     {
       "is": "bug",
       "bug": "red_admiral",
-      "home": [-0.22, 0, 0.85],
-      "pos": [-0.22, 0.8, 0.85]
+      "home": [
+        -0.22,
+        0,
+        0.85
+      ],
+      "pos": [
+        -0.22,
+        0.8,
+        0.85
+      ]
     },
     {
       "is": "bug",
       "bug": "red_admiral",
-      "home": [-0.45, 0, -0.85],
-      "pos": [-0.45, 0.8, -0.85]
+      "home": [
+        -0.45,
+        0,
+        -0.85
+      ],
+      "pos": [
+        -0.45,
+        0.8,
+        -0.85
+      ]
     },
     {
       "is": "bug",
       "bug": "peacock",
-      "home": [0.98, 0, 0.35],
-      "pos": [0.98, 0.8, 0.35]
+      "home": [
+        0.98,
+        0,
+        0.35
+      ],
+      "pos": [
+        0.98,
+        0.8,
+        0.35
+      ]
     },
     {
       "is": "bug",
       "bug": "peacock",
-      "home": [-0.37, 0, 0.16],
-      "pos": [-0.37, 0.8, 0.16]
+      "home": [
+        -0.37,
+        0,
+        0.16
+      ],
+      "pos": [
+        -0.37,
+        0.8,
+        0.16
+      ]
     },
     {
       "is": "bug",
       "bug": "cabbage_white",
-      "home": [0.2, 0, -0.44],
-      "pos": [0.2, 0.8, -0.44]
+      "home": [
+        0.2,
+        0,
+        -0.44
+      ],
+      "pos": [
+        0.2,
+        0.8,
+        -0.44
+      ]
     },
     {
       "is": "bug",
       "bug": "cabbage_white",
-      "home": [0.17, 0, 0.53],
-      "pos": [0.17, 0.8, 0.53]
+      "home": [
+        0.17,
+        0,
+        0.53
+      ],
+      "pos": [
+        0.17,
+        0.8,
+        0.53
+      ]
     },
     {
       "is": "bug",
       "bug": "morpho",
-      "home": [-0.56, 0, -0.31],
-      "pos": [-0.56, 0.8, -0.31]
+      "home": [
+        -0.56,
+        0,
+        -0.31
+      ],
+      "pos": [
+        -0.56,
+        0.8,
+        -0.31
+      ]
     },
     {
       "is": "bug",
       "bug": "morpho",
-      "home": [0.7, 0, -0.16],
-      "pos": [0.7, 0.8, -0.16]
+      "home": [
+        0.7,
+        0,
+        -0.16
+      ],
+      "pos": [
+        0.7,
+        0.8,
+        -0.16
+      ]
     },
     {
       "is": "bug",
       "bug": "luna",
-      "home": [-0.45, 0, 0.66],
-      "pos": [-0.45, 0.8, 0.66]
+      "home": [
+        -0.45,
+        0,
+        0.66
+      ],
+      "pos": [
+        -0.45,
+        0.8,
+        0.66
+      ]
     },
     {
       "is": "bug",
       "bug": "luna",
-      "home": [-0.13, 0, -0.87],
-      "pos": [-0.13, 0.8, -0.87]
+      "home": [
+        -0.13,
+        0,
+        -0.87
+      ],
+      "pos": [
+        -0.13,
+        0.8,
+        -0.87
+      ]
     },
     {
       "is": "bug",
       "bug": "atlas",
-      "home": [0.74, 0, 0.61],
-      "pos": [0.74, 0.8, 0.61]
+      "home": [
+        0.74,
+        0,
+        0.61
+      ],
+      "pos": [
+        0.74,
+        0.8,
+        0.61
+      ]
     },
     {
       "is": "bug",
       "bug": "atlas",
-      "home": [-1.04, 0, 0.06],
-      "pos": [-1.04, 0.8, 0.06]
+      "home": [
+        -1.04,
+        0,
+        0.06
+      ],
+      "pos": [
+        -1.04,
+        0.8,
+        0.06
+      ]
     },
     {
       "is": "bug",
       "bug": "rosy_maple",
-      "home": [0.28, 0, -0.29],
-      "pos": [0.28, 0.8, -0.29]
+      "home": [
+        0.28,
+        0,
+        -0.29
+      ],
+      "pos": [
+        0.28,
+        0.8,
+        -0.29
+      ]
     },
     {
       "is": "bug",
       "bug": "rosy_maple",
-      "home": [-0.01, 0, 0.48],
-      "pos": [-0.01, 0.8, 0.48]
+      "home": [
+        -0.01,
+        0,
+        0.48
+      ],
+      "pos": [
+        -0.01,
+        0.8,
+        0.48
+      ]
     },
     {
       "is": "bug",
       "bug": "polyphemus",
-      "home": [-0.37, 0, -0.42],
-      "pos": [-0.37, 0.8, -0.42]
+      "home": [
+        -0.37,
+        0,
+        -0.42
+      ],
+      "pos": [
+        -0.37,
+        0.8,
+        -0.42
+      ]
     },
     {
       "is": "bug",
       "bug": "polyphemus",
-      "home": [0.64, 0, 0.07],
-      "pos": [0.64, 0.8, 0.07]
+      "home": [
+        0.64,
+        0,
+        0.07
+      ],
+      "pos": [
+        0.64,
+        0.8,
+        0.07
+      ]
     },
     {
       "is": "bug",
       "bug": "garden_tiger",
-      "home": [-0.58, 0, 0.42],
-      "pos": [-0.58, 0.8, 0.42]
+      "home": [
+        -0.58,
+        0,
+        0.42
+      ],
+      "pos": [
+        -0.58,
+        0.8,
+        0.42
+      ]
     },
     {
       "is": "bug",
       "bug": "garden_tiger",
-      "home": [0.16, 0, -0.78],
-      "pos": [0.16, 0.8, -0.78]
+      "home": [
+        0.16,
+        0,
+        -0.78
+      ],
+      "pos": [
+        0.16,
+        0.8,
+        -0.78
+      ]
     }
   ]
 }

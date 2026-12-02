@@ -1,0 +1,74 @@
+{
+ "item": "morpho_perch",
+ "kind": "bugs/butterfly",
+ "keys": {
+  "Species": "morpho",
+  "State": "perch"
+ },
+ "materials": [
+  "bug_skin",
+  "bug_wing_morpho"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [
+   {
+    "thing": "morpho_perch",
+    "kind": "bugs/butterfly",
+    "row": 0,
+    "clips": {
+     "flap": {
+      "about": "Its wings beating in flight",
+      "how": "Always on while it flies",
+      "start": "off",
+      "loop": true,
+      "seconds": 0.125,
+      "animation": "morpho_perch flap"
+     },
+     "rest": {
+      "about": "Its wings opening and closing slowly as it sits",
+      "how": "Always on while it is perched",
+      "start": "on",
+      "loop": true,
+      "seconds": 3.3333333333333335,
+      "animation": "morpho_perch rest"
+     }
+    }
+   }
+  ],
+  "joints": [
+   {
+    "thing": "morpho_perch",
+    "bone": "right wing",
+    "joint": 1,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -88,
+     20
+    ]
+   },
+   {
+    "thing": "morpho_perch",
+    "bone": "left wing",
+    "joint": 2,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -20,
+     88
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

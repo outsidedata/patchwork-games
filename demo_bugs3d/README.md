@@ -1,16 +1,18 @@
 # demo_bugs3d
 
-Butterflies and moths from bugs3d flying round a yard of shapes3d's shapes. Each bug's wings are one
-generated picture of its right-hand wing pair, mirrored for the left, flapping about a body built from its
-sheet entry (`assets/bugs.json`): a tube of its radii with rings of colour, eyes, antennae clubbed or
-feathered, and two or three pairs of legs. The bugs wander about their homes, land on the crate, the table,
-the stumps and the tilted board, rest there opening and closing their wings, and fly off when the seat's eye
-comes within their scare reach. Twelve species, two of each: monarch, swallowtail, painted lady, red admiral,
-peacock, cabbage white, morpho, luna, atlas, rosy maple, polyphemus and garden tiger.
+Butterflies and moths from bugs3d flying round a yard of shapes3d's shapes. Every bug is a kit item of the
+library's pro-ng (`kit/bugs/`: butterfly, moth, bee, beetle, gnat, ant), one item for each species in each state it
+is drawn in, which the sheet (`assets/bugs.json`) names for each bug (`items`); bugs3d decides only where each is,
+which way it faces and what it is doing, and item3d draws it, posed by its clips. A butterfly's wings are its
+generated picture, flapping in flight and opening and closing perched. The bugs wander about their homes, land on
+the crate, the table, the stumps and the tilted board, rest there, and fly off when the seat's eye comes within
+their scare reach. Twelve species, two of each: monarch, swallowtail, painted lady, red admiral, peacock, cabbage
+white, morpho, luna, atlas, rosy maple, polyphemus and garden tiger.
 
 Beside them, swarms: thousands of bugs at a time, each swarm one row on the server and its members moved and
-drawn on the page's GPU (bugs3d's `swarm.ts`), the butterflies being the hero bugs, one row each. The sheet's
-`swarms` give five species, each a move word and a list of parts:
+drawn on the page's GPU (bugs3d's `swarm.ts`), each member a copy of its species' item for its state, posed by
+the item's bones; the butterflies are the hero bugs, one row each. The sheet's `swarms` give five species, each a
+move word and its items:
 
 - honeybee: a flock that flies between the flowerbeds' guide points, lands on the shapes, rests and takes off,
   its row flown by bugs3d's `lead` as a butterfly is flown; striped body, eyes, antennae, beating wings in flight,
@@ -36,8 +38,9 @@ drawn on the page's GPU (bugs3d's `swarm.ts`), the butterflies being the hero bu
 
 ## Remaking the art
 
-`yarn bake demo_bugs3d` runs `assets/demo_bugs3d.bake.ts`: for each bug of the sheet it packs the generated
-wing picture `~/patchwork-cache/generated/<wing.file>.png` into `assets/bugs/<wing.picture>.ktx2`,
-`wing.pixels` square. The pictures were made with pro-ng's image generator (`make.mjs`), one prompt per
-species asking for a single detached right-hand wing pair, its roots at the middle of the frame's left edge.
-Each picture's root is measured off its alpha and written in the sheet as `wing.root`.
+`yarn bake demo_bugs3d` runs `assets/demo_bugs3d.bake.ts`: every item of `assets/demo_bugs3d.items.json` (a kit
+kind of `kit/bugs/` and its keys, `Species` and `State`) is built by the bake's `items` tool into `assets/items/`,
+and the looks they are drawn in, the wings' generated pictures among them (`~/patchwork-cache/generated/
+bugs_experiment/set_<species>.png`), into `assets/bugs.looks.json` and `assets/looks/`, written into every scene.
+Change a kind or the kit's copy of the sheet (`kit/bugs/bugs.json`, which holds every number of every bug's shape)
+and bake again.
