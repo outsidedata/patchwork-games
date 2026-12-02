@@ -18,14 +18,16 @@
       // is grown and drawn again (`plants3d.again()`); the truth keeps the file's. `copy JSON` copies the sheet as the
       // panel has it, for `assets/plants.json`. `?plant=<name>&age=<days>` puts that plant of the sheet in the scene at
       // that age, before the boot reads it, grown from its seed, not from a grown file; `?scene=<scene>` enters that scene (a
-      // bench scene, README). The readout gives each plant's age, year and season. The truths are on
+      // bench scene, README). The `conditions` folder has a slider for each condition the sheet's weaknesses and
+      // states name, which gives it (`give`) to every plant of the scene from its age on; one never moved is not given. The
+      // readout gives each plant's age, year and the states it is in. The truths are on
       // `window.__scenes`, the page on `window.__page`; an error stops the loop and is written over the readout and kept
       // on `window.__error`.
       import { boot } from '#engine/engine.ts'
       import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
       import { loopback } from '#addons/loopback/loopback.addon.ts'
       import GUI from 'lil-gui'
-      import { timeOf } from '#plugins/plants3d/plants3d.rules.ts'
+      import { give } from '#plugins/plants3d/plants3d.sim.ts'
       import { sim } from './demo_plants3d.sim.ts'
       import { scene as main } from './main.sim.ts'
       import file from './demo_plants3d.scene.json'
@@ -92,6 +94,15 @@
         shown = { me, folder }
         plantRows().forEach((r, i) => folder.add({ get age() { return r.data.age }, set age(v) { r.data.age = v } }, 'age', 0, 3600, 1).name(`plant ${i + 1} age (days)`).listen())
         for (const [name, plant] of Object.entries(sheet.plants)) walk(folder.addFolder(name).close(), plant, again)
+        const named = new Set([
+          ...Object.values(sheet.weaknesses).map(x => x.got),
+          ...Object.values(sheet.plants).flatMap(p => Object.values(p.states).flat().map(t => t.got).filter(Boolean)),
+        ])
+        const conditions = folder.addFolder('conditions')
+        for (const name of named) {
+          const value = { [name]: 0.5 }
+          conditions.add(value, name, 0, 1, 0.01).onChange(v => { for (const r of plantRows()) give(r, name, v) })
+        }
         folder.add({ copy: () => navigator.clipboard?.writeText(JSON.stringify(sheet, null, 2)) }, 'copy').name('copy JSON')
       }
       const follow = () => {
@@ -110,8 +121,8 @@
         const p3 = client?.plugins.plants3d, sheet = p3?.sheet()
         if (window.__error || !sheet) return
         const ages = plantRows().map(r => {
-          const t = timeOf(p3.plant(r.data.plant).year, r.data.age, 1)
-          return `${r.data.plant} day ${Math.floor(r.data.age)}: year ${t.year + 1}, ${t.season}, ${r.data.tends.length} tends`
+          const year = Math.floor(r.data.age / p3.plant(r.data.plant).year)
+          return `${r.data.plant} day ${Math.floor(r.data.age)}: year ${year + 1}, ${p3.states(r.id).join(' ') || 'no state'}, ${r.data.tends.length} tends`
         }).join('   ')
         readout.textContent = `${fps.toFixed(0)} fps   ${p3.stems()} stems, ${p3.cards()} cards   ${ages}   ${picked()} picked   right-drag to turn, wheel to zoom, 1 to 8 cut, pluck, pinch, take a cutting, put in a stake, lift a plant, tie, lift a pot, click to tend or to put down, hold G to grow, P to prune, R to replant`
       }

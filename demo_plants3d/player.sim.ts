@@ -9,7 +9,7 @@
 //   prune                spur pruning, as a grower prunes a vine in winter: every stem but the trunk that has more
 //                        than two internodes is cut back above its second, so two buds are left on it; a plant that is
 //                        only its trunk has its trunk cut so
-//   replant              every plant back to its `planted` age, untended
+//   replant              every plant back to its `planted` age, untended, with no shape met and nothing given
 //   hold(tool)           the hand holds the definition's `tools` at `tool`: the row's `tool`
 //   use(row, id, x, y, z)   a click, with `row` and `id` the plant and module of the handle the mouse holds (−1
 //                        with none) and [x, y, z] where the mouse meets the floor, left out where it meets none. A hand holding something lets go of
@@ -115,6 +115,7 @@ export const player: Kind = {
         p.data.age = p.data.planted
         p.data.tends = []
         p.data.met = []
+        p.data.got = []
       }
     },
   },
@@ -139,7 +140,7 @@ function tendAt(me: Row, w: W, job: string, keep: boolean, row: number, id: numb
   const half = (k.lay * Math.PI) / 360, yaw = me.data.look.yaw
   const cutting = w.spawn('plant', {
     plant: was.plant, pos: [...was.pos], rot: [Math.cos(yaw) * Math.sin(half), 0, -Math.sin(yaw) * Math.sin(half), Math.cos(half)],
-    age: was.age, planted: was.age, tends: [], met: [], taken: { from: was, job, id },
+    age: was.age, planted: was.age, tends: [], met: [], got: [], taken: { from: was, job, id },
   })
   me.data.holding = cutting.id
 }

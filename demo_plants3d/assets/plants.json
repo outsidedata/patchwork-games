@@ -7,6 +7,13 @@
       "cling": 0.3
     }
   },
+  "weaknesses": {
+    "short_of_nitrogen": { "got": "nitrogen", "from": 0.5, "below": 1, "recover": 1 },
+    "short_of_phosphorus": { "got": "phosphorus", "from": 0.5, "below": 1, "recover": 1 },
+    "parches": { "got": "water", "from": 0.3, "below": 1, "recover": 1 },
+    "drowns": { "got": "water", "to": 0.7, "above": 1, "recover": 1 },
+    "scorches": { "got": "light", "to": 0.8, "above": 1, "recover": 1 }
+  },
   "plants": {
     "grapevine": {
       "pictures": {
@@ -119,7 +126,9 @@
           "bunchArch": 120,
           "bunchKnee": 90
         }
-      }
+      },
+      "weaknesses": [],
+      "states": {}
     },
     "amaryllis": {
       "pictures": {
@@ -180,7 +189,9 @@
           "flowerArch": 0,
           "flowerKnee": 0
         }
-      }
+      },
+      "weaknesses": [],
+      "states": {}
     },
     "monstera": {
       "pictures": {
@@ -297,7 +308,9 @@
           "rolledKnee": 0,
           "leafKnee": 80
         }
-      }
+      },
+      "weaknesses": [],
+      "states": {}
     },
     "pokeweed": {
       "pictures": {
@@ -445,7 +458,9 @@
           "stumpRadius": 0.008,
           "stumpColour": "#d8c09a"
         }
-      }
+      },
+      "weaknesses": [],
+      "states": {}
     },
     "strawberry": {
       "pictures": {
@@ -608,7 +623,9 @@
           "flowerKnee": 80,
           "fruitKnee": 170
         }
-      }
+      },
+      "weaknesses": [],
+      "states": {}
     },
     "ostrich_fern": {
       "pictures": {
@@ -743,7 +760,9 @@
           "stumpRadius": 0.004,
           "stumpColour": "#6b4e2e"
         }
-      }
+      },
+      "weaknesses": [],
+      "states": {}
     },
     "sunflower": {
       "pictures": {
@@ -949,7 +968,9 @@
           "kneeArch": 20,
           "deadKnee": 170
         }
-      }
+      },
+      "weaknesses": [],
+      "states": {}
     },
     "lily_of_the_valley": {
       "pictures": {
@@ -1072,7 +1093,9 @@
           "stumpRadius": 0.002,
           "stumpColour": "#a89a6a"
         }
-      }
+      },
+      "weaknesses": [],
+      "states": {}
     },
     "japanese_maple": {
       "pictures": {
@@ -1245,7 +1268,9 @@
           "stumpRadius": 0.003,
           "stumpColour": "#8a7d66"
         }
-      }
+      },
+      "weaknesses": [],
+      "states": {}
     },
     "norway_spruce": {
       "pictures": {
@@ -1358,7 +1383,9 @@
           "stumpRadius": 0.003,
           "stumpColour": "#7a6a58"
         }
-      }
+      },
+      "weaknesses": [],
+      "states": {}
     },
     "jasmine": {
       "pictures": {
@@ -1485,7 +1512,9 @@
           "flowerBudKnee": 10,
           "bloomKnee": 60
         }
-      }
+      },
+      "weaknesses": [],
+      "states": {}
     },
     "sago_palm": {
       "pictures": {
@@ -1577,6 +1606,811 @@
           "knee": 10,
           "stumpLength": 0.01,
           "stumpRadius": 0.006
+        }
+      },
+      "weaknesses": [],
+      "states": {}
+    },
+    "plain": {
+      "pictures": {
+        "leaf": {
+          "file": "flat/leaf",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "pale": {
+          "file": "flat/pale",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "yellow": {
+          "file": "flat/yellow",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "brown": {
+          "file": "flat/brown",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "flower": {
+          "file": "flat/flower",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        },
+        "fruit": {
+          "file": "flat/fruit",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        }
+      },
+      "words": {
+        "shoot": {
+          "step": 4,
+          "year": 360,
+          "nodes": 40,
+          "internode": 0.03,
+          "internodeDays": 12,
+          "radius": 0.005,
+          "green": "#4f7a3a",
+          "brown": "#6b5233",
+          "roll": 137,
+          "leafTurn": 55,
+          "leaf": 0.1,
+          "leafDays": 16,
+          "paleSize": 0.6,
+          "leafStalk": 0.025,
+          "leafStalkRadius": 0.0018,
+          "leafArch": 20,
+          "leafKnee": 30,
+          "dropAge": 24,
+          "sag": 70,
+          "flowerTurn": 45,
+          "flower": 0.05,
+          "flowerDays": 40,
+          "flowerStalk": 0.02,
+          "flowerStalkRadius": 0.0015,
+          "flowerKnee": 0
+        }
+      },
+      "weaknesses": [],
+      "states": {}
+    },
+    "hungry": {
+      "pictures": {
+        "leaf": {
+          "file": "flat/leaf",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "pale": {
+          "file": "flat/pale",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "yellow": {
+          "file": "flat/yellow",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "brown": {
+          "file": "flat/brown",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "flower": {
+          "file": "flat/flower",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        },
+        "fruit": {
+          "file": "flat/fruit",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        }
+      },
+      "words": {
+        "shoot": {
+          "step": 4,
+          "year": 360,
+          "nodes": 40,
+          "internode": 0.03,
+          "internodeDays": 12,
+          "radius": 0.005,
+          "green": "#4f7a3a",
+          "brown": "#6b5233",
+          "roll": 137,
+          "leafTurn": 55,
+          "leaf": 0.1,
+          "leafDays": 16,
+          "paleSize": 0.6,
+          "leafStalk": 0.025,
+          "leafStalkRadius": 0.0018,
+          "leafArch": 20,
+          "leafKnee": 30,
+          "dropAge": 24,
+          "sag": 70,
+          "flowerTurn": 45,
+          "flower": 0.05,
+          "flowerDays": 40,
+          "flowerStalk": 0.02,
+          "flowerStalkRadius": 0.0015,
+          "flowerKnee": 0
+        }
+      },
+      "weaknesses": [
+        "short_of_nitrogen"
+      ],
+      "states": {
+        "pale": {
+          "count": "short_of_nitrogen",
+          "from": 1
+        },
+        "yellowing": {
+          "count": "short_of_nitrogen",
+          "from": 6
+        },
+        "dropping": {
+          "count": "short_of_nitrogen",
+          "from": 8
+        },
+        "withering": {
+          "count": "total",
+          "from": 12
+        },
+        "sagging": {
+          "count": "total",
+          "from": 16
+        },
+        "stopped": {
+          "count": "total",
+          "from": 20
+        },
+        "dead": {
+          "count": "total",
+          "from": 30
+        }
+      }
+    },
+    "extremes": {
+      "pictures": {
+        "leaf": {
+          "file": "flat/leaf",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "pale": {
+          "file": "flat/pale",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "yellow": {
+          "file": "flat/yellow",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "brown": {
+          "file": "flat/brown",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "flower": {
+          "file": "flat/flower",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        },
+        "fruit": {
+          "file": "flat/fruit",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        }
+      },
+      "words": {
+        "shoot": {
+          "step": 4,
+          "year": 360,
+          "nodes": 40,
+          "internode": 0.03,
+          "internodeDays": 12,
+          "radius": 0.005,
+          "green": "#4f7a3a",
+          "brown": "#6b5233",
+          "roll": 137,
+          "leafTurn": 55,
+          "leaf": 0.1,
+          "leafDays": 16,
+          "paleSize": 0.6,
+          "leafStalk": 0.025,
+          "leafStalkRadius": 0.0018,
+          "leafArch": 20,
+          "leafKnee": 30,
+          "dropAge": 24,
+          "sag": 70,
+          "flowerTurn": 45,
+          "flower": 0.05,
+          "flowerDays": 40,
+          "flowerStalk": 0.02,
+          "flowerStalkRadius": 0.0015,
+          "flowerKnee": 0
+        }
+      },
+      "weaknesses": [],
+      "states": {
+        "flowering": [
+          {
+            "got": "light",
+            "to": 0.2
+          },
+          {
+            "got": "light",
+            "from": 0.8
+          }
+        ]
+      }
+    },
+    "wet": {
+      "pictures": {
+        "leaf": {
+          "file": "flat/leaf",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "pale": {
+          "file": "flat/pale",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "yellow": {
+          "file": "flat/yellow",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "brown": {
+          "file": "flat/brown",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "flower": {
+          "file": "flat/flower",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        },
+        "fruit": {
+          "file": "flat/fruit",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        }
+      },
+      "words": {
+        "shoot": {
+          "step": 4,
+          "year": 360,
+          "nodes": 40,
+          "internode": 0.03,
+          "internodeDays": 12,
+          "radius": 0.005,
+          "green": "#4f7a3a",
+          "brown": "#6b5233",
+          "roll": 137,
+          "leafTurn": 55,
+          "leaf": 0.1,
+          "leafDays": 16,
+          "paleSize": 0.6,
+          "leafStalk": 0.025,
+          "leafStalkRadius": 0.0018,
+          "leafArch": 20,
+          "leafKnee": 30,
+          "dropAge": 24,
+          "sag": 70,
+          "flowerTurn": 45,
+          "flower": 0.05,
+          "flowerDays": 40,
+          "flowerStalk": 0.02,
+          "flowerStalkRadius": 0.0015,
+          "flowerKnee": 0
+        }
+      },
+      "weaknesses": [
+        "parches"
+      ],
+      "states": {
+        "pale": {
+          "count": "total",
+          "from": 1
+        },
+        "yellowing": {
+          "count": "total",
+          "from": 4
+        },
+        "dropping": {
+          "count": "total",
+          "from": 8
+        },
+        "withering": {
+          "count": "total",
+          "from": 12
+        },
+        "sagging": {
+          "count": "total",
+          "from": 16
+        },
+        "stopped": {
+          "count": "total",
+          "from": 20
+        },
+        "dead": {
+          "count": "total",
+          "from": 30
+        }
+      }
+    },
+    "dry": {
+      "pictures": {
+        "leaf": {
+          "file": "flat/leaf",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "pale": {
+          "file": "flat/pale",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "yellow": {
+          "file": "flat/yellow",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "brown": {
+          "file": "flat/brown",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "flower": {
+          "file": "flat/flower",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        },
+        "fruit": {
+          "file": "flat/fruit",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        }
+      },
+      "words": {
+        "shoot": {
+          "step": 4,
+          "year": 360,
+          "nodes": 40,
+          "internode": 0.03,
+          "internodeDays": 12,
+          "radius": 0.005,
+          "green": "#4f7a3a",
+          "brown": "#6b5233",
+          "roll": 137,
+          "leafTurn": 55,
+          "leaf": 0.1,
+          "leafDays": 16,
+          "paleSize": 0.6,
+          "leafStalk": 0.025,
+          "leafStalkRadius": 0.0018,
+          "leafArch": 20,
+          "leafKnee": 30,
+          "dropAge": 24,
+          "sag": 70,
+          "flowerTurn": 45,
+          "flower": 0.05,
+          "flowerDays": 40,
+          "flowerStalk": 0.02,
+          "flowerStalkRadius": 0.0015,
+          "flowerKnee": 0
+        }
+      },
+      "weaknesses": [
+        "drowns"
+      ],
+      "states": {
+        "pale": {
+          "count": "total",
+          "from": 1
+        },
+        "yellowing": {
+          "count": "total",
+          "from": 4
+        },
+        "dropping": {
+          "count": "total",
+          "from": 8
+        },
+        "withering": {
+          "count": "total",
+          "from": 12
+        },
+        "sagging": {
+          "count": "total",
+          "from": 16
+        },
+        "stopped": {
+          "count": "total",
+          "from": 20
+        },
+        "dead": {
+          "count": "total",
+          "from": 30
+        }
+      }
+    },
+    "fussy": {
+      "pictures": {
+        "leaf": {
+          "file": "flat/leaf",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "pale": {
+          "file": "flat/pale",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "yellow": {
+          "file": "flat/yellow",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "brown": {
+          "file": "flat/brown",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "flower": {
+          "file": "flat/flower",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        },
+        "fruit": {
+          "file": "flat/fruit",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        }
+      },
+      "words": {
+        "shoot": {
+          "step": 4,
+          "year": 360,
+          "nodes": 40,
+          "internode": 0.03,
+          "internodeDays": 12,
+          "radius": 0.005,
+          "green": "#4f7a3a",
+          "brown": "#6b5233",
+          "roll": 137,
+          "leafTurn": 55,
+          "leaf": 0.1,
+          "leafDays": 16,
+          "paleSize": 0.6,
+          "leafStalk": 0.025,
+          "leafStalkRadius": 0.0018,
+          "leafArch": 20,
+          "leafKnee": 30,
+          "dropAge": 24,
+          "sag": 70,
+          "flowerTurn": 45,
+          "flower": 0.05,
+          "flowerDays": 40,
+          "flowerStalk": 0.02,
+          "flowerStalkRadius": 0.0015,
+          "flowerKnee": 0
+        }
+      },
+      "weaknesses": [
+        "short_of_phosphorus",
+        "drowns",
+        "scorches"
+      ],
+      "states": {
+        "pale": {
+          "count": "total",
+          "from": 1
+        },
+        "yellowing": {
+          "count": "total",
+          "from": 4
+        },
+        "dropping": {
+          "count": "total",
+          "from": 8
+        },
+        "withering": {
+          "count": "total",
+          "from": 12
+        },
+        "sagging": {
+          "count": "total",
+          "from": 16
+        },
+        "stopped": {
+          "count": "total",
+          "from": 20
+        },
+        "dead": {
+          "count": "total",
+          "from": 30
+        }
+      }
+    },
+    "pod": {
+      "pictures": {
+        "leaf": {
+          "file": "flat/leaf",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "pale": {
+          "file": "flat/pale",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "yellow": {
+          "file": "flat/yellow",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "brown": {
+          "file": "flat/brown",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "flower": {
+          "file": "flat/flower",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        },
+        "fruit": {
+          "file": "flat/fruit",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        }
+      },
+      "words": {
+        "shoot": {
+          "step": 4,
+          "year": 360,
+          "nodes": 40,
+          "internode": 0.03,
+          "internodeDays": 12,
+          "radius": 0.005,
+          "green": "#4f7a3a",
+          "brown": "#6b5233",
+          "roll": 137,
+          "leafTurn": 55,
+          "leaf": 0.1,
+          "leafDays": 16,
+          "paleSize": 0.6,
+          "leafStalk": 0.025,
+          "leafStalkRadius": 0.0018,
+          "leafArch": 20,
+          "leafKnee": 30,
+          "dropAge": 24,
+          "sag": 70,
+          "flowerTurn": 45,
+          "flower": 0.05,
+          "flowerDays": 40,
+          "flowerStalk": 0.02,
+          "flowerStalkRadius": 0.0015,
+          "flowerKnee": 0
+        },
+        "pods": {
+          "setDays": 12,
+          "fruitStalk": 0.02,
+          "fruitStalkRadius": 0.002,
+          "fruitStalkColour": "#4f7a3a",
+          "fruitArch": 30,
+          "fruitKnee": 60,
+          "stressed": 0.5,
+          "smallest": 0.03,
+          "largest": 0.3,
+          "share": 0.0001
+        }
+      },
+      "weaknesses": [
+        "short_of_nitrogen"
+      ],
+      "states": {
+        "flowering": {
+          "day": [
+            8,
+            24
+          ]
+        },
+        "stressed": {
+          "count": "total",
+          "from": 2
+        }
+      }
+    },
+    "bead": {
+      "pictures": {
+        "leaf": {
+          "file": "flat/leaf",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "pale": {
+          "file": "flat/pale",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "yellow": {
+          "file": "flat/yellow",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "brown": {
+          "file": "flat/brown",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0.2
+        },
+        "flower": {
+          "file": "flat/flower",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        },
+        "fruit": {
+          "file": "flat/fruit",
+          "letters": "abc",
+          "pixels": 256,
+          "rough": 0.5,
+          "fold": 0
+        }
+      },
+      "words": {
+        "shoot": {
+          "step": 4,
+          "year": 360,
+          "nodes": 40,
+          "internode": 0.03,
+          "internodeDays": 12,
+          "radius": 0.005,
+          "green": "#4f7a3a",
+          "brown": "#6b5233",
+          "roll": 137,
+          "leafTurn": 55,
+          "leaf": 0.1,
+          "leafDays": 16,
+          "paleSize": 0.6,
+          "leafStalk": 0.025,
+          "leafStalkRadius": 0.0018,
+          "leafArch": 20,
+          "leafKnee": 30,
+          "dropAge": 24,
+          "sag": 70,
+          "flowerTurn": 45,
+          "flower": 0.05,
+          "flowerDays": 40,
+          "flowerStalk": 0.02,
+          "flowerStalkRadius": 0.0015,
+          "flowerKnee": 0
+        },
+        "pods": {
+          "setDays": 12,
+          "fruitStalk": 0.02,
+          "fruitStalkRadius": 0.002,
+          "fruitStalkColour": "#4f7a3a",
+          "fruitArch": 30,
+          "fruitKnee": 60,
+          "stressed": 0.5,
+          "smallest": 0.02,
+          "largest": 0.03,
+          "share": 1e-05
+        }
+      },
+      "weaknesses": [
+        "short_of_nitrogen"
+      ],
+      "states": {
+        "flowering": {
+          "day": [
+            8,
+            24
+          ]
+        },
+        "stressed": {
+          "count": "total",
+          "from": 2
         }
       }
     }

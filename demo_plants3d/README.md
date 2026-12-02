@@ -176,6 +176,30 @@ games/demo_plants3d/assets/grown/grapevine_480.json`; run it again after changin
 
 `yarn bake demo_plants3d` packs the library's generated pictures the sheet names into `assets/plants/`.
 
+## The needs scene
+
+`dev.html?scene=needs` holds the test plants, none of them a real plant, each made to show one way the conditions a
+game gives a plant shape it. A condition is any name the game gives a plant with a number (`give`); plants3d knows none
+of them. Every plant starts perfect: the sheet's `weaknesses` say which conditions wear a plant down, by how much each
+step outside its range and how fast it recovers inside, and each plant lists the ones it has and the states those
+counts and conditions put it in. The `conditions` folder of the dev page gives each condition the sheet names to every
+plant, and the readout lists the states each is in.
+
+- **plain**, weak to nothing: the same plant whatever it is given.
+- **hungry**, short of nitrogen: a few steps short and it is pale and smaller, and comes back; long short and it walks
+  down, yellowing, dropping its leaves, withering, sagging, stopped, dead; fed again before it dies, it climbs back,
+  the leaves it lost lost.
+- **extremes**, weak to nothing: it flowers only in very dark or very bright light.
+- **wet** parches when dry; **dry** drowns when soaked: the same watering takes them opposite ways.
+- **fussy**, short of phosphorus, drowned and scorched: each weakness more wears it down faster.
+- **pod** and **bead**: two of each. Every fruit grows by its share of the plant over every flower and fruit on it:
+  pod's one fruit left, the rest plucked, swells far bigger; bead's hardly changes. Short of nitrogen, their fruit grow
+  half as fast.
+
+Their words are `shoot` and `pods` (`plugins/plants3d/words/`), and their pictures plain coloured shapes, written into
+the shared cache's `generated/flat/` by `sh games/demo_plants3d/assets/flat.sh` before the bake. `needs.sim.test.ts`
+proves each one's story.
+
 ## Benchmarking the plants
 
 Three scenes hold every plant of the sheet, each loaded grown from its file, for measuring how plants draw with nothing
@@ -200,5 +224,5 @@ demo_plants3d`, then `/games/demo_plants3d/client.html`.
 `yarn bake demo_plants3d` reads the generated pictures the library's `pro-ng/generated/make.mjs` made into the shared
 cache (`~/patchwork-cache/generated/`: `sprigs/grapevine_*` and `sprigs/jasmine_*` and, in `houseplant_leaves/`,
 `amaryllis*`, `monstera*`, `pokeweed*`, `strawberry*`, `ostrich_fern_*`, `sunflower*`, `lily_of_the_valley*`,
-`japanese_maple*`, `norway_spruce*` and `sago_palm*`) and writes `assets/plants/main.atlas.json` and
+`japanese_maple*`, `norway_spruce*` and `sago_palm*`, and the test plants' `flat/*`, which `assets/flat.sh` writes) and writes `assets/plants/main.atlas.json` and
 `assets/plants/main.pages.ktx2`, and each bench scene's atlas and pages beside them.
