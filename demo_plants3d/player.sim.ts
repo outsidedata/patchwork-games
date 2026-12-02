@@ -11,19 +11,23 @@
 //                        only its trunk has its trunk cut so
 //   replant              every plant back to its `planted` age, untended
 //   hold(tool)           the hand holds the definition's `tools` at `tool`: the row's `tool`
-//   tend(row, id)        gives the plant `row` the order of the tool held (`{ order, keep }`), at its module `id`
-//                        (the handle the page's mouse holds, plants3d's `parts`); one the plant cannot take there, or
-//                        one given while the hand holds a cutting, is refused. A card whose picture set the
+//   use(row, id, x, y, z)   a click, with `row` and `id` the plant and module of the handle the mouse holds (−1
+//                        with none) and [x, y, z] where the mouse meets the floor, left out where it meets none. A hand holding something lets go of
+//                        it where it stands. Else a tool that puts a shape in (`{ put: <kind> }`) stands a row of that
+//                        shapes3d kind at [x, y, z] and holds it. Else the tool's order (`{ order, keep }`) is given the
+//                        plant at the module; one the plant cannot take there is refused. A card whose picture set the
 //                        definition's `harvest` names, given the order, is one more on the row's `harvest`: a ripe
 //                        strawberry plucked is picked. A tool that keeps what it cuts makes it a plant of its own, a
 //                        cutting (plants3d's `taken`), where the plant stood, tipped `lay` degrees over toward where
 //                        the eye looks, and the hand holds it: the row's `holding` is its row
-//   carry(x, y, z)       the cutting held stands at [x, y, z]
-//   place                the hand lets go of the cutting where it stands
+//   carry(x, y, z)       the cutting or shape held stands at [x, y, z]
+// Every shape the hand puts in or carries is written on every plant (plants3d's `stood`), so a plant grows among it
+// from the age it was put there and not before.
 // A seat's message arrives from outside the program, so each act refuses arguments of the wrong kind.
-import type { Kind } from '#engine/engine.ts'
+import type { Kind, Row, W } from '#engine/engine.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
-import { grow, layout, refusal, tend } from '#plugins/plants3d/plants3d.sim.ts'
+import { solids } from '#plugins/shapes3d/shapes3d.plants3d.ts'
+import { grow, layout, refusal, stood, tend } from '#plugins/plants3d/plants3d.sim.ts'
 import type { Str } from '#plugins/plants3d/plants3d.rules.ts'
 
 const finite = (...v: unknown[]) => v.every(x => typeof x === 'number' && Number.isFinite(x))
@@ -84,37 +88,57 @@ export const player: Kind = {
       if (!finite(tool) || def(w, me.kind).tools[tool] === undefined) return
       me.data.tool = tool
     },
-    tend(me, w, _seat, row: number, id: number) {
-      if (!finite(row, id) || me.data.holding !== 0) return
-      const k = def(w, me.kind)
-      const { order, keep }: { order: string; keep: boolean } = k.tools[me.data.tool]
-      const plant = w.all('plant').find(r => r.id === row)
-      if (!plant || refusal(w, plant, order, id)) return
-      const card = layout(w, plant).cards.find(c => c.id === id)
-      const was = structuredClone(plant.data)
-      tend(plant, w, order, id)
-      if (card && k.harvest.includes(card.set)) me.data.harvest += 1
-      if (!keep) return
-      // tipped `lay` degrees about the level line square to where the eye looks
-      const half = (k.lay * Math.PI) / 360, yaw = me.data.look.yaw
-      const cutting = w.spawn('plant', {
-        plant: was.plant, pos: [...was.pos], rot: [Math.cos(yaw) * Math.sin(half), 0, -Math.sin(yaw) * Math.sin(half), Math.cos(half)],
-        age: was.age, planted: was.age, tends: [], taken: { from: was, order, id },
-      })
-      me.data.holding = cutting.id
+    use(me, w, _seat, row: number, id: number, x?: number, y?: number, z?: number) {
+      if (!finite(row, id)) return
+      const tool: { order?: string; keep?: boolean; put?: string } = def(w, me.kind).tools[me.data.tool]
+      if (me.data.holding !== 0) me.data.holding = 0
+      else if (tool.put !== undefined) { if (finite(x, y, z)) put(me, w, tool.put, [x!, y!, z!]) }
+      else tendAt(me, w, tool.order!, tool.keep!, row, id)
     },
     carry(me, w, _seat, x: number, y: number, z: number) {
       if (!finite(x, y, z) || me.data.holding === 0) return
-      w.get(me.data.holding).data.pos = [x, y, z]
-    },
-    place(me) {
-      me.data.holding = 0
+      const held = w.get(me.data.holding)
+      if (held.kind === 'plant') { held.data.pos = [x, y, z]; return }
+      const was = solidOf(w, held.id)
+      held.data.pos = [x, y, z]
+      for (const p of w.all('plant')) stood(p, held.id, was, solidOf(w, held.id))
     },
     replant(_me, w) {
       for (const p of w.all('plant')) {
         p.data.age = p.data.planted
         p.data.tends = []
+        p.data.met = []
       }
     },
   },
+}
+
+// A shape of the truth as plants3d's `stood` keeps it.
+function solidOf(w: W, id: number) {
+  const s = solids(w).find(s => s.id === id)!
+  return { word: s.word, shape: s.shape }
+}
+
+function tendAt(me: Row, w: W, order: string, keep: boolean, row: number, id: number) {
+  const k = def(w, me.kind)
+  const plant = w.all('plant').find(r => r.id === row)
+  if (!plant || refusal(w, plant, order, id)) return
+  const card = layout(w, plant).cards.find(c => c.id === id)
+  const was = structuredClone(plant.data)
+  tend(plant, w, order, id)
+  if (card && k.harvest.includes(card.set)) me.data.harvest += 1
+  if (!keep) return
+  // tipped `lay` degrees about the level line square to where the eye looks
+  const half = (k.lay * Math.PI) / 360, yaw = me.data.look.yaw
+  const cutting = w.spawn('plant', {
+    plant: was.plant, pos: [...was.pos], rot: [Math.cos(yaw) * Math.sin(half), 0, -Math.sin(yaw) * Math.sin(half), Math.cos(half)],
+    age: was.age, planted: was.age, tends: [], met: [], taken: { from: was, order, id },
+  })
+  me.data.holding = cutting.id
+}
+
+function put(me: Row, w: W, kind: string, pos: number[]) {
+  const shape = w.spawn(kind, { pos })
+  me.data.holding = shape.id
+  for (const p of w.all('plant')) stood(p, shape.id, null, solidOf(w, shape.id))
 }

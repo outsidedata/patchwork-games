@@ -24,6 +24,7 @@
     "shapes3d": {
       "kinds": {
         "post": { "shape": { "cylinder": { "radius": 0.035, "height": 1.25 } }, "look": { "colour": "#7a6046", "roughness": 0.9, "sides": 10 } },
+        "stake": { "shape": { "cylinder": { "radius": 0.008, "height": 0.9 } }, "look": { "colour": "#a8865a", "roughness": 0.9, "sides": 8 } },
         "wire": { "shape": { "box": { "size": [0.006, 0.006, 2.4] } }, "look": { "colour": "#9a9a96", "roughness": 0.4 } }
       }
     },
@@ -50,17 +51,18 @@
     },
     "start": { "slot": 0, "pos": [0, 0.9, 0], "yaw": 3.14159, "pitch": 0.12, "dist": 3.4 },
     "player": { "seat": 0, "stood": false, "pos": [0, 0, 0], "look": { "yaw": 0, "pitch": 0, "dist": 2 }, "lift": 0, "growing": false, "harvest": 0, "tool": 0, "holding": 0 },
-    "plant": { "plant": "", "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "age": 0, "planted": 0, "tends": [] },
+    "plant": { "plant": "", "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "age": 0, "planted": 0, "tends": [], "met": [] },
     "post": { "pos": [0, 0, 0], "yaw": 0 },
+    "stake": { "pos": [0, 0, 0], "yaw": 0 },
     "wire": { "pos": [0, 0, 0], "yaw": 0 }
   },
   "actors": [
     { "is": "scenemanager" },
     { "is": "loader" },
     { "is": "start", "slot": 0, "pos": [-0.25, 0.25, 0.2], "yaw": 2.6, "pitch": 0.35, "dist": 1.6 },
-    { "is": "plant", "plant": "grapevine", "pos": [0, 0, 0], "age": 70, "planted": 70, "tends": [] },
-    { "is": "plant", "plant": "strawberry", "pos": [-0.55, 0, 0.35], "age": 60, "planted": 60, "tends": [] },
-    { "is": "plant", "plant": "sunflower", "pos": [0.7, 0, 0.7], "age": 140, "planted": 140, "tends": [] },
+    { "is": "plant", "plant": "grapevine", "pos": [0, 0, 0], "age": 70, "planted": 70, "tends": [], "met": [] },
+    { "is": "plant", "plant": "strawberry", "pos": [-0.55, 0, 0.35], "age": 60, "planted": 60, "tends": [], "met": [] },
+    { "is": "plant", "plant": "sunflower", "pos": [0.7, 0, 0.7], "age": 140, "planted": 140, "tends": [], "met": [] },
     { "is": "post", "pos": [0.07, 0, -1.2], "yaw": 0 },
     { "is": "post", "pos": [0.07, 0, 0], "yaw": 0 },
     { "is": "post", "pos": [0.07, 0, 1.2], "yaw": 0 },

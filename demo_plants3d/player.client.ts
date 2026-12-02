@@ -6,9 +6,10 @@
 // the tool's colour of `handles`, drawn over the plant; the handle nearest the
 // mouse on the canvas, within `reach` pixels, is the one held, drawn `hovered` times as big, and what the order would
 // do there glows in the tool's colour at `glow` (plants3d's `affects` and `glow`): what a cut takes away, the leaf a
-// pluck takes. A click gives the plant that order there (`tend`). While the hand holds a cutting, no handle is drawn,
-// the cutting follows the mouse over the floor, `floor` metres up (`carry`), and a click puts it down (`place`). Each frame chasecamera3d
-// follows the row.
+// pluck takes. A click sends where the mouse meets the floor, `floor` metres up, and the handle held (`use`), and the
+// row decides what the hand does with them. While the hand holds a cutting or a shape, no handle is drawn and it
+// follows the mouse over the floor (`carry`).
+// Each frame chasecamera3d follows the row.
 import type { Row } from '#engine/engine.ts'
 import type { Plugins } from '#engine/browser.ts'
 import type * as THREE from 'three'
@@ -19,6 +20,8 @@ import { def } from '#plugins/loader/loader.sim.ts'
 let ours = false
 let mouse: [number, number] | null = null
 let holding = false
+// where the mouse's ray meets the floor
+let floor: [number, number, number] | undefined
 let handles: THREE.InstancedMesh | undefined
 // The handle held, and what glows for it, by its plant's row, its module and the tool.
 let held: { row: number; id: number } | undefined
@@ -35,16 +38,17 @@ export function setup(row: Row, plugins: Plugins) {
     wheel: dy => ['zoom', dy],
     hover: at => {
       mouse = at
-      if (!at || !holding) return undefined
-      // where the mouse's ray meets the floor, `floor` metres up
+      floor = undefined
+      if (!at) return undefined
       const { THREE: T, camera, renderer } = plugins.render3d
       const size = renderer.getSize(new T.Vector2())
       const ray = new T.Raycaster()
       ray.setFromCamera(new T.Vector2((at[0] / size.x) * 2 - 1, -((at[1] / size.y) * 2 - 1)), camera)
       const p = ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), -k.floor), new T.Vector3())
-      return p ? ['carry', p.x, p.y, p.z] : undefined
+      if (p) floor = [p.x, p.y, p.z]
+      return holding && floor ? ['carry', ...floor] : undefined
     },
-    click: () => (holding ? ['place'] : held && ['tend', held.row, held.id]),
+    click: () => ['use', held?.row ?? -1, held?.id ?? -1, ...(floor ?? [])],
   } satisfies Binds)
 }
 
@@ -54,10 +58,10 @@ export function tick(row: Row, plugins: Plugins) {
   const k = def(plugins.wire, row.kind)
   const T = plugins.render3d.THREE as typeof THREE
   const tool: number = row.data.tool
-  const order: string = k.tools[tool].order
+  const order: string | undefined = k.tools[tool].order
   holding = row.data.holding !== 0
   const shown: { row: number; part: Part }[] = []
-  if (!holding) for (const r of plugins.wire.rows) if (r.kind === 'plant') for (const part of plugins.plants3d.parts(r.id) as Part[]) if (part.orders.includes(order)) shown.push({ row: r.id, part })
+  if (!holding && order) for (const r of plugins.wire.rows) if (r.kind === 'plant') for (const part of plugins.plants3d.parts(r.id) as Part[]) if (part.orders.includes(order)) shown.push({ row: r.id, part })
   // the handle nearest the mouse on the canvas, within reach
   let best: { row: number; part: Part } | undefined, far = k.reach * k.reach
   if (mouse) for (const s of shown) {
@@ -87,7 +91,7 @@ export function tick(row: Row, plugins: Plugins) {
   if (now?.row === glowing?.row && now?.id === glowing?.id && now?.tool === glowing?.tool && now?.parts === glowing?.parts) return
   glowing = now
   if (!best) { plugins.plants3d.glow(); return }
-  const a = plugins.plants3d.affects(best.row, order, best.part.id)
+  const a = plugins.plants3d.affects(best.row, order!, best.part.id)
   if ('why' in a) plugins.plants3d.glow()
   else plugins.plants3d.glow(best.row, a.ids, { colour: k.handles[tool], opacity: k.glow })
 }
