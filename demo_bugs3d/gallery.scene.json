@@ -90,20 +90,38 @@
     },
     "bugs3d": {
       "sheet": "bugs",
-      "kinds": ["bug"],
+      "kinds": [
+        "bug"
+      ],
+      "swarms": [
+        "colony"
+      ],
       "scare": [],
       "cut": 0.5,
       "mods": {
-        "perches": ["shapes3d"],
-        "behaviors": ["shapes3d"]
-      }
+        "perches": [
+          "shapes3d"
+        ],
+        "behaviors": [
+          "shapes3d"
+        ],
+        "paths": [
+          "shapes3d"
+        ]
+      },
+      "cap": 1024,
+      "catch": 4
     },
     "shapes3d": {
       "kinds": {
         "crate": {
           "shape": {
             "box": {
-              "size": [0.6, 0.5, 0.6]
+              "size": [
+                0.6,
+                0.5,
+                0.6
+              ]
             }
           },
           "look": {
@@ -114,7 +132,11 @@
         "table": {
           "shape": {
             "box": {
-              "size": [1.1, 0.72, 0.6]
+              "size": [
+                1.1,
+                0.72,
+                0.6
+              ]
             }
           },
           "look": {
@@ -138,7 +160,10 @@
         "board": {
           "shape": {
             "plane": {
-              "size": [0.5, 0.9],
+              "size": [
+                0.5,
+                0.9
+              ],
               "tilt": 0.35
             }
           },
@@ -156,7 +181,17 @@
       }
     }
   },
-  "plugins": ["loader", "scenemanager", "player", "bugs3d", "environment3d", "solids", "render3d", "chasecamera3d", "stats"],
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "bugs3d",
+    "environment3d",
+    "solids",
+    "render3d",
+    "chasecamera3d",
+    "stats"
+  ],
   "seats": 1,
   "prefabs": {
     "engine": {
@@ -172,7 +207,11 @@
       "sun": {
         "color": "#fff3e0",
         "power": 2.4,
-        "at": [-3, 6, 5],
+        "at": [
+          -3,
+          6,
+          5
+        ],
         "shadow": {
           "map": 2048,
           "half": 3,
@@ -198,8 +237,16 @@
         "fov": 45,
         "near": 0.01,
         "far": 100,
-        "at": [0, 1, 3],
-        "look": [0, 0.5, 0]
+        "at": [
+          0,
+          1,
+          3
+        ],
+        "look": [
+          0,
+          0.5,
+          0
+        ]
       },
       "pixelRatio": 2,
       "tone": "neutral",
@@ -209,7 +256,11 @@
     },
     "start": {
       "slot": 0,
-      "pos": [0, 0, 0],
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "yaw": 0,
       "pitch": 0,
       "dist": 3
@@ -217,44 +268,119 @@
     "player": {
       "seat": 0,
       "stood": false,
-      "pos": [0, 0, 0],
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "look": {
         "yaw": 0,
         "pitch": 0,
         "dist": 3
       },
-      "stick": [0, 0],
+      "stick": [
+        0,
+        0
+      ],
       "lift": 0
     },
     "bug": {
       "bug": "",
-      "home": [0, 0, 0],
-      "pos": [0, 0, 0],
-      "head": [0, 0, 1],
-      "up": [0, 1, 0],
+      "home": [
+        0,
+        0,
+        0
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "fly",
       "aim": null,
       "spot": null,
       "tired": null,
       "rest": 0,
       "t": 0,
-      "phase": null
+      "phase": null,
+      "on": null
     },
     "crate": {
-      "pos": [0, 0, 0],
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "yaw": 0
     },
     "table": {
-      "pos": [0, 0, 0],
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "yaw": 0
     },
     "stump": {
-      "pos": [0, 0, 0],
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "yaw": 0
     },
     "board": {
-      "pos": [0, 0, 0],
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "yaw": 0
+    },
+    "colony": {
+      "home": [
+        0,
+        0,
+        0
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "state": "fly",
+      "aim": null,
+      "spot": null,
+      "tired": null,
+      "rest": 0,
+      "t": 0,
+      "phase": null,
+      "on": null,
+      "swarm": "",
+      "range": 1,
+      "count": 1,
+      "seed": 1,
+      "hold": null
     }
   },
   "actors": [
@@ -267,7 +393,11 @@
     {
       "is": "start",
       "slot": 0,
-      "pos": [0, 0, 0],
+      "pos": [
+        0,
+        0,
+        0
+      ],
       "yaw": 3.14159,
       "pitch": 1.2,
       "dist": 1.6
@@ -275,134 +405,500 @@
     {
       "is": "bug",
       "bug": "monarch",
-      "home": [-0.45, 0, -0.3],
-      "pos": [-0.45, 0, -0.3],
-      "head": [0, 0, -1],
-      "up": [0, 1, 0],
+      "home": [
+        -0.45,
+        0,
+        -0.3
+      ],
+      "pos": [
+        -0.45,
+        0,
+        -0.3
+      ],
+      "head": [
+        0,
+        0,
+        -1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "perch",
-      "spot": [0, 1, 0],
+      "spot": [
+        0,
+        1,
+        0
+      ],
       "rest": 100000
     },
     {
       "is": "bug",
       "bug": "swallowtail",
-      "home": [-0.15, 0, -0.3],
-      "pos": [-0.15, 0, -0.3],
-      "head": [0, 0, -1],
-      "up": [0, 1, 0],
+      "home": [
+        -0.15,
+        0,
+        -0.3
+      ],
+      "pos": [
+        -0.15,
+        0,
+        -0.3
+      ],
+      "head": [
+        0,
+        0,
+        -1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "perch",
-      "spot": [0, 1, 0],
+      "spot": [
+        0,
+        1,
+        0
+      ],
       "rest": 100000
     },
     {
       "is": "bug",
       "bug": "painted_lady",
-      "home": [0.15, 0, -0.3],
-      "pos": [0.15, 0, -0.3],
-      "head": [0, 0, -1],
-      "up": [0, 1, 0],
+      "home": [
+        0.15,
+        0,
+        -0.3
+      ],
+      "pos": [
+        0.15,
+        0,
+        -0.3
+      ],
+      "head": [
+        0,
+        0,
+        -1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "perch",
-      "spot": [0, 1, 0],
+      "spot": [
+        0,
+        1,
+        0
+      ],
       "rest": 100000
     },
     {
       "is": "bug",
       "bug": "red_admiral",
-      "home": [0.45, 0, -0.3],
-      "pos": [0.45, 0, -0.3],
-      "head": [0, 0, -1],
-      "up": [0, 1, 0],
+      "home": [
+        0.45,
+        0,
+        -0.3
+      ],
+      "pos": [
+        0.45,
+        0,
+        -0.3
+      ],
+      "head": [
+        0,
+        0,
+        -1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "perch",
-      "spot": [0, 1, 0],
+      "spot": [
+        0,
+        1,
+        0
+      ],
       "rest": 100000
     },
     {
       "is": "bug",
       "bug": "peacock",
-      "home": [-0.45, 0, 0],
-      "pos": [-0.45, 0, 0],
-      "head": [0, 0, -1],
-      "up": [0, 1, 0],
+      "home": [
+        -0.45,
+        0,
+        0
+      ],
+      "pos": [
+        -0.45,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0,
+        -1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "perch",
-      "spot": [0, 1, 0],
+      "spot": [
+        0,
+        1,
+        0
+      ],
       "rest": 100000
     },
     {
       "is": "bug",
       "bug": "cabbage_white",
-      "home": [-0.15, 0, 0],
-      "pos": [-0.15, 0, 0],
-      "head": [0, 0, -1],
-      "up": [0, 1, 0],
+      "home": [
+        -0.15,
+        0,
+        0
+      ],
+      "pos": [
+        -0.15,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0,
+        -1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "perch",
-      "spot": [0, 1, 0],
+      "spot": [
+        0,
+        1,
+        0
+      ],
       "rest": 100000
     },
     {
       "is": "bug",
       "bug": "morpho",
-      "home": [0.15, 0, 0],
-      "pos": [0.15, 0, 0],
-      "head": [0, 0, -1],
-      "up": [0, 1, 0],
+      "home": [
+        0.15,
+        0,
+        0
+      ],
+      "pos": [
+        0.15,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0,
+        -1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "perch",
-      "spot": [0, 1, 0],
+      "spot": [
+        0,
+        1,
+        0
+      ],
       "rest": 100000
     },
     {
       "is": "bug",
       "bug": "luna",
-      "home": [0.45, 0, 0],
-      "pos": [0.45, 0, 0],
-      "head": [0, 0, -1],
-      "up": [0, 1, 0],
+      "home": [
+        0.45,
+        0,
+        0
+      ],
+      "pos": [
+        0.45,
+        0,
+        0
+      ],
+      "head": [
+        0,
+        0,
+        -1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "perch",
-      "spot": [0, 1, 0],
+      "spot": [
+        0,
+        1,
+        0
+      ],
       "rest": 100000
     },
     {
       "is": "bug",
       "bug": "atlas",
-      "home": [-0.45, 0, 0.3],
-      "pos": [-0.45, 0, 0.3],
-      "head": [0, 0, -1],
-      "up": [0, 1, 0],
+      "home": [
+        -0.45,
+        0,
+        0.3
+      ],
+      "pos": [
+        -0.45,
+        0,
+        0.3
+      ],
+      "head": [
+        0,
+        0,
+        -1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "perch",
-      "spot": [0, 1, 0],
+      "spot": [
+        0,
+        1,
+        0
+      ],
       "rest": 100000
     },
     {
       "is": "bug",
       "bug": "rosy_maple",
-      "home": [-0.15, 0, 0.3],
-      "pos": [-0.15, 0, 0.3],
-      "head": [0, 0, -1],
-      "up": [0, 1, 0],
+      "home": [
+        -0.15,
+        0,
+        0.3
+      ],
+      "pos": [
+        -0.15,
+        0,
+        0.3
+      ],
+      "head": [
+        0,
+        0,
+        -1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "perch",
-      "spot": [0, 1, 0],
+      "spot": [
+        0,
+        1,
+        0
+      ],
       "rest": 100000
     },
     {
       "is": "bug",
       "bug": "polyphemus",
-      "home": [0.15, 0, 0.3],
-      "pos": [0.15, 0, 0.3],
-      "head": [0, 0, -1],
-      "up": [0, 1, 0],
+      "home": [
+        0.15,
+        0,
+        0.3
+      ],
+      "pos": [
+        0.15,
+        0,
+        0.3
+      ],
+      "head": [
+        0,
+        0,
+        -1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "perch",
-      "spot": [0, 1, 0],
+      "spot": [
+        0,
+        1,
+        0
+      ],
       "rest": 100000
     },
     {
       "is": "bug",
       "bug": "garden_tiger",
-      "home": [0.45, 0, 0.3],
-      "pos": [0.45, 0, 0.3],
-      "head": [0, 0, -1],
-      "up": [0, 1, 0],
+      "home": [
+        0.45,
+        0,
+        0.3
+      ],
+      "pos": [
+        0.45,
+        0,
+        0.3
+      ],
+      "head": [
+        0,
+        0,
+        -1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
       "state": "perch",
-      "spot": [0, 1, 0],
+      "spot": [
+        0,
+        1,
+        0
+      ],
       "rest": 100000
+    },
+    {
+      "is": "colony",
+      "swarm": "honeybee",
+      "home": [
+        -0.45,
+        0,
+        -0.6
+      ],
+      "pos": [
+        -0.45,
+        0,
+        -0.6
+      ],
+      "range": 0.05,
+      "count": 4,
+      "seed": 1,
+      "hold": "fly"
+    },
+    {
+      "is": "colony",
+      "swarm": "honeybee",
+      "home": [
+        -0.25,
+        0,
+        -0.6
+      ],
+      "pos": [
+        -0.25,
+        0,
+        -0.6
+      ],
+      "range": 0.05,
+      "count": 4,
+      "seed": 1,
+      "hold": "rest"
+    },
+    {
+      "is": "colony",
+      "swarm": "stag_beetle",
+      "home": [
+        -0.02,
+        0,
+        -0.6
+      ],
+      "pos": [
+        -0.02,
+        0,
+        -0.6
+      ],
+      "range": 0.02,
+      "count": 1,
+      "seed": 1,
+      "hold": "fly"
+    },
+    {
+      "is": "colony",
+      "swarm": "stag_beetle",
+      "home": [
+        0.2,
+        0,
+        -0.6
+      ],
+      "pos": [
+        0.2,
+        0,
+        -0.6
+      ],
+      "range": 0.02,
+      "count": 1,
+      "seed": 1,
+      "hold": "rest"
+    },
+    {
+      "is": "colony",
+      "swarm": "gnat",
+      "home": [
+        0.36,
+        0,
+        -0.6
+      ],
+      "pos": [
+        0.36,
+        0,
+        -0.6
+      ],
+      "range": 0.05,
+      "count": 4,
+      "seed": 1,
+      "hold": "fly"
+    },
+    {
+      "is": "colony",
+      "swarm": "army_ant",
+      "home": [
+        0.5,
+        0,
+        -0.6
+      ],
+      "pos": [
+        0.5,
+        0,
+        -0.6
+      ],
+      "range": 0.05,
+      "count": 4,
+      "seed": 1,
+      "hold": "walk"
+    },
+    {
+      "is": "colony",
+      "swarm": "wood_ant",
+      "home": [
+        0.62,
+        0,
+        -0.6
+      ],
+      "pos": [
+        0.62,
+        0,
+        -0.6
+      ],
+      "range": 0.05,
+      "count": 4,
+      "seed": 1,
+      "hold": "walk"
     }
   ]
 }
