@@ -11,10 +11,15 @@
 //                        only its trunk has its trunk cut so
 //   replant              every plant back to its `planted` age, untended
 //   hold(tool)           the hand holds the definition's `tools` at `tool`: the row's `tool`
-//   tend(row, id)        gives the plant `row` the order of the tool held, at its module `id`
-//                        (what the page's mouse is over, plants3d's `pick`); one the plant cannot take there is
-//                        refused. A card whose picture set the definition's `harvest` names, given the order, is one
-//                        more on the row's `harvest`: a ripe strawberry plucked is picked
+//   tend(row, id)        gives the plant `row` the order of the tool held (`{ order, keep }`), at its module `id`
+//                        (the handle the page's mouse holds, plants3d's `parts`); one the plant cannot take there, or
+//                        one given while the hand holds a cutting, is refused. A card whose picture set the
+//                        definition's `harvest` names, given the order, is one more on the row's `harvest`: a ripe
+//                        strawberry plucked is picked. A tool that keeps what it cuts makes it a plant of its own, a
+//                        cutting (plants3d's `taken`), where the plant stood, tipped `lay` degrees over toward where
+//                        the eye looks, and the hand holds it: the row's `holding` is its row
+//   carry(x, y, z)       the cutting held stands at [x, y, z]
+//   place                the hand lets go of the cutting where it stands
 // A seat's message arrives from outside the program, so each act refuses arguments of the wrong kind.
 import type { Kind } from '#engine/engine.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
@@ -80,14 +85,30 @@ export const player: Kind = {
       me.data.tool = tool
     },
     tend(me, w, _seat, row: number, id: number) {
-      if (!finite(row, id)) return
+      if (!finite(row, id) || me.data.holding !== 0) return
       const k = def(w, me.kind)
-      const order: string = k.tools[me.data.tool]
-      const plant = w.get(row)
-      if (!plant || plant.kind !== 'plant' || refusal(w, plant, order, id)) return
+      const { order, keep }: { order: string; keep: boolean } = k.tools[me.data.tool]
+      const plant = w.all('plant').find(r => r.id === row)
+      if (!plant || refusal(w, plant, order, id)) return
       const card = layout(w, plant).cards.find(c => c.id === id)
+      const was = structuredClone(plant.data)
       tend(plant, w, order, id)
       if (card && k.harvest.includes(card.set)) me.data.harvest += 1
+      if (!keep) return
+      // tipped `lay` degrees about the level line square to where the eye looks
+      const half = (k.lay * Math.PI) / 360, yaw = me.data.look.yaw
+      const cutting = w.spawn('plant', {
+        plant: was.plant, pos: [...was.pos], rot: [Math.cos(yaw) * Math.sin(half), 0, -Math.sin(yaw) * Math.sin(half), Math.cos(half)],
+        age: was.age, planted: was.age, tends: [], taken: { from: was, order, id },
+      })
+      me.data.holding = cutting.id
+    },
+    carry(me, w, _seat, x: number, y: number, z: number) {
+      if (!finite(x, y, z) || me.data.holding === 0) return
+      w.get(me.data.holding).data.pos = [x, y, z]
+    },
+    place(me) {
+      me.data.holding = 0
     },
     replant(_me, w) {
       for (const p of w.all('plant')) {
