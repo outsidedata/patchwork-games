@@ -196,6 +196,14 @@ plant, and the readout lists the states each is in.
   pod's one fruit left, the rest plucked, swells far bigger; bead's hardly changes. Short of nitrogen, their fruit grow
   half as fast.
 
+Over each plant hang round badges, one for every state it is in and every weakness wearing it down: a slashed drop
+when thirsty, a drop in waves when overwatered, a blazing sun for too much light, a leaf or a flower with a down
+arrow when short of nitrogen or phosphorus, a leaf for each step of decline down to a bare stick when dead, a crack
+for stressed, a flower, a bud with a moon, a bulb in soil, and one for each season. Each is a kit item of the
+library's `pro-ng/kit/icons/plants/`, baked from `assets/demo_plants3d.items.json` and drawn by item3d; the scene's
+`world.plants3d.badges` says which badge is which name. The scene starts wet dry, dry soaked, fussy short of
+phosphorus, soaked and in bright light, and extremes in bright light, so holding G shows each go down.
+
 Their words are `shoot` and `pods` (`plugins/plants3d/words/`), and their pictures plain coloured shapes, written into
 the shared cache's `generated/flat/` by `sh games/demo_plants3d/assets/flat.sh` before the bake. `needs.sim.test.ts`
 proves each one's story.

@@ -1,7 +1,7 @@
 {
   "world": {
     "predict": {
-      "epsilon": 1e-06,
+      "epsilon": 0.000001,
       "cutoff": 60,
       "halflife": 100,
       "snap": 5,
@@ -30,6 +30,211 @@
           "url": "/games/demo_plants3d/assets/plants/main.pages.ktx2",
           "preload": true,
           "anisotropy": 8
+        },
+        "needs_looks": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/needs.looks.json",
+          "preload": true
+        },
+        "badge_parches-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_parches.glb",
+          "preload": true
+        },
+        "badge_parches-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_parches.item.json",
+          "preload": true
+        },
+        "badge_drowns-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_drowns.glb",
+          "preload": true
+        },
+        "badge_drowns-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_drowns.item.json",
+          "preload": true
+        },
+        "badge_scorches-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_scorches.glb",
+          "preload": true
+        },
+        "badge_scorches-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_scorches.item.json",
+          "preload": true
+        },
+        "badge_short_of_nitrogen-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_short_of_nitrogen.glb",
+          "preload": true
+        },
+        "badge_short_of_nitrogen-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_short_of_nitrogen.item.json",
+          "preload": true
+        },
+        "badge_short_of_phosphorus-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_short_of_phosphorus.glb",
+          "preload": true
+        },
+        "badge_short_of_phosphorus-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_short_of_phosphorus.item.json",
+          "preload": true
+        },
+        "badge_pale-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_pale.glb",
+          "preload": true
+        },
+        "badge_pale-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_pale.item.json",
+          "preload": true
+        },
+        "badge_yellowing-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_yellowing.glb",
+          "preload": true
+        },
+        "badge_yellowing-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_yellowing.item.json",
+          "preload": true
+        },
+        "badge_dropping-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_dropping.glb",
+          "preload": true
+        },
+        "badge_dropping-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_dropping.item.json",
+          "preload": true
+        },
+        "badge_withering-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_withering.glb",
+          "preload": true
+        },
+        "badge_withering-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_withering.item.json",
+          "preload": true
+        },
+        "badge_sagging-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_sagging.glb",
+          "preload": true
+        },
+        "badge_sagging-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_sagging.item.json",
+          "preload": true
+        },
+        "badge_stopped-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_stopped.glb",
+          "preload": true
+        },
+        "badge_stopped-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_stopped.item.json",
+          "preload": true
+        },
+        "badge_dead-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_dead.glb",
+          "preload": true
+        },
+        "badge_dead-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_dead.item.json",
+          "preload": true
+        },
+        "badge_stressed-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_stressed.glb",
+          "preload": true
+        },
+        "badge_stressed-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_stressed.item.json",
+          "preload": true
+        },
+        "badge_flowering-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_flowering.glb",
+          "preload": true
+        },
+        "badge_flowering-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_flowering.item.json",
+          "preload": true
+        },
+        "badge_dormant-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_dormant.glb",
+          "preload": true
+        },
+        "badge_dormant-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_dormant.item.json",
+          "preload": true
+        },
+        "badge_rest-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_rest.glb",
+          "preload": true
+        },
+        "badge_rest-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_rest.item.json",
+          "preload": true
+        },
+        "badge_spring-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_spring.glb",
+          "preload": true
+        },
+        "badge_spring-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_spring.item.json",
+          "preload": true
+        },
+        "badge_summer-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_summer.glb",
+          "preload": true
+        },
+        "badge_summer-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_summer.item.json",
+          "preload": true
+        },
+        "badge_autumn-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_autumn.glb",
+          "preload": true
+        },
+        "badge_autumn-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_autumn.item.json",
+          "preload": true
+        },
+        "badge_winter-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/badge_winter.glb",
+          "preload": true
+        },
+        "badge_winter-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/badge_winter.item.json",
+          "preload": true
         }
       }
     },
@@ -52,13 +257,131 @@
         "page": 2048,
         "gutter": 8
       },
-      "mods": {}
+      "mods": {
+        "badges": "item3d"
+      },
+      "badges": {
+        "over": 0.06,
+        "spacing": 0.11,
+        "across": 4,
+        "items": {
+          "parches": "badge_parches",
+          "drowns": "badge_drowns",
+          "scorches": "badge_scorches",
+          "short_of_nitrogen": "badge_short_of_nitrogen",
+          "short_of_phosphorus": "badge_short_of_phosphorus",
+          "pale": "badge_pale",
+          "yellowing": "badge_yellowing",
+          "dropping": "badge_dropping",
+          "withering": "badge_withering",
+          "sagging": "badge_sagging",
+          "stopped": "badge_stopped",
+          "dead": "badge_dead",
+          "stressed": "badge_stressed",
+          "flowering": "badge_flowering",
+          "dormant": "badge_dormant",
+          "rest": "badge_rest",
+          "spring": "badge_spring",
+          "summer": "badge_summer",
+          "autumn": "badge_autumn",
+          "winter": "badge_winter"
+        }
+      }
+    },
+    "supershader3d": {
+      "looks": "needs_looks"
+    },
+    "item3d": {
+      "items": {
+        "badge_parches": {
+          "glb": "badge_parches-glb",
+          "file": "badge_parches-item"
+        },
+        "badge_drowns": {
+          "glb": "badge_drowns-glb",
+          "file": "badge_drowns-item"
+        },
+        "badge_scorches": {
+          "glb": "badge_scorches-glb",
+          "file": "badge_scorches-item"
+        },
+        "badge_short_of_nitrogen": {
+          "glb": "badge_short_of_nitrogen-glb",
+          "file": "badge_short_of_nitrogen-item"
+        },
+        "badge_short_of_phosphorus": {
+          "glb": "badge_short_of_phosphorus-glb",
+          "file": "badge_short_of_phosphorus-item"
+        },
+        "badge_pale": {
+          "glb": "badge_pale-glb",
+          "file": "badge_pale-item"
+        },
+        "badge_yellowing": {
+          "glb": "badge_yellowing-glb",
+          "file": "badge_yellowing-item"
+        },
+        "badge_dropping": {
+          "glb": "badge_dropping-glb",
+          "file": "badge_dropping-item"
+        },
+        "badge_withering": {
+          "glb": "badge_withering-glb",
+          "file": "badge_withering-item"
+        },
+        "badge_sagging": {
+          "glb": "badge_sagging-glb",
+          "file": "badge_sagging-item"
+        },
+        "badge_stopped": {
+          "glb": "badge_stopped-glb",
+          "file": "badge_stopped-item"
+        },
+        "badge_dead": {
+          "glb": "badge_dead-glb",
+          "file": "badge_dead-item"
+        },
+        "badge_stressed": {
+          "glb": "badge_stressed-glb",
+          "file": "badge_stressed-item"
+        },
+        "badge_flowering": {
+          "glb": "badge_flowering-glb",
+          "file": "badge_flowering-item"
+        },
+        "badge_dormant": {
+          "glb": "badge_dormant-glb",
+          "file": "badge_dormant-item"
+        },
+        "badge_rest": {
+          "glb": "badge_rest-glb",
+          "file": "badge_rest-item"
+        },
+        "badge_spring": {
+          "glb": "badge_spring-glb",
+          "file": "badge_spring-item"
+        },
+        "badge_summer": {
+          "glb": "badge_summer-glb",
+          "file": "badge_summer-item"
+        },
+        "badge_autumn": {
+          "glb": "badge_autumn-glb",
+          "file": "badge_autumn-item"
+        },
+        "badge_winter": {
+          "glb": "badge_winter-glb",
+          "file": "badge_winter-item"
+        }
+      }
     }
   },
   "plugins": [
     "loader",
     "scenemanager",
     "player",
+    "supershader3d",
+    "item3d",
     "plants3d",
     "environment3d",
     "render3d",
@@ -239,7 +562,14 @@
         0
       ],
       "age": 0,
-      "planted": 0
+      "planted": 0,
+      "got": [
+        {
+          "name": "light",
+          "age": 0,
+          "value": 0.95
+        }
+      ]
     },
     {
       "is": "plant",
@@ -250,7 +580,14 @@
         0
       ],
       "age": 0,
-      "planted": 0
+      "planted": 0,
+      "got": [
+        {
+          "name": "water",
+          "age": 0,
+          "value": 0.1
+        }
+      ]
     },
     {
       "is": "plant",
@@ -261,7 +598,14 @@
         0
       ],
       "age": 0,
-      "planted": 0
+      "planted": 0,
+      "got": [
+        {
+          "name": "water",
+          "age": 0,
+          "value": 0.95
+        }
+      ]
     },
     {
       "is": "plant",
@@ -272,7 +616,24 @@
         0
       ],
       "age": 0,
-      "planted": 0
+      "planted": 0,
+      "got": [
+        {
+          "name": "phosphorus",
+          "age": 0,
+          "value": 0.1
+        },
+        {
+          "name": "water",
+          "age": 0,
+          "value": 0.95
+        },
+        {
+          "name": "light",
+          "age": 0,
+          "value": 0.95
+        }
+      ]
     },
     {
       "is": "plant",
