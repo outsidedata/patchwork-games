@@ -959,7 +959,8 @@
             "length": "min(age / 6, 1) * 0.07",
             "radius": "year > y || day >= 240 ? 0 : 0.0016",
             "colour": "day >= 215 ? '#7a5a3a' : '#b8433a'",
-            "down": "k == 0 ? 20 : 4"
+            "down": "k == 0 ? 20 : 4",
+            "bend": "gap > 0.03 && gap < 10 ? 260 : 0"
           }
         },
         "S": {

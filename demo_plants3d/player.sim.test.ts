@@ -2,7 +2,7 @@
 // and what each did is read off the rows. A ripe strawberry plucked is picked and gone; a grapevine pinched branches;
 // a cutting taken from the sunflower is a plant of its own, carried and put down; a stake put in beside the vine does
 // not change the vine it was; a vine lifted off its trellis keeps the plant it grew there; a shoot hanging off the
-// trellis, tied, lies on it.
+// trellis, tied, lies on it; a pot lifted takes the strawberry in it, which stays the plant it was.
 import { expect, test } from 'vitest'
 import { boot, type Scene } from '#engine/engine.ts'
 import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
@@ -131,4 +131,21 @@ test('a piece of shoot hanging off the trellis, tied, lies on the trellis', asyn
   hold({ order: 'tie', keep: false })
   send('use', v.id, id)
   expect(gaps().get(id)!).toBeLessThan(0.01)
+})
+
+test('a pot lifted takes the strawberry rooted in it, which stays the plant it was', async () => {
+  const { room, w, send, player, hold } = await tend()
+  const pot = room.rows.find((r: any) => r.kind === 'pot')
+  const potted = room.rows.find((r: any) => r.data.plant === 'strawberry' && r.data.pos[1] > 0)
+  const was = JSON.stringify(layout(w, potted).str)
+  // its runners hang over the rim, below the soil
+  expect(Math.min(...layout(w, potted).stems.flatMap(s => s.points.map(p => p[1])))).toBeLessThan(potted.data.pos[1] - 0.1)
+  hold({ lift: 'pot' })
+  send('use', pot.id, -1)
+  expect(player.data.holding).toBe(pot.id)
+  send('carry', -1, 0, -1)
+  send('use', -1, -1)
+  expect(pot.data.pos).toEqual([-1, 0, -1])
+  expect(potted.data.pos).toEqual([-1, 0.5, -1])
+  expect(JSON.stringify(layout(w, potted).str)).toBe(was)
 })

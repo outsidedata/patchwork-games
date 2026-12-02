@@ -22,13 +22,14 @@
 //                        cutting (plants3d's `taken`), where the plant stood, tipped `lay` degrees over toward where
 //                        the eye looks, and the hand holds it: the row's `holding` is its row
 //   carry(x, y, z)       the plant, cutting or shape held stands at [x, y, z]; a plant is moved with its past
-//                        (plants3d's `moved`)
+//                        (plants3d's `moved`). Every plant rooted within `rooted` metres of a shape carried, as one in
+//                        a pot is, is carried with it, with its past
 // Every shape the hand puts in or carries is written on every plant (plants3d's `stood`), so a plant grows among it
 // from the age it was put there and not before.
 // A seat's message arrives from outside the program, so each act refuses arguments of the wrong kind.
 import type { Kind, Row, W } from '#engine/engine.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
-import { solids } from '#plugins/shapes3d/shapes3d.plants3d.ts'
+import { behaviors, solids } from '#plugins/shapes3d/shapes3d.plants3d.ts'
 import { grow, layout, moved, refusal, stood, tend } from '#plugins/plants3d/plants3d.sim.ts'
 import type { Str } from '#plugins/plants3d/plants3d.rules.ts'
 
@@ -102,7 +103,10 @@ export const player: Kind = {
       if (!finite(x, y, z) || me.data.holding === 0) return
       const held = w.get(me.data.holding)
       if (held.kind === 'plant') { moved(held, w, [x, y, z]); return }
-      const was = solidOf(w, held.id)
+      const was = solidOf(w, held.id), from: number[] = held.data.pos
+      // every plant rooted on it goes with it, and with its past, before it is moved
+      const near = behaviors()[was.word].near, rooted: number = def(w, me.kind).rooted
+      for (const p of w.all('plant')) if (near(was.shape, p.data.pos).gap < rooted) moved(p, w, [p.data.pos[0] + x - from[0], p.data.pos[1] + y - from[1], p.data.pos[2] + z - from[2]])
       held.data.pos = [x, y, z]
       for (const p of w.all('plant')) stood(p, held.id, was, solidOf(w, held.id))
     },

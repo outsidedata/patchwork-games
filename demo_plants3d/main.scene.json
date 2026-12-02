@@ -14,6 +14,7 @@
     "plants3d": {
       "sheet": "plants",
       "atlas": "plants_atlas",
+      "ground": 0,
       "pages": "plants_pages",
       "kinds": ["plant"],
       "cut": 0.5,
@@ -25,6 +26,7 @@
     "shapes3d": {
       "kinds": {
         "post": { "shape": { "cylinder": { "radius": 0.035, "height": 1.25 } }, "look": { "colour": "#7a6046", "roughness": 0.9, "sides": 10 } },
+        "pot": { "shape": { "cylinder": { "radius": 0.12, "height": 0.5 } }, "look": { "colour": "#b5653f", "roughness": 0.85, "sides": 24 } },
         "stake": { "shape": { "cylinder": { "radius": 0.008, "height": 0.9 } }, "look": { "colour": "#a8865a", "roughness": 0.9, "sides": 8 } },
         "wire": { "shape": { "box": { "size": [0.006, 0.006, 2.4] } }, "look": { "colour": "#9a9a96", "roughness": 0.4 } }
       }
@@ -55,6 +57,7 @@
     "plant": { "plant": "", "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "age": 0, "planted": 0, "tends": [], "met": [] },
     "post": { "pos": [0, 0, 0], "yaw": 0 },
     "stake": { "pos": [0, 0, 0], "yaw": 0 },
+    "pot": { "pos": [0, 0, 0], "yaw": 0 },
     "wire": { "pos": [0, 0, 0], "yaw": 0 }
   },
   "actors": [
