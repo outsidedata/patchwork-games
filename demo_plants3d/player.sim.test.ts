@@ -1,12 +1,14 @@
 // The hand, in the tend scene: a seat holds each of the definition's tools and clicks (`use`), as its page sends them,
 // and what each did is read off the rows. A ripe strawberry plucked is picked and gone; a grapevine pinched branches;
 // a cutting taken from the sunflower is a plant of its own, carried and put down; a stake put in beside the vine does
-// not change the vine it was; a vine lifted off its trellis keeps the plant it grew there.
+// not change the vine it was; a vine lifted off its trellis keeps the plant it grew there; a shoot hanging off the
+// trellis, tied, lies on it.
 import { expect, test } from 'vitest'
 import { boot, type Scene } from '#engine/engine.ts'
 import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
-import { layout } from '#plugins/plants3d/plants3d.sim.ts'
+import { layout, nearest } from '#plugins/plants3d/plants3d.sim.ts'
+import { behaviors, solids } from '#plugins/shapes3d/shapes3d.plants3d.ts'
 import { sim } from './demo_plants3d.sim.ts'
 import file from './demo_plants3d.scene.json' with { type: 'json' }
 
@@ -111,4 +113,22 @@ test('a vine lifted off its trellis keeps the plant it grew there, and droops as
   expect(droop()).toEqual(held)
   v.data.age += 30
   expect(droop().slice(held.length).some(d => d > 0)).toBe(true)
+})
+
+test('a piece of shoot hanging off the trellis, tied, lies on the trellis', async () => {
+  const { w, send, plant, hold } = await tend()
+  const v = plant('grapevine')
+  v.data.age = 130
+  const near = nearest(solids(w), behaviors())
+  // how near each piece of the vine comes to the trellis
+  const gaps = () => {
+    const m = new Map<number, number>()
+    for (const s of layout(w, v).stems) s.points.forEach((p, i) => m.set(s.ids[i], Math.min(m.get(s.ids[i]) ?? Infinity, near(p)!.gap)))
+    return m
+  }
+  const I = new Set(layout(w, v).str.filter(m => m.s === 'I').map(m => m.id))
+  const [id] = [...gaps()].find(([id, g]) => I.has(id) && g > 0.05 && g < 0.3)!
+  hold({ order: 'tie', keep: false })
+  send('use', v.id, id)
+  expect(gaps().get(id)!).toBeLessThan(0.01)
 })

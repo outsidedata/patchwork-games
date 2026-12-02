@@ -95,6 +95,15 @@
               "pinched": 1
             }
           }
+        },
+        "tie": {
+          "mark": {
+            "at": "I",
+            "on": "I",
+            "set": {
+              "tied": 1
+            }
+          }
         }
       },
       "rules": [
@@ -106,7 +115,7 @@
         {
           "of": "A",
           "if": "(season == 'spring' || season == 'summer') && n < 20",
-          "to": "I(l:0.004, full:0.05 + 0.04 * min(1, n / 4), r:0.003, w:0, d:gap < 0.15 ? 0 : n * 0.8) [ +(a:80) L ] [ -(a:80) K(c:n >= 3 && n <= 4) ] B(y:year) /(a:180) A(n:n + 1)"
+          "to": "I(l:0.004, full:0.05 + 0.04 * min(1, n / 4), r:0.003, w:0, d:gap < 0.15 ? 0 : n * 0.8, tied:0) [ +(a:80) L ] [ -(a:80) K(c:n >= 3 && n <= 4) ] B(y:year) /(a:180) A(n:n + 1)"
         },
         {
           "of": "A",
@@ -115,7 +124,7 @@
         },
         {
           "of": "I",
-          "to": "I(l:min(full, l + full * step / 16), r:r + (w == 1 && season == 'summer' ? 0.0001 * step : 0) + (w == 0 ? 0.00001 * step : 0), w:w == 1 || season == 'autumn' ? 1 : 0)"
+          "to": "I(l:min(full, l + full * step / 16), r:r + (w == 1 && season == 'summer' ? 0.0001 * step : 0) + (w == 0 ? 0.00001 * step : 0), w:w == 1 || season == 'autumn' ? 1 : 0, tied:tied)"
         },
         {
           "of": "L",
@@ -139,9 +148,9 @@
             "length": "l",
             "radius": "r",
             "colour": "w == 1 ? '#6e5038' : '#7fa047'",
-            "down": "d * l / 0.09",
+            "down": "tied == 1 ? 0 : d * l / 0.09",
             "seek": "gap > 0.02 && gap < 0.5 ? 240 : 0",
-            "cling": "climb < -0.2 ? 0 : 0.03"
+            "cling": "tied == 1 ? 0.3 : climb < -0.2 ? 0 : 0.03"
           }
         },
         "A": {
