@@ -1,4 +1,12 @@
 {
+  "jobs": {
+    "cut": {},
+    "pluck": {},
+    "pinch": {},
+    "tie": {
+      "cling": 0.3
+    }
+  },
   "plants": {
     "grapevine": {
       "pictures": {
@@ -56,143 +64,60 @@
           "crossed": 2
         }
       },
-      "seed": "A(n:0, pinched:0)",
-      "step": 4,
-      "year": {
-        "days": 360,
-        "seasons": [
-          [
-            "spring",
-            0
-          ],
-          [
-            "summer",
-            60
-          ],
-          [
-            "autumn",
-            150
-          ],
-          [
-            "winter",
-            240
-          ]
-        ]
-      },
-      "orders": {
-        "cut": {
-          "cut": {
-            "at": "I",
-            "after": "I",
-            "leaves": "X"
-          }
-        },
-        "pinch": {
-          "mark": {
-            "at": "I",
-            "on": "A",
-            "set": {
-              "pinched": 1
-            }
-          }
-        },
-        "tie": {
-          "mark": {
-            "at": "I",
-            "on": "I",
-            "set": {
-              "tied": 1
-            }
-          }
-        }
-      },
-      "rules": [
-        {
-          "of": "A",
-          "if": "pinched == 1",
-          "to": "[ +(a:45) A(n:n, pinched:0) ] [ -(a:45) A(n:n, pinched:0) ]"
-        },
-        {
-          "of": "A",
-          "if": "(season == 'spring' || season == 'summer') && n < 20",
-          "to": "I(l:0.004, full:0.05 + 0.04 * min(1, n / 4), r:0.003, w:0, d:gap < 0.15 ? 0 : n * 0.8, tied:0) [ +(a:80) L ] [ -(a:80) K(c:n >= 3 && n <= 4) ] B(y:year) /(a:180) A(n:n + 1)"
-        },
-        {
-          "of": "A",
-          "if": "season == 'autumn' || season == 'winter' || n >= 20",
-          "to": ""
-        },
-        {
-          "of": "I",
-          "to": "I(l:min(full, l + full * step / 16), r:r + (w == 1 && season == 'summer' ? 0.0001 * step : 0) + (w == 0 ? 0.00001 * step : 0), w:w == 1 || season == 'autumn' ? 1 : 0, tied:tied)"
-        },
-        {
-          "of": "L",
-          "if": "season == 'winter'",
-          "to": ""
-        },
-        {
-          "of": "K",
-          "if": "season == 'winter' || c == 0",
-          "to": ""
-        },
-        {
-          "of": "B",
-          "if": "day < step && y == year - 1 && count('B') < 2",
-          "to": "[ /(a:90) +(a:40) A(n:0, pinched:0) ]"
-        }
-      ],
-      "draw": {
-        "I": {
-          "stem": {
-            "length": "l",
-            "radius": "r",
-            "colour": "w == 1 ? '#6e5038' : '#7fa047'",
-            "down": "tied == 1 ? 0 : d * l / 0.09",
-            "seek": "gap > 0.02 && gap < 0.5 ? 240 : 0",
-            "cling": "tied == 1 ? 0.3 : climb < -0.2 ? 0 : 0.03"
-          }
-        },
-        "A": {
-          "sense": {}
-        },
-        "+": {
-          "turn": "a"
-        },
-        "-": {
-          "turn": "-a"
-        },
-        "/": {
-          "roll": "a"
-        },
-        "U": {
-          "up": "a"
-        },
-        "L": {
-          "card": {
-            "set": "season == 'autumn' ? 'autumn' : age < 16 ? 'young' : 'leaf'",
-            "length": "0.02 + 0.14 * min(1, age / 24)",
-            "stalk": {
-              "length": "0.09 * min(1, age / 20)",
-              "radius": 0.0015,
-              "colour": "'#8aa64e'",
-              "arch": 50
-            },
-            "knee": 75
-          }
-        },
-        "K": {
-          "card": {
-            "set": "age < 36 ? 'flower' : day < 150 ? 'green' : day < 190 ? 'veraison' : 'ripe'",
-            "length": "0.06 + 0.1 * min(1, age / 60)",
-            "stalk": {
-              "length": 0.04,
-              "radius": 0.0015,
-              "colour": "'#8aa64e'",
-              "arch": 120
-            },
-            "knee": 90
-          }
+      "words": {
+        "canes": {
+          "step": 4,
+          "year": 360,
+          "summer": 60,
+          "autumn": 150,
+          "winter": 240,
+          "nodes": 20,
+          "internode": 0.05,
+          "internodeGain": 0.04,
+          "internodeGainNodes": 4,
+          "internodeStart": 0.004,
+          "internodeDays": 16,
+          "radius": 0.003,
+          "thickenWood": 0.0001,
+          "thickenGreen": 0.00001,
+          "held": 0.15,
+          "droop": 0.8,
+          "droopLength": 0.09,
+          "seek": 240,
+          "seekFrom": 0.02,
+          "seekTo": 0.5,
+          "cling": 0.03,
+          "letGo": -0.2,
+          "wood": "#6e5038",
+          "green": "#7fa047",
+          "leafTurn": 80,
+          "bunchTurn": 80,
+          "bunchFrom": 3,
+          "bunchTo": 4,
+          "roll": 180,
+          "buds": 2,
+          "budRoll": 90,
+          "budTurn": 40,
+          "pinchTurn": 45,
+          "leafYoung": 16,
+          "leaf": 0.02,
+          "leafGrow": 0.14,
+          "leafDays": 24,
+          "leafStalk": 0.09,
+          "leafStalkDays": 20,
+          "stalkRadius": 0.0015,
+          "stalkColour": "#8aa64e",
+          "leafArch": 50,
+          "leafKnee": 75,
+          "flowering": 36,
+          "veraison": 150,
+          "ripe": 190,
+          "bunch": 0.06,
+          "bunchGrow": 0.1,
+          "bunchDays": 60,
+          "bunchStalk": 0.04,
+          "bunchArch": 120,
+          "bunchKnee": 90
         }
       }
     },
@@ -215,133 +140,45 @@
           "crossed": 2
         }
       },
-      "seed": "Q(n:0, k:0)",
-      "step": 4,
-      "year": {
-        "days": 360,
-        "seasons": [
-          [
-            "winter",
-            0
-          ],
-          [
-            "spring",
-            60
-          ],
-          [
-            "summer",
-            150
-          ],
-          [
-            "autumn",
-            240
-          ],
-          [
-            "rest",
-            300
-          ]
-        ]
-      },
-      "orders": {
-        "cut": {
-          "cut": {
-            "at": "I",
-            "after": "S",
-            "leaves": "X"
-          }
-        }
-      },
-      "rules": [
-        {
-          "of": "Q",
-          "if": "day < step && year >= 1",
-          "to": "[ S(l:0.01) ] Q(n:0, k:0)"
-        },
-        {
-          "of": "Q",
-          "if": "season == 'rest'",
-          "to": "Q(n:0, k:0)"
-        },
-        {
-          "of": "Q",
-          "if": "n < 6 && k % 3 == 2 && (season == 'spring' || season == 'summer' || (season == 'winter' && year == 0))",
-          "to": "[ /(a:180 * n + 8 * n) +(a:10 + 4 * n) L ] Q(n:n + 1, k:k + 1)"
-        },
-        {
-          "of": "Q",
-          "to": "Q(k:k + 1)"
-        },
-        {
-          "of": "L",
-          "if": "season == 'rest'",
-          "to": ""
-        },
-        {
-          "of": "S",
-          "if": "season == 'spring' && last('F')",
-          "to": ""
-        },
-        {
-          "of": "S",
-          "if": "l >= 0.5 && last('F')",
-          "to": "S F"
-        },
-        {
-          "of": "S",
-          "to": "S(l:min(0.5, l + 0.02 * step))"
-        },
-        {
-          "of": "F",
-          "if": "age > 44",
-          "to": ""
-        }
-      ],
-      "draw": {
-        "Q": {
-          "stem": {
-            "length": 0.06,
-            "radius": 0.04,
-            "colour": "'#b48a62'"
-          }
-        },
-        "/": {
-          "roll": "a"
-        },
-        "+": {
-          "turn": "a"
-        },
-        "S": {
-          "stem": {
-            "length": "l",
-            "radius": 0.009,
-            "colour": "'#5f8c3c'"
-          }
-        },
-        "L": {
-          "card": {
-            "set": "'leaf'",
-            "length": "0.05 + 0.5 * min(1, age / 50)",
-            "stalk": {
-              "length": 0,
-              "radius": 0.003,
-              "colour": "'#5d8a3a'",
-              "arch": 0
-            },
-            "knee": 0
-          }
-        },
-        "F": {
-          "card": {
-            "set": "'flower'",
-            "length": "0.1 + 0.2 * min(1, age / 12)",
-            "stalk": {
-              "length": 0.02,
-              "radius": 0.006,
-              "colour": "'#5f8c3c'",
-              "arch": 0
-            },
-            "knee": 0
-          }
+      "words": {
+        "bulb": {
+          "step": 4,
+          "year": 360,
+          "spring": 60,
+          "summer": 150,
+          "autumn": 240,
+          "rest": 300,
+          "leaves": 6,
+          "leafSteps": 3,
+          "leafPhase": 2,
+          "leafRoll": 180,
+          "leafRollGain": 8,
+          "leafTurn": 10,
+          "leafTurnGain": 4,
+          "scapeStart": 0.01,
+          "scape": 0.5,
+          "scapeGrow": 0.02,
+          "scapeRadius": 0.009,
+          "scapeColour": "#5f8c3c",
+          "flowerDays": 44,
+          "bulb": 0.06,
+          "bulbRadius": 0.04,
+          "bulbColour": "#b48a62",
+          "leaf": 0.05,
+          "leafGrow": 0.5,
+          "leafDays": 50,
+          "leafStalk": 0,
+          "leafStalkRadius": 0.003,
+          "leafStalkColour": "#5d8a3a",
+          "leafArch": 0,
+          "leafKnee": 0,
+          "flower": 0.1,
+          "flowerGrow": 0.2,
+          "flowerOpenDays": 12,
+          "flowerStalk": 0.02,
+          "flowerStalkRadius": 0.006,
+          "flowerArch": 0,
+          "flowerKnee": 0
         }
       }
     },
@@ -371,160 +208,94 @@
           "curl": 0.3
         }
       },
-      "seed": "C(m:0, k:1000)",
-      "step": 4,
-      "year": {
-        "days": 360,
-        "seasons": [
-          [
-            "spring",
-            0
-          ],
-          [
-            "summer",
-            90
-          ],
-          [
-            "autumn",
-            180
-          ],
-          [
-            "winter",
-            270
-          ]
-        ]
-      },
-      "orders": {
-        "cut": {
-          "cut": {
-            "at": "I",
-            "after": "I",
-            "leaves": "X"
-          }
-        }
-      },
-      "rules": [
-        {
-          "of": "C",
-          "if": "k >= 160 && m < 4 && (season == 'spring' || season == 'summer')",
-          "to": "[ /(a:100 * m + 20) +(a:m == 0 ? 4 : 22 + 6 * m) A(n:m == 0 ? 0 : 2, k:100) ] C(m:m + 1, k:0)"
-        },
-        {
-          "of": "C",
-          "to": "C(k:k + step)"
-        },
-        {
-          "of": "A",
-          "if": "k >= (season == 'winter' ? 60 : season == 'autumn' ? 40 : 24)",
-          "to": "I(l:0.003, full:min(0.03, 0.012 + 0.0015 * n), r:min(0.02, 0.006 + 0.001 * n)) [ T(a:20) J(l:0.002, f:min(0.11, 0.025 + 0.0085 * n), r:min(0.008, 0.0035 + 0.0004 * n)) J(l:0.002, f:min(0.11, 0.025 + 0.0085 * n), r:min(0.008, 0.0035 + 0.0004 * n)) J(l:0.002, f:min(0.11, 0.025 + 0.0085 * n), r:min(0.008, 0.0035 + 0.0004 * n)) J(l:0.002, f:min(0.11, 0.025 + 0.0085 * n), r:min(0.008, 0.0035 + 0.0004 * n)) J(l:0.002, f:min(0.11, 0.025 + 0.0085 * n), r:min(0.008, 0.0035 + 0.0004 * n)) J(l:0.002, f:min(0.11, 0.025 + 0.0085 * n), r:min(0.008, 0.0035 + 0.0004 * n)) P(n:n) ] [ G(n:n) ] B(n:n) /(a:150) A(n:n + 1, k:0)"
-        },
-        {
-          "of": "A",
-          "to": "A(k:k + step)"
-        },
-        {
-          "of": "I",
-          "to": "I(l:min(full, l + full * step / 20), r:r + 0.000004 * step)"
-        },
-        {
-          "of": "J",
-          "if": "age > 560",
-          "to": ""
-        },
-        {
-          "of": "J",
-          "to": "J(l:min(f, l + f * step / 18))"
-        },
-        {
-          "of": "P",
-          "if": "age > 560",
-          "to": ""
-        },
-        {
-          "of": "G",
-          "if": "n >= 6 && n % 3 == 0 && age > 90 && (season == 'spring' || season == 'summer')",
-          "to": "/(a:90) +(a:70) R(l:0.005, i:0)"
-        },
-        {
-          "of": "R",
-          "if": "last('R') && l >= 0.08 && i < 7",
-          "to": "R(l:0.08) R(l:0.005, i:i + 1)"
-        },
-        {
-          "of": "R",
-          "if": "last('R') && l < 0.08 && (season == 'spring' || season == 'summer')",
-          "to": "R(l:l + 0.002 * step)"
-        },
-        {
-          "of": "B",
-          "if": "ahead('X', 3) && count('A') == 0",
-          "to": "W(n:n, k:0)"
-        },
-        {
-          "of": "W",
-          "if": "k >= 40",
-          "to": "[ /(a:90) +(a:35) A(n:n + 1, k:100) ]"
-        },
-        {
-          "of": "W",
-          "to": "W(k:k + step)"
-        }
-      ],
-      "draw": {
-        "C": {
-          "stem": {
-            "length": 0.01,
-            "radius": 0.012,
-            "colour": "'#6b5a3a'"
-          }
-        },
-        "I": {
-          "stem": {
-            "length": "l",
-            "radius": "r",
-            "colour": "age > 300 ? '#6f6a3e' : '#5e8a3a'",
-            "down": "min(2.5, age / 100)",
-            "up": "age < 90 ? 6 : 0"
-          }
-        },
-        "J": {
-          "stem": {
-            "length": "l",
-            "radius": "r",
-            "colour": "'#5f8f3c'",
-            "down": "min(4, age / 60)",
-            "up": "max(3, 12 - age / 20)"
-          }
-        },
-        "R": {
-          "stem": {
-            "length": "l",
-            "radius": 0.003,
-            "colour": "'#6b5033'",
-            "down": 25
-          }
-        },
-        "+": {
-          "turn": "a"
-        },
-        "/": {
-          "roll": "a"
-        },
-        "P": {
-          "card": {
-            "set": "age < 12 ? 'rolled' : n < 5 ? 'young' : 'leaf'",
-            "length": "(age < 12 ? 0.6 : 1) * min(0.5, 0.09 + 0.035 * n) * min(1, 0.3 + age / 24)",
-            "stalk": {
-              "length": 0,
-              "radius": 0.003,
-              "colour": "'#5f8f3c'",
-              "arch": 0
-            },
-            "knee": "age < 12 ? 0 : 80"
-          }
-        },
-        "T": {
-          "turn": "a + min(25, age / 12)"
+      "words": {
+        "clump": {
+          "step": 4,
+          "year": 360,
+          "summer": 90,
+          "autumn": 180,
+          "winter": 270,
+          "crownReady": 1000,
+          "shootDays": 160,
+          "shoots": 4,
+          "shootRoll": 100,
+          "shootRollStart": 20,
+          "firstTurn": 4,
+          "shootTurn": 22,
+          "shootTurnGain": 6,
+          "shootLeaf": [0, 2],
+          "leafReady": 100,
+          "leafEvery": 24,
+          "leafEveryAutumn": 40,
+          "leafEveryWinter": 60,
+          "internodeStart": 0.003,
+          "internode": 0.012,
+          "internodeGain": 0.0015,
+          "internodeMax": 0.03,
+          "radius": 0.006,
+          "radiusGain": 0.001,
+          "radiusMax": 0.02,
+          "internodeDays": 20,
+          "thicken": 0.000004,
+          "petioleTurn": 20,
+          "petioleSpread": 25,
+          "petioleSpreadDays": 12,
+          "petiolePieces": 6,
+          "petioleStart": 0.002,
+          "petiole": 0.025,
+          "petioleGain": 0.0085,
+          "petioleMax": 0.11,
+          "petioleRadius": 0.0035,
+          "petioleRadiusGain": 0.0004,
+          "petioleRadiusMax": 0.008,
+          "petioleDays": 18,
+          "leafLife": 560,
+          "leafRoll": 150,
+          "rootFrom": 6,
+          "rootEvery": 3,
+          "rootAge": 90,
+          "rootRoll": 90,
+          "rootTurn": 70,
+          "rootStart": 0.005,
+          "rootPiece": 0.08,
+          "rootPieces": 7,
+          "rootGrow": 0.002,
+          "cutNear": 3,
+          "budDays": 40,
+          "budRoll": 90,
+          "budTurn": 35,
+          "crownLength": 0.01,
+          "crownRadius": 0.012,
+          "crownColour": "#6b5a3a",
+          "woodAge": 300,
+          "wood": "#6f6a3e",
+          "green": "#5e8a3a",
+          "sag": 2.5,
+          "sagDays": 100,
+          "rise": 6,
+          "riseDays": 90,
+          "petioleColour": "#5f8f3c",
+          "petioleSag": 4,
+          "petioleSagDays": 60,
+          "petioleRise": 12,
+          "petioleRiseDays": 20,
+          "petioleRiseMin": 3,
+          "rootRadius": 0.003,
+          "rootColour": "#6b5033",
+          "rootDown": 25,
+          "rolledDays": 12,
+          "youngLeaves": 5,
+          "rolledSize": 0.6,
+          "leaf": 0.09,
+          "leafGain": 0.035,
+          "leafMax": 0.5,
+          "leafOpen": 0.3,
+          "leafOpenDays": 24,
+          "leafStalk": 0,
+          "leafStalkRadius": 0.003,
+          "leafArch": 0,
+          "rolledKnee": 0,
+          "leafKnee": 80
         }
       }
     },
@@ -586,184 +357,93 @@
           "crossed": 2
         }
       },
-      "seed": "G(sent:-1)",
-      "step": 3,
-      "year": {
-        "days": 360,
-        "seasons": [
-          [
-            "spring",
-            0
-          ],
-          [
-            "summer",
-            90
-          ],
-          [
-            "autumn",
-            180
-          ],
-          [
-            "winter",
-            270
-          ]
-        ]
-      },
-      "rules": [
-        {
-          "of": "G",
-          "if": "sent < year && day >= 3 && year == 0",
-          "to": "G(sent:year) [ I(lv:0, v:0) [ &(a:80) C ] [ /(a:180) &(a:80) C ] A(n:1, lv:0, at:0, v:0) ]"
-        },
-        {
-          "of": "G",
-          "if": "sent < year && day >= 3 && year == 1",
-          "to": "G(sent:year) [ /(a:0) &(a:24) I(lv:0, v:1) [ &(a:55) L(lv:0, v:1) ] A(n:1, lv:0, at:0, v:1) ] [ /(a:120) &(a:24) I(lv:0, v:1) [ &(a:55) L(lv:0, v:1) ] A(n:1, lv:0, at:0, v:1) ] [ /(a:240) &(a:24) I(lv:0, v:1) [ &(a:55) L(lv:0, v:1) ] A(n:1, lv:0, at:0, v:1) ]"
-        },
-        {
-          "of": "G",
-          "if": "sent < year && day >= 3 && year >= 2",
-          "to": "G(sent:year) [ /(a:0) &(a:28) I(lv:0, v:2) [ &(a:55) L(lv:0, v:2) ] A(n:1, lv:0, at:0, v:2) ] [ /(a:72) &(a:28) I(lv:0, v:2) [ &(a:55) L(lv:0, v:2) ] A(n:1, lv:0, at:0, v:2) ] [ /(a:144) &(a:28) I(lv:0, v:2) [ &(a:55) L(lv:0, v:2) ] A(n:1, lv:0, at:0, v:2) ] [ /(a:216) &(a:28) I(lv:0, v:2) [ &(a:55) L(lv:0, v:2) ] A(n:1, lv:0, at:0, v:2) ] [ /(a:288) &(a:28) I(lv:0, v:2) [ &(a:55) L(lv:0, v:2) ] A(n:1, lv:0, at:0, v:2) ]"
-        },
-        {
-          "of": "A",
-          "if": "season == 'winter' && day >= 300",
-          "to": ""
-        },
-        {
-          "of": "A",
-          "if": "day < 170 && age - at >= 9 && n >= (lv == 0 ? 4 + v : lv == 1 ? 1 : 2) && lv < 4 + min(v, 1)",
-          "to": "I(lv:lv, v:v) /(a:90) [ &(a:(lv == 0 ? 24 : lv == 1 ? 36 : 30)) A(n:0, lv:lv + 1, at:age) ] [ &(a:(lv == 0 ? -24 : lv == 1 ? -36 : -30)) A(n:0, lv:lv + 1, at:0, v:v) ] [ /(a:90) &(a:30) U R ]"
-        },
-        {
-          "of": "A",
-          "if": "day < 170 && age - at >= 9 && lv >= 2 && n % 2 == 1 && n < (lv >= 4 + min(v, 1) ? 3 : 99)",
-          "to": "I(lv:lv, v:v) [ /(a:n * 137) &(a:60) L(lv:lv, v:v) ] [ /(a:n * 137 + 180) &(a:30) U R ] A(n:n + 1, at:age)"
-        },
-        {
-          "of": "A",
-          "if": "day < 170 && age - at >= 9 && n < (lv >= 4 + min(v, 1) ? 3 : 99)",
-          "to": "I(lv:lv, v:v) [ /(a:n * 137) &(a:60) L(lv:lv, v:v) ] A(n:n + 1, at:age)"
-        },
-        {
-          "of": "I",
-          "if": "season == 'winter' && day >= 300",
-          "to": ""
-        },
-        {
-          "of": "L",
-          "if": "day >= 262 - lv * 4",
-          "to": ""
-        },
-        {
-          "of": "C",
-          "if": "age >= 45 || day >= 255",
-          "to": ""
-        },
-        {
-          "of": "R",
-          "if": "season == 'winter' && day >= 300",
-          "to": ""
-        },
-        {
-          "of": "X",
-          "if": "season == 'winter' && day >= 300",
-          "to": ""
-        },
-        {
-          "of": "X",
-          "if": "s == 0 && age >= 9 && day < 160",
-          "to": "X(s:1) [ &(a:35) A(n:0, lv:2, at:0, v:min(year, 2)) ]"
-        },
-        {
-          "of": "/",
-          "if": "season == 'winter' && day >= 300",
-          "to": ""
-        },
-        {
-          "of": "&",
-          "if": "season == 'winter' && day >= 300",
-          "to": ""
-        },
-        {
-          "of": "U",
-          "if": "season == 'winter' && day >= 300",
-          "to": ""
-        }
-      ],
-      "orders": {
-        "cut": {
-          "cut": {
-            "at": "I",
-            "after": "I",
-            "leaves": "X(s:0)"
-          }
-        }
-      },
-      "draw": {
-        "I": {
-          "stem": {
-            "length": "min(age / 12, 1) * (lv == 0 ? 0.11 : lv == 1 ? 0.09 : lv == 2 ? 0.08 : lv == 3 ? 0.07 : 0.06) * (1 + 0.25 * v)",
-            "radius": "(lv == 0 ? 0.013 : lv == 1 ? 0.009 : lv == 2 ? 0.0065 : lv == 3 ? 0.0048 : 0.0036) * (1 + 0.4 * v) * clamp(age / 60, 0.35, 1)",
-            "colour": "season == 'winter' ? '#a89484' : age < 12 ? '#d4588a' : lv == 0 ? '#9c1f48' : lv == 1 ? '#b0255a' : '#c4336a'",
-            "up": "lv == 0 && v == 0 ? 2 : 0",
-            "down": "lv >= 1 ? 2.5 : 0"
-          }
-        },
-        "/": {
-          "roll": "a"
-        },
-        "&": {
-          "pitch": "a"
-        },
-        "U": {
-          "up": "clamp(40 - age, 0, 40)"
-        },
-        "L": {
-          "card": {
-            "set": "day >= 205 - lv * 6 ? 'autumn' : 'leaf'",
-            "length": "min(age / 18, 1) * (lv >= 4 ? 0.15 : 0.2) * (1 + 0.15 * v)",
-            "stalk": {
-              "length": 0.035,
-              "radius": 0.0024,
-              "colour": "'#c04a78'",
-              "arch": 10
-            },
-            "knee": 8
-          }
-        },
-        "C": {
-          "card": {
-            "set": "'seedleaf'",
-            "length": "min(age / 6, 1) * 0.035",
-            "stalk": {
-              "length": 0.006,
-              "radius": 0.0015,
-              "colour": "'#d4588a'",
-              "arch": 0
-            },
-            "knee": 30
-          }
-        },
-        "R": {
-          "card": {
-            "set": "age < 12 ? 'bud' : age < 30 ? 'bloom' : age < 55 ? 'green' : 'ripe'",
-            "length": "0.08 + min(age / 30, 1) * 0.16",
-            "stalk": {
-              "length": 0.04,
-              "radius": 0.0028,
-              "colour": "'#c02a62'",
-              "arch": "clamp((age - 20) * 2.5, 0, 80)"
-            },
-            "knee": "clamp((age - 25) * 2.5, 0, 120)"
-          }
-        },
-        "X": {
-          "stem": {
-            "length": 0.01,
-            "radius": 0.008,
-            "colour": "'#d8c09a'"
-          }
+      "words": {
+        "forks": {
+          "step": 3,
+          "year": 360,
+          "summer": 90,
+          "autumn": 180,
+          "winter": 270,
+          "wake": 3,
+          "dieBack": 300,
+          "seedLeafTurn": 80,
+          "seedLeafRoll": 180,
+          "shoots": [3, 5],
+          "shootLean": [24, 28],
+          "shootLeafTurn": 55,
+          "growUntil": 170,
+          "nodeDays": 9,
+          "trunkNodes": 4,
+          "forkNodes": [1, 2],
+          "forks": 4,
+          "forkRoll": 90,
+          "forkTurn": [24, 36, 30],
+          "fruitRoll": 90,
+          "fruitTurn": 30,
+          "fruitFrom": 2,
+          "fruitAcross": 180,
+          "lastNodes": 3,
+          "maxNodes": 99,
+          "leafRoll": 137,
+          "leafTurn": 60,
+          "leafFall": 262,
+          "leafFallEarlier": 4,
+          "seedLeafDays": 45,
+          "seedLeafFall": 255,
+          "sproutDays": 9,
+          "sproutUntil": 160,
+          "sproutTurn": 35,
+          "sproutLevel": 2,
+          "stemDays": 12,
+          "lengths": [0.11, 0.09, 0.08, 0.07, 0.06],
+          "lengthGain": 0.25,
+          "radii": [0.013, 0.009, 0.0065, 0.0048, 0.0036],
+          "radiusGain": 0.4,
+          "radiusStart": 0.35,
+          "thickenDays": 60,
+          "deadColour": "#a89484",
+          "youngColour": "#d4588a",
+          "youngDays": 12,
+          "stemColours": ["#9c1f48", "#b0255a", "#c4336a"],
+          "seedlingUp": 2,
+          "forkDown": 2.5,
+          "fruitRise": 40,
+          "autumnDay": 205,
+          "autumnEarlier": 6,
+          "leafDays": 18,
+          "smallFrom": 4,
+          "leaf": 0.2,
+          "smallLeaf": 0.15,
+          "leafGain": 0.15,
+          "leafStalk": 0.035,
+          "leafStalkRadius": 0.0024,
+          "leafStalkColour": "#c04a78",
+          "leafArch": 10,
+          "leafKnee": 8,
+          "seedLeaf": 0.035,
+          "seedLeafGrowDays": 6,
+          "seedLeafStalk": 0.006,
+          "seedLeafStalkRadius": 0.0015,
+          "seedLeafStalkColour": "#d4588a",
+          "seedLeafKnee": 30,
+          "budDays": 12,
+          "bloomDays": 30,
+          "greenDays": 55,
+          "fruit": 0.08,
+          "fruitGrow": 0.16,
+          "fruitGrowDays": 30,
+          "fruitStalk": 0.04,
+          "fruitStalkRadius": 0.0028,
+          "fruitStalkColour": "#c02a62",
+          "archFrom": 20,
+          "archRate": 2.5,
+          "arch": 80,
+          "kneeFrom": 25,
+          "kneeRate": 2.5,
+          "knee": 120,
+          "stumpLength": 0.01,
+          "stumpRadius": 0.008,
+          "stumpColour": "#d8c09a"
         }
       }
     },
@@ -824,181 +504,109 @@
           "crossed": 2
         }
       },
-      "seed": "H C M(v:0, y:0, n:0, nt:0, f:0, fy:0, r:0)",
-      "step": 3,
-      "year": {
-        "days": 360,
-        "seasons": [
-          [
-            "spring",
-            0
-          ],
-          [
-            "summer",
-            90
-          ],
-          [
-            "autumn",
-            180
-          ],
-          [
-            "winter",
-            270
-          ]
-        ]
-      },
-      "rules": [
-        {
-          "of": "L",
-          "if": "plucked == 1",
-          "to": ""
+      "words": {
+        "runners": {
+          "start": 100,
+          "end": 200,
+          "every": 20,
+          "runners": [3, 5],
+          "babyRunners": 2,
+          "roll": 137,
+          "rollFrom": 30,
+          "babyRoll": 50,
+          "lie": 86,
+          "nodeDays": 4,
+          "nodes": 6,
+          "crowns": [2, 5],
+          "dieBack": 240,
+          "internode": 0.07,
+          "internodeDays": 6,
+          "radius": 0.0016,
+          "red": "#b8433a",
+          "brown": "#7a5a3a",
+          "browns": 215,
+          "firstDroop": 20,
+          "droop": 4,
+          "bend": 260,
+          "bendFrom": 0.03,
+          "bendTo": 10
         },
-        {
-          "of": "F",
-          "if": "plucked == 1",
-          "to": ""
-        },
-        {
-          "of": "M",
-          "if": "fy != year",
-          "to": "M(f:0, r:0, fy:year)"
-        },
-        {
-          "of": "M",
-          "if": "day >= 12 + 10 * f && day < 70 && f < (v == 0 ? (year == 0 ? 3 : 5) : (year > y ? 3 : 0))",
-          "to": "[ H /(a:f * 137 + 60) &(a:45) S S [ &(a:35) W F(plucked:0) ] [ /(a:120) &(a:35) W F(plucked:0) ] [ /(a:240) &(a:35) W F(plucked:0) ] ] M(f:f + 1)"
-        },
-        {
-          "of": "M",
-          "if": "day >= 100 + 20 * r && day < 200 && r < (v == 0 ? (year == 0 ? 3 : 5) : (year > y ? 2 : 0))",
-          "to": "[ H /(a:r * 137 + 30 + v * 50) &(a:86) N(k:0, y:year, at:0) ] M(r:r + 1)"
-        },
-        {
-          "of": "M",
-          "if": "day < 270 && age >= nt + (n < 4 ? 1 : day >= 200 ? 12 : v == 0 ? 4 : 6)",
-          "to": "[ H /(a:n * 137) E(b:day) L(plucked:0, b:day, z:(v == 0 ? (year == 0 ? 0.85 : 1) : (year > y ? 0.9 : 0.55)) * (day >= 200 ? 0.7 : 1)) ] M(n:n + 1, nt:age)"
-        },
-        {
-          "of": "L",
-          "if": "age >= (b >= 200 ? 150 : 95)",
-          "to": ""
-        },
-        {
-          "of": "S",
-          "if": "age >= 58",
-          "to": ""
-        },
-        {
-          "of": "F",
-          "if": "age >= 58",
-          "to": ""
-        },
-        {
-          "of": "N",
-          "if": "day >= 240",
-          "to": ""
-        },
-        {
-          "of": "N",
-          "if": "age - at >= 4 && (k == 2 || k == 5)",
-          "to": "I(y:y, k:k) [ H C M(v:1, y:year, n:0, nt:0, f:0, fy:year, r:0) ] N(k:k + 1, at:age)"
-        },
-        {
-          "of": "N",
-          "if": "age - at >= 4 && k < 6",
-          "to": "I(y:y, k:k) N(k:k + 1, at:age)"
-        }
-      ],
-      "orders": {
-        "cut": {
-          "cut": {
-            "at": "I",
-            "after": "I",
-            "leaves": "X"
-          }
-        },
-        "pluck": {
-          "mark": {
-            "at": "L F",
-            "on": "L F",
-            "set": {
-              "plucked": 1
-            }
-          }
-        }
-      },
-      "draw": {
-        "H": {
-          "up": 180
-        },
-        "/": {
-          "roll": "a"
-        },
-        "&": {
-          "pitch": "a"
-        },
-        "E": {
-          "pitch": "b >= 200 && (day >= 270 || day < 30) ? 70 : 8 + min(age / 90, 1) * 62"
-        },
-        "C": {
-          "stem": {
-            "length": 0.012,
-            "radius": 0.007,
-            "colour": "'#6b4a2b'"
-          }
-        },
-        "X": {
-          "stem": {
-            "length": 0.006,
-            "radius": 0.002,
-            "colour": "'#c9b48a'"
-          }
-        },
-        "I": {
-          "stem": {
-            "length": "min(age / 6, 1) * 0.07",
-            "radius": "year > y || day >= 240 ? 0 : 0.0016",
-            "colour": "day >= 215 ? '#7a5a3a' : '#b8433a'",
-            "down": "k == 0 ? 20 : 4",
-            "bend": "gap > 0.03 && gap < 10 ? 260 : 0"
-          }
-        },
-        "S": {
-          "stem": {
-            "length": "min(age / 8, 1) * 0.045",
-            "radius": 0.0016,
-            "colour": "'#7f9a45'",
-            "down": "clamp((age - 18) * 3, 0, 45)"
-          }
-        },
-        "W": {
-          "up": "age < 14 ? 50 : 0"
-        },
-        "L": {
-          "card": {
-            "set": "b >= 200 && (day >= 270 || day < 60) ? 'winter' : age >= 85 || (day >= 180 && age >= 60) ? 'autumn' : 'leaf'",
-            "length": "z * min(age / 25, 1) * 0.11",
-            "stalk": {
-              "length": "z * (0.03 + min(age / 50, 1) * 0.12)",
-              "radius": 0.0018,
-              "colour": "'#6f8f3a'",
-              "arch": "min(age / 90, 1) * 40"
-            },
-            "knee": "max(0, 92 - (b >= 200 && (day >= 270 || day < 30) ? 70 : 8 + min(age / 90, 1) * 62) - min(age / 90, 1) * 40)"
-          }
-        },
-        "F": {
-          "card": {
-            "set": "age < 14 ? 'flower' : age < 24 ? 'green' : age < 30 ? 'white' : age < 52 ? 'ripe' : ''",
-            "length": "age < 14 ? 0.026 : age < 24 ? 0.012 + (age - 14) * 0.0012 : age < 30 ? 0.028 : 0.034",
-            "stalk": {
-              "length": 0.025,
-              "radius": 0.001,
-              "colour": "'#7f9a45'",
-              "arch": "age < 14 ? 0 : 60"
-            },
-            "knee": "age < 14 ? 80 : 170"
-          }
+        "crown": {
+          "step": 3,
+          "year": 360,
+          "summer": 90,
+          "autumn": 180,
+          "winter": 270,
+          "roll": 137,
+          "trussRollFrom": 60,
+          "trussStart": 12,
+          "trussEnd": 70,
+          "trussEvery": 10,
+          "trusses": [3, 5],
+          "babyTrusses": 3,
+          "trussLean": 45,
+          "trussStalks": 2,
+          "flowers": 3,
+          "flowerRoll": 120,
+          "flowerLean": 35,
+          "trussDays": 58,
+          "firstLeaves": 4,
+          "firstLeafEvery": 1,
+          "leafEvery": 4,
+          "babyLeafEvery": 6,
+          "late": 200,
+          "lateLeafEvery": 12,
+          "sizes": [0.85, 1],
+          "babySize": 0.9,
+          "babyFirstSize": 0.55,
+          "lateSize": 0.7,
+          "leafDays": 95,
+          "lateLeafDays": 150,
+          "lie": 8,
+          "lieGrow": 62,
+          "settleDays": 90,
+          "winterLie": 70,
+          "winterLieTo": 30,
+          "crown": 0.012,
+          "crownRadius": 0.007,
+          "crownColour": "#6b4a2b",
+          "stump": 0.006,
+          "stumpRadius": 0.002,
+          "stumpColour": "#c9b48a",
+          "trussStalk": 0.045,
+          "trussStalkDays": 8,
+          "stalkRadius": 0.0016,
+          "stalkColour": "#7f9a45",
+          "droop": 3,
+          "droopFrom": 18,
+          "droopMost": 45,
+          "flowering": 14,
+          "faceUp": 50,
+          "green": 24,
+          "white": 30,
+          "ripe": 52,
+          "leafWinterTo": 60,
+          "oldLeaf": 85,
+          "autumnLeaf": 60,
+          "leaf": 0.11,
+          "leafGrowDays": 25,
+          "leafStalk": 0.03,
+          "leafStalkGrow": 0.12,
+          "leafStalkDays": 50,
+          "leafStalkRadius": 0.0018,
+          "leafStalkColour": "#6f8f3a",
+          "leafArch": 40,
+          "leafKnee": 92,
+          "flower": 0.026,
+          "berry": 0.012,
+          "berryGrow": 0.0012,
+          "whiteBerry": 0.028,
+          "ripeBerry": 0.034,
+          "fruitStalk": 0.025,
+          "fruitStalkRadius": 0.001,
+          "fruitArch": 60,
+          "flowerKnee": 80,
+          "fruitKnee": 170
         }
       }
     },
@@ -1036,221 +644,104 @@
           "crossed": 2
         }
       },
-      "seed": "C(k:0) C(k:1) K(yr:-1, n:0, f:0)",
-      "step": 2,
-      "year": {
-        "days": 360,
-        "seasons": [
-          [
-            "spring",
-            0
-          ],
-          [
-            "summer",
-            90
-          ],
-          [
-            "autumn",
-            180
-          ],
-          [
-            "winter",
-            270
-          ]
-        ]
-      },
-      "rules": [
-        {
-          "of": "K",
-          "if": "yr != year",
-          "to": "K(yr:year, n:0, f:0)"
-        },
-        {
-          "of": "K",
-          "if": "day >= 8 + 4 * n && day < 80 && n < (year == 0 ? 4 : year == 1 ? 6 : year == 2 ? 8 : 9)",
-          "to": "[ O(a:n * 137 + 20) V(a:16 + 4 * (n % 3)) F(i:0, z:(year == 0 ? 0.4 : year == 1 ? 0.65 : year == 2 ? 0.85 : 1) * (1 - 0.03 * n)) ] K(n:n + 1)"
-        },
-        {
-          "of": "K",
-          "if": "day >= 120 + 6 * f && day < 160 && f < (year == 0 ? 0 : year == 1 ? 2 : 3)",
-          "to": "[ Y(a:f * 120 + 60) Z(a:5) Q(i:0, z:(year == 0 ? 0.4 : year == 1 ? 0.65 : year == 2 ? 0.85 : 1)) ] K(f:f + 1)"
-        },
-        {
-          "of": "F",
-          "if": "day >= 270",
-          "to": ""
-        },
-        {
-          "of": "F",
-          "to": "E(i:0) I(i:0, z:z) [ +(a:78) P(i:0, z:z) ] [ -(a:78) P(i:0, z:z) ] E(i:1) I(i:1, z:z) [ +(a:78) P(i:1, z:z) ] [ -(a:78) P(i:1, z:z) ] E(i:2) I(i:2, z:z) [ +(a:78) P(i:2, z:z) ] [ -(a:78) P(i:2, z:z) ] E(i:3) I(i:3, z:z) [ +(a:78) P(i:3, z:z) ] [ -(a:78) P(i:3, z:z) ] E(i:4) I(i:4, z:z) [ +(a:78) P(i:4, z:z) ] [ -(a:78) P(i:4, z:z) ] E(i:5) I(i:5, z:z) [ +(a:78) P(i:5, z:z) ] [ -(a:78) P(i:5, z:z) ] E(i:6) I(i:6, z:z) [ +(a:78) P(i:6, z:z) ] [ -(a:78) P(i:6, z:z) ] E(i:7) I(i:7, z:z) [ +(a:78) P(i:7, z:z) ] [ -(a:78) P(i:7, z:z) ] E(i:8) I(i:8, z:z) [ +(a:78) P(i:8, z:z) ] [ -(a:78) P(i:8, z:z) ] E(i:9) I(i:9, z:z) [ +(a:78) P(i:9, z:z) ] [ -(a:78) P(i:9, z:z) ] E(i:10) I(i:10, z:z) [ +(a:78) P(i:10, z:z) ] [ -(a:78) P(i:10, z:z) ] E(i:11) I(i:11, z:z) [ +(a:78) P(i:11, z:z) ] [ -(a:78) P(i:11, z:z) ] E(i:12) I(i:12, z:z) [ +(a:78) P(i:12, z:z) ] [ -(a:78) P(i:12, z:z) ] E(i:13) I(i:13, z:z) [ +(a:78) P(i:13, z:z) ] [ -(a:78) P(i:13, z:z) ] E(i:14) I(i:14, z:z) [ +(a:78) P(i:14, z:z) ] [ -(a:78) P(i:14, z:z) ] E(i:15) I(i:15, z:z) [ +(a:78) P(i:15, z:z) ] [ -(a:78) P(i:15, z:z) ] E(i:16) I(i:16, z:z) [ +(a:78) P(i:16, z:z) ] [ -(a:78) P(i:16, z:z) ] E(i:17) I(i:17, z:z) [ +(a:78) P(i:17, z:z) ] [ -(a:78) P(i:17, z:z) ] E(i:18) I(i:18, z:z) [ +(a:78) P(i:18, z:z) ] [ -(a:78) P(i:18, z:z) ] E(i:19) I(i:19, z:z) [ +(a:78) P(i:19, z:z) ] [ -(a:78) P(i:19, z:z) ] E(i:20) I(i:20, z:z) [ +(a:78) P(i:20, z:z) ] [ -(a:78) P(i:20, z:z) ] E(i:21) I(i:21, z:z) [ +(a:78) P(i:21, z:z) ] [ -(a:78) P(i:21, z:z) ] E(i:22) I(i:22, z:z) [ +(a:78) P(i:22, z:z) ] [ -(a:78) P(i:22, z:z) ] E(i:23) I(i:23, z:z) [ +(a:78) P(i:23, z:z) ] [ -(a:78) P(i:23, z:z) ] E(i:24) I(i:24, z:z) [ +(a:78) P(i:24, z:z) ] [ -(a:78) P(i:24, z:z) ] E(i:25) I(i:25, z:z) [ +(a:78) P(i:25, z:z) ] [ -(a:78) P(i:25, z:z) ] E(i:26) I(i:26, z:z) [ +(a:78) P(i:26, z:z) ] [ -(a:78) P(i:26, z:z) ] E(i:27) I(i:27, z:z) [ +(a:78) P(i:27, z:z) ] [ -(a:78) P(i:27, z:z) ] E(i:28) I(i:28, z:z) [ +(a:78) P(i:28, z:z) ] [ -(a:78) P(i:28, z:z) ] E(i:29) I(i:29, z:z) [ +(a:78) P(i:29, z:z) ] [ -(a:78) P(i:29, z:z) ] E(i:30) I(i:30, z:z) [ +(a:78) P(i:30, z:z) ] [ -(a:78) P(i:30, z:z) ] E(i:31) I(i:31, z:z) [ +(a:78) P(i:31, z:z) ] [ -(a:78) P(i:31, z:z) ] E(i:32) I(i:32, z:z) [ +(a:78) P(i:32, z:z) ] [ -(a:78) P(i:32, z:z) ] E(i:33) I(i:33, z:z) [ +(a:78) P(i:33, z:z) ] [ -(a:78) P(i:33, z:z) ] E(i:34) I(i:34, z:z) [ +(a:78) P(i:34, z:z) ] [ -(a:78) P(i:34, z:z) ] E(i:35) I(i:35, z:z) [ +(a:78) P(i:35, z:z) ] [ -(a:78) P(i:35, z:z) ] E(i:36) I(i:36, z:z) [ +(a:78) P(i:36, z:z) ] [ -(a:78) P(i:36, z:z) ] E(i:37) I(i:37, z:z) [ +(a:78) P(i:37, z:z) ] [ -(a:78) P(i:37, z:z) ] E(i:38) I(i:38, z:z) [ +(a:78) P(i:38, z:z) ] [ -(a:78) P(i:38, z:z) ] E(i:39) I(i:39, z:z) [ +(a:78) P(i:39, z:z) ] [ -(a:78) P(i:39, z:z) ]"
-        },
-        {
-          "of": "Q",
-          "if": "i >= 18 || (age > 200 && day >= 50 && day < 270)",
-          "to": ""
-        },
-        {
-          "of": "Q",
-          "to": "G(i:i + 0) J(i:i + 0, z:z) [ S(a:35) D(i:i + 0, z:z) ] [ S(a:-35) D(i:i + 0, z:z) ] G(i:i + 1) J(i:i + 1, z:z) [ S(a:35) D(i:i + 1, z:z) ] [ S(a:-35) D(i:i + 1, z:z) ] Q(i:i + 2)"
-        },
-        {
-          "of": "I",
-          "if": "day >= 270 && i == 0",
-          "to": "X(s:1)"
-        },
-        {
-          "of": "I",
-          "if": "day >= 270",
-          "to": ""
-        },
-        {
-          "of": "E",
-          "if": "day >= 270",
-          "to": ""
-        },
-        {
-          "of": "P",
-          "if": "day >= 270",
-          "to": ""
-        },
-        {
-          "of": "+",
-          "if": "day >= 270",
-          "to": ""
-        },
-        {
-          "of": "-",
-          "if": "day >= 270",
-          "to": ""
-        },
-        {
-          "of": "S",
-          "if": "age > 200 && day >= 50 && day < 270",
-          "to": ""
-        },
-        {
-          "of": "G",
-          "if": "age > 200 && day >= 50 && day < 270",
-          "to": ""
-        },
-        {
-          "of": "J",
-          "if": "age > 200 && day >= 50 && day < 270",
-          "to": ""
-        },
-        {
-          "of": "D",
-          "if": "age > 200 && day >= 50 && day < 270",
-          "to": ""
-        },
-        {
-          "of": "Y",
-          "if": "age > 200 && day >= 50 && day < 270",
-          "to": ""
-        },
-        {
-          "of": "Z",
-          "if": "age > 200 && day >= 50 && day < 270",
-          "to": ""
-        },
-        {
-          "of": "X",
-          "if": "age > 720",
-          "to": ""
-        }
-      ],
-      "orders": {
-        "cut": {
-          "cut": {
-            "at": "I",
-            "after": "I",
-            "leaves": "X(s:0)"
-          }
-        }
-      },
-      "draw": {
-        "C": {
-          "stem": {
-            "length": 0.007,
-            "radius": "k == 0 ? min(year, 3) * 0.008 + 0.008 : 0.002",
-            "colour": "'#4a3624'"
-          }
-        },
-        "O": {
-          "roll": "a"
-        },
-        "V": {
-          "pitch": "a"
-        },
-        "Y": {
-          "roll": "a"
-        },
-        "Z": {
-          "pitch": "a"
-        },
-        "+": {
-          "turn": "a"
-        },
-        "-": {
-          "turn": "-a"
-        },
-        "E": {
-          "pitch": "0.1 + 2.6 * i / 40 * i / 40 + (day >= 215 && day < 270 ? min(day - 215, 50) : 0) * 0.045 - (6 + 24 * i / 40) * (1 - clamp((age - 3 - 0.36 * i) / 5, 0, 1))"
-        },
-        "I": {
-          "stem": {
-            "length": "z * (i < 3 ? 0.055 : 0.0225) * (0.12 + 0.88 * clamp((age - 2 - 0.36 * i) / 6, 0, 1))",
-            "radius": "z * (0.0042 - 0.003 * i / 40) + z * 0.0025 * (1 - clamp((age - 0 - 0.36 * i) / 8, 0, 1))",
-            "colour": "day >= 215 ? '#a08a52' : day >= 195 ? '#9a9a48' : '#5f8a35'"
-          }
-        },
-        "P": {
-          "card": {
-            "set": "day >= 195 ? 'autumn' : 'pinna'",
-            "length": "z * 0.15 * (i < 3 ? 0 : i / 40 < 0.65 ? 0.12 + 0.88 * i / 40 / 0.65 : 1 - 0.85 * (i / 40 - 0.65) / 0.35) * clamp((age - 3 - 0.36 * i) / 7, 0, 1)",
-            "stalk": {
-              "length": 0,
-              "radius": 0.001,
-              "colour": "'#4e7a2e'",
-              "arch": 0
-            },
-            "knee": "8 + (day >= 215 && day < 270 ? min(day - 215, 50) : 0) * 0.8",
-            "face": "'turtle'"
-          }
-        },
-        "G": {
-          "pitch": "0.4 - 40 * clamp(1 - age / 10, 0, 1)"
-        },
-        "J": {
-          "stem": {
-            "length": "z * 0.03 * min(1, 0.2 + age / 12)",
-            "radius": "z * 0.004 * (1 - 0.5 * i / 18)",
-            "colour": "age < 50 ? '#55682c' : '#4a3220'"
-          }
-        },
-        "D": {
-          "card": {
-            "set": "age < 45 ? 'fertile' : 'fertile_brown'",
-            "length": "z * 0.055 * (i < 2 ? 0 : i < 14 ? 1 : 1 - (i - 14) / 6) * min(1, age / 10)",
-            "stalk": {
-              "length": 0,
-              "radius": 0.001,
-              "colour": "'#55682c'",
-              "arch": 0
-            },
-            "knee": 0,
-            "face": "'turtle'"
-          }
-        },
-        "X": {
-          "stem": {
-            "length": 0.025,
-            "radius": 0.004,
-            "colour": "'#6b4e2e'"
-          }
-        },
-        "S": {
-          "turn": "a"
+      "words": {
+        "shuttlecock": {
+          "step": 2,
+          "year": 360,
+          "summer": 90,
+          "autumn": 180,
+          "winter": 270,
+          "crown": 0.008,
+          "crownGrow": 0.008,
+          "crownYears": 3,
+          "crownTip": 0.002,
+          "crownLength": 0.007,
+          "crownColour": "#4a3624",
+          "sizes": [0.4, 0.65, 0.85, 1],
+          "fronds": [4, 6, 8, 9],
+          "frondFirst": 8,
+          "frondEvery": 4,
+          "frondUntil": 80,
+          "frondRoll": 137,
+          "frondRollStart": 20,
+          "frondLean": 16,
+          "frondLeanStep": 4,
+          "frondLeanSteps": 3,
+          "frondShrink": 0.03,
+          "pieces": 40,
+          "stipePieces": 3,
+          "stipe": 0.055,
+          "piece": 0.0225,
+          "pieceStart": 0.12,
+          "pieceGrow": 0.88,
+          "unroll": 0.36,
+          "pieceFrom": 2,
+          "pieceDays": 6,
+          "rachisRadius": 0.0042,
+          "rachisTaper": 0.003,
+          "youngRadius": 0.0025,
+          "youngFrom": 0,
+          "youngDays": 8,
+          "rachisBend": 0.1,
+          "rachisArch": 2.6,
+          "curl": 6,
+          "curlTip": 24,
+          "uncurlFrom": 3,
+          "uncurlDays": 5,
+          "turns": 195,
+          "withers": 215,
+          "sagDays": 50,
+          "rachisSag": 0.045,
+          "green": "#5f8a35",
+          "turned": "#9a9a48",
+          "withered": "#a08a52",
+          "pinnaTurn": 78,
+          "pinna": 0.15,
+          "widest": 0.65,
+          "aboveWidest": 0.35,
+          "pinnaBase": 0.12,
+          "pinnaRise": 0.88,
+          "pinnaTipShrink": 0.85,
+          "pinnaFrom": 3,
+          "pinnaDays": 7,
+          "pinnaStalkRadius": 0.001,
+          "pinnaStalk": "#4e7a2e",
+          "pinnaKnee": 8,
+          "pinnaSag": 0.8,
+          "fertiles": [0, 2, 3],
+          "fertileFirst": 120,
+          "fertileEvery": 6,
+          "fertileUntil": 160,
+          "fertileRoll": 120,
+          "fertileRollStart": 60,
+          "fertileLean": 5,
+          "fertilePieces": 18,
+          "fertileEach": 2,
+          "fertileTurn": 35,
+          "fertileKeep": 200,
+          "fertileShed": 50,
+          "fertileBend": 0.4,
+          "fertileCurl": 40,
+          "fertileUncurlDays": 10,
+          "fertilePiece": 0.03,
+          "fertilePieceStart": 0.2,
+          "fertilePieceDays": 12,
+          "fertileRadius": 0.004,
+          "fertileTaper": 0.5,
+          "fertileBrowns": 50,
+          "fertileGreen": "#55682c",
+          "fertileBrown": "#4a3220",
+          "pinnule": 0.055,
+          "pinnuleFrom": 2,
+          "pinnuleFullTo": 14,
+          "pinnuleTaper": 6,
+          "pinnuleDays": 10,
+          "pinnuleStalkRadius": 0.001,
+          "sporesBrown": 45,
+          "stumpKeep": 720,
+          "stumpLength": 0.025,
+          "stumpRadius": 0.004,
+          "stumpColour": "#6b4e2e"
         }
       }
     },
@@ -1330,276 +821,133 @@
           "fold": 0
         }
       },
-      "seed": "G(v:0, sent:-1, k:0, z:1, r:149)",
-      "step": 3,
-      "year": {
-        "days": 360,
-        "seasons": [
-          [
-            "spring",
-            0
-          ],
-          [
-            "summer",
-            90
-          ],
-          [
-            "autumn",
-            180
-          ],
-          [
-            "winter",
-            270
-          ]
-        ]
-      },
-      "rules": [
-        {
-          "of": "G",
-          "if": "day >= 330 && k == 0",
-          "to": "G(k:1) [ V(a:40) W(a:90) S(l:0.38) G(v:1, sent:year, k:1, z:0.85, r:109) ] [ V(a:160) W(a:90) S(l:0.5) G(v:1, sent:year, k:1, z:0.85, r:-11) ] [ V(a:275) W(a:90) S(l:0.44) G(v:1, sent:year, k:1, z:0.85, r:-126) ]"
-        },
-        {
-          "of": "G",
-          "if": "sent < year && day >= 18 && (v == 1 || year == 0)",
-          "to": "G(sent:year) [ Y(a:r) I(n:0, f:0, z:z, u:90) [ Cr(a:0) Cp(a:65) C ] [ Cr(a:180) Cp(a:65) C ] A(n:1, top:26, p:4, c:0, z:z) ]"
-        },
-        {
-          "of": "A",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "A",
-          "if": "n >= top",
-          "to": "K(z:z) K(z:z) K(z:z) K(z:z) K(z:z) Q(z:z) [ Hp(a:90) O(z:z, w:0.42) Hp(a:180) B(z:z) ] R(z:z) [ Hp(a:90) O(z:z, w:0.5) Hp(a:180) F(z:z) ]"
-        },
-        {
-          "of": "A",
-          "if": "n < p",
-          "to": "I(n:n, f:n / top, z:z, u:n == 0 ? 90 : c) [ /(a:n * 90) &(a:60 - 25 * n / top) L(f:n / top, e:60 - 25 * n / top, z:z, d:max(115 + 95 * n / top, day + 45)) ] [ /(a:n * 90 + 180) &(a:60 - 25 * n / top) L(f:n / top, e:60 - 25 * n / top, z:z, d:max(115 + 95 * n / top, day + 45)) ] A(n:n + 1)"
-        },
-        {
-          "of": "A",
-          "to": "I(n:n, f:n / top, z:z, u:n == 0 ? 90 : c) [ /(a:n * 137.5) &(a:60 - 25 * n / top) L(f:n / top, e:60 - 25 * n / top, z:z, d:max(115 + 95 * n / top, day + 45)) ] A(n:n + 1)"
-        },
-        {
-          "of": "X",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "X",
-          "if": "s == 0 && age >= 6 && day < 150",
-          "to": "X(s:1) [ /(a:70) &(a:30) A(n:0, top:7, p:0, c:10, z:0.55) ]"
-        },
-        {
-          "of": "I",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "L",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "/",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "&",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "Y",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "K",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "Q",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "R",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "B",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "F",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "Hp",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "O",
-          "if": "day >= 330",
-          "to": ""
-        },
-        {
-          "of": "C",
-          "if": "age >= 36 || day >= 330",
-          "to": ""
-        },
-        {
-          "of": "Cr",
-          "if": "age >= 36 || day >= 330",
-          "to": ""
-        },
-        {
-          "of": "Cp",
-          "if": "age >= 36 || day >= 330",
-          "to": ""
-        }
-      ],
-      "orders": {
-        "cut": {
-          "cut": {
-            "at": "I",
-            "after": "I",
-            "leaves": "X(s:0)"
-          }
-        }
-      },
-      "draw": {
-        "Y": {
-          "roll": "a"
-        },
-        "/": {
-          "roll": "a"
-        },
-        "&": {
-          "pitch": "a"
-        },
-        "Cr": {
-          "roll": "a"
-        },
-        "Cp": {
-          "pitch": "a"
-        },
-        "V": {
-          "roll": "a"
-        },
-        "W": {
-          "pitch": "a"
-        },
-        "Hp": {
-          "pitch": "a"
-        },
-        "S": {
-          "stem": {
-            "length": "l",
-            "radius": 0,
-            "colour": "'#5b4a36'"
-          }
-        },
-        "I": {
-          "stem": {
-            "length": "z * (0.035 + 0.06 * clamp(f / 0.3, 0, 1) - 0.02 * clamp((f - 0.7) / 0.3, 0, 1)) * min(1, 0.15 + age / 15)",
-            "radius": "z * (0.022 - 0.013 * f) * (0.15 + 0.85 * min(age / 50, 1))",
-            "colour": "day >= 215 ? '#7d6a45' : day >= 185 ? '#8f8a4a' : '#6a8a3a'",
-            "up": "u"
-          }
-        },
-        "K": {
-          "stem": {
-            "length": "z * 0.04 * min(1, 0.3 + age / 20)",
-            "radius": "z * 0.0095",
-            "colour": "(day >= 200 || age >= 95) ? '#7d6a45' : '#6a8a3a'",
-            "down": "((age < 18 ? 0 : min(age - 18, 22) * 3) + (age < 50 ? 0 : min(age - 50, 40) * 2.2)) / 5"
-          }
-        },
-        "Q": {
-          "stem": {
-            "length": "age < 22 ? 0.45 * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20))) : z * (0.02 + 0.03 * min(age / 30, 1))",
-            "radius": "0.36 * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20)))",
-            "colour": "(day >= 200 || age >= 95) ? '#8a7448' : '#5d7d2e'"
-          }
-        },
-        "R": {
-          "stem": {
-            "length": "age < 22 ? 0.35 * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20))) : z * 0.012 + 0.02 * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20)))",
-            "radius": "(age < 22 ? 0.12 : 0.36) * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20)))",
-            "colour": "(day >= 200 || age >= 95) ? '#8a7448' : '#5d7d2e'"
-          }
-        },
-        "O": {
-          "stem": {
-            "length": "w * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20)))",
-            "radius": 0,
-            "colour": "'#5d7d2e'"
-          }
-        },
-        "B": {
-          "card": {
-            "set": "(day >= 200 || age >= 95) ? 'bracts_dry' : 'bracts'",
-            "length": "0.84 * z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20)))",
-            "stalk": {
-              "length": 0,
-              "radius": 0.001,
-              "colour": "'#5d7d2e'",
-              "arch": 0
-            },
-            "knee": 0,
-            "face": "'turtle'"
-          }
-        },
-        "F": {
-          "card": {
-            "set": "age < 22 ? 'bud' : age < 48 ? 'bloom' : age < 62 ? 'fading' : 'seeds'",
-            "length": "z * (age < 20 ? 0.05 + 0.004 * age : min(0.3, 0.13 + 0.017 * (age - 20)))",
-            "stalk": {
-              "length": 0,
-              "radius": 0.001,
-              "colour": "'#5d7d2e'",
-              "arch": 0
-            },
-            "knee": 0,
-            "face": "'turtle'"
-          }
-        },
-        "C": {
-          "card": {
-            "set": "'seedleaf'",
-            "length": "0.045 * min(1, 0.4 + age / 10)",
-            "stalk": {
-              "length": 0.008,
-              "radius": 0.0015,
-              "colour": "'#7a9a45'",
-              "arch": 0
-            },
-            "knee": 27
-          }
-        },
-        "L": {
-          "card": {
-            "set": "(day >= d + 14 || day >= 270) ? 'dead' : day >= d ? 'yellow' : 'leaf'",
-            "length": "z * (0.14 + 0.26 * clamp(f / 0.35, 0, 1) - 0.22 * clamp((f - 0.55) / 0.45, 0, 1)) * min(1, 0.15 + age / 18) * ((day >= d + 14 || day >= 270) ? 0.8 : 1)",
-            "stalk": {
-              "length": "z * (0.07 + 0.14 * clamp(f / 0.35, 0, 1) - 0.13 * clamp((f - 0.55) / 0.45, 0, 1)) * min(1, 0.2 + age / 18)",
-              "radius": "z * 0.0035",
-              "colour": "(day >= d + 14 || day >= 270) ? '#7a6040' : '#6a8a3a'",
-              "arch": "(day >= d + 14 || day >= 270) ? 70 : 20"
-            },
-            "knee": "(day >= d + 14 || day >= 270) ? 170 : max(0, 120 - e - 20)"
-          }
+      "words": {
+        "stalk": {
+          "step": 3,
+          "year": 360,
+          "summer": 90,
+          "autumn": 180,
+          "winter": 270,
+          "size": 1,
+          "turn": 149,
+          "dies": 330,
+          "dropRoll": [40, 160, 275],
+          "dropDistance": [0.38, 0.5, 0.44],
+          "dropFacing": [109, -11, -126],
+          "dropPitch": 90,
+          "seedlingSize": 0.85,
+          "sow": 18,
+          "firstUp": 90,
+          "seedLeaves": 2,
+          "seedLeafPitch": 65,
+          "nodes": 26,
+          "pairs": 4,
+          "stemUp": 0,
+          "pairRoll": 90,
+          "pairAcross": 180,
+          "spiralRoll": 137.5,
+          "leafPitch": 60,
+          "leafPitchLess": 25,
+          "yellowDay": 115,
+          "yellowLater": 95,
+          "leafLife": 45,
+          "neckNodes": 5,
+          "facePitch": 90,
+          "faceFlip": 180,
+          "bractsOffset": 0.42,
+          "flowerOffset": 0.5,
+          "sproutDays": 6,
+          "sproutUntil": 150,
+          "sproutRoll": 70,
+          "sproutPitch": 30,
+          "sproutNodes": 7,
+          "sproutPairs": 0,
+          "sproutUp": 10,
+          "sproutSize": 0.55,
+          "seedLeafDays": 36,
+          "dropColour": "#5b4a36",
+          "internode": 0.035,
+          "internodeGain": 0.06,
+          "gainTo": 0.3,
+          "internodeLoss": 0.02,
+          "lossFrom": 0.7,
+          "lossOver": 0.3,
+          "internodeStart": 0.15,
+          "internodeDays": 15,
+          "radius": 0.022,
+          "radiusTaper": 0.013,
+          "radiusStart": 0.15,
+          "radiusGrow": 0.85,
+          "radiusDays": 50,
+          "fadeDay": 185,
+          "brownDay": 215,
+          "green": "#6a8a3a",
+          "faded": "#8f8a4a",
+          "brown": "#7d6a45",
+          "neck": 0.04,
+          "neckStart": 0.3,
+          "neckDays": 20,
+          "neckRadius": 0.0095,
+          "dryDay": 200,
+          "dryAge": 95,
+          "nodFrom": 18,
+          "nodDays": 22,
+          "nodRate": 3,
+          "droopFrom": 50,
+          "droopDays": 40,
+          "droopRate": 2.2,
+          "headBud": 0.05,
+          "budGrow": 0.004,
+          "budDays": 20,
+          "headOpen": 0.13,
+          "headGrow": 0.017,
+          "head": 0.3,
+          "opens": 22,
+          "backLength": 0.45,
+          "backRadius": 0.36,
+          "back": 0.02,
+          "backGrow": 0.03,
+          "backDays": 30,
+          "faceLength": 0.35,
+          "budRadius": 0.12,
+          "face": 0.012,
+          "faceGrow": 0.02,
+          "faceRadius": 0.36,
+          "headGreen": "#5d7d2e",
+          "headDry": "#8a7448",
+          "bracts": 0.84,
+          "cardStalkRadius": 0.001,
+          "fades": 48,
+          "seeds": 62,
+          "seedLeaf": 0.045,
+          "seedLeafStart": 0.4,
+          "seedLeafGrowDays": 10,
+          "seedLeafStalk": 0.008,
+          "seedLeafStalkRadius": 0.0015,
+          "seedLeafStalkColour": "#7a9a45",
+          "seedLeafKnee": 27,
+          "deadAfter": 14,
+          "deadDay": 270,
+          "leaf": 0.14,
+          "leafGain": 0.26,
+          "leafGainTo": 0.35,
+          "leafLoss": 0.22,
+          "leafLossFrom": 0.55,
+          "leafLossOver": 0.45,
+          "leafStart": 0.15,
+          "leafDays": 18,
+          "deadShrink": 0.8,
+          "leafStalk": 0.07,
+          "leafStalkGain": 0.14,
+          "leafStalkLoss": 0.13,
+          "leafStalkStart": 0.2,
+          "leafStalkRadius": 0.0035,
+          "deadColour": "#7a6040",
+          "leafArch": 20,
+          "deadArch": 70,
+          "leafKnee": 120,
+          "kneeArch": 20,
+          "deadKnee": 170
         }
       }
     },
@@ -1646,174 +994,83 @@
           "crossed": 2
         }
       },
-      "seed": "R(yr:-1, n:0)",
-      "step": 2,
-      "year": {
-        "days": 360,
-        "seasons": [
-          [
-            "spring",
-            0
-          ],
-          [
-            "summer",
-            90
-          ],
-          [
-            "autumn",
-            180
-          ],
-          [
-            "winter",
-            270
-          ]
-        ]
-      },
-      "rules": [
-        {
-          "of": "R",
-          "if": "yr != year",
-          "to": "R(yr:year, n:0)"
-        },
-        {
-          "of": "R",
-          "if": "day >= 10 + 6 * n && day < 50 && n < (year == 0 ? 1 : year == 1 ? 3 : 5)",
-          "to": "[ /(a:n * 137.5 + 40) &(a:90) M(l:n == 0 ? 0.004 : 0.03 + 0.028 * n + 0.01 * year) U [ &(a:7) S(z:(year == 0 ? 0.6 : year == 1 ? 0.85 : 1)) L(z:(year == 0 ? 0.6 : year == 1 ? 0.85 : 1)) ] [ /(a:180) &(a:7) S(z:(year == 0 ? 0.6 : year == 1 ? 0.85 : 1)) L(z:(year == 0 ? 0.6 : year == 1 ? 0.85 : 1)) ] F(z:(year == 0 ? 0.6 : year == 1 ? 0.85 : 1), f:year >= 1 ? 1 : 0) ] R(n:n + 1)"
-        },
-        {
-          "of": "F",
-          "if": "f == 1",
-          "to": "[ /(a:90) &(a:5) I(i:0, z:z) I(i:1, z:z) I(i:2, z:z) I(i:3, z:z) [ /(a:25) &(a:65) B(i:0, z:z) ] I(i:4, z:z) [ /(a:-25) &(a:65) B(i:1, z:z) ] I(i:5, z:z) [ /(a:25) &(a:65) B(i:2, z:z) ] I(i:6, z:z) [ /(a:-25) &(a:65) B(i:3, z:z) ] I(i:7, z:z) [ /(a:25) &(a:65) B(i:4, z:z) ] I(i:8, z:z) [ /(a:-25) &(a:65) B(i:5, z:z) ] I(i:9, z:z) [ /(a:25) &(a:65) B(i:6, z:z) ] ]"
-        },
-        {
-          "of": "F",
-          "to": ""
-        },
-        {
-          "of": "B",
-          "if": "i % 3 != 0 && age >= 40 + 2 * i",
-          "to": ""
-        },
-        {
-          "of": "M",
-          "if": "day >= 240",
-          "to": ""
-        },
-        {
-          "of": "U",
-          "if": "day >= 240",
-          "to": ""
-        },
-        {
-          "of": "/",
-          "if": "day >= 240",
-          "to": ""
-        },
-        {
-          "of": "&",
-          "if": "day >= 240",
-          "to": ""
-        },
-        {
-          "of": "S",
-          "if": "day >= 240",
-          "to": ""
-        },
-        {
-          "of": "L",
-          "if": "day >= 240",
-          "to": ""
-        },
-        {
-          "of": "I",
-          "if": "day >= 240",
-          "to": ""
-        },
-        {
-          "of": "B",
-          "if": "day >= 240",
-          "to": ""
-        },
-        {
-          "of": "X",
-          "if": "day >= 240",
-          "to": ""
-        }
-      ],
-      "orders": {
-        "cut": {
-          "cut": {
-            "at": "I",
-            "after": "I",
-            "leaves": "X"
-          }
-        }
-      },
-      "draw": {
-        "/": {
-          "roll": "a"
-        },
-        "&": {
-          "pitch": "a"
-        },
-        "U": {
-          "up": 180
-        },
-        "M": {
-          "stem": {
-            "length": "l",
-            "radius": 0,
-            "colour": "'#6b5a3a'"
-          }
-        },
-        "S": {
-          "stem": {
-            "length": "z * 0.055 * min(1, 0.2 + age / 16)",
-            "radius": "z * 0.0035",
-            "colour": "day >= 200 ? '#b8a35a' : '#5d8a3a'",
-            "bend": "8 + min(age / 50, 1) * 30 + (day >= 200 ? min(day - 200, 30) * 5 : 0)"
-          }
-        },
-        "L": {
-          "card": {
-            "set": "day >= 200 ? 'autumn' : 'leaf'",
-            "length": "z * 0.17 * min(1, 0.15 + age / 25)",
-            "stalk": {
-              "length": 0,
-              "radius": 0.003,
-              "colour": "'#5d8a3a'",
-              "arch": 0
-            },
-            "knee": 0
-          }
-        },
-        "I": {
-          "stem": {
-            "length": "z * 0.017 * min(1, 0.1 + age / 20)",
-            "radius": "z * (0.0022 - 0.001 * i / 10)",
-            "colour": "day >= 215 ? '#a8a060' : '#6f9a45'",
-            "bend": "along < 0.35 ? 0 : (along - 0.35) * (220 + 25 * carries('B') + 6 * min(oldest('B'), 60))"
-          }
-        },
-        "B": {
-          "card": {
-            "set": "i % 3 == 0 && age >= 40 + 2 * i ? (day >= 165 ? 'berry' : 'bud') : age < 14 + 2 * i ? 'bud' : 'bell'",
-            "length": "z * (age < 14 + 2 * i ? 0.004 + 0.004 * min(1, age / 12) : 0.01)",
-            "stalk": {
-              "length": "z * 0.008",
-              "radius": 0.0006,
-              "colour": "'#7a9a4a'",
-              "arch": 70
-            },
-            "knee": 180
-          }
-        },
-        "X": {
-          "stem": {
-            "length": 0.004,
-            "radius": 0.002,
-            "colour": "'#a89a6a'"
-          }
+      "words": {
+        "pips": {
+          "step": 2,
+          "year": 360,
+          "summer": 90,
+          "autumn": 180,
+          "winter": 270,
+          "shootStart": 10,
+          "shootEnd": 50,
+          "shootEvery": 6,
+          "shoots": [1, 3, 5],
+          "sizes": [0.6, 0.85, 1],
+          "roll": 137.5,
+          "rollFrom": 40,
+          "lie": 90,
+          "firstRhizome": 0.004,
+          "rhizome": 0.03,
+          "rhizomeGain": 0.028,
+          "rhizomeYear": 0.01,
+          "rhizomeRadius": 0,
+          "rhizomeColour": "#6b5a3a",
+          "leafLean": 7,
+          "leafRoll": 180,
+          "flowersFrom": 1,
+          "stalkRoll": 90,
+          "stalkLean": 5,
+          "internodes": 10,
+          "bells": 7,
+          "bellRoll": 25,
+          "bellTurn": 65,
+          "berryEvery": 3,
+          "open": 14,
+          "fall": 40,
+          "stagger": 2,
+          "ripe": 165,
+          "dieBack": 240,
+          "turns": 200,
+          "sheath": 0.055,
+          "sheathStart": 0.2,
+          "sheathDays": 16,
+          "sheathRadius": 0.0035,
+          "green": "#5d8a3a",
+          "sheathAutumn": "#b8a35a",
+          "bend": 8,
+          "bendGrow": 30,
+          "bendDays": 50,
+          "flop": 5,
+          "flopDays": 30,
+          "leaf": 0.17,
+          "leafStart": 0.15,
+          "leafDays": 25,
+          "leafStalkRadius": 0.003,
+          "internode": 0.017,
+          "internodeStart": 0.1,
+          "internodeDays": 20,
+          "stalkRadius": 0.0022,
+          "stalkTaper": 0.001,
+          "stalkGreen": "#6f9a45",
+          "stalkAutumn": "#a8a060",
+          "stalkTurns": 215,
+          "archFrom": 0.35,
+          "arch": 220,
+          "archPerBell": 25,
+          "archPerDay": 6,
+          "archDays": 60,
+          "bud": 0.004,
+          "budGrow": 0.004,
+          "budDays": 12,
+          "bell": 0.01,
+          "bellStalk": 0.008,
+          "bellStalkRadius": 0.0006,
+          "bellStalkColour": "#7a9a4a",
+          "bellArch": 70,
+          "bellKnee": 180,
+          "stump": 0.004,
+          "stumpRadius": 0.002,
+          "stumpColour": "#a89a6a"
         }
       }
     },
@@ -1883,237 +1140,110 @@
           "crossed": 2
         }
       },
-      "seed": "I(o:0, s:0.04) [ Cr(a:0) Cp(a:70) C ] [ Cr(a:180) Cp(a:70) C ] A(o:0, v:1, b:-1, yr:-1, k:0, z:-1)",
-      "step": 3,
-      "year": {
-        "days": 360,
-        "seasons": [
-          [
-            "spring",
-            0
-          ],
-          [
-            "summer",
-            90
-          ],
-          [
-            "autumn",
-            180
-          ],
-          [
-            "winter",
-            270
-          ]
-        ]
-      },
-      "rules": [
-        {
-          "of": "A",
-          "if": "yr != year",
-          "to": "A(yr:year, k:0)"
-        },
-        {
-          "of": "A",
-          "if": "o == 0 && year > b && day >= 12 + 6 * k && day < 90 && k < (v >= 0.7 ? 4 : v >= 0.45 ? 3 : v >= 0.25 ? 2 : 1)",
-          "to": "I(o:o, s:(0.02 + 0.09 * v) * min(1, 0.4 + 0.2 * year)) [ Lr(a:0) Lp(a:50) L(o:o, z:min(1, 0.6 + 0.15 * year)) ] [ Lr(a:180) Lp(a:50) L(o:o, z:min(1, 0.6 + 0.15 * year)) ] /(a:90) A(k:k + 1)"
-        },
-        {
-          "of": "A",
-          "if": "o >= 1 && v < 0.45 && year >= 3 && k == 0 && year > b && day >= 12 + 6 * k && day < 90 && k < (v >= 0.7 ? 4 : v >= 0.45 ? 3 : v >= 0.25 ? 2 : 1)",
-          "to": "I(o:o, s:(v < 0.25 ? 0.01 : 0.02 + 0.09 * v) * min(1, 0.4 + 0.2 * year)) [ Lt(a:55) Lp(a:-10) L(o:o, z:min(1, 0.6 + 0.15 * year)) ] [ Lt(a:-55) Lp(a:-10) L(o:o, z:min(1, 0.6 + 0.15 * year)) ] [ St(a:k % 2 == 0 ? 70 : -70) S(y:year) ] [ Kt(a:25) Kp(a:80) K ] A(k:k + 1)"
-        },
-        {
-          "of": "A",
-          "if": "o >= 1 && year > b && day >= 12 + 6 * k && day < 90 && k < (v >= 0.7 ? 4 : v >= 0.45 ? 3 : v >= 0.25 ? 2 : 1)",
-          "to": "I(o:o, s:(v < 0.25 ? 0.01 : 0.02 + 0.09 * v) * min(1, 0.4 + 0.2 * year)) [ Lt(a:55) Lp(a:-10) L(o:o, z:min(1, 0.6 + 0.15 * year)) ] [ Lt(a:-55) Lp(a:-10) L(o:o, z:min(1, 0.6 + 0.15 * year)) ] [ St(a:k % 2 == 0 ? 70 : -70) S(y:year) ] A(k:k + 1)"
-        },
-        {
-          "of": "A",
-          "if": "o == 0 && year >= 1 && year > b && k >= (v >= 0.7 ? 4 : v >= 0.45 ? 3 : v >= 0.25 ? 2 : 1) && z != year && v >= 0.3",
-          "to": "[ /(a:0) &(a:50) A(o:1, v:0.8, b:year, yr:year, k:0, z:year) ] [ /(a:170) &(a:42) A(o:1, v:0.7, b:year, yr:year, k:0, z:year) ] [ /(a:85) &(a:56) A(o:1, v:0.85, b:year, yr:year, k:0, z:year) ] [ /(a:265) &(a:46) A(o:1, v:0.65, b:year, yr:year, k:0, z:year) ] /(a:30 - 90 * (v >= 0.7 ? 4 : v >= 0.45 ? 3 : v >= 0.25 ? 2 : 1)) A(o:o, v:v * 0.7, b:b, yr:yr, k:k, z:year)"
-        },
-        {
-          "of": "A",
-          "if": "o >= 1 && year > b && k >= (v >= 0.7 ? 4 : v >= 0.45 ? 3 : v >= 0.25 ? 2 : 1) && z != year && v >= 0.3",
-          "to": "[ +(a:45) A(o:o + 1, v:v * 0.6, b:year, yr:year, k:0, z:year) ] [ -(a:45) A(o:o + 1, v:v * 0.6, b:year, yr:year, k:0, z:year) ] A(o:o, v:v * (o == 1 ? 0.84 : 0.88), b:b, yr:yr, k:k, z:year)"
-        },
-        {
-          "of": "A",
-          "if": "year > b && k >= (v >= 0.7 ? 4 : v >= 0.45 ? 3 : v >= 0.25 ? 2 : 1) && z != year",
-          "to": "A(v:v * (o == 0 ? 0.7 : o == 1 ? 0.84 : 0.88), z:year)"
-        },
-        {
-          "of": "L",
-          "if": "day >= 240",
-          "to": ""
-        },
-        {
-          "of": "Lr",
-          "if": "day >= 240",
-          "to": ""
-        },
-        {
-          "of": "Lp",
-          "if": "day >= 240",
-          "to": ""
-        },
-        {
-          "of": "Lt",
-          "if": "day >= 240",
-          "to": ""
-        },
-        {
-          "of": "K",
-          "if": "day >= 250",
-          "to": ""
-        },
-        {
-          "of": "Kt",
-          "if": "day >= 250",
-          "to": ""
-        },
-        {
-          "of": "Kp",
-          "if": "day >= 250",
-          "to": ""
-        },
-        {
-          "of": "S",
-          "if": "day >= 270 && age >= 1000",
-          "to": ""
-        },
-        {
-          "of": "St",
-          "if": "day >= 270 && age >= 1000",
-          "to": ""
-        },
-        {
-          "of": "S",
-          "if": "year > y && day >= 12",
-          "to": "S(y:year) [ Lr(a:0) Lp(a:-30) L(o:3, z:0.75) ] [ Lr(a:180) Lp(a:-30) L(o:3, z:0.75) ]"
-        },
-        {
-          "of": "C",
-          "if": "age >= 70",
-          "to": ""
-        },
-        {
-          "of": "Cr",
-          "if": "age >= 70",
-          "to": ""
-        },
-        {
-          "of": "Cp",
-          "if": "age >= 70",
-          "to": ""
-        },
-        {
-          "of": "X",
-          "if": "s == 0 && age >= 12 && day >= 12 && day < 80",
-          "to": "X(s:1) [ +(a:40) A(o:1, v:0.55, b:-1, yr:year, k:0, z:year - 1) ] [ -(a:40) A(o:1, v:0.55, b:-1, yr:year, k:0, z:year - 1) ]"
-        }
-      ],
-      "orders": {
-        "cut": {
-          "cut": {
-            "at": "I",
-            "after": "I",
-            "leaves": "X(s:0)"
-          }
-        }
-      },
-      "draw": {
-        "I": {
-          "stem": {
-            "length": "s * clamp(age / 24, 0.1, 1)",
-            "radius": "0.0011 + 0.0009 * pow(carries('I') + 1, 0.5)",
-            "colour": "age < 200 ? '#9b3d2c' : age < 1000 ? '#7c7d62' : '#97938a'",
-            "up": "o == 0 ? 3 : 0",
-            "bend": "o == 0 ? 0 : o == 1 ? min(55, 0.3 * carries('I')) : min(30, 8 + 0.2 * carries('I'))",
-            "rise": "o == 0 ? 0 : o == 1 ? 6 + along * along * 40 : along * along * 25"
-          }
-        },
-        "/": {
-          "roll": "a"
-        },
-        "&": {
-          "pitch": "a"
-        },
-        "+": {
-          "turn": "a"
-        },
-        "-": {
-          "turn": "-a"
-        },
-        "Lr": {
-          "roll": "a"
-        },
-        "St": {
-          "turn": "a"
-        },
-        "Lp": {
-          "pitch": "a"
-        },
-        "Lt": {
-          "turn": "a"
-        },
-        "Kt": {
-          "turn": "a"
-        },
-        "Kp": {
-          "pitch": "a"
-        },
-        "Cr": {
-          "roll": "a"
-        },
-        "Cp": {
-          "pitch": "a"
-        },
-        "L": {
-          "card": {
-            "set": "day >= 205 - 4 * o ? 'red' : day >= 188 - 4 * o ? 'orange' : age < 18 ? 'young' : 'leaf'",
-            "length": "z * 0.075 * min(1, 0.25 + age / 20)",
-            "stalk": {
-              "length": "z * 0.04 * min(1, 0.3 + age / 20)",
-              "radius": 0.0008,
-              "colour": "'#a8423a'",
-              "arch": 25
-            },
-            "knee": 40
-          }
-        },
-        "K": {
-          "card": {
-            "set": "age < 21 ? 'flower' : day < 185 ? 'samara' : 'samara_brown'",
-            "length": "age < 21 ? 0.022 : 0.026",
-            "stalk": {
-              "length": 0.02,
-              "radius": 0.0006,
-              "colour": "'#8a2e2a'",
-              "arch": 60
-            },
-            "knee": 120
-          }
-        },
-        "C": {
-          "card": {
-            "set": "'seedleaf'",
-            "length": "0.03 * min(1, 0.3 + age / 10)",
-            "stalk": {
-              "length": 0.004,
-              "radius": 0.0008,
-              "colour": "'#9b5a3c'",
-              "arch": 0
-            },
-            "knee": 20
-          }
-        },
-        "X": {
-          "stem": {
-            "length": 0.006,
-            "radius": 0.003,
-            "colour": "'#8a7d66'"
-          }
+      "words": {
+        "branches": {
+          "step": 3,
+          "year": 360,
+          "summer": 90,
+          "autumn": 180,
+          "winter": 270,
+          "seedling": 0.04,
+          "seedleafPitch": 70,
+          "opposite": 180,
+          "vigour": 1,
+          "nodes": [4, 3, 2, 1],
+          "nodesAt": [0.7, 0.45, 0.25],
+          "budBreak": 12,
+          "nodeDays": 6,
+          "roll": 90,
+          "internode": 0.02,
+          "internodeVigour": 0.09,
+          "internodeSize": 0.4,
+          "internodeSizeYearly": 0.2,
+          "spurVigour": 0.25,
+          "spurInternode": 0.01,
+          "leafSize": 0.6,
+          "leafSizeYearly": 0.15,
+          "trunkLeafPitch": 50,
+          "leafTurn": 55,
+          "leafPitch": -10,
+          "flowerVigour": 0.45,
+          "flowerYear": 3,
+          "spurTurn": 70,
+          "keysTurn": 25,
+          "keysPitch": 80,
+          "branchYear": 1,
+          "branchVigour": 0.3,
+          "scaffoldRolls": [0, 170, 85, 265],
+          "scaffoldPitches": [50, 42, 56, 46],
+          "scaffoldVigours": [0.8, 0.7, 0.85, 0.65],
+          "trunkTwist": 30,
+          "fades": [0.7, 0.84, 0.88],
+          "forkTurn": 45,
+          "forkVigour": 0.6,
+          "leafFall": 240,
+          "keysFall": 250,
+          "spurLife": 1000,
+          "spurLeafPitch": -30,
+          "spurLeafOrder": 3,
+          "spurLeaf": 0.75,
+          "seedleafLife": 70,
+          "stumpWait": 12,
+          "sproutUntil": 80,
+          "sproutTurn": 40,
+          "sproutVigour": 0.55,
+          "internodeDays": 24,
+          "internodeStart": 0.1,
+          "twig": 0.0011,
+          "thicken": 0.0009,
+          "thickenPower": 0.5,
+          "shootAge": 200,
+          "barkAge": 1000,
+          "shoot": "#9b3d2c",
+          "bark": "#7c7d62",
+          "oldBark": "#97938a",
+          "trunkUp": 3,
+          "scaffoldBend": 0.3,
+          "scaffoldBendMax": 55,
+          "twigBendStart": 8,
+          "twigBend": 0.2,
+          "twigBendMax": 30,
+          "scaffoldRiseStart": 6,
+          "scaffoldRise": 40,
+          "twigRise": 25,
+          "orange": 188,
+          "red": 205,
+          "colourEarlier": 4,
+          "leafYoung": 18,
+          "leaf": 0.075,
+          "leafStart": 0.25,
+          "leafDays": 20,
+          "leafStalk": 0.04,
+          "leafStalkStart": 0.3,
+          "leafStalkDays": 20,
+          "leafStalkRadius": 0.0008,
+          "leafStalkColour": "#a8423a",
+          "leafArch": 25,
+          "leafKnee": 40,
+          "flowering": 21,
+          "keysBrown": 185,
+          "flower": 0.022,
+          "keys": 0.026,
+          "keysStalk": 0.02,
+          "keysStalkRadius": 0.0006,
+          "keysStalkColour": "#8a2e2a",
+          "keysArch": 60,
+          "keysKnee": 120,
+          "seedleaf": 0.03,
+          "seedleafStart": 0.3,
+          "seedleafDays": 10,
+          "seedleafStalk": 0.004,
+          "seedleafStalkRadius": 0.0008,
+          "seedleafStalkColour": "#9b5a3c",
+          "seedleafKnee": 20,
+          "stumpLength": 0.006,
+          "stumpRadius": 0.003,
+          "stumpColour": "#8a7d66"
         }
       }
     },
@@ -2159,152 +1289,74 @@
           "fold": 0.2
         }
       },
-      "seed": "I(o:0, s:0.03, y:0) [ Cr(a:0) Cp(a:72) C ] [ Cr(a:51) Cp(a:72) C ] [ Cr(a:103) Cp(a:72) C ] [ Cr(a:154) Cp(a:72) C ] [ Cr(a:206) Cp(a:72) C ] [ Cr(a:257) Cp(a:72) C ] [ Cr(a:309) Cp(a:72) C ] T(yr:-1)",
-      "step": 3,
-      "year": {
-        "days": 360,
-        "seasons": [
-          [
-            "spring",
-            0
-          ],
-          [
-            "summer",
-            90
-          ],
-          [
-            "autumn",
-            180
-          ],
-          [
-            "winter",
-            270
-          ]
-        ]
-      },
-      "rules": [
-        {
-          "of": "T",
-          "if": "yr != year && day >= 36 && year < 2",
-          "to": "[ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] T(yr:year)"
-        },
-        {
-          "of": "T",
-          "if": "yr != year && day >= 36 && year == 2",
-          "to": "[ Wr(a:year * 37 + 0) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 120) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 240) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] T(yr:year)"
-        },
-        {
-          "of": "T",
-          "if": "yr != year && day >= 36 && year == 3",
-          "to": "[ Wr(a:year * 37 + 0) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 90) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 180) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 270) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] T(yr:year)"
-        },
-        {
-          "of": "T",
-          "if": "yr != year && day >= 36",
-          "to": "[ Wr(a:year * 37 + 0) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 72) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 144) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 216) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ Wr(a:year * 37 + 288) Wp(a:64) B(o:1, v:1, yr:-1, k:0) ] [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ Wr(a:year * 37 + 36) Wp(a:60) B(o:1, v:0.45, yr:-1, k:0) ] [ Wr(a:year * 37 + 216) Wp(a:60) B(o:1, v:0.45, yr:-1, k:0) ] [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] I(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2, y:year) [ N(o:0, s:min(0.34, 0.03 + 0.07 * year) / 2) ] T(yr:year)"
-        },
-        {
-          "of": "B",
-          "if": "yr != year && day >= 42 && k >= 1 && v >= 0.42",
-          "to": "[ St(a:52) Q(o:o + 1, v:v * 0.6) ] [ St(a:-52) Q(o:o + 1, v:v * 0.6) ] [ N(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2) ] I(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2, y:year) [ N(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2) ] I(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2, y:year) B(yr:year, k:k + 1)"
-        },
-        {
-          "of": "B",
-          "if": "yr != year && day >= 42",
-          "to": "[ N(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2) ] I(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2, y:year) [ N(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2) ] I(o:o, s:(o == 1 ? 0.12 * v : o == 2 ? 0.08 : 0.05) * min(1, 0.5 + 0.1 * year) / 2, y:year) B(yr:year, k:k + 1)"
-        },
-        {
-          "of": "Q",
-          "to": "B(o:o, v:v, yr:-1, k:0)"
-        },
-        {
-          "of": "N",
-          "if": "age >= 1800",
-          "to": ""
-        },
-        {
-          "of": "C",
-          "if": "age >= 420",
-          "to": ""
-        },
-        {
-          "of": "Cr",
-          "if": "age >= 420",
-          "to": ""
-        },
-        {
-          "of": "Cp",
-          "if": "age >= 420",
-          "to": ""
-        }
-      ],
-      "orders": {
-        "cut": {
-          "cut": {
-            "at": "I",
-            "after": "I",
-            "leaves": "X"
-          }
-        }
-      },
-      "draw": {
-        "I": {
-          "stem": {
-            "length": "s * clamp(age / 30, 0.1, 1)",
-            "radius": "(o == 0 ? 0.0004 : 0.0008) + 0.0006 * pow(carries('I') + 1, 0.5)",
-            "colour": "age < 90 ? '#9a7a45' : age < 700 ? '#8a5a35' : '#6e5e50'",
-            "bend": "o == 0 ? 0 : o == 1 ? 25 + min(80, 0.5 * carries('I')) : 10 + min(60, 1.5 * carries('I'))",
-            "rise": "o == 0 ? 0 : along * along * 45"
-          }
-        },
-        "Wr": {
-          "roll": "a"
-        },
-        "Wp": {
-          "pitch": "a"
-        },
-        "St": {
-          "turn": "a"
-        },
-        "Cr": {
-          "roll": "a"
-        },
-        "Cp": {
-          "pitch": "a"
-        },
-        "N": {
-          "card": {
-            "set": "o == 0 ? (age < 50 ? 'leader_new' : 'leader') : age < 50 ? 'new' : 'spray'",
-            "length": "o == 0 ? 0.01 + 1.0 * s * clamp(age / 30, 0.1, 1) : 0.02 + 1.4 * s * clamp(age / 30, 0.1, 1)",
-            "stalk": {
-              "length": 0,
-              "radius": 0.001,
-              "colour": "'#8a5a35'",
-              "arch": 0
-            },
-            "knee": 0,
-            "face": "'turtle'"
-          }
-        },
-        "C": {
-          "card": {
-            "set": "'seedleaf'",
-            "length": "0.016 * min(1, 0.3 + age / 15)",
-            "stalk": {
-              "length": 0,
-              "radius": 0.0006,
-              "colour": "'#6a8a3a'",
-              "arch": 0
-            },
-            "knee": 0
-          }
-        },
-        "X": {
-          "stem": {
-            "length": 0.005,
-            "radius": 0.003,
-            "colour": "'#7a6a58'"
-          }
+      "words": {
+        "whorls": {
+          "step": 3,
+          "year": 360,
+          "summer": 90,
+          "autumn": 180,
+          "winter": 270,
+          "seedling": 0.03,
+          "seedLeaves": 7,
+          "seedLeafPitch": 72,
+          "seedLeaf": 0.016,
+          "seedLeafStart": 0.3,
+          "seedLeafGrowDays": 15,
+          "seedLeafStalkRadius": 0.0006,
+          "seedLeafStalkColour": "#6a8a3a",
+          "seedLeafDays": 420,
+          "flush": 36,
+          "leader": 0.03,
+          "leaderGain": 0.07,
+          "leaderMost": 0.34,
+          "whorlFrom": 2,
+          "whorls": [3, 4, 5],
+          "whorlTwist": 37,
+          "whorlPitch": 64,
+          "whorlVigour": 1,
+          "between": 2,
+          "betweenRoll": 36,
+          "betweenPitch": 60,
+          "betweenVigour": 0.45,
+          "branchFlush": 42,
+          "branch": 0.12,
+          "twig": 0.08,
+          "twiglet": 0.05,
+          "branchYoung": 0.5,
+          "branchGain": 0.1,
+          "forkAfter": 1,
+          "forkVigour": 0.42,
+          "forkTurn": 52,
+          "forkVigourShare": 0.6,
+          "shootDays": 30,
+          "shootStart": 0.1,
+          "leaderRadius": 0.0004,
+          "branchRadius": 0.0008,
+          "thicken": 0.0006,
+          "thickenPower": 0.5,
+          "barkYoung": 90,
+          "barkOld": 700,
+          "shoot": "#9a7a45",
+          "bark": "#8a5a35",
+          "oldBark": "#6e5e50",
+          "branchBend": 25,
+          "branchSag": 80,
+          "branchSagPer": 0.5,
+          "twigBend": 10,
+          "twigSag": 60,
+          "twigSagPer": 1.5,
+          "rise": 45,
+          "needleNew": 50,
+          "leaderSpray": 0.01,
+          "leaderSprayLength": 1,
+          "spray": 0.02,
+          "sprayLength": 1.4,
+          "needleStalkRadius": 0.001,
+          "needleStalkColour": "#8a5a35",
+          "needleDays": 1800,
+          "stumpLength": 0.005,
+          "stumpRadius": 0.003,
+          "stumpColour": "#7a6a58"
         }
       }
     },
@@ -2349,167 +1401,89 @@
           "crossed": 2
         }
       },
-      "seed": "Z [ /(a:0) &(a:20) A(n:0, g:0, top:22) ] [ /(a:130) &(a:25) A(n:0, g:0, top:20) ] [ /(a:250) &(a:30) A(n:0, g:0, top:18) ]",
-      "step": 4,
-      "year": {
-        "days": 360,
-        "seasons": [
-          [
-            "spring",
-            0
-          ],
-          [
-            "summer",
-            90
-          ],
-          [
-            "autumn",
-            180
-          ],
-          [
-            "winter",
-            270
-          ]
-        ]
-      },
-      "rules": [
-        {
-          "of": "A",
-          "if": "day < 200 && n < top && g < 1 && n % 4 == 3",
-          "to": "I(full:0.03 + 0.03 * min(1, n / 5), d:gap < 0.15 ? 0 : n * 0.9, t:(n % 3 - 1) * 22) [ P(a:78) L ] [ P(a:-78) L ] B(y:year, g:g) /(a:90) A(n:n + 1) [ /(a:90) +(a:55) A(n:0, g:g + 1, top:10) ]"
-        },
-        {
-          "of": "A",
-          "if": "day < 200 && n < top",
-          "to": "I(full:0.03 + 0.03 * min(1, n / 5), d:gap < 0.15 ? 0 : n * 0.9, t:(n % 3 - 1) * 22) [ P(a:78) L ] [ P(a:-78) L ] B(y:year, g:g) /(a:90) A(n:n + 1)"
-        },
-        {
-          "of": "A",
-          "if": "n >= top",
-          "to": "T(y:year, g:g) [ R(a:0) Q(a:40) F ] [ R(a:120) Q(a:40) F ] [ R(a:240) Q(a:40) F ] [ R(a:60) Q(a:70) F ]"
-        },
-        {
-          "of": "T",
-          "if": "day < step && y < year",
-          "to": "A(n:0, g:g, top:14)"
-        },
-        {
-          "of": "B",
-          "if": "day < step && y == year - 1 && g < 2 && count('B') < 2",
-          "to": "[ /(a:90) +(a:40) A(n:0, g:g + 1, top:12) ]"
-        },
-        {
-          "of": "L",
-          "if": "age >= 620",
-          "to": ""
-        },
-        {
-          "of": "P",
-          "if": "age >= 620",
-          "to": ""
-        },
-        {
-          "of": "F",
-          "if": "age >= 110",
-          "to": ""
-        },
-        {
-          "of": "Q",
-          "if": "age >= 110",
-          "to": ""
-        },
-        {
-          "of": "R",
-          "if": "age >= 110",
-          "to": ""
-        },
-        {
-          "of": "X",
-          "if": "s == 0 && age >= 8 && day < 200",
-          "to": "X(s:1) [ /(a:90) &(a:40) A(n:0, g:1, top:12) ]"
-        }
-      ],
-      "orders": {
-        "cut": {
-          "cut": {
-            "at": "I",
-            "after": "I",
-            "leaves": "X(s:0)"
-          }
-        }
-      },
-      "draw": {
-        "A": {
-          "sense": {}
-        },
-        "Z": {
-          "stem": {
-            "length": 0.05,
-            "radius": 0.007,
-            "colour": "'#6a5038'"
-          }
-        },
-        "X": {
-          "stem": {
-            "length": 0.008,
-            "radius": 0.002,
-            "colour": "'#8a7050'"
-          }
-        },
-        "I": {
-          "stem": {
-            "length": "full * min(1, age / 12)",
-            "radius": "0.0018 + min(age / 720, 1) * 0.0038",
-            "colour": "age >= 140 ? '#755a3c' : age >= 60 ? '#7e8a45' : '#5f8f3c'",
-            "down": "d * min(1, age / 12)",
-            "seek": "gap > 0.02 && gap < 0.5 ? 200 : 0",
-            "cling": "climb < -0.2 ? 0 : 0.03",
-            "turn": "t * min(1, age / 12)"
-          }
-        },
-        "/": {
-          "roll": "a"
-        },
-        "&": {
-          "pitch": "a"
-        },
-        "+": {
-          "turn": "a"
-        },
-        "P": {
-          "turn": "a"
-        },
-        "Q": {
-          "pitch": "a"
-        },
-        "R": {
-          "roll": "a"
-        },
-        "L": {
-          "card": {
-            "set": "age < 14 ? 'young' : 'leaf'",
-            "length": "0.05 + 0.075 * min(1, age / 28)",
-            "stalk": {
-              "length": "0.015 * min(1, age / 14)",
-              "radius": 0.0008,
-              "colour": "'#6f9a4a'",
-              "arch": "20 + min(age / 60, 1) * 25"
-            },
-            "knee": 20
-          }
-        },
-        "F": {
-          "card": {
-            "set": "age < 18 ? 'bud' : age < 75 ? 'bloom' : 'dry'",
-            "length": "age < 18 ? 0.08 + age * 0.002 : age < 75 ? 0.13 : 0.1",
-            "stalk": {
-              "length": 0.03,
-              "radius": 0.0007,
-              "colour": "'#7a9a4a'",
-              "arch": "age < 18 ? 0 : 35"
-            },
-            "knee": "age < 18 ? 10 : 60"
-          }
+      "words": {
+        "twiner": {
+          "step": 4,
+          "year": 360,
+          "summer": 90,
+          "autumn": 180,
+          "winter": 270,
+          "base": 0.05,
+          "baseRadius": 0.007,
+          "baseColour": "#6a5038",
+          "shootRolls": [0, 130, 250],
+          "shootLeans": [20, 25, 30],
+          "shootNodes": [22, 20, 18],
+          "growTo": 200,
+          "internode": 0.03,
+          "internodeGain": 0.03,
+          "internodeGainNodes": 5,
+          "internodeDays": 12,
+          "radius": 0.0018,
+          "thicken": 0.0038,
+          "thickenDays": 720,
+          "held": 0.15,
+          "droop": 0.9,
+          "zigzag": 22,
+          "seek": 200,
+          "seekFrom": 0.02,
+          "seekTo": 0.5,
+          "cling": 0.03,
+          "letGo": -0.2,
+          "green": "#5f8f3c",
+          "ripening": "#7e8a45",
+          "wood": "#755a3c",
+          "ripeningDays": 60,
+          "woodDays": 140,
+          "leafTurn": 78,
+          "roll": 90,
+          "sideEvery": 4,
+          "sideOrders": 1,
+          "sideRoll": 90,
+          "sideTurn": 55,
+          "sideNodes": 10,
+          "renewNodes": 14,
+          "flowerRolls": [0, 120, 240, 60],
+          "flowerPitches": [40, 40, 40, 70],
+          "buds": 2,
+          "budOrders": 2,
+          "budRoll": 90,
+          "budTurn": 40,
+          "budNodes": 12,
+          "regrowDays": 8,
+          "regrowRoll": 90,
+          "regrowPitch": 40,
+          "regrowOrder": 1,
+          "regrowNodes": 12,
+          "stumpLength": 0.008,
+          "stumpRadius": 0.002,
+          "stumpColour": "#8a7050",
+          "leafDays": 620,
+          "leafYoung": 14,
+          "leaf": 0.05,
+          "leafGrow": 0.075,
+          "leafGrowDays": 28,
+          "leafStalk": 0.015,
+          "leafStalkDays": 14,
+          "leafStalkRadius": 0.0008,
+          "leafStalkColour": "#6f9a4a",
+          "leafArch": 20,
+          "leafArchGrow": 25,
+          "leafArchDays": 60,
+          "leafKnee": 20,
+          "flowerDays": 110,
+          "flowerBudDays": 18,
+          "bloomDays": 75,
+          "flowerBud": 0.08,
+          "flowerBudGrow": 0.002,
+          "bloom": 0.13,
+          "dry": 0.1,
+          "flowerStalk": 0.03,
+          "flowerStalkRadius": 0.0007,
+          "flowerStalkColour": "#7a9a4a",
+          "bloomArch": 35,
+          "flowerBudKnee": 10,
+          "bloomKnee": 60
         }
       }
     },
@@ -2548,121 +1522,61 @@
           "curl": 0.9
         }
       },
-      "seed": "K(y:0) [ /(a:0) Wp(a:70) W E I(s:0.25) F(s:0.25) ] [ /(a:120) Wp(a:70) W E I(s:0.25) F(s:0.25) ] [ /(a:240) Wp(a:70) W E I(s:0.25) F(s:0.25) ] T(y:0)",
-      "step": 3,
-      "year": {
-        "days": 360,
-        "seasons": [
-          [
-            "spring",
-            0
-          ],
-          [
-            "summer",
-            90
-          ],
-          [
-            "autumn",
-            180
-          ],
-          [
-            "winter",
-            270
-          ]
-        ]
-      },
-      "rules": [
-        {
-          "of": "T",
-          "if": "y != year && day >= 60 && year == 1",
-          "to": "K(y:year) [ /(a:year * 37 + 0) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 60) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 120) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 180) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 240) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 300) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] T(y:year)"
-        },
-        {
-          "of": "T",
-          "if": "y != year && day >= 60 && year == 2",
-          "to": "K(y:year) [ /(a:year * 37 + 0) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 40) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 80) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 120) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 160) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 200) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 240) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 280) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 320) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] T(y:year)"
-        },
-        {
-          "of": "T",
-          "if": "y != year && day >= 60",
-          "to": "K(y:year) [ /(a:year * 37 + 0) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 30) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 60) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 90) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 120) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 150) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 180) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 210) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 240) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 270) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 300) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] [ /(a:year * 37 + 330) Wp(a:70) W E I(s:min(1, 0.35 + 0.22 * year)) F(s:min(1, 0.35 + 0.22 * year)) ] T(y:year)"
-        },
-        {
-          "of": "F",
-          "if": "age >= 1080",
-          "to": ""
-        },
-        {
-          "of": "I",
-          "if": "age >= 1080",
-          "to": ""
-        },
-        {
-          "of": "E",
-          "if": "age >= 1080",
-          "to": ""
-        }
-      ],
-      "orders": {
-        "cut": {
-          "cut": {
-            "at": "I",
-            "after": "I",
-            "leaves": "X"
-          }
-        }
-      },
-      "draw": {
-        "K": {
-          "stem": {
-            "length": "y == 0 ? 0.03 : 0.07 * min(1, age / 40)",
-            "radius": "0.03 + min(age / 1440, 1) * 0.045",
-            "colour": "age < 120 ? '#8a7a4a' : '#5a4632'"
-          }
-        },
-        "/": {
-          "roll": "a"
-        },
-        "Wp": {
-          "pitch": "a"
-        },
-        "W": {
-          "stem": {
-            "length": "0.05 + min(age / 1440, 1) * 0.045",
-            "radius": 0.018,
-            "colour": "'#6b5638'"
-          }
-        },
-        "E": {
-          "pitch": "(age < 40 ? 5 + age * 0.4 : age < 960 ? 21 + (age - 40) * 0.07 : 85 + min(age - 960, 60)) - 70"
-        },
-        "I": {
-          "stem": {
-            "length": "s * 0.2 * min(1, 0.2 + age / 40)",
-            "radius": "0.004 + 0.005 * s",
-            "colour": "age < 40 ? '#a8b858' : age < 960 ? '#5e6e34' : age < 1020 ? '#9a8a40' : '#7a6040'",
-            "bend": "min(age / 900, 1) * 25"
-          }
-        },
-        "F": {
-          "card": {
-            "set": "age < 40 ? 'new' : age < 960 ? 'leaf' : age < 1020 ? 'yellow' : 'dead'",
-            "length": "s * 0.8 * min(1, 0.25 + age / 40)",
-            "stalk": {
-              "length": 0,
-              "radius": 0.001,
-              "colour": "'#5e6e34'",
-              "arch": 0
-            },
-            "knee": "age < 40 ? 0 : min(age / 900, 1) * 10"
-          }
-        },
-        "X": {
-          "stem": {
-            "length": 0.01,
-            "radius": 0.006,
-            "colour": "'#6b5638'"
-          }
+      "words": {
+        "rings": {
+          "step": 3,
+          "year": 360,
+          "summer": 90,
+          "autumn": 180,
+          "winter": 270,
+          "fronds": [3, 6, 9, 12],
+          "firstSize": 0.25,
+          "flushDay": 60,
+          "flushRoll": 37,
+          "frondSize": 0.35,
+          "frondSizeGain": 0.22,
+          "frondPitch": 70,
+          "frondLife": 1080,
+          "trunkFirst": 0.03,
+          "trunk": 0.07,
+          "trunkDays": 40,
+          "trunkRadius": 0.03,
+          "trunkThicken": 0.045,
+          "trunkThickenDays": 1440,
+          "trunkGreenDays": 120,
+          "trunkYoung": "#8a7a4a",
+          "trunkColour": "#5a4632",
+          "base": 0.05,
+          "baseRadius": 0.018,
+          "baseColour": "#6b5638",
+          "newDays": 40,
+          "oldDays": 960,
+          "deadDays": 1020,
+          "risePitch": 5,
+          "riseRate": 0.4,
+          "openPitch": 21,
+          "openRate": 0.07,
+          "fallPitch": 85,
+          "fall": 60,
+          "rachis": 0.2,
+          "rachisStart": 0.2,
+          "rachisRadius": 0.004,
+          "rachisRadiusGain": 0.005,
+          "newColour": "#a8b858",
+          "green": "#5e6e34",
+          "yellow": "#9a8a40",
+          "dead": "#7a6040",
+          "bend": 25,
+          "bendDays": 900,
+          "frond": 0.8,
+          "frondStart": 0.25,
+          "frondStalk": 0,
+          "frondStalkRadius": 0.001,
+          "frondArch": 0,
+          "newKnee": 0,
+          "knee": 10,
+          "stumpLength": 0.01,
+          "stumpRadius": 0.006
         }
       }
     }

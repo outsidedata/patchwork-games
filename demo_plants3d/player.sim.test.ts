@@ -46,7 +46,7 @@ test('a ripe strawberry plucked is picked, and gone the next step', async () => 
   const s = plant('strawberry')
   const ripe = layout(w, s).cards.filter(c => c.set === 'ripe')
   expect(ripe.length).toBeGreaterThan(0)
-  hold({ order: 'pluck', keep: false })
+  hold({ job: 'pluck', keep: false })
   send('use', s.id, ripe[0].id)
   expect(player.data.harvest).toBe(1)
   s.data.age += 3
@@ -58,7 +58,7 @@ test('a grapevine pinched at its last node branches there', async () => {
   const v = plant('grapevine')
   const I = layout(w, v).str.filter(m => m.s === 'I')
   const apexes = layout(w, v).str.filter(m => m.s === 'A').length
-  hold({ order: 'pinch', keep: false })
+  hold({ job: 'pinch', keep: false })
   send('use', v.id, I[I.length - 1].id)
   v.data.age += 6
   expect(layout(w, v).str.filter(m => m.s === 'A').length).toBeGreaterThan(apexes)
@@ -69,7 +69,7 @@ test('a cutting taken from the sunflower is a plant of its own, carried and put 
   const sun = plant('sunflower')
   const I = layout(w, sun).str.filter(m => m.s === 'I')
   const whole = layout(w, sun).str.length
-  hold({ order: 'cut', keep: true })
+  hold({ job: 'cut', keep: true })
   send('use', sun.id, I[15].id)
   const cutting = room.rows.find((r: any) => r.id === player.data.holding)
   expect(cutting.data.taken.from.plant).toBe('sunflower')
@@ -128,7 +128,7 @@ test('a piece of shoot hanging off the trellis, tied, lies on the trellis', asyn
   }
   const I = new Set(layout(w, v).str.filter(m => m.s === 'I').map(m => m.id))
   const [id] = [...gaps()].find(([id, g]) => I.has(id) && g > 0.05 && g < 0.3)!
-  hold({ order: 'tie', keep: false })
+  hold({ job: 'tie', keep: false })
   send('use', v.id, id)
   expect(gaps().get(id)!).toBeLessThan(0.01)
 })

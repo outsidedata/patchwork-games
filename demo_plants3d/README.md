@@ -1,7 +1,12 @@
 # demo_plants3d
 
-The demo of the plants3d plugin: one plant on the ground, grown by the rules in `assets/plants.json` and tended
-through the seat's keys.
+The demo of the plants3d plugin: one plant on the ground, grown by its words in `assets/plants.json` and tended
+through the seat's keys. Each plant in the sheet is its pictures and the words it grows as, each with plain numbers:
+the grapevine is `canes`, the amaryllis `bulb`, the monstera `clump`, the pokeweed `forks`, the strawberry `runners`
+and `crown`, the ostrich fern `shuttlecock`, the sunflower `stalk`, the lily of the valley `pips`, the Japanese maple
+`branches`, the Norway spruce `whorls`, the jasmine `twiner` and the sago palm `rings`
+(`plugins/plants3d/words/`, each file saying its numbers). The sheet's `jobs` are what every plant can have done to
+it: cut, pluck, pinch and tie, each at every part it can take.
 
 - Drag to turn round it, wheel to come in or go out.
 - Hold G to grow it (`growing` days a second, `assets/demo_plants3d.json`).
@@ -11,7 +16,7 @@ through the seat's keys.
 
 The tend scene (`dev.html?scene=tend`) is the nursery bench: a vine on its trellis, a strawberry with ripe berries,
 a strawberry in a pot with its runners over the rim, a sunflower in bloom. The number keys choose what the hand
-holds (`tools` in `assets/demo_plants3d.json`), every part that tool can work on has a handle, the one nearest the
+holds (`tools` in `assets/demo_plants3d.json`), every part that tool's job can work on has a handle, the one nearest the
 mouse is held and what it would do glows, and a click does it:
 
 1. cut, 2. pluck (a ripe berry plucked is picked), 3. pinch (the vine branches there), 4. take a cutting (the
@@ -21,7 +26,7 @@ piece is a plant of its own, carried and put down where the click lands), 5. put
 A plant moved, a stake put in or a pot carried never changes what the plant already grew: each plant keeps the
 shapes it met as they stood (`met`). `player.sim.test.ts` plays every tool through a seat and reads the rows.
 
-The sheet holds twelve plants. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
+The sheet holds twelve plants. What follows is what each one's words grow. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
 leaves and grapes through the seasons), an amaryllis (leaves from the bulb, rest, a flower stalk in winter) and a
 monstera (a clump of stems, each leaf on a long stalk of its own that rises and leans out as it ages, rolled leaves
 opening into heart-shaped ones and then split ones, aerial roots, and a new shoot from under a cut).
@@ -165,10 +170,9 @@ hangs, and in its second year the shoots that break from that cane drape the pos
 The grapevine is not grown from its seed when the scene starts: it is loaded already 480 days old from
 `assets/grown/grapevine_480.json`, which its row names as `grown`, and grown on from there. That file was grown offline
 among the trellis with `yarn grow-plant games/demo_plants3d/main.scene.json grapevine 480
-games/demo_plants3d/assets/grown/grapevine_480.json`; run it again after changing the grapevine's rules.
+games/demo_plants3d/assets/grown/grapevine_480.json`; run it again after changing the grapevine's numbers.
 
-`dev.html?plant=<name>&age=<days>` shows any of them at any age, with every field of the sheet, its rules among them,
-editable live.
+`dev.html?plant=<name>&age=<days>` shows any of them at any age, with every number of the sheet editable live.
 
 `yarn bake demo_plants3d` packs the library's generated pictures the sheet names into `assets/plants/`.
 
@@ -182,7 +186,7 @@ a 68 MB file. The jasmine in `bench_old` is at 840 days too: at 840 it is alread
 are `assets/bench.json`, main's with `growing` 0, so holding G ages nothing. Each has a trellis by its grapevine and
 one by its jasmine, and its own atlas and pages, which the bake writes for every scene. Their files are
 grown with `sh games/demo_plants3d/assets/bench.grow.sh` from core's root, which grows each plant actor of each scene
-to its age into the file it names; run it again after changing a plant's rules. `dev.html?scene=<scene>` enters one,
+to its age into the file it names; run it again after changing a plant's numbers. `dev.html?scene=<scene>` enters one,
 and the benchmark: `node .claude/skills/benchmarking-a-game/bench.mjs <server> demo_plants3d bench_young bench_grown
 bench_old`.
 

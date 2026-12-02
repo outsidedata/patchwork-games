@@ -112,7 +112,7 @@ test('the monstera grows into a clump of stems, and a stem cut back shoots again
   expect(count(grown.str, 'J')).toBe(6 * count(grown.str, 'P'))
   expect(Math.max(...grown.cards.map(c => c.at[1]))).toBeGreaterThan(0.5)
   const stem = grown.str.filter(m => m.s === 'I')
-  plant.data.tends = [{ order: 'cut', id: stem[stem.length - 4].id, age: 720 }]
+  plant.data.tends = [{ job: 'cut', id: stem[stem.length - 4].id, age: 720 }]
   plant.data.age = 724
   const cut = layout(reading(room), plant)
   expect(count(cut.str, 'X')).toBe(1)
@@ -145,7 +145,7 @@ test('the ostrich fern: green fronds gone in winter round the standing spore fro
   // a frond cut through its middle in summer: what is past the cut is gone, a stub is left
   const whole = at(1170)
   const middle = whole.str.find(m => m.s === 'I' && m.p.i === 12)!
-  fern.data.tends = [{ order: 'cut', id: middle.id, age: 1170 }]
+  fern.data.tends = [{ job: 'cut', id: middle.id, age: 1170 }]
   const cut = layout(reading(room), fern)
   expect(sets(cut, 'pinna')).toBeLessThan(sets(whole, 'pinna'))
   expect(count(cut.str, 'X')).toBe(count(whole.str, 'X') + 1)
@@ -163,7 +163,7 @@ test('the Japanese maple: in leaf in summer and bare in winter; a limb cut throu
   expect(winter.cards).toHaveLength(0)
   // a limb cut near the trunk in winter
   const limb = winter.str.find(m => m.s === 'I' && m.p.o === 1)!
-  tree.data.tends = [{ order: 'cut', id: limb.id, age: 2440 }]
+  tree.data.tends = [{ job: 'cut', id: limb.id, age: 2440 }]
   const cut = layout(reading(room), tree)
   expect(count(cut.str, 'I')).toBeLessThan(count(winter.str, 'I'))
   expect(count(cut.str, 'X')).toBe(1)

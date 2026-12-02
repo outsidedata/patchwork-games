@@ -15,9 +15,9 @@
 //                        with none) and [x, y, z] where the mouse meets the floor, left out where it meets none. A hand holding something lets go of
 //                        it where it stands. Else a tool that lifts (`{ lift: <kind> }`) holds `row`, a row of that
 //                        kind. Else a tool that puts a shape in (`{ put: <kind> }`) stands a row of that
-//                        shapes3d kind at [x, y, z] and holds it. Else the tool's order (`{ order, keep }`) is given the
+//                        shapes3d kind at [x, y, z] and holds it. Else the tool's job (`{ job, keep }`) is given the
 //                        plant at the module; one the plant cannot take there is refused. A card whose picture set the
-//                        definition's `harvest` names, given the order, is one more on the row's `harvest`: a ripe
+//                        definition's `harvest` names, given the job, is one more on the row's `harvest`: a ripe
 //                        strawberry plucked is picked. A tool that keeps what it cuts makes it a plant of its own, a
 //                        cutting (plants3d's `taken`), where the plant stood, tipped `lay` degrees over toward where
 //                        the eye looks, and the hand holds it: the row's `holding` is its row
@@ -93,11 +93,11 @@ export const player: Kind = {
     },
     use(me, w, _seat, row: number, id: number, x?: number, y?: number, z?: number) {
       if (!finite(row, id)) return
-      const tool: { order?: string; keep?: boolean; put?: string; lift?: string } = def(w, me.kind).tools[me.data.tool]
+      const tool: { job?: string; keep?: boolean; put?: string; lift?: string } = def(w, me.kind).tools[me.data.tool]
       if (me.data.holding !== 0) me.data.holding = 0
       else if (tool.put !== undefined) { if (finite(x, y, z)) put(me, w, tool.put, [x!, y!, z!]) }
       else if (tool.lift !== undefined) { if (w.all(tool.lift).some(r => r.id === row)) me.data.holding = row }
-      else tendAt(me, w, tool.order!, tool.keep!, row, id)
+      else tendAt(me, w, tool.job!, tool.keep!, row, id)
     },
     carry(me, w, _seat, x: number, y: number, z: number) {
       if (!finite(x, y, z) || me.data.holding === 0) return
@@ -126,20 +126,20 @@ function solidOf(w: W, id: number) {
   return { word: s.word, shape: s.shape }
 }
 
-function tendAt(me: Row, w: W, order: string, keep: boolean, row: number, id: number) {
+function tendAt(me: Row, w: W, job: string, keep: boolean, row: number, id: number) {
   const k = def(w, me.kind)
   const plant = w.all('plant').find(r => r.id === row)
-  if (!plant || refusal(w, plant, order, id)) return
+  if (!plant || refusal(w, plant, job, id)) return
   const card = layout(w, plant).cards.find(c => c.id === id)
   const was = structuredClone(plant.data)
-  tend(plant, w, order, id)
+  tend(plant, w, job, id)
   if (card && k.harvest.includes(card.set)) me.data.harvest += 1
   if (!keep) return
   // tipped `lay` degrees about the level line square to where the eye looks
   const half = (k.lay * Math.PI) / 360, yaw = me.data.look.yaw
   const cutting = w.spawn('plant', {
     plant: was.plant, pos: [...was.pos], rot: [Math.cos(yaw) * Math.sin(half), 0, -Math.sin(yaw) * Math.sin(half), Math.cos(half)],
-    age: was.age, planted: was.age, tends: [], met: [], taken: { from: was, order, id },
+    age: was.age, planted: was.age, tends: [], met: [], taken: { from: was, job, id },
   })
   me.data.holding = cutting.id
 }
