@@ -9,6 +9,18 @@ through the seat's keys.
   in its first winter).
 - R replants it at the age the scene began with, uncut.
 
+The tend scene (`dev.html?scene=tend`) is the nursery bench: a vine on its trellis, a strawberry with ripe berries,
+a strawberry in a pot with its runners over the rim, a sunflower in bloom. The number keys choose what the hand
+holds (`tools` in `assets/demo_plants3d.json`), every part that tool can work on has a handle, the one nearest the
+mouse is held and what it would do glows, and a click does it:
+
+1. cut, 2. pluck (a ripe berry plucked is picked), 3. pinch (the vine branches there), 4. take a cutting (the
+piece is a plant of its own, carried and put down where the click lands), 5. put in a stake, 6. lift a plant,
+7. tie a shoot to the trellis, 8. lift a pot, with the plant in it.
+
+A plant moved, a stake put in or a pot carried never changes what the plant already grew: each plant keeps the
+shapes it met as they stood (`met`). `player.sim.test.ts` plays every tool through a seat and reads the rows.
+
 The sheet holds twelve plants. Among them: a grapevine (shoots each spring from last year's wood, canes going woody in autumn,
 leaves and grapes through the seasons), an amaryllis (leaves from the bulb, rest, a flower stalk in winter) and a
 monstera (a clump of stems, each leaf on a long stalk of its own that rises and leans out as it ages, rolled leaves
