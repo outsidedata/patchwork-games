@@ -2,7 +2,8 @@
 // and in time land on the crate, the table, the stumps and the board, perched on the face shapes3d hands them; the seat
 // walks its eye up to a perched bug and the bug takes off. In bees, the honeybees' swarm row flies to the flowerbeds'
 // guide points, lands on a shape and says which in `on`, and takes fright. A dragonfly hovers, still while it flies,
-// darts from each place to the next, and lands on the same spot every time.
+// darts from each place to the next, and lands on the same spot every time. Main's web holds no bug while it is built;
+// finished, it holds a hero bug at the point it flew into it, on its sheet, and keeps it there.
 import { expect, test } from 'vitest'
 import { boot, type Row, type Scene } from '#engine/engine.ts'
 import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
@@ -132,4 +133,34 @@ test('a dragonfly hovers, darts, and lands on the same spot again', async () => 
   expect(landings.length).toBe(2)
   expect(landings[1]).toEqual(landings[0])
   expect(me().data.haunt.at).toEqual(landings[0])
+})
+
+test("main's web holds nothing while it is built; finished, it holds a bug where it hit and keeps it", async () => {
+  const truth = boot(file as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get('main')! as any
+  connection(manager(truth), () => {})
+  truth.step(DT)
+  const web = room.rows.find((r: Row) => r.kind === 'web')
+  const caught = (): Row[] => room.rows.filter((r: Row) => r.kind === 'bug' && r.data.state === 'caught')
+
+  // a minute of it being built: no bug held
+  for (let i = 0; i < 60 * 60; i++) truth.step(DT)
+  expect(web.data.done).toBe(false)
+  expect(caught()).toEqual([])
+
+  // finished at once, with no step run
+  web.data.done = true
+  truth.step(DT)
+  for (let i = 0; i < 120 * 60 && !caught().length; i++) truth.step(DT)
+  const held = caught()[0]
+  expect(held).toBeDefined()
+  // on the web's sheet: its way out of the hub square to the way the web faces
+  const yaw = web.data.yaw, d = held.data.pos.map((v: number, k: number) => v - web.data.pos[k])
+  expect(Math.abs(d[0] * Math.sin(yaw) + d[2] * Math.cos(yaw))).toBeLessThan(1e-9)
+  // and there it stays, the eye beside it
+  const at = [...held.data.pos]
+  room.rows.find((r: Row) => r.kind === 'player')!.data.pos = [...at]
+  for (let i = 0; i < 10 * 60; i++) truth.step(DT)
+  expect(held.data.state).toBe('caught')
+  expect(held.data.pos).toEqual(at)
 })

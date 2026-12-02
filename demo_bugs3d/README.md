@@ -9,6 +9,12 @@ the crate, the table, the stumps and the tilted board, rest there, and fly off w
 their scare reach. Twelve species, two of each: monarch, swallowtail, painted lady, red admiral, peacock, cabbage
 white, morpho, luna, atlas, rosy maple, polyphemus and garden tiger.
 
+Main has an orb web strung between the crate and the table: bugs3d works it out whole from the sheet's `webs.orb` and
+the shapes round its hub (mooring threads, frame, spokes, hub loops, scaffold, and a capture spiral deeper below the
+hub, with turnbacks), and plays its building like a puppet show, the spider (a sphere until it has its item) at the
+end of the silk. It is up in about a minute and a half; `finish the webs` on the dev page puts it up at once. A hero
+bug that flies into the finished web is caught there, frozen as it was, drawn as its sheet's `caught` item.
+
 Beside them, swarms: thousands of bugs at a time, each swarm one row on the server and its members moved and
 drawn on the page's GPU (bugs3d's `swarm.ts`), each member a copy of its species' item for its state, posed by
 the item's bones; the butterflies are the hero bugs, one row each. The sheet's `swarms` give five species, each a
@@ -29,7 +35,8 @@ move word and its items:
 - `yarn dev`, then `/games/demo_bugs3d/index.html`: drag with the left mouse button to turn the eye, the
   wheel to zoom, w a s d to walk it.
 - `dev.html` is the testbed: the scene picker, the frame rate, and a readout of how many bugs are flying,
-  landing and perched, and of the swarms. `paused` (or the backquote key) holds the truth and the wings where they are, and
+  landing, perched and caught, of main's web (being built or finished), and of the swarms. `finish the webs` finishes
+  every web of the scene at once. `paused` (or the backquote key) holds the truth and the wings where they are, and
   `one step` (or n) steps once. `?scene=gallery` opens every species perched in rows on the ground, frightened
   by nothing, and each swarm species held still in each of the states its parts show. `?scene=bees` is the yard
   with the honeybees, the gnats, the beetles and six butterflies; `?scene=ants` the yard with the two colonies.

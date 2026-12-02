@@ -434,7 +434,13 @@
           "shapes3d"
         ],
         "items": "item3d"
-      }
+      },
+      "webs": [
+        "web"
+      ],
+      "still": [
+        "caught"
+      ]
     },
     "shapes3d": {
       "kinds": {
@@ -837,6 +843,18 @@
         0
       ],
       "yaw": 0
+    },
+    "web": {
+      "web": "",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "floor": 0,
+      "spun": 0,
+      "done": false
     }
   },
   "actors": [
@@ -902,6 +920,17 @@
         -0.9
       ],
       "yaw": 2.2
+    },
+    {
+      "is": "web",
+      "web": "orb",
+      "pos": [
+        -0.2,
+        0.25,
+        -0.1
+      ],
+      "yaw": -0.412,
+      "floor": 0
     },
     {
       "is": "bug",

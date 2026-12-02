@@ -17,10 +17,12 @@
       // seat on them over a loopback, stepped on the page's clock. `?scene=<scene>` enters that scene.
       // The truths are kept on `window.__scenes` and the page on `window.__page` for the profilers
       // (benchmarking-a-game). The frame rate is the stats plugin's panel at the top left. The readout
-      // shows the scene and the step, how many bugs are flying, landing and perched, each swarm the page holds with its
+      // shows the scene and the step, how many bugs are flying, landing, perched and caught, each web's building and
+      // how many bugs it holds, each swarm the page holds with its
       // members and what its row is doing, the frames drawn in the last second, and the last five
       // errors the page threw or wrote. The panel's `paused` (or the backquote key) stops the truth and the
-      // page where they are, and `one step` (or n) steps once; `window.__step(n)` pauses and steps n steps.
+      // page where they are, and `one step` (or n) steps once; `window.__step(n)` pauses and steps n steps. `finish the
+      // webs` tells every web row of the scene it is done, so it is finished at once.
       import { boot } from '#engine/engine.ts'
       import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
       import { loopback } from '#addons/loopback/loopback.addon.ts'
@@ -82,12 +84,15 @@
       const time = gui.addFolder('time')
       time.add(clock, 'paused').name('paused (`)').listen()
       time.add({ step: () => window.__step(1) }, 'step').name('one step (n)')
+      gui.add({ finish: () => { for (const r of room()?.rows ?? []) if (r.kind === 'web') r.data.done = true } }, 'finish').name('finish the webs')
       addEventListener('keydown', e => { if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === '`') clock.paused = !clock.paused; else if (e.key === 'n') window.__step(1) })
 
       const states = () => {
-        const n = { fly: 0, land: 0, perch: 0 }
-        for (const r of room()?.rows ?? []) if (r.kind === 'bug') n[r.data.state]++
-        return `bugs: ${n.fly} flying, ${n.land} landing, ${n.perch} perched   drag to turn, wheel to zoom, w a s d to walk`
+        const n = { fly: 0, land: 0, perch: 0, caught: 0 }
+        const rows = room()?.rows ?? []
+        for (const r of rows) if (r.kind === 'bug') n[r.data.state]++
+        const webs = rows.filter(r => r.kind === 'web').map(r => `  web ${r.id}: ${r.data.done ? 'finished' : `building, ${r.data.spun.toFixed(1)} s spun`}`)
+        return [`bugs: ${n.fly} flying, ${n.land} landing, ${n.perch} perched, ${n.caught} caught   drag to turn, wheel to zoom, w a s d to walk`, ...webs].join('\n')
       }
 
       // Each swarm the page holds, its species, its members and what its row is doing, and every member in all; the

@@ -4,7 +4,8 @@
    "items": {
     "fly": "monarch_fly",
     "land": "monarch_fly",
-    "perch": "monarch_perch"
+    "perch": "monarch_perch",
+    "caught": "monarch_perch"
    },
    "flight": {
     "speed": 0.9,
@@ -51,7 +52,8 @@
    "items": {
     "fly": "swallowtail_fly",
     "land": "swallowtail_fly",
-    "perch": "swallowtail_perch"
+    "perch": "swallowtail_perch",
+    "caught": "swallowtail_perch"
    },
    "flight": {
     "speed": 0.9,
@@ -98,7 +100,8 @@
    "items": {
     "fly": "painted_lady_fly",
     "land": "painted_lady_fly",
-    "perch": "painted_lady_perch"
+    "perch": "painted_lady_perch",
+    "caught": "painted_lady_perch"
    },
    "flight": {
     "speed": 0.9,
@@ -145,7 +148,8 @@
    "items": {
     "fly": "red_admiral_fly",
     "land": "red_admiral_fly",
-    "perch": "red_admiral_perch"
+    "perch": "red_admiral_perch",
+    "caught": "red_admiral_perch"
    },
    "flight": {
     "speed": 0.9,
@@ -192,7 +196,8 @@
    "items": {
     "fly": "peacock_fly",
     "land": "peacock_fly",
-    "perch": "peacock_perch"
+    "perch": "peacock_perch",
+    "caught": "peacock_perch"
    },
    "flight": {
     "speed": 0.9,
@@ -239,7 +244,8 @@
    "items": {
     "fly": "cabbage_white_fly",
     "land": "cabbage_white_fly",
-    "perch": "cabbage_white_perch"
+    "perch": "cabbage_white_perch",
+    "caught": "cabbage_white_perch"
    },
    "flight": {
     "speed": 0.9,
@@ -286,7 +292,8 @@
    "items": {
     "fly": "morpho_fly",
     "land": "morpho_fly",
-    "perch": "morpho_perch"
+    "perch": "morpho_perch",
+    "caught": "morpho_perch"
    },
    "flight": {
     "speed": 0.9,
@@ -333,7 +340,8 @@
    "items": {
     "fly": "luna_fly",
     "land": "luna_fly",
-    "perch": "luna_perch"
+    "perch": "luna_perch",
+    "caught": "luna_perch"
    },
    "flight": {
     "speed": 0.7,
@@ -380,7 +388,8 @@
    "items": {
     "fly": "atlas_fly",
     "land": "atlas_fly",
-    "perch": "atlas_perch"
+    "perch": "atlas_perch",
+    "caught": "atlas_perch"
    },
    "flight": {
     "speed": 0.7,
@@ -427,7 +436,8 @@
    "items": {
     "fly": "rosy_maple_fly",
     "land": "rosy_maple_fly",
-    "perch": "rosy_maple_perch"
+    "perch": "rosy_maple_perch",
+    "caught": "rosy_maple_perch"
    },
    "flight": {
     "speed": 0.7,
@@ -474,7 +484,8 @@
    "items": {
     "fly": "polyphemus_fly",
     "land": "polyphemus_fly",
-    "perch": "polyphemus_perch"
+    "perch": "polyphemus_perch",
+    "caught": "polyphemus_perch"
    },
    "flight": {
     "speed": 0.7,
@@ -521,7 +532,8 @@
    "items": {
     "fly": "garden_tiger_fly",
     "land": "garden_tiger_fly",
-    "perch": "garden_tiger_perch"
+    "perch": "garden_tiger_perch",
+    "caught": "garden_tiger_perch"
    },
    "flight": {
     "speed": 0.7,
@@ -568,7 +580,8 @@
    "items": {
     "fly": "dragonfly_fly",
     "land": "dragonfly_fly",
-    "perch": "dragonfly_perch"
+    "perch": "dragonfly_perch",
+    "caught": "dragonfly_perch"
    },
    "flight": {
     "speed": 2.2,
@@ -864,6 +877,43 @@
    "items": {
     "walk": "wood_ant_walk",
     "fall": "wood_ant_fall"
+   }
+  }
+ },
+ "webs": {
+  "orb": {
+   "holds": {
+    "count": 12,
+    "reach": 1.2,
+    "frame": 0.8
+   },
+   "radii": 32,
+   "hub": {
+    "radius": 0.025,
+    "loops": 3
+   },
+   "free": 0.06,
+   "scaffold": 0.05,
+   "capture": {
+    "edge": 0.01,
+    "apart": 0.009,
+    "wide": 1.5,
+    "drop": 0.3
+   },
+   "pace": {
+    "lay": 0.4,
+    "walk": 0.8
+   },
+   "catch": {
+    "thick": 0.05
+   },
+   "look": {
+    "silk": "#e4e8f0",
+    "opacity": 0.8,
+    "spider": {
+     "radius": 0.014,
+     "colour": "#3b2a1c"
+    }
    }
   }
  }
