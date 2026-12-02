@@ -21,6 +21,10 @@
     ],
     "bob": 0.12,
     "bobs": 2.5,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -34,7 +38,10 @@
     "stay": [
      4,
      12
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.5
@@ -61,6 +68,10 @@
     ],
     "bob": 0.12,
     "bobs": 2.5,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -74,7 +85,10 @@
     "stay": [
      4,
      12
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.5
@@ -101,6 +115,10 @@
     ],
     "bob": 0.12,
     "bobs": 2.5,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -114,7 +132,10 @@
     "stay": [
      4,
      12
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.5
@@ -141,6 +162,10 @@
     ],
     "bob": 0.12,
     "bobs": 2.5,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -154,7 +179,10 @@
     "stay": [
      4,
      12
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.5
@@ -181,6 +209,10 @@
     ],
     "bob": 0.12,
     "bobs": 2.5,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -194,7 +226,10 @@
     "stay": [
      4,
      12
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.5
@@ -221,6 +256,10 @@
     ],
     "bob": 0.12,
     "bobs": 2.5,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -234,7 +273,10 @@
     "stay": [
      4,
      12
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.5
@@ -261,6 +303,10 @@
     ],
     "bob": 0.12,
     "bobs": 2.5,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -274,7 +320,10 @@
     "stay": [
      4,
      12
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.5
@@ -301,6 +350,10 @@
     ],
     "bob": 0.06,
     "bobs": 3,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -314,7 +367,10 @@
     "stay": [
      4,
      12
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.5
@@ -341,6 +397,10 @@
     ],
     "bob": 0.06,
     "bobs": 3,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -354,7 +414,10 @@
     "stay": [
      4,
      12
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.5
@@ -381,6 +444,10 @@
     ],
     "bob": 0.06,
     "bobs": 3,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -394,7 +461,10 @@
     "stay": [
      4,
      12
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.5
@@ -421,6 +491,10 @@
     ],
     "bob": 0.06,
     "bobs": 3,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -434,7 +508,10 @@
     "stay": [
      4,
      12
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.5
@@ -461,6 +538,10 @@
     ],
     "bob": 0.06,
     "bobs": 3,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -474,10 +555,60 @@
     "stay": [
      4,
      12
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.5
+   }
+  },
+  "dragonfly": {
+   "items": {
+    "fly": "dragonfly_fly",
+    "land": "dragonfly_fly",
+    "perch": "dragonfly_perch"
+   },
+   "flight": {
+    "speed": 2.2,
+    "turn": 14,
+    "near": 0.08,
+    "range": 0.9,
+    "height": [
+     0.35,
+     1.2
+    ],
+    "every": [
+     10,
+     18
+    ],
+    "bob": 0.01,
+    "bobs": 1,
+    "hover": [
+     0.4,
+     1.6
+    ],
+    "toward": {
+     "home": {}
+    }
+   },
+   "perch": {
+    "speed": 0.8,
+    "turn": 14,
+    "reach": 0.01,
+    "flat": 0.8,
+    "tries": 12,
+    "stay": [
+     3,
+     8
+    ],
+    "again": {
+     "same": {}
+    }
+   },
+   "scare": {
+    "reach": 0.6
    }
   }
  },
@@ -498,6 +629,10 @@
     ],
     "bob": 0.05,
     "bobs": 0.8,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "guides": {}
     }
@@ -511,7 +646,10 @@
     "stay": [
      5,
      9
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.6
@@ -557,6 +695,10 @@
     ],
     "bob": 0.1,
     "bobs": 0.4,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -570,7 +712,10 @@
     "stay": [
      4,
      8
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.4
@@ -616,6 +761,10 @@
     ],
     "bob": 0.08,
     "bobs": 0.5,
+    "hover": [
+     0,
+     0
+    ],
     "toward": {
      "home": {}
     }
@@ -629,7 +778,10 @@
     "stay": [
      6,
      12
-    ]
+    ],
+    "again": {
+     "any": {}
+    }
    },
    "scare": {
     "reach": 0.5

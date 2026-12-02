@@ -1,7 +1,8 @@
 // demo_bugs3d: the manager booted as its page boots it and main loaded; a seat joins. The bugs fly about their homes,
 // and in time land on the crate, the table, the stumps and the board, perched on the face shapes3d hands them; the seat
 // walks its eye up to a perched bug and the bug takes off. In bees, the honeybees' swarm row flies to the flowerbeds'
-// guide points, lands on a shape and says which in `on`, and takes fright.
+// guide points, lands on a shape and says which in `on`, and takes fright. A dragonfly hovers, still while it flies,
+// darts from each place to the next, and lands on the same spot every time.
 import { expect, test } from 'vitest'
 import { boot, type Row, type Scene } from '#engine/engine.ts'
 import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
@@ -98,4 +99,37 @@ test('the honeybees fly to the guide points, land on a shape and say which, and 
   expect(swarm().data.state).toBe('fly')
   expect(swarm().data.on).toBeNull()
   expect(swarm().data.rest).toBeGreaterThan(0)
+})
+
+test('a dragonfly hovers, darts, and lands on the same spot again', async () => {
+  const truth = boot(file as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get('main')! as any
+  connection(manager(truth), () => {})
+  truth.step(DT)
+  const darner = (): Row => room.rows.find((r: Row) => r.kind === 'bug' && r.data.bug === 'dragonfly')
+  const id = darner().id
+  const me = (): Row => room.rows.find((r: Row) => r.id === id)
+  const { flight } = sheet.bugs.dragonfly
+
+  let hovered = 0, darted = 0, landings: number[][] = []
+  let was = [...me().data.pos], state = me().data.state
+  for (let i = 0; i < 120 * 60 && landings.length < 2; i++) {
+    truth.step(DT)
+    const d = me().data
+    const moved = Math.hypot(d.pos[0] - was[0], d.pos[1] - was[1], d.pos[2] - was[2])
+    // hovering: flying, and not moved a hair
+    if (d.state === 'fly' && moved === 0) hovered++
+    // darting: flying at its full speed
+    if (d.state === 'fly' && Math.abs(moved - flight.speed * DT) < flight.speed * DT * 0.05) darted++
+    if (d.state === 'perch' && state !== 'perch') landings.push([...d.pos])
+    was = [...d.pos]
+    state = d.state
+  }
+  // it hovered at least a least hover's worth of steps, and darted
+  expect(hovered).toBeGreaterThanOrEqual(Math.floor(flight.hover[0] / DT))
+  expect(darted).toBeGreaterThan(0)
+  // it landed twice, both times on the spot it first landed on
+  expect(landings.length).toBe(2)
+  expect(landings[1]).toEqual(landings[0])
+  expect(me().data.haunt.at).toEqual(landings[0])
 })
