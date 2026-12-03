@@ -19,7 +19,10 @@
 //
 // The acts are the page's keys: `stick(x, y)` (y down, as a stick reads), `look(dyaw, dpitch)` within
 // the camera's `minPitch` and `maxPitch`, `zoom(d)` the wheel, the camera's distance times e to the
-// d·`zoom`, within `minDist` and `maxDist`, `slow(held)`, 1 held and 0 let go, and `jump`. A seat's message
+// d·`zoom`, within `minDist` and `maxDist`, `slow(held)`, 1 held and 0 let go, `jump`, and `torch`, which puts the
+// torch away or takes it out: the row's `rig`, anim's stance, flipped between the definition's `carry.out` (the
+// stance the torch is held in) and `carry.away`, so a scene starts it out or away by its prefab's `rig`, and the
+// body, its torch and the torch's fire and light follow it (`player.client.ts`). A seat's message
 // arrives from outside the program, so each act refuses arguments of the wrong kind and writes nothing.
 import type { Kind, W } from '#engine/engine.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
@@ -88,6 +91,10 @@ export const player: Kind = {
     },
     jump(me) {
       me.data.jump = true
+    },
+    torch(me, w) {
+      const c = def(w, me.kind).carry
+      me.data.rig = me.data.rig === c.out ? c.away : c.out
     },
   },
 }

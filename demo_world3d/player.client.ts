@@ -1,11 +1,13 @@
 // One seat's `player` row (`player.sim.ts`). anim draws the body, every seat's. For the
 // seat's own row, the one that is `mine`, its keys and mouse, and the camera, which chasecamera3d holds on
 // the row. Every key is the player's definition's `keys`, each naming the act of its name: the stick
-// (left, right, forward and back), `slow` held and `jump`. The mouse dragged with `drag` held sends `look`
+// (left, right, forward and back), `slow` held, `jump` and `torch`. The mouse dragged with `drag` held sends `look`
 // with its pixels times `sens`, right turning the view right and down tilting it down; the wheel sends
 // `zoom` with the pixels it turned.
 //   The props anim hangs on every body (`world.anim.kinds.player.props`, the stick) cast shadows as the
 // definition's `propsCast` says; anim makes each casting, so it is set on them every frame.
+//   The torch is out while the row's `rig` is the definition's `carry.out`, and put away in any other stance: then
+// the props are hidden, every frame, and nothing is carried, its effect and light stopped as below.
 //   What every body carries in its hand, every seat's, in a scene that lists particle3d: the definition's
 // `carry`, `{ effect, bone, at }`, an effect of the scene's effects file thrown once the body is built and
 // moved each frame onto the bone, `at` metres off it in the bone's own frame with its scale taken off
@@ -57,7 +59,7 @@ export function setup(row: Row, plugins: Plugins) {
   plugins.player.bind({
     stick: [{ keys: k.keys.stick, send: (x, y) => ['stick', x, y] }],
     hold: [{ keys: [k.keys.slow], send: v => ['slow', v > 0 ? 1 : 0] }],
-    press: { [k.keys.jump]: ['jump'] },
+    press: { [k.keys.jump]: ['jump'], [k.keys.torch]: ['torch'] },
     drag: { key: k.keys.drag, send: look },
     wheel: dy => ['zoom', dy],
   } satisfies Binds)
@@ -72,11 +74,16 @@ const drop = (plugins: Plugins) => {
 export function tick(row: Row, plugins: Plugins) {
   // whether the props anim hangs on the body cast shadows: every mesh of each, every frame, since anim
   // makes a prop again, casting, when its numbers change
-  const cast: boolean = def(plugins.wire, row.kind).propsCast
-  for (const prop of plugins.anim.props(row.id) as THREE.Object3D[]) prop.traverse(o => { if ((o as THREE.Mesh).isMesh) o.castShadow = cast })
+  const k = def(plugins.wire, row.kind)
+  const out = row.data.rig === k.carry.out
+  for (const prop of plugins.anim.props(row.id) as THREE.Object3D[]) {
+    prop.visible = out
+    prop.traverse(o => { if ((o as THREE.Mesh).isMesh) o.castShadow = k.propsCast })
+  }
   if (!plugins.particle3d) return
   drop(plugins)
-  const { effect, bone, at, light } = def(plugins.wire, row.kind).carry
+  if (!out) return stop(row.id)
+  const { effect, bone, at, light } = k.carry
   const socket: THREE.Object3D | undefined = plugins.anim.model(row.id) && plugins.anim.socket(row.id, bone)
   if (!socket) return
   // `at` metres off the bone, turned with it, its scale taken off
