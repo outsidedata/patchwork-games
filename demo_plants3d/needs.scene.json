@@ -1,5 +1,6 @@
 {
   "world": {
+    "hand": "bench",
     "predict": {
       "epsilon": 0.000001,
       "cutoff": 60,
@@ -235,6 +236,46 @@
           "type": "json",
           "url": "/games/demo_plants3d/assets/items/badge_winter.item.json",
           "preload": true
+        },
+        "humidifier-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/humidifier.glb",
+          "preload": true
+        },
+        "humidifier-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/humidifier.item.json",
+          "preload": true
+        },
+        "grow_lamp-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/grow_lamp.glb",
+          "preload": true
+        },
+        "grow_lamp-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/grow_lamp.item.json",
+          "preload": true
+        },
+        "circulation_fan-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/circulation_fan.glb",
+          "preload": true
+        },
+        "circulation_fan-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/circulation_fan.item.json",
+          "preload": true
+        },
+        "drip_line-glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/items/drip_line.glb",
+          "preload": true
+        },
+        "drip_line-item": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/items/drip_line.item.json",
+          "preload": true
         }
       }
     },
@@ -372,6 +413,22 @@
         "badge_winter": {
           "glb": "badge_winter-glb",
           "file": "badge_winter-item"
+        },
+        "humidifier": {
+          "glb": "humidifier-glb",
+          "file": "humidifier-item"
+        },
+        "grow_lamp": {
+          "glb": "grow_lamp-glb",
+          "file": "grow_lamp-item"
+        },
+        "circulation_fan": {
+          "glb": "circulation_fan-glb",
+          "file": "circulation_fan-item"
+        },
+        "drip_line": {
+          "glb": "drip_line-glb",
+          "file": "drip_line-item"
         }
       }
     }

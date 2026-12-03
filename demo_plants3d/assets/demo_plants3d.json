@@ -4,18 +4,297 @@
     "zoom": 0.002,
     "near": 0.4,
     "far": 8,
-    "pitch": [-0.2, 1.45],
-    "tools": [{ "job": "cut", "keep": false }, { "job": "pluck", "keep": false }, { "job": "pinch", "keep": false }, { "job": "cut", "keep": true }, { "put": "stake" }, { "lift": "plant" }, { "job": "tie", "keep": false }, { "lift": "pot" }],
+    "pitch": [
+      -0.2,
+      1.45
+    ],
+    "tools": [
+      {
+        "job": "cut",
+        "keep": false
+      },
+      {
+        "job": "pluck",
+        "keep": false
+      },
+      {
+        "job": "pinch",
+        "keep": false
+      },
+      {
+        "job": "cut",
+        "keep": true
+      },
+      {
+        "put": "stake"
+      },
+      {
+        "lift": "plant"
+      },
+      {
+        "job": "tie",
+        "keep": false
+      },
+      {
+        "lift": "pot"
+      }
+    ],
     "lay": 85,
     "floor": 0,
     "rooted": 0.01,
-    "harvest": ["ripe"],
+    "harvest": [
+      "ripe"
+    ],
     "handle": 0.006,
     "hovered": 1.6,
-    "reach": 40,
-    "handles": ["#ff8a3d", "#4cd964", "#3d9bff", "#e95cff", "#ffd23d", "#ffffff", "#c9a36b", "#e07a5f"],
+    "reach": 1.3,
+    "handles": [
+      "#ff8a3d",
+      "#4cd964",
+      "#3d9bff",
+      "#e95cff",
+      "#ffd23d",
+      "#ffffff",
+      "#c9a36b",
+      "#e07a5f"
+    ],
     "glow": 0.55,
     "growing": 30,
-    "keys": { "drag": "Mouse2", "tools": ["1", "2", "3", "4", "5", "6", "7", "8"], "grow": ["g"], "prune": "p", "replant": "r" }
+    "keys": {
+      "drag": "Mouse2",
+      "tools": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "grow": [
+        "g"
+      ],
+      "prune": "p",
+      "replant": "r",
+      "stick": [
+        "a",
+        "d",
+        "w",
+        "s"
+      ],
+      "slow": "Shift",
+      "jump": " ",
+      "use": "e",
+      "done": "Escape"
+    },
+    "run": 3.2,
+    "walk": 1.4,
+    "camera": {
+      "minPitch": -0.4,
+      "maxPitch": 1.3,
+      "minDist": 1.2,
+      "maxDist": 8,
+      "zoom": 0.001
+    },
+    "walking": {
+      "sens": 0.004
+    },
+    "acts": {
+      "conservatory": {
+        "day": "ring",
+        "shop": "shop"
+      },
+      "shop": {
+        "product": "cart",
+        "checkout": "pay"
+      }
+    },
+    "start": {
+      "money": 30,
+      "bag": {
+        "watering_can": 1,
+        "pruning_shears": 1
+      }
+    },
+    "jobs": [
+      {
+        "name": "cut",
+        "job": "cut",
+        "needs": "pruning_shears"
+      },
+      {
+        "name": "pinch",
+        "job": "pinch",
+        "needs": "pruning_shears"
+      },
+      {
+        "name": "pluck",
+        "job": "pluck",
+        "needs": "pruning_shears"
+      },
+      {
+        "name": "tie",
+        "job": "tie",
+        "needs": "twine_spool",
+        "uses": "twine_spool"
+      },
+      {
+        "name": "water",
+        "give": "water",
+        "value": 0.6,
+        "needs": "watering_can"
+      },
+      {
+        "name": "feed",
+        "give": "nitrogen",
+        "value": 1.2,
+        "needs": "watering_can",
+        "uses": "feed_bag"
+      }
+    ],
+    "look": {
+      "lift": 0.25,
+      "pitch": 0.35,
+      "dist": 1.6
+    }
+  },
+  "house": {
+    "start": {
+      "plant": "strawberry",
+      "age": 40
+    },
+    "year": 365,
+    "seasons": [
+      [
+        0,
+        "spring"
+      ],
+      [
+        91,
+        "summer"
+      ],
+      [
+        182,
+        "autumn"
+      ],
+      [
+        273,
+        "winter"
+      ]
+    ],
+    "spots": {
+      "plant": {
+        "light": 0.6
+      },
+      "bed": {
+        "light": 0.5
+      }
+    },
+    "conditions": {
+      "water": 0.1,
+      "nitrogen": 0.6
+    },
+    "upgrades": {
+      "humidifier": {
+        "holds": {
+          "water": 0.5
+        },
+        "reach": 2.5
+      },
+      "grow_lamp": {
+        "holds": {
+          "light": 0.75
+        },
+        "reach": 2
+      },
+      "circulation_fan": {
+        "holds": {},
+        "reach": 3
+      },
+      "drip_line": {
+        "holds": {
+          "water": 0.6
+        },
+        "reach": 1.5
+      }
+    }
+  },
+  "stall": {
+    "plants": [
+      "strawberry",
+      "jasmine",
+      "monstera",
+      "sunflower"
+    ],
+    "young": 40,
+    "prices": {
+      "strawberry": 8,
+      "jasmine": 12,
+      "monstera": 18,
+      "sunflower": 5
+    },
+    "products": {
+      "feed_bag": {
+        "price": 6,
+        "goes": "bag"
+      },
+      "compost_bag": {
+        "price": 5,
+        "goes": "bag"
+      },
+      "liquid_feed": {
+        "price": 7,
+        "goes": "bag"
+      },
+      "plant_medicine": {
+        "price": 9,
+        "goes": "bag"
+      },
+      "mister": {
+        "price": 4,
+        "goes": "bag"
+      },
+      "flower_pot": {
+        "price": 3,
+        "goes": "bag"
+      },
+      "watering_can": {
+        "price": 10,
+        "goes": "bag"
+      },
+      "twine_spool": {
+        "price": 3,
+        "goes": "bag"
+      },
+      "trowel": {
+        "price": 4,
+        "goes": "bag"
+      },
+      "pruning_shears": {
+        "price": 8,
+        "goes": "bag"
+      },
+      "cane_bundle": {
+        "price": 4,
+        "goes": "bag"
+      },
+      "humidifier": {
+        "price": 40,
+        "goes": "upgrade"
+      },
+      "grow_lamp": {
+        "price": 35,
+        "goes": "upgrade"
+      },
+      "circulation_fan": {
+        "price": 25,
+        "goes": "upgrade"
+      },
+      "drip_line": {
+        "price": 20,
+        "goes": "upgrade"
+      }
+    }
   }
 }

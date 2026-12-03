@@ -12,13 +12,16 @@ import { layout } from '#plugins/plants3d/plants3d.sim.ts'
 import { sim } from './demo_plants3d.sim.ts'
 import file from './demo_plants3d.scene.json' with { type: 'json' }
 
+// the game, entered in the main scene
+const main = () => { const f = structuredClone(file) as any; f.prefabs.scenemanager.entry = 'main'; return f as Scene }
+
 const DT = file.prefabs.engine.dt
 // A truth read as a rule's `w` is: its world and its rows, which shapes3d's mod reads the trellis off.
 const reading = (t: any) => ({ world: t.world, scene: t.scene, all: (kind: string) => t.rows.filter((r: any) => r.kind === kind) }) as any
 const count = (str: { s: string }[], s: string) => str.filter(m => m.s === s).length
 
 test('the vine grows, is spur pruned in winter, shoots from under its cuts in spring, and is replanted', async () => {
-  const truth = boot(file as Scene, sim)
+  const truth = boot(main(), sim)
   const room = (await load(truth, import.meta.url)).get('main')! as any
   const heard: Down[] = []
   const seat = connection(manager(truth), d => heard.push(d))
@@ -70,7 +73,7 @@ test('the vine grows, is spur pruned in winter, shoots from under its cuts in sp
 })
 
 test('the vine the scene loads from its grown file is the vine grown from its seed, and grows on the same', async () => {
-  const truth = boot(file as Scene, sim)
+  const truth = boot(main(), sim)
   const room = (await load(truth, import.meta.url)).get('main')! as any
   truth.step(DT)
   const vine = room.rows.find((r: any) => r.kind === 'plant')
@@ -83,7 +86,7 @@ test('the vine the scene loads from its grown file is the vine grown from its se
 })
 
 test('the amaryllis goes through its year: leaves, rest, a stalk with its flower at the tip, leaves again', async () => {
-  const truth = boot(file as Scene, sim)
+  const truth = boot(main(), sim)
   const room = (await load(truth, import.meta.url)).get('main')! as any
   truth.step(DT)
   const bulb = { id: 999, kind: 'plant', data: { plant: 'amaryllis', pos: [0, 0, 0], rot: [0, 0, 0, 1], met: [], got: [], age: 200, planted: 200, tends: [] } } as any
@@ -101,7 +104,7 @@ test('the amaryllis goes through its year: leaves, rest, a stalk with its flower
 })
 
 test('the monstera grows into a clump of stems, and a stem cut back shoots again from the bud under the cut', async () => {
-  const truth = boot(file as Scene, sim)
+  const truth = boot(main(), sim)
   const room = (await load(truth, import.meta.url)).get('main')! as any
   truth.step(DT)
   const plant = { id: 998, kind: 'plant', data: { plant: 'monstera', pos: [0, 0, 0], rot: [0, 0, 0, 1], met: [], got: [], age: 720, planted: 720, tends: [] } } as any
@@ -126,7 +129,7 @@ test('the monstera grows into a clump of stems, and a stem cut back shoots again
 })
 
 test('the ostrich fern: green fronds gone in winter round the standing spore fronds, which fall next spring; a cut frond is gone past the cut', async () => {
-  const truth = boot(file as Scene, sim)
+  const truth = boot(main(), sim)
   const room = (await load(truth, import.meta.url)).get('main')! as any
   truth.step(DT)
   const fern = { id: 997, kind: 'plant', data: { plant: 'ostrich_fern', pos: [0, 0, 0], rot: [0, 0, 0, 1], met: [], got: [], age: 0, planted: 0, tends: [] } } as any
@@ -152,7 +155,7 @@ test('the ostrich fern: green fronds gone in winter round the standing spore fro
 })
 
 test('the Japanese maple: in leaf in summer and bare in winter; a limb cut through is gone past the cut, a stub left, and the stub shoots next spring', async () => {
-  const truth = boot(file as Scene, sim)
+  const truth = boot(main(), sim)
   const room = (await load(truth, import.meta.url)).get('main')! as any
   truth.step(DT)
   const tree = { id: 996, kind: 'plant', data: { plant: 'japanese_maple', pos: [0, 0, 0], rot: [0, 0, 0, 1], met: [], got: [], age: 2280, planted: 2280, tends: [] } } as any

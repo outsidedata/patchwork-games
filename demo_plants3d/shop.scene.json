@@ -1,0 +1,622 @@
+{
+  "world": {
+    "seed": 11,
+    "defs": "demo_plants3d",
+    "loader": {
+      "assets": {
+        "demo_plants3d": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/demo_plants3d.json",
+          "preload": true
+        },
+        "plants": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/plants.json",
+          "preload": true
+        },
+        "plants_atlas": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/plants/shop.atlas.json",
+          "preload": true
+        },
+        "plants_pages": {
+          "type": "texture",
+          "url": "/games/demo_plants3d/assets/plants/shop.pages.ktx2",
+          "preload": true,
+          "anisotropy": 8
+        },
+        "heroRig": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/player.rig.json",
+          "preload": true
+        },
+        "castle_walker": {
+          "type": "model",
+          "url": "/games/demo_plants3d/assets/castle_walker.glb",
+          "preload": true
+        },
+        "effects": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/effects.json",
+          "preload": true
+        },
+        "plant_shop.art.glb": {
+          "type": "binary",
+          "url": "/games/demo_plants3d/assets/shop/plant_shop.art.glb",
+          "preload": true
+        },
+        "plant_shop.art.looks": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/shop/plant_shop.art.looks.json",
+          "preload": true
+        },
+        "plant_shop.art.clips": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/shop/plant_shop.art.clips.json",
+          "preload": true
+        },
+        "plant_shop.art.shapes3d": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/shop/plant_shop.art.shapes3d.json",
+          "preload": true
+        },
+        "plant_shop.art.nav": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/shop/plant_shop.art.nav.json",
+          "preload": true
+        },
+        "plant_shop.art.hollows": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/shop/plant_shop.art.hollows.json",
+          "preload": true
+        },
+        "plant_shop.art.effects": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/shop/plant_shop.art.effects.json",
+          "preload": true
+        },
+        "plant_shop.art.crowd": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/shop/plant_shop.art.crowd.json",
+          "preload": true
+        },
+        "plant_shop.art.hairs": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/shop/plant_shop.art.hairs.json",
+          "preload": true
+        },
+        "plant_shop.art.rooms": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/shop/plant_shop.art.rooms.json",
+          "preload": true
+        },
+        "plant_shop.art_pictures": {
+          "type": "texture",
+          "url": "/games/demo_plants3d/assets/shop/looks/plant_shop.art.pictures.ktx2",
+          "preload": true
+        }
+      }
+    },
+    "world3d": {
+      "place": "plant_shop.art",
+      "lighting": {
+        "outdoor": {
+          "exposure": 1,
+          "ambient": {
+            "color": "#000000",
+            "intensity": 0
+          },
+          "sky": 1,
+          "fog": {
+            "color": "#e6d6bd",
+            "density": 0.0003
+          },
+          "grade": {
+            "tint": "#ffffff",
+            "saturation": 1,
+            "contrast": 1
+          }
+        },
+        "indoor": {
+          "exposure": 1,
+          "ambient": {
+            "color": "#f2f4f6",
+            "intensity": 0.45
+          },
+          "sky": 0.05,
+          "fog": {
+            "color": "#e6e8ea",
+            "density": 0.002
+          },
+          "grade": {
+            "tint": "#fbfcff",
+            "saturation": 1,
+            "contrast": 1.02
+          }
+        }
+      },
+      "rooms": {
+        "distance": 100
+      },
+      "playerStart": "arrive",
+      "mods": {
+        "sky": "skydome3d"
+      },
+      "sunbeam": {
+        "map": 2048,
+        "reach": 20,
+        "bias": -0.0003,
+        "normalBias": 0.02
+      }
+    },
+    "particle3d": {
+      "effects": "effects"
+    },
+    "chasecamera3d": {
+      "radius": 0.2,
+      "step": 1,
+      "mods": {
+        "reach": [
+          "shapes3d"
+        ]
+      }
+    },
+    "supershader3d": {
+      "mods": {
+        "looks": "world3d",
+        "behaviors": [
+          "world3d"
+        ]
+      }
+    },
+    "shapes3d": {
+      "mods": {
+        "shapes": [
+          "world3d"
+        ]
+      },
+      "kinds": {
+        "pot": {
+          "shape": {
+            "cylinder": {
+              "radius": 0.09,
+              "height": 0.16
+            }
+          },
+          "look": {
+            "colour": "#b5653f",
+            "roughness": 0.85,
+            "sides": 24
+          }
+        }
+      }
+    },
+    "solids": {
+      "mods": {
+        "models": "shapes3d"
+      }
+    },
+    "walker": {
+      "kinds": {
+        "player": {
+          "radius": 0.3,
+          "height": 1.75,
+          "accel": 12,
+          "airAccel": 2,
+          "turnRate": 14,
+          "gravity": 20,
+          "jumpH": 1.1,
+          "step": 0.45,
+          "maxSlope": 0.9,
+          "slopeBand": 0.2,
+          "slide": 4,
+          "wade": 0.8,
+          "span": 0.3,
+          "probe": 0.5,
+          "seekSpeed": 3
+        }
+      },
+      "mods": {
+        "behaviors": "shapes3d"
+      }
+    },
+    "anim": {
+      "still": 0.05,
+      "shift": 0.75,
+      "leap": 0.5,
+      "landFall": 7.5,
+      "moves": 0.05,
+      "turns": 30,
+      "kinds": {
+        "player": {
+          "rig": "heroRig",
+          "model": "castle_walker",
+          "fade": 0.15,
+          "reads": {
+            "pos": "pos",
+            "yaw": "yaw",
+            "vel": "vel",
+            "grounded": "grounded",
+            "limp": "limp"
+          }
+        }
+      }
+    },
+    "skydome3d": {
+      "day": 1200,
+      "look": {
+        "dayZenith": "#2a63b8",
+        "nightZenith": "#03050e",
+        "dayHorizon": "#e6d6bd",
+        "nightHorizon": "#0d0e1a",
+        "setZenith": "#47386b",
+        "setHorizon": "#fa7a38",
+        "sunHigh": "#fff4dc",
+        "sunLow": "#ff6b29",
+        "moon": "#8cadff",
+        "ground": "#4a4636",
+        "exposure": 1,
+        "nightOpen": 0.35,
+        "sunIntensity": 2.6,
+        "moonIntensity": 0.88,
+        "hemiDay": 1.1,
+        "hemiNight": 0.12,
+        "stars": 1,
+        "haze": 0.0005,
+        "mist": 0.01,
+        "starSize": 0.15,
+        "twinkle": 0.4,
+        "twinkles": 900,
+        "twinkleSpread": 5,
+        "sunShrink": [
+          0.05,
+          0.4
+        ],
+        "sunEdge": 0.85,
+        "moonEdge": 0.9,
+        "moonSize": 0.0045,
+        "radius": 1800,
+        "overcast": 0.2,
+        "envSun": 0.02,
+        "envMix": 0.05,
+        "envIntensity": 0.25
+      },
+      "shadow": {
+        "map": 2048,
+        "half": 60,
+        "near": 1,
+        "far": 200,
+        "bias": -0.0003,
+        "normalBias": 0.03
+      }
+    },
+    "lights3d": {
+      "grid": [
+        16,
+        9
+      ],
+      "slices": 24,
+      "shadows": {
+        "atlas": 4096,
+        "tile": 256,
+        "bias": 0.04,
+        "normalBias": 0.05,
+        "budget": 48
+      }
+    },
+    "plants3d": {
+      "sheet": "plants",
+      "atlas": "plants_atlas",
+      "ground": 0,
+      "pages": "plants_pages",
+      "kinds": [
+        "plant"
+      ],
+      "cut": 0.5,
+      "stems": {
+        "sides": 8,
+        "rough": 0.85,
+        "steps": 12
+      },
+      "workers": 2,
+      "bake": {
+        "page": 2048,
+        "gutter": 8
+      },
+      "mods": {
+        "solids": [
+          "shapes3d"
+        ],
+        "seen": [
+          "shapes3d"
+        ],
+        "behaviors": [
+          "shapes3d"
+        ]
+      }
+    },
+    "hand": "keeper",
+    "ui": {
+      "panels": {
+        "hud": {
+          "anchor": "top-left",
+          "at": [
+            20,
+            16
+          ],
+          "size": [
+            520,
+            140
+          ]
+        },
+        "jobs": {
+          "anchor": "top-right",
+          "at": [
+            -20,
+            16
+          ],
+          "size": [
+            220,
+            480
+          ]
+        }
+      },
+      "keys": {
+        "up": [
+          "ArrowUp"
+        ],
+        "down": [
+          "ArrowDown"
+        ],
+        "left": [
+          "ArrowLeft"
+        ],
+        "right": [
+          "ArrowRight"
+        ],
+        "press": [
+          "Enter"
+        ],
+        "back": [
+          "Backspace"
+        ]
+      },
+      "styles": {
+        "heading": {
+          "fontFamily": [
+            "ui-sans-serif",
+            "system-ui",
+            "sans-serif"
+          ],
+          "fontSize": 20,
+          "fontWeight": "700",
+          "fill": "#ffffff",
+          "stroke": {
+            "color": "#10140e",
+            "width": 4,
+            "join": "round"
+          }
+        },
+        "body": {
+          "fontFamily": [
+            "ui-sans-serif",
+            "system-ui",
+            "sans-serif"
+          ],
+          "fontSize": 15,
+          "fill": "#ffffff",
+          "stroke": {
+            "color": "#10140e",
+            "width": 3,
+            "join": "round"
+          }
+        },
+        "button.job": {
+          "size": [
+            200,
+            36
+          ],
+          "radius": 8,
+          "fill": {
+            "color": "#24301f",
+            "alpha": 0.85
+          },
+          "focus": {
+            "color": "#3c5232"
+          },
+          "text": {
+            "fontFamily": [
+              "ui-sans-serif",
+              "system-ui",
+              "sans-serif"
+            ],
+            "fontSize": 14,
+            "fontWeight": "600",
+            "fill": "#eef5e6"
+          }
+        }
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "supershader3d",
+    "anim",
+    "solids",
+    "skydome3d",
+    "particle3d",
+    "plants3d",
+    "world3d",
+    "render3d",
+    "lights3d",
+    "chasecamera3d",
+    "ui"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "particle3d": {
+      "next": 1,
+      "live": []
+    },
+    "skydome3d": {
+      "t": 600,
+      "rate": 0,
+      "doy": 138,
+      "lat": 45,
+      "phase": 0.538
+    },
+    "render3d": {
+      "camera": {
+        "fov": 60,
+        "near": 0.1,
+        "far": 2000,
+        "at": [
+          0,
+          6,
+          33
+        ],
+        "look": [
+          0,
+          2,
+          21
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "shadows": "soft",
+      "background": "#a9c3dc"
+    },
+    "start": {
+      "slot": 0,
+      "graph": "",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": false,
+      "sliding": false,
+      "speed": 0,
+      "side": 0,
+      "turned": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "stick": [
+        0,
+        0
+      ],
+      "slow": false,
+      "look": {
+        "yaw": 0,
+        "pitch": 0.25,
+        "dist": 6
+      },
+      "lift": 1.5,
+      "money": null,
+      "bag": {},
+      "cart": [],
+      "back": null,
+      "arrived": false,
+      "limp": false
+    },
+    "world3d": {
+      "peopled": false
+    },
+    "plant": {
+      "plant": "",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "age": 0,
+      "planted": 0,
+      "tends": [],
+      "met": [],
+      "got": [],
+      "spot": "",
+      "pot": -1,
+      "price": 0
+    },
+    "pot": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "stall": {
+      "stocked": false
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "skydome3d"
+    },
+    {
+      "is": "particle3d"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "graph": "",
+      "yaw": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "is": "world3d"
+    },
+    {
+      "is": "stall"
+    }
+  ]
+}

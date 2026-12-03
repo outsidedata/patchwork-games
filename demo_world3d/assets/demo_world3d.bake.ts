@@ -63,17 +63,12 @@
 //                 the export measures on castle_walker, the rig's first body, which `bakeRig` writes back into the rig.
 //                 The crowd files' verbs and people are checked against the rig by anim's `playable` and `drawable`.
 // The rig's clips are read from ~/troupe-collection, its bodies from the paths its `bodies` give.
-import fs from 'node:fs'
 import path from 'node:path'
-import { execFileSync } from 'node:child_process'
-import { pathToFileURL } from 'node:url'
 import type { Tools } from '#scripts/bake.ts'
-import { PARTS, ROOMS } from '#plugins/world3d/world3d.sim.ts'
-import { bakeRig, drawable, playable } from '#plugins/anim/anim.bake.ts'
-import { bakeLooks, listStack } from '#plugins/supershader3d/supershader3d.bake.ts'
+import { bakeRig } from '#plugins/anim/anim.bake.ts'
+import { bakePlace, type Place } from '#plugins/world3d/world3d.bake.ts'
 
 const here = import.meta.dirname
-const root = path.join(here, '..', '..', '..')
 // the rig anim bakes the people's bodies from and plays by, and the bake of it is anim's (`plugins/anim/anim.bake.ts`)
 const rig = path.join(here, 'player.rig.json')
 // The places baked, each made into a scene of the game: a scene of the library's pro-ng/scenes (`pro`, without its
@@ -86,11 +81,10 @@ const rig = path.join(here, 'player.rig.json')
 // with core's own terrain3d, `PATCHWORK_CORE`), and the layer it hands back, what it cut into the land, is the place's
 // painted layer in place of one flatten under the whole place. A stronghold place's `overrides` (under this folder) is
 // its override strings, `{ "<key chain>": value }`, handed to its solver in its asks: each one either resolves on
-// what the solvers placed or is refused in the run, by its key chain.
+// what the solvers placed or is refused in the run, by its key chain. World3d's `bakePlace` (`plugins/world3d/world3d.bake.ts`) bakes each.
 // `yarn bake demo_world3d <scene>` bakes that scene's place alone (`main`, `village`, `tavern`, `spire`, `house`,
 // `lightlab`, `office`: its scene file's name), and not the bodies; `yarn bake demo_world3d` bakes every place and the bodies.
 // `lightlab.bake.ts` beside this file bakes the light lab alone, run by hand, with nothing else of the game's bake.
-export type Place = { pro?: string; stronghold?: string; folder: string; scene: string; field: string; at?: [number, number]; overrides?: string }
 export const PLACES: Place[] = [
   { stronghold: 'winterfell/smallville', folder: '', scene: 'main.scene.json', field: 'demo_world3d.field.json' },
   { stronghold: 'winterfell/village', folder: 'village', scene: 'village.scene.json', field: 'village/village.field.json' },
@@ -107,105 +101,9 @@ export const PLACES: Place[] = [
 const chosen = process.argv[3]
 const baked = chosen ? PLACES.filter(place => place.scene === `${chosen}.scene.json`) : PLACES
 if (chosen && !baked.length) throw new Error(`demo_world3d's bake: no place is baked for the scene ${chosen}; the scenes with places are ${PLACES.map(place => place.scene.replace('.scene.json', '')).join(', ')}`)
-// what pro-ng's build writes for a scene, each `<name><suffix>`
-const MADE = ['.glb', '.looks.json', '.clips.json', '.shapes3d.json', '.nav.json', '.terrain3d_layers.json', '.hollows.json', '.effects.json', '.crowd.json', '.hairs.json']
 
 export default async (tools: Tools) => {
-  for (const place of baked) await bakePlace(place, tools)
+  for (const place of baked) await bakePlace(place, tools, { assets: here, url: '/games/demo_world3d/assets/', verbs: path.join(here, 'demo_world3d.verbs.json'), rig })
   if (chosen) return
   await bakeRig(tools, { rig, into: here, merge: true })
-}
-
-// one place made into every file a game boots from by the library's pro-ng (`pro-ng/build.mjs`), on core's Blender,
-// copied in, and named in its scene's catalogue and its field
-export const bakePlace = async (place: Place, tools: Tools) => {
-  const { blender, scratch, library } = tools
-  const { build } = await import(pathToFileURL(path.join(library, 'pro-ng', 'build.mjs')).href)
-  {
-    // a stronghold run's scene is named after its solver's last word, `<word>.art`
-    const name = place.pro ? path.basename(place.pro) : `${path.basename(place.stronghold!)}.art`
-    const out = scratch(name)
-    if (place.pro) await build(place.pro, out, blender)
-    else {
-      // the solver's override strings: the place's own file's, and the scene's player start, world3d's
-      // `world.world3d.playerStart` (a nav place's whole name, `drum 1/outside the door`), as the override marking that
-      // place `world3d_playerStart` (`drum 1.outside the door.world3d_playerStart`)
-      const overrides = place.overrides ? JSON.parse(fs.readFileSync(path.join(here, place.overrides), 'utf8')) : {}
-      const playerStart: string | undefined = JSON.parse(fs.readFileSync(path.join(here, '..', place.scene), 'utf8')).world.world3d?.playerStart
-      if (playerStart !== undefined) overrides[`${playerStart.split('/').join('.')}.world3d_playerStart`] = true
-      const asks = scratch(`${name}.asks.json`)
-      if (place.at) {
-        // the land the solver is laid on: the field with no layers, every one of them the place's own from a bake before
-        const land = scratch(`${name}.land.json`)
-        fs.writeFileSync(land, JSON.stringify({ ...JSON.parse(fs.readFileSync(path.join(here, place.field), 'utf8')), layers: [] }))
-        fs.writeFileSync(asks, JSON.stringify({ ground: { field: land, at: place.at }, overrides }))
-        execFileSync(process.execPath, [path.join(library, 'stronghold', 'build.mjs'), place.stronghold!, out, '--config', asks], { stdio: 'inherit', env: { ...process.env, PATCHWORK_CORE: root } })
-      }
-      else {
-        fs.writeFileSync(asks, JSON.stringify({ overrides }))
-        execFileSync(process.execPath, [path.join(library, 'stronghold', 'build.mjs'), place.stronghold!, out, '--config', asks], { stdio: 'inherit' })
-      }
-    }
-    const into = path.join(here, place.folder)
-    fs.mkdirSync(into, { recursive: true })
-    // a stronghold run also writes its refusals, every one of the run with the path to the solver that said it, and its
-    // rooms file, each room's shape, its parent, the rooms it is connected to and its look (stronghold's
-    // build-visibility-tree.mjs), world3d's `rooms`
-    for (const suffix of place.stronghold ? [...MADE, '.refusals.json', '.rooms.json'] : MADE) {
-      fs.copyFileSync(path.join(out, name + suffix), path.join(into, name + suffix))
-      console.log('wrote', path.relative(root, path.join(into, name + suffix)))
-    }
-    // the crowd file's verbs and people carry only what the solver says (a verb's id and type, a person's word and chains);
-    // the game's table, `demo_world3d.verbs.json`, gives each verb its clips, named as player.rig.json names them, and each
-    // person the body the game draws them by, a body of player.rig.json
-    const crowdFile = path.join(into, `${name}.crowd.json`)
-    const crowd = JSON.parse(fs.readFileSync(crowdFile, 'utf8'))
-    const table: { verbs: Record<string, string[]>, people: Record<string, string> } = JSON.parse(fs.readFileSync(path.join(here, 'demo_world3d.verbs.json'), 'utf8'))
-    for (const verb of crowd.verbs) {
-      const clips = table.verbs[verb.id]
-      if (!clips) throw new Error(`demo_world3d's bake: the solver sends the verb ${verb.id}, which demo_world3d.verbs.json has no clips for`)
-      playable(rig, `the verb ${verb.id}`, clips)
-      verb.clips = clips
-    }
-    for (const person of crowd.people) {
-      const body = table.people[person.person]
-      if (!body) throw new Error(`demo_world3d's bake: the solver sends the person ${person.person}, which demo_world3d.verbs.json has no body for`)
-      drawable(rig, `the person ${person.person}`, body)
-      person.model = body
-    }
-    fs.writeFileSync(crowdFile, JSON.stringify(crowd))
-    // the looks file made supershader3d's, its pictures copied and made one stack (`bakeLooks`,
-    // `plugins/supershader3d/supershader3d.bake.ts`)
-    const stacked = await bakeLooks(tools, { from: out, name, into })
-    // the place world3d's: its name, and each part of it an entry named as world3d reads it, standing where the entry of
-    // its file stood in the catalogue, or after the rest
-    const folder = `/games/demo_world3d/assets/${place.folder ? `${place.folder}/` : ''}`
-    const sceneFile = path.join(here, '..', place.scene)
-    const scene = JSON.parse(fs.readFileSync(sceneFile, 'utf8'))
-    scene.world.world3d = { ...scene.world.world3d, place: name }
-    const parts = Object.fromEntries(PARTS.map(part => {
-      const glb = part === 'glb'
-      return [`${folder}${name}${glb ? '.glb' : `.${part}.json`}`, { name: `${name}.${part}`, entry: { type: glb ? 'binary' : 'json', url: `${folder}${name}${glb ? '.glb' : `.${part}.json`}`, preload: true } }]
-    }))
-    const catalogued: Record<string, { url: string }> = {}
-    for (const [asset, a] of Object.entries(scene.world.loader.assets as Record<string, { url: string }>)) {
-      const part = parts[a.url]
-      if (part) catalogued[part.name] = part.entry
-      else catalogued[asset] = a
-    }
-    for (const part of Object.values(parts)) catalogued[part.name] ??= part.entry
-    if (place.stronghold) catalogued[`${name}.${ROOMS}`] = { type: 'json', url: `${folder}${name}.${ROOMS}.json`, preload: true } as any
-    scene.world.loader.assets = catalogued
-    // the pictures' stack in the scene's catalogue, the one entry supershader3d binds, in place of every earlier bake's
-    // pictures and stack
-    listStack(scene.world.loader.assets, `${folder}looks/`, stacked)
-    fs.writeFileSync(sceneFile, JSON.stringify(scene, null, 2) + '\n')
-    console.log('wrote', path.relative(root, sceneFile), `world3d's place ${name}, its catalogue's ${PARTS.length} parts and its pictures' stack`)
-    // the place's flatten laid into its field, its one painted layer
-    const fieldFile = path.join(here, place.field)
-    const field = JSON.parse(fs.readFileSync(fieldFile, 'utf8'))
-    field.layers = [JSON.parse(fs.readFileSync(path.join(into, `${name}.terrain3d_layers.json`), 'utf8'))]
-    fs.writeFileSync(fieldFile, JSON.stringify(field, null, 2) + '\n')
-    console.log('wrote', path.relative(root, fieldFile), 'its layers')
-  }
 }

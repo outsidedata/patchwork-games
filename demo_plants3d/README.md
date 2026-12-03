@@ -1,5 +1,34 @@
 # demo_plants3d
 
+## The game
+
+The game opens in the conservatory (`conservatory.scene.json`), the library's stronghold solver `conservatory` baked
+as a world3d place. The player walks it with WASD, the mouse dragged with the right button turning the camera, and
+has the money, the watering can and the shears of `player.start` in `assets/demo_plants3d.json`. One strawberry
+stands in a pot on the bench nearest them (`house.start`).
+
+- E at a plant takes them into the care scene (`care.scene.json`): that plant alone, worked on as in the tend scene.
+  The number keys or the buttons hold the jobs the bag allows (`player.jobs`: cut, pinch and pluck with the shears,
+  tie with twine, water with the can, feed with the can and a bag of feed); a click on a part does it. Done, or
+  Escape, takes them back to where they stood, the plant changed on its spot.
+- E at the day bell is the next day: every plant a day older, given each condition for the day from its spot
+  (`house.spots`), the upgrades within reach (`house.upgrades`) or else what it falls back to (`house.conditions`).
+  A plant left without water or feed shows its badges.
+- E at the shop point, by where they arrive, takes them to the plant shop (`shop.scene.json`, the solver
+  `plant_shop`). E at a product on a shelf, or a small plant on a table, puts it in the cart (`stall`'s prices). E at
+  the checkout pays and takes them home, the plants potted on the first free bench spots, the upgrades on the first
+  free upgrade spots, everything else in the bag. A cart the money does not cover is emptied.
+
+The money, the day and its season, and what E would do are in the top left; in the shop, the cart and its total.
+`loop.sim.test.ts` plays the loop through a seat.
+
+The places are baked by `yarn bake demo_plants3d conservatory` and `yarn bake demo_plants3d shop` (world3d's
+`bakePlace`), and the rig, the plant pages and the items by `yarn bake demo_plants3d`, which also puts the items'
+materials into the conservatory's looks file. None of the baked place files is committed. `dev.html?scene=<scene>`
+opens any scene.
+
+## The plants
+
 The demo of the plants3d plugin: one plant on the ground, grown by its words in `assets/plants.json` and tended
 through the seat's keys. Each plant in the sheet is its pictures and the words it grows as, each with plain numbers:
 the grapevine is `canes`, the amaryllis `bulb`, the monstera `clump`, the pokeweed `forks`, the strawberry `runners`
