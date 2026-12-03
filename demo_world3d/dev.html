@@ -477,6 +477,49 @@
         } }, 'copy').name('copy lights JSON')
       }
 
+      // The cost view: supershader3d's `lookCost` (0 off, 1 each material's measured cost, 2 overdraw, 3 the triangles'
+      // size on screen) on the page's own GPU, with `measure again`, a legend of `world.supershader3d.cost`'s colours
+      // between the setting's ends, and the materials most costly first, in milliseconds per million pixels. Shown where
+      // the scene gives `cost`; built for each new client. `window.__cost(setting)` switches it for a script and
+      // `window.__costs()` is what it has measured.
+      const SETTINGS = { off: 0, 'material cost': 1, overdraw: 2, triangles: 3 }
+      const priced = { client: null, folder: null, list: null, legend: null, setting: 'off' }
+      const costView = () => {
+        const client = window.__client
+        const ss = client?.plugins.supershader3d
+        const c = client?.plugins.wire.scene.world.supershader3d?.cost
+        if (!client || !c || !ss?.uniforms.lookCost) return
+        if (priced.client !== client) {
+          priced.client = client
+          priced.folder?.destroy()
+          const f = (priced.folder = gui.addFolder('cost'))
+          f.add(priced, 'setting', Object.keys(SETTINGS)).name('heatmap').onChange(v => { ss.uniforms.lookCost.value = SETTINGS[v] })
+          f.add({ again: () => ss.measure() }, 'again').name('measure again')
+          priced.legend = document.createElement('div')
+          priced.list = document.createElement('pre')
+          priced.legend.style.cssText = 'margin:4px 8px;font:11px monospace;color:#ddd'
+          priced.list.style.cssText = 'margin:4px 8px;font:11px monospace;color:#ddd;max-height:40vh;overflow:auto;white-space:pre'
+          f.$children.append(priced.legend, priced.list)
+        }
+        const on = SETTINGS[priced.setting]
+        const ends = on === 1 ? c.scale : on === 2 ? c.overdraw : on === 3 ? c.triangles : null
+        const css = v => `rgb(${v.map(x => Math.round(x * 255)).join(',')})`
+        const stops = on === 3 ? [...c.colours].reverse() : c.colours
+        priced.legend.innerHTML = ends ? `<div style="height:10px;background:linear-gradient(90deg,${stops.map(css).join(',')})"></div>` +
+          `<div style="display:flex;justify-content:space-between"><span>${ends[on === 3 ? 1 : 0]}</span><span>${on === 3 ? 'pixels an edge' : 'ms per million pixels'}</span><span>${ends[on === 3 ? 0 : 1]}</span></div>` +
+          (on !== 3 ? `<div><span style="color:${css(c.other)}">■</span> other plugins  <span style="color:${css(c.unmeasured)}">■</span> not measured</div>` : '') : ''
+        const k = ss.costs()
+        if (!k) { priced.list.textContent = ''; return }
+        if (k.state === 'unavailable') { priced.list.textContent = k.why; return }
+        const rows = k.materials.filter(m => m.ms !== undefined).sort((a, b) => b.ms - a.ms)
+        priced.list.textContent = [
+          `${k.state}${k.baseline !== undefined ? `, baseline (plain, unlit) ${k.baseline.toFixed(2)}` : ''}`,
+          ...rows.map(m => `${m.ms.toFixed(2).padStart(7)}  ${m.name} (${m.look}, ${m.call})`),
+        ].join('\n')
+      }
+      window.__cost = setting => { priced.setting = setting; window.__client.plugins.supershader3d.uniforms.lookCost.value = SETTINGS[setting]; priced.folder?.controllersRecursive().forEach(x => x.updateDisplay()) }
+      window.__costs = () => window.__client?.plugins.supershader3d?.costs()
+
       // What world3d's culling draws, live: the room the camera is in, the triangles and the distinct vertices its draw
       // reaches against the whole place's, and each run of the kit it draws (the shell, the outdoors, each room it
       // draws, with its triangles) and how many rooms it leaves out. `window.__culled()` hands the same numbers to a script.
@@ -720,6 +763,7 @@
           lighting()
           stick()
           lights()
+          costView()
         } catch (e) { caught(e) }
         const p = me()
         const where = v => (v.data.doing === 'go' ? `sent to ${v.data.told.map(n => n.toFixed(1)).join(', ')}` : v.data.going)
