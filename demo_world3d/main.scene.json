@@ -100,6 +100,11 @@
           "url": "/games/demo_world3d/assets/smallville.art.hairs.json",
           "preload": true
         },
+        "smallville.art.rooms": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/smallville.art.rooms.json",
+          "preload": true
+        },
         "smallville.art_pictures": {
           "type": "texture",
           "url": "/games/demo_world3d/assets/looks/smallville.art.pictures.ktx2",
@@ -108,7 +113,46 @@
       }
     },
     "world3d": {
-      "place": "smallville.art"
+      "place": "smallville.art",
+      "rooms": {
+        "distance": 100
+      },
+      "lighting": {
+        "outdoor": {
+          "exposure": 1,
+          "ambient": {
+            "color": "#000000",
+            "intensity": 0
+          },
+          "sky": 1,
+          "fog": {
+            "color": "#e6d6bd",
+            "density": 0.0003
+          },
+          "grade": {
+            "tint": "#ffffff",
+            "saturation": 1,
+            "contrast": 1
+          }
+        },
+        "indoor": {
+          "exposure": 1,
+          "ambient": {
+            "color": "#3a3328",
+            "intensity": 0.15
+          },
+          "sky": 0,
+          "fog": {
+            "color": "#2a241c",
+            "density": 0.02
+          },
+          "grade": {
+            "tint": "#ffd9a8",
+            "saturation": 0.9,
+            "contrast": 1.05
+          }
+        }
+      }
     },
     "particle3d": {
       "effects": "effects"

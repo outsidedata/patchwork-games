@@ -115,6 +115,42 @@
     "world3d": {
       "place": "lightlab.art",
       "people": "person",
+      "lighting": {
+        "outdoor": {
+          "exposure": 1,
+          "ambient": {
+            "color": "#000000",
+            "intensity": 0
+          },
+          "sky": 1,
+          "fog": {
+            "color": "#e6d6bd",
+            "density": 0.0003
+          },
+          "grade": {
+            "tint": "#ffffff",
+            "saturation": 1,
+            "contrast": 1
+          }
+        },
+        "indoor": {
+          "exposure": 1,
+          "ambient": {
+            "color": "#3a3328",
+            "intensity": 0.15
+          },
+          "sky": 0,
+          "fog": {
+            "color": "#2a241c",
+            "density": 0.02
+          },
+          "grade": {
+            "tint": "#ffd9a8",
+            "saturation": 0.9,
+            "contrast": 1.05
+          }
+        }
+      },
       "rooms": {
         "distance": 100
       },
@@ -371,6 +407,20 @@
       "mods": {
         "land": "terrain3d"
       }
+    },
+    "lights3d": {
+      "grid": [
+        16,
+        9
+      ],
+      "slices": 24,
+      "shadows": {
+        "atlas": 4096,
+        "tile": 256,
+        "bias": 0.04,
+        "normalBias": 0.05,
+        "budget": 48
+      }
     }
   },
   "plugins": [
@@ -390,6 +440,7 @@
     "particle3d",
     "world3d",
     "render3d",
+    "lights3d",
     "chasecamera3d"
   ],
   "seats": 1,
@@ -488,7 +539,7 @@
       },
       "lift": 1.5,
       "limp": false,
-      "rig": "torch"
+      "rig": "free"
     },
     "world3d": {
       "peopled": false
