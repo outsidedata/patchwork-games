@@ -41,6 +41,9 @@
       // (npc3d's), which the page gives the visitor's definition in its own copy, and stands there until
       // it is sent again; `tour again` puts it back on its `tour`, and `let go` unpicks it. An order is
       // given in the visitor's `before` of the next step, the page's copy of the kind wrapped for it.
+      // `g` swaps the screen to the god view, a camera of the page's own that flies anywhere while the game goes on
+      // deciding everything from its chase camera, with a green box round the room world3d shows, a yellow one round
+      // each other room it draws, and an arrow from the sky into the room its sunbeam lights (The god view, below).
       import { boot } from '#engine/engine.ts'
       import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
       import { loopback } from '#addons/loopback/loopback.addon.ts'
@@ -491,6 +494,210 @@
         ]
       }
       window.__culled = () => window.__client?.plugins.world3d?.culled()
+
+      // The god view. `g` swaps the screen between the game's camera and the god camera, a second three camera the page
+      // flies. render3d's camera stays the chase camera: world3d chooses its room, the rooms it draws, the room's look
+      // and its sunbeam from it, as ever, and the page only hands the renderer the god camera where render3d hands it
+      // its own (its `render`, which render3d's RenderPass calls too), so the frame is drawn from the god camera. Over
+      // it, in the god view only, the marks, a scene of the page's own: a green see-through box of the room world3d
+      // shows (`culled().room`), a yellow one of every other room it draws, and an arrow from the sky into the room
+      // the sunbeam lights, in the sky's colour. In the god view the keys and the mouse fly the god camera and go no
+      // further (the panel excepted): w a s d along and across the view, e up, q down, Shift four times as fast, the
+      // right button dragged turns and tilts, the wheel sets the speed; swapping in lets go of every key and button the
+      // game was holding. `window.__god(on)` swaps for a script, `window.__godAt(at, look)` places the god camera, and
+      // `window.__marks()` is what the marks show, `{ green, yellow, sun: { on, way } }`, and where the god camera
+      // stands, `camera: { at, yaw, pitch, held, speed }`.
+      const GREEN = '#22ff55', YELLOW = '#ffd21f'
+      const god = { on: false, placed: false, speed: 8, yaw: 0, pitch: 0, held: new Set(), turning: false, client: null, camera: null, marks: null, shown: { green: undefined, yellow: [], sun: { on: false, way: null } } }
+      // the keys and buttons the game holds while the game's view is on, each the event that pressed it
+      const pressed = new Map()
+      let letting = false
+      // the god camera turned by its yaw and pitch, and of the game camera's field of view, shape and near
+      const aim = () => {
+        const r3 = god.client.plugins.render3d, cam = god.camera
+        cam.rotation.set(god.pitch, god.yaw, 0, 'YXZ')
+        cam.fov = r3.camera.fov
+        cam.aspect = r3.camera.aspect
+        cam.near = r3.camera.near
+        cam.far = r3.camera.far * 10
+        cam.updateProjectionMatrix()
+        cam.updateMatrixWorld()
+      }
+      const lookAlong = d => {
+        god.yaw = Math.atan2(-d.x, -d.z)
+        god.pitch = Math.asin(Math.max(-1, Math.min(1, d.y)))
+      }
+      const toGame = () => {
+        const r3 = god.client?.plugins.render3d
+        if (!r3?.camera || !god.camera) return
+        r3.camera.updateMatrixWorld()
+        r3.camera.getWorldPosition(god.camera.position)
+        lookAlong(r3.camera.getWorldDirection(new r3.THREE.Vector3()))
+        god.placed = true
+      }
+      const swap = on => {
+        if (on === god.on) return
+        if (on) {
+          // the game lets go of what it was holding, so the player does not run on
+          letting = true
+          for (const e of pressed.values()) dispatchEvent(e.type === 'keydown' ? new KeyboardEvent('keyup', { code: e.code, key: e.key }) : new MouseEvent('mouseup', { button: e.button }))
+          letting = false
+          pressed.clear()
+          if (!god.placed) toGame()
+        } else {
+          god.held.clear()
+          god.turning = false
+        }
+        god.on = on
+      }
+      // the god camera's own scene of marks, made once world3d has its rooms
+      const markUp = client => {
+        const w3 = client.plugins.world3d, T = client.plugins.render3d.THREE
+        if (!w3?.rooms().length) return null
+        const scene = new T.Scene()
+        const fill = c => new T.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.14, depthTest: false, depthWrite: false, side: T.DoubleSide, toneMapped: false })
+        const line = c => new T.LineBasicMaterial({ color: c, transparent: true, depthTest: false, depthWrite: false, toneMapped: false })
+        const looks = { green: [fill(GREEN), line(GREEN)], yellow: [fill(YELLOW), line(YELLOW)] }
+        const shapes = { box: new T.BoxGeometry(1, 1, 1), cylinder: new T.CylinderGeometry(0.5, 0.5, 1, 48) }
+        const edges = { box: new T.EdgesGeometry(shapes.box), cylinder: new T.EdgesGeometry(shapes.cylinder, 30) }
+        const rooms = new Map()
+        for (const r of w3.rooms()) {
+          const g = new T.Group()
+          const body = new T.Mesh(shapes[r.shape], looks.yellow[0])
+          const rim = new T.LineSegments(edges[r.shape], looks.yellow[1])
+          body.renderOrder = 1
+          rim.renderOrder = 2
+          g.add(body, rim)
+          g.position.fromArray(r.centre)
+          g.scale.fromArray(r.size)
+          g.rotation.y = r.turn
+          g.visible = false
+          scene.add(g)
+          rooms.set(r.name, { room: r, body, rim, group: g })
+        }
+        const arrow = new T.ArrowHelper(new T.Vector3(0, -1, 0), new T.Vector3(), 1, 0xffffff)
+        const sun = new T.Mesh(new T.SphereGeometry(0.35, 16, 8), new T.MeshBasicMaterial({ depthTest: false, toneMapped: false }))
+        for (const m of [arrow.line.material, arrow.cone.material]) Object.assign(m, { depthTest: false, depthWrite: false, toneMapped: false })
+        arrow.renderOrder = sun.renderOrder = 3
+        arrow.visible = sun.visible = false
+        scene.add(arrow, sun)
+        return { scene, rooms, looks, arrow, sun, way: new T.Vector3(), colour: new T.Color() }
+      }
+      // the marks laid out for this frame, from what world3d showed and the sunbeam it shone, and drawn over the frame
+      const drawMarks = client => {
+        const r3 = client.plugins.render3d, w3 = client.plugins.world3d
+        god.marks ??= markUp(client)
+        const m = god.marks
+        if (!m || !r3.renderer) return
+        const s = w3.culled()
+        const green = s?.room
+        const yellow = s ? s.runs.filter(r => r.drawn && r.name !== green && m.rooms.has(r.name)).map(r => r.name) : []
+        for (const [name, k] of m.rooms) {
+          const look = name === green ? m.looks.green : yellow.includes(name) ? m.looks.yellow : null
+          k.group.visible = !!look
+          if (look) { k.body.material = look[0]; k.rim.material = look[1] }
+        }
+        // the sunbeam: on as world3d's `shine` has it, in a room with a way out to the sky, the sky drawn; its way is
+        // where `shine` set its light, from the room toward the sky
+        const lit = green && m.rooms.get(green).room
+        const sky = client.plugins.wire.scene.world.world3d?.sunbeam && lit?.outside ? client.plugins.skydome3d?.light() : undefined
+        const beam = sky && r3.scene.getObjectByName('world3d sunbeam')
+        m.arrow.visible = m.sun.visible = !!beam
+        if (beam) {
+          m.way.copy(beam.position).sub(beam.target.position).normalize()
+          const reach = Math.max(...lit.size) / 2 + 4
+          m.colour.copy(sky.keyColor)
+          const top = Math.max(m.colour.r, m.colour.g, m.colour.b)
+          if (top > 0) m.colour.multiplyScalar(1 / top)
+          m.sun.position.fromArray(lit.centre).addScaledVector(m.way, reach)
+          m.sun.material.color.copy(m.colour)
+          m.arrow.position.copy(m.sun.position)
+          m.arrow.setDirection(m.way.clone().negate())
+          m.arrow.setLength(reach, Math.min(1.2, reach * 0.3), Math.min(0.6, reach * 0.15))
+          m.arrow.setColor(m.colour)
+        }
+        god.shown = { green, yellow, sun: { on: !!beam, way: beam ? m.way.toArray() : null } }
+        const renderer = r3.renderer, was = renderer.autoClear
+        renderer.autoClear = false
+        renderer.setRenderTarget(null)
+        renderer.render(m.scene, god.camera)
+        renderer.autoClear = was
+      }
+      // each new client: the god camera made, the renderer handed it in the god view, and the marks drawn after render3d
+      const godUp = () => {
+        const client = window.__client, r3 = client?.plugins.render3d
+        if (!client || god.client === client || !r3?.renderer || !r3.camera) return
+        god.client = client
+        god.camera = new r3.THREE.PerspectiveCamera()
+        god.marks = null
+        god.placed = false
+        if (god.on) toGame()
+        const render = r3.renderer.render
+        r3.renderer.render = function (scene, camera) {
+          if (god.on && camera === r3.camera) { aim(); return render.call(this, scene, god.camera) }
+          return render.call(this, scene, camera)
+        }
+        const after = r3.afterTick
+        r3.afterTick = function (plugins) {
+          const out = after.call(this, plugins)
+          if (god.on) { aim(); drawMarks(client) }
+          return out
+        }
+      }
+      // the god camera flown by the keys held, for `secs` seconds
+      const fly = secs => {
+        if (!god.on || !god.camera) return
+        const k = god.held, cam = god.camera
+        const go = (a, b) => (k.has(a) ? 1 : 0) - (k.has(b) ? 1 : 0)
+        const v = god.speed * (k.has('ShiftLeft') || k.has('ShiftRight') ? 4 : 1) * secs
+        const along = go('KeyW', 'KeyS'), across = go('KeyD', 'KeyA'), up = go('KeyE', 'KeyQ')
+        const cp = Math.cos(god.pitch)
+        cam.position.x += (-Math.sin(god.yaw) * cp * along + Math.cos(god.yaw) * across) * v
+        cam.position.y += (Math.sin(god.pitch) * along + up) * v
+        cam.position.z += (-Math.cos(god.yaw) * cp * along - Math.sin(god.yaw) * across) * v
+      }
+      for (const type of ['keydown', 'keyup', 'mousedown', 'mouseup', 'mousemove', 'mouseout', 'click', 'contextmenu', 'wheel']) {
+        addEventListener(type, e => {
+          if (letting || gui.domElement.contains(e.target)) return
+          if (e.code === 'KeyG') {
+            if (type === 'keydown' && !e.repeat) swap(!god.on)
+            e.stopImmediatePropagation()
+            return
+          }
+          if (!god.on) {
+            if (type === 'keydown') pressed.set(e.code, e)
+            else if (type === 'keyup') pressed.delete(e.code)
+            else if (type === 'mousedown') pressed.set(`Mouse${e.button}`, e)
+            else if (type === 'mouseup') pressed.delete(`Mouse${e.button}`)
+            return
+          }
+          if (type === 'keydown') god.held.add(e.code)
+          else if (type === 'keyup') god.held.delete(e.code)
+          else if (type === 'mousedown' && e.button === 2) god.turning = true
+          else if (type === 'mouseup' && e.button === 2) god.turning = false
+          else if (type === 'mousemove' && god.turning) {
+            god.yaw -= e.movementX * 0.003
+            god.pitch = Math.max(-1.55, Math.min(1.55, god.pitch - e.movementY * 0.003))
+          } else if (type === 'wheel') god.speed = Math.max(0.5, Math.min(200, god.speed * (e.deltaY > 0 ? 0.8 : 1.25)))
+          if (type === 'contextmenu' || type === 'wheel') e.preventDefault()
+          e.stopImmediatePropagation()
+        }, { capture: true, passive: false })
+      }
+      addEventListener('blur', () => { god.held.clear(); god.turning = false })
+      const godFolder = gui.addFolder('god view')
+      godFolder.add({ get on() { return god.on }, set on(v) { swap(v) } }, 'on').name('on (g)').listen()
+      godFolder.add(god, 'speed', 0.5, 200, 0.5).name('speed (m/s)').listen()
+      godFolder.add({ 'to the game camera': toGame }, 'to the game camera')
+      window.__god = on => { if (on !== undefined) swap(!!on); return god.on }
+      window.__godAt = (at, look) => {
+        if (!god.camera) return false
+        god.camera.position.fromArray(at)
+        const d = new god.client.plugins.render3d.THREE.Vector3().fromArray(look).sub(god.camera.position).normalize()
+        lookAlong(d)
+        god.placed = true
+        return true
+      }
+      window.__marks = () => ({ ...structuredClone(god.shown), camera: god.camera && { at: god.camera.position.toArray(), yaw: god.yaw, pitch: god.pitch, held: [...god.held], speed: god.speed } })
       const readout = document.getElementById('readout')
       const frames = []
       let last = performance.now(), owed = 0
@@ -498,7 +705,8 @@
         frames.push(now)
         while (frames[0] < now - 1000) frames.shift()
         const worst = frames.slice(1).reduce((m, t, i) => Math.max(m, t - frames[i]), 0)
-        owed += Math.min((now - last) / 1000, 0.25)
+        const secs = Math.min((now - last) / 1000, 0.25)
+        owed += secs
         last = now
         try {
           page.input()
@@ -506,6 +714,8 @@
           const nav = window.__client?.plugins.nav3d
           if (nav) Object.assign(nav, views)
           mark()
+          godUp()
+          fly(secs)
           await page.frame(owed / dt)
           lighting()
           stick()
@@ -515,6 +725,7 @@
         const where = v => (v.data.doing === 'go' ? `sent to ${v.data.told.map(n => n.toFixed(1)).join(', ')}` : v.data.going)
         readout.textContent = [
           `${frames.length} fps  longest frame ${worst.toFixed(1)} ms  step ${truth.n}`,
+          `god view ${god.on ? `on: green ${god.shown.green ?? 'none'}, yellow ${god.shown.yellow.length}, sunbeam ${god.shown.sun.on ? 'on' : 'off'}` : 'off'} (g)`,
           (l3 => l3 ? `lights3d: ${l3.count} lights, ${l3.shadowed} with shadows in ${l3.tiles} tiles, ${l3.redrawn} still tiles drawn this frame, ${l3.moving} moving tiles, ${l3.owed} faces owed` : '')(window.__client?.plugins.lights3d),
           p?.data.pos ? `you (${p.data.pos.map(v => v.toFixed(2)).join(', ')}) ${p.data.grounded ? 'on the ground' : 'in the air'}` : '',
           (c => c?.world3d?.rooms().length ? `camera in ${c.world3d.room(c)?.name ?? 'no room'}` : '')(window.__client?.plugins),
