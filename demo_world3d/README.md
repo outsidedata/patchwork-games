@@ -43,12 +43,14 @@ numbers to a script. Its `lights` folder starts main cut down, to be built back 
 `?lights3d=0` takes lights3d out. Live, it sets the carried light on and off, the exposure, the fog's numbers, and the
 castle drawn in one flat grey material in place of its relief looks; "copy lights JSON" copies the fog for the files.
 
-In `dev.html`, `g` swaps the screen to the god view: a second camera that flies anywhere (W A S D along and across, E up,
-Q down, Shift faster, the right mouse button dragged to turn, the wheel for its speed) while the game goes on as it was, every
-choice world3d makes (the room it is in, the rooms it draws, the room's look, the sunbeam) still made from the chase
-camera, and the player standing still. In a scene with rooms it draws, over everything, a green box round the room
-world3d says the camera is in, a yellow one round each other room it is drawing, and, while the sunbeam lights a
-room, an arrow from the sky into that room in the sky's colour. `g` again is the game's view.
+In `dev.html`, the `world3d` folder's `god view` checkbox (world3d's panel) swaps the screen to the god view: a
+second camera that flies anywhere (W A S D along and across, E up, Q down, Shift faster, the right mouse button
+dragged to turn, the wheel for its speed) while the game goes on as it was, every choice world3d makes (the room it
+is in, the rooms it draws, the room's look, the sunbeam) still made from the chase camera, and the player standing
+still. In a scene with rooms it draws, over everything, a green box round the room world3d says the camera is in, a
+yellow one round each other room it is drawing, and, while the sunbeam lights a room, an arrow from the sky into that
+room in the sky's colour. Unticked, it is the game's view. The `supershader3d` folder's `lookDebug` checkbox
+(supershader3d's panel) draws every surface in each scene's `world.supershader3d.debug` grey.
 
 `dev.html?scene=village` is the village: stronghold's village solver run once, compiled into the library's pro-ng
 scene `pro-ng/scenes/village/village.art.json` and its metadata, and baked the way the town is, its files in
