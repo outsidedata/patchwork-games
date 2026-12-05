@@ -65,6 +65,8 @@ definitions, the player on the start place its metadata marks, the visitors on i
 
 `dev.html?scene=cathedral` is stronghold's High Gothic `gothic/cathedral`, baked into `assets/cathedral/` the way the others are: the west front, eight nave bays with their aisles and flying buttresses, the choir and apse, the chapter house, and its priest, canons, father and old woman; you start at `inside the west door`. Its verbs' clips and its people's bodies are `assets/demo_world3d.verbs.json`'s.
 
+`dev.html?scene=mall` is stronghold's `mall`, baked into `assets/mall/` the way the others are: a two-level 1980s enclosed mall, its skylit concourse with balconies, bridges, escalators, a stair and a glass elevator, its shops on both levels, six entrances from the parking lot, the food court upstairs and a department store at each end. It has no people, and you start at `centre court south entrance/outside the parking doors`.
+
 Where you start in a stronghold place is the scene's `world.world3d.playerStart`: the name of a place of the place's
 nav graph, as the solver output names it, the placed thing and then its place (the spire's `drum 1/outside the door`,
 the house's `house/patio`). The bake hands it to the place's build as an override, and you start on the place that

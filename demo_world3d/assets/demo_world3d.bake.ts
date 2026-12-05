@@ -97,6 +97,7 @@ export const PLACES: Place[] = [
   { stronghold: 'diner', folder: 'diner', scene: 'diner.scene.json', field: 'diner/diner.field.json' },
   { stronghold: 'mansion', folder: 'mansion', scene: 'mansion.scene.json', field: 'mansion/mansion.field.json' },
   { stronghold: 'gothic/cathedral', folder: 'cathedral', scene: 'cathedral.scene.json', field: 'cathedral/cathedral.field.json', at: [0, 0] },
+  { stronghold: 'mall', folder: 'mall', scene: 'mall.scene.json', field: 'mall/mall.field.json', at: [0, 0] },
 ]
 export const GAME = { assets: here, url: '/games/demo_world3d/assets/', verbs: path.join(here, 'demo_world3d.verbs.json'), rig }
 const chosen = process.argv[3]
