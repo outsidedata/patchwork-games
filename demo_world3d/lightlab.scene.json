@@ -105,6 +105,11 @@
           "url": "/games/demo_world3d/assets/lightlab/lightlab.art.rooms.json",
           "preload": true
         },
+        "lightlab.art.areas": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/lightlab/lightlab.art.areas.json",
+          "preload": true
+        },
         "lightlab.art_pictures": {
           "type": "texture",
           "url": "/games/demo_world3d/assets/lightlab/looks/lightlab.art.pictures.ktx2",
@@ -151,9 +156,7 @@
           }
         }
       },
-      "rooms": {
-        "distance": 100
-      },
+      "rooms": { "distance": 100, "hops": 1 },
       "sunbeam": {
         "map": 2048,
         "reach": 20,
@@ -177,7 +180,14 @@
       }
     },
     "supershader3d": {
-      "debug": { "colour": [0.5, 0.5, 0.5], "alpha": 0.5 },
+      "debug": {
+        "colour": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "alpha": 0.5
+      },
       "mods": {
         "looks": "world3d",
         "behaviors": [
