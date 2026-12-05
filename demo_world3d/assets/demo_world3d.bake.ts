@@ -66,7 +66,7 @@
 import path from 'node:path'
 import type { Tools } from '#scripts/bake.ts'
 import { bakeRig } from '#plugins/anim/anim.bake.ts'
-import { bakePlace, type Place } from '#plugins/world3d/world3d.bake.ts'
+import { bakePlace, bakePlaces, type Place } from '#plugins/world3d/world3d.bake.ts'
 
 const here = import.meta.dirname
 // the rig anim bakes the people's bodies from and plays by, and the bake of it is anim's (`plugins/anim/anim.bake.ts`)
@@ -91,19 +91,26 @@ export const PLACES: Place[] = [
   { stronghold: 'winterfell/tavern', folder: 'tavern', scene: 'tavern.scene.json', field: 'tavern/tavern.field.json' },
   { stronghold: 'winterfell/spire', folder: 'spire', scene: 'spire.scene.json', field: 'spire/spire.field.json' },
   { stronghold: 'colonial/yard', folder: 'house', scene: 'house.scene.json', field: 'house/house.field.json' },
-  { stronghold: 'lightlab', folder: 'lightlab', scene: 'lightlab.scene.json', field: 'lightlab/lightlab.field.json', overrides: 'lightlab/lightlab.overrides.json' },
   { stronghold: 'officebuilding', folder: 'office', scene: 'office.scene.json', field: 'office/office.field.json' },
   { stronghold: 'rome/countryside', folder: 'rome', scene: 'rome.scene.json', field: 'rome/rome.field.json', at: [-1050, 1050] },
   { stronghold: 'diner', folder: 'diner', scene: 'diner.scene.json', field: 'diner/diner.field.json' },
   { stronghold: 'mansion', folder: 'mansion', scene: 'mansion.scene.json', field: 'mansion/mansion.field.json' },
   { stronghold: 'gothic/cathedral', folder: 'cathedral', scene: 'cathedral.scene.json', field: 'cathedral/cathedral.field.json', at: [0, 0] },
 ]
+// The places baked by world3d's toolkit, `bakePlaces`: each an entry, the scene picked on the command world3d's. The light
+// lab is the first; the places above are moved here one at a time.
+export const GAME = { assets: here, url: '/games/demo_world3d/assets/', verbs: path.join(here, 'demo_world3d.verbs.json'), rig }
+export const TOOLKIT: Place[] = [
+  { stronghold: 'lightlab', folder: 'lightlab', scene: 'lightlab.scene.json', field: 'lightlab/lightlab.field.json', overrides: 'lightlab/lightlab.overrides.json' },
+]
 const chosen = process.argv[3]
 const baked = chosen ? PLACES.filter(place => place.scene === `${chosen}.scene.json`) : PLACES
-if (chosen && !baked.length) throw new Error(`demo_world3d's bake: no place is baked for the scene ${chosen}; the scenes with places are ${PLACES.map(place => place.scene.replace('.scene.json', '')).join(', ')}`)
+const onToolkit = chosen === undefined || TOOLKIT.some(place => place.scene === `${chosen}.scene.json`)
+if (chosen && !baked.length && !onToolkit) throw new Error(`demo_world3d's bake: no place is baked for the scene ${chosen}; the scenes with places are ${[...PLACES, ...TOOLKIT].map(place => place.scene.replace('.scene.json', '')).join(', ')}`)
 
 export default async (tools: Tools) => {
   for (const place of baked) await bakePlace(place, tools, { assets: here, url: '/games/demo_world3d/assets/', verbs: path.join(here, 'demo_world3d.verbs.json'), rig })
+  if (onToolkit) await bakePlaces(tools, GAME, TOOLKIT, chosen)
   if (chosen) return
   await bakeRig(tools, { rig, into: here, merge: true })
 }
