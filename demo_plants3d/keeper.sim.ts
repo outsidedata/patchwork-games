@@ -1,7 +1,7 @@
 // The row one seat possesses in the conservatory and the shop: the person who keeps the plants, walking the place as
 // demo_world3d's player walks (`plugins/walker`, its numbers `world.walker.kinds.player`, on shapes3d's ground, drawn
 // by anim, `world.anim.kinds.player`), and what they have. `before` stands it once: on its `back` when it comes home
-// from a plant, else on world3d's `playerStart`, the place the scene's `world.world3d.playerStart` names. Its
+// from a plant, else on world3d's `playerStart`, the place its overrides file marks `world3d_playerStart`. Its
 // definition is `player` in `assets/demo_plants3d.json`. Its own fields, beside walker's and anim's:
 //   money    what it has to spend; null until it is given its things
 //   bag      `{ <thing>: count }`: everything it owns that is not standing somewhere

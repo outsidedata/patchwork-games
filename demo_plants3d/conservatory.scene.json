@@ -339,55 +339,8 @@
     },
     "world3d": {
       "place": "conservatory.art",
-      "lighting": {
-        "outdoor": {
-          "exposure": 1,
-          "ambient": {
-            "color": "#000000",
-            "intensity": 0
-          },
-          "sky": 1,
-          "fog": {
-            "color": "#e6d6bd",
-            "density": 0.0003
-          },
-          "grade": {
-            "tint": "#ffffff",
-            "saturation": 1,
-            "contrast": 1
-          }
-        },
-        "indoor": {
-          "exposure": 1,
-          "ambient": {
-            "color": "#e8efe2",
-            "intensity": 0.35
-          },
-          "sky": 0.85,
-          "fog": {
-            "color": "#dfe8dc",
-            "density": 0.004
-          },
-          "grade": {
-            "tint": "#f4f8ec",
-            "saturation": 1.05,
-            "contrast": 1
-          }
-        }
-      },
-      "rooms": {
-        "distance": 100,
-        "hops": 1
-      },
-      "playerStart": "arrive",
       "mods": {
         "sky": "skydome3d"
-      },
-      "sunbeam": {
-        "map": 2048,
-        "reach": 20,
-        "bias": -0.0003,
-        "normalBias": 0.02
       }
     },
     "particle3d": {

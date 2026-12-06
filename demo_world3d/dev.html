@@ -148,7 +148,7 @@
       gui.add(jump, 'place', places)
       gui.add(jump, 'go to')
 
-      // The place's rooms, a scene giving `world.world3d.rooms` (world3d's `world3d.rooms.ts`): `stand in` puts the
+      // The place's rooms (world3d's `world3d.rooms.ts`): `stand in` puts the
       // camera in the middle of the room picked, `outside` gives it back to the chase camera. `window.__stand(name)`
       // does the same for a script. The readout names the room the camera is in.
       const roomsOf = () => window.__page.client?.plugins.world3d?.rooms() ?? []

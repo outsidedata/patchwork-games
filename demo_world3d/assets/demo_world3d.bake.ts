@@ -86,18 +86,18 @@ const rig = path.join(here, 'player.rig.json')
 // `yarn bake demo_world3d <scene>` bakes that scene's place alone (its scene file's name: `main`, `village`, `cathedral`), and not the bodies; `yarn bake demo_world3d` bakes every place and the bodies.
 // `lightlab.bake.ts` beside this file bakes the light lab alone, run by hand, with nothing else of the game's bake.
 export const PLACES: Place[] = [
-  { stronghold: 'winterfell/smallville', folder: '', scene: 'main.scene.json', field: 'demo_world3d.field.json' },
-  { stronghold: 'winterfell/village', folder: 'village', scene: 'village.scene.json', field: 'village/village.field.json' },
+  { stronghold: 'winterfell/smallville', folder: '', scene: 'main.scene.json', field: 'demo_world3d.field.json', overrides: 'smallville.overrides.json' },
+  { stronghold: 'winterfell/village', folder: 'village', scene: 'village.scene.json', field: 'village/village.field.json', overrides: 'village/village.overrides.json' },
   { stronghold: 'winterfell/tavern', folder: 'tavern', scene: 'tavern.scene.json', field: 'tavern/tavern.field.json', overrides: 'tavern/tavern.overrides.json' },
-  { stronghold: 'winterfell/spire', folder: 'spire', scene: 'spire.scene.json', field: 'spire/spire.field.json' },
-  { stronghold: 'colonial/yard', folder: 'house', scene: 'house.scene.json', field: 'house/house.field.json' },
+  { stronghold: 'winterfell/spire', folder: 'spire', scene: 'spire.scene.json', field: 'spire/spire.field.json', overrides: 'spire/spire.overrides.json' },
+  { stronghold: 'colonial/yard', folder: 'house', scene: 'house.scene.json', field: 'house/house.field.json', overrides: 'house/house.overrides.json' },
   { stronghold: 'lightlab', folder: 'lightlab', scene: 'lightlab.scene.json', field: 'lightlab/lightlab.field.json', overrides: 'lightlab/lightlab.overrides.json' },
-  { stronghold: 'officebuilding', folder: 'office', scene: 'office.scene.json', field: 'office/office.field.json' },
-  { stronghold: 'rome/countryside', folder: 'rome', scene: 'rome.scene.json', field: 'rome/rome.field.json', at: [-1050, 1050] },
-  { stronghold: 'diner', folder: 'diner', scene: 'diner.scene.json', field: 'diner/diner.field.json' },
-  { stronghold: 'mansion', folder: 'mansion', scene: 'mansion.scene.json', field: 'mansion/mansion.field.json' },
-  { stronghold: 'gothic/cathedral', folder: 'cathedral', scene: 'cathedral.scene.json', field: 'cathedral/cathedral.field.json', at: [0, 0] },
-  { stronghold: 'mall', folder: 'mall', scene: 'mall.scene.json', field: 'mall/mall.field.json', at: [0, 0] },
+  { stronghold: 'officebuilding', folder: 'office', scene: 'office.scene.json', field: 'office/office.field.json', overrides: 'office/office.overrides.json' },
+  { stronghold: 'rome/countryside', folder: 'rome', scene: 'rome.scene.json', field: 'rome/rome.field.json', at: [-1050, 1050], overrides: 'rome/rome.overrides.json' },
+  { stronghold: 'diner', folder: 'diner', scene: 'diner.scene.json', field: 'diner/diner.field.json', overrides: 'diner/diner.overrides.json' },
+  { stronghold: 'mansion', folder: 'mansion', scene: 'mansion.scene.json', field: 'mansion/mansion.field.json', overrides: 'mansion/mansion.overrides.json' },
+  { stronghold: 'gothic/cathedral', folder: 'cathedral', scene: 'cathedral.scene.json', field: 'cathedral/cathedral.field.json', at: [0, 0], overrides: 'cathedral/cathedral.overrides.json' },
+  { stronghold: 'mall', folder: 'mall', scene: 'mall.scene.json', field: 'mall/mall.field.json', at: [0, 0], overrides: 'mall/mall.overrides.json' },
 ]
 export const GAME = { assets: here, url: '/games/demo_world3d/assets/', verbs: path.join(here, 'demo_world3d.verbs.json'), rig }
 const chosen = process.argv[3]

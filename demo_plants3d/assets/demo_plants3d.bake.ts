@@ -39,8 +39,8 @@ const read = (file: string) => JSON.parse(fs.readFileSync(path.join(here, '..', 
 const rig = path.join(here, 'player.rig.json')
 const game = { assets: here, url: '/games/demo_plants3d/assets/' }
 export const PLACES: Place[] = [
-  { stronghold: 'conservatory', folder: 'conservatory', scene: 'conservatory.scene.json', field: 'conservatory/conservatory.field.json' },
-  { stronghold: 'plant_shop', folder: 'shop', scene: 'shop.scene.json', field: 'shop/shop.field.json' },
+  { stronghold: 'conservatory', folder: 'conservatory', scene: 'conservatory.scene.json', field: 'conservatory/conservatory.field.json', overrides: 'conservatory/conservatory.overrides.json' },
+  { stronghold: 'plant_shop', folder: 'shop', scene: 'shop.scene.json', field: 'shop/shop.field.json', overrides: 'shop/shop.overrides.json' },
 ]
 const chosen = process.argv[3]
 const placed = chosen ? PLACES.filter(place => place.scene === `${chosen}.scene.json`) : PLACES

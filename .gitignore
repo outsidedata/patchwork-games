@@ -53,10 +53,12 @@
 /demo_world3d/assets/mall/*
 !/demo_world3d/assets/*/*.field.json
 !/demo_world3d/assets/*/*.overrides.json
-# demo_plants3d's conservatory and shop, baked again by `yarn bake demo_plants3d <scene>`; only their fields are kept
+# demo_plants3d's conservatory and shop, baked again by `yarn bake demo_plants3d <scene>`; only their fields and their
+# overrides files are kept
 /demo_plants3d/assets/conservatory/*
 /demo_plants3d/assets/shop/*
 !/demo_plants3d/assets/*/*.field.json
+!/demo_plants3d/assets/*/*.overrides.json
 # no glb under any game's assets is committed: every one is made again by its game's bake
 **/assets/**/*.glb
 __pycache__/

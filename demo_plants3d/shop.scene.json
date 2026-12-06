@@ -99,55 +99,8 @@
     },
     "world3d": {
       "place": "plant_shop.art",
-      "lighting": {
-        "outdoor": {
-          "exposure": 1,
-          "ambient": {
-            "color": "#000000",
-            "intensity": 0
-          },
-          "sky": 1,
-          "fog": {
-            "color": "#e6d6bd",
-            "density": 0.0003
-          },
-          "grade": {
-            "tint": "#ffffff",
-            "saturation": 1,
-            "contrast": 1
-          }
-        },
-        "indoor": {
-          "exposure": 1,
-          "ambient": {
-            "color": "#f2f4f6",
-            "intensity": 0.45
-          },
-          "sky": 0.05,
-          "fog": {
-            "color": "#e6e8ea",
-            "density": 0.002
-          },
-          "grade": {
-            "tint": "#fbfcff",
-            "saturation": 1,
-            "contrast": 1.02
-          }
-        }
-      },
-      "rooms": {
-        "distance": 100,
-        "hops": 1
-      },
-      "playerStart": "arrive",
       "mods": {
         "sky": "skydome3d"
-      },
-      "sunbeam": {
-        "map": 2048,
-        "reach": 20,
-        "bias": -0.0003,
-        "normalBias": 0.02
       }
     },
     "particle3d": {

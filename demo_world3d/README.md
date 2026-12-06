@@ -67,10 +67,12 @@ definitions, the player on the start place its metadata marks, the visitors on i
 
 `dev.html?scene=mall` is stronghold's `mall`, baked into `assets/mall/` the way the others are: a two-level 1980s enclosed mall, its skylit concourse with balconies, bridges, escalators, a stair and a glass elevator, its shops on both levels, six entrances from the parking lot, the food court upstairs and a department store at each end. It has no people, and you start at `centre court south entrance/outside the parking doors`.
 
-Where you start in a stronghold place is the scene's `world.world3d.playerStart`: the name of a place of the place's
-nav graph, as the solver output names it, the placed thing and then its place (the spire's `drum 1/outside the door`,
-the house's `house/patio`). The bake hands it to the place's build as an override, and you start on the place that
-comes out marked `world3d_playerStart`.
+Where you start in a stronghold place is set in the place's overrides file (`assets/<folder>/<folder>.overrides.json`,
+the town's `assets/smallville.overrides.json`): `"<a place of its nav graph, dots for slashes>.world3d_playerStart":
+true` (the spire's `drum 1.outside the door`, the house's `house.patio`, rome's `w3d_world`, the middle of its
+countryside). The bake hands it to the place's build, and you start on the place that comes out marked
+`world3d_playerStart`. How a place is drawn, lit and culled is its root solver's `w3d_world`, which the bake writes into
+`<place>.world.json` and into the scene; the scene's `world.world3d` gives only `place` (and `people`).
 
 ## How it is made
 
@@ -137,20 +139,18 @@ from `~/troupe-collection`. The particle sheet (`assets/particles/`) and the tor
 demo_particle3d's and demo_motion3d's, copied. Change the town, a material or a look in the library and bake again.
 
 The village, tavern, spire and house are stronghold places: the bake runs stronghold's `build.mjs` on each, with its
-overrides, plus `<playerStart with dots for slashes>.world3d_playerStart` set to true when the scene gives
-`world.world3d.playerStart`, and copies its files into `assets/<scene>/`, with `<place>.refusals.json` beside them:
+overrides file (which marks the start), and copies its files into `assets/<scene>/`, with `<place>.refusals.json` beside them:
 every override or ask the solvers refused, `[{ path, reason }]`, `path` the solvers' names from the top one down.
 
 `yarn bake demo_world3d <scene>` (`spire`, `house`, …) bakes that one scene's place and nothing else, no bodies.
 
-The tavern's light is baked. `tavern.scene.json` gives `world.world3d.baked`, so baking the tavern ends with world3d's
+The tavern's light is baked. Its solver's world gives `lightmap`, so baking the tavern ends with world3d's
 light bake (`plugins/world3d/world3d.lightbake.ts`): each of its rooms (the ground floor, the upper floor and the two
 chambers) lit once by the candles, sconces, rushlights and chandeliers standing in it, their soft shadows and the room's
-ambient occlusion, into a picture of its own, written beside the place as `assets/tavern/tavern.art.baked.json`,
-`tavern.art.baked.bin` and one `tavern.art.baked.<n>.bin` a room, the first two named in the scene's catalogue
-(`tavern.art.baked`, `tavern.art.bakedbin`). In the game, the room the camera is in is drawn by its picture, and that
+ambient occlusion, into a picture of its own, written beside the place as `assets/tavern/tavern.art.lightmap.json`,
+`tavern.art.lightmap.bin` and one `tavern.art.lightmap.<n>.bin` a room. In the game, the room the camera is in is drawn by its picture, and that
 room's lamps do not shine through lights3d; the other rooms, the outside, you and the tavern's people draw as they do
-with no bake. Its numbers are `world.world3d.baked`'s: 20 texels a metre, 2 texels between charts, a triangle's middle
+with no bake. Its numbers are the world's `lightmap`: 20 texels a metre, 2 texels between charts, a triangle's middle
 moved 0.05 m to find its room, rays started 0.002 m off their surface, 32 shadow rays a texel at a lamp's 0.05 m ball,
 and 32 occlusion rays a texel reaching 0.5 m. A lamp moved in the library is lit once the tavern is baked again.
 
