@@ -19,7 +19,8 @@
 //
 // The acts are the page's keys: `stick(x, y)` (y down, as a stick reads), `look(dyaw, dpitch)` within
 // the camera's `minPitch` and `maxPitch`, `zoom(d)` the wheel, the camera's distance times e to the
-// d·`zoom`, within `minDist` and `maxDist`, `slow(held)`, 1 held and 0 let go, `jump`, and `torch`, which puts the
+// d·`zoom`, within `minDist` and `maxDist`, `slow(held)`, 1 held and 0 let go, `jump`, `use`, which uses the thing of
+// the place it is offered as it stands and faces (world3d's `interact`: a door opens or shuts), and `torch`, which puts the
 // torch away or takes it out: the row's `rig`, anim's stance, flipped between the definition's `carry.out` (the
 // stance the torch is held in) and `carry.away`, so a scene starts it out or away by its prefab's `rig`, and the
 // body, its torch and the torch's fire and light follow it (`player.client.ts`). A seat's message
@@ -32,7 +33,7 @@ import { solids as trees } from '#plugins/lod3d/lod3d.walker.ts'
 import { numbers, relative, walk } from '#plugins/walker/walker.sim.ts'
 import { animate } from '#plugins/anim/anim.sim.ts'
 import { graph } from '#plugins/nav3d/nav3d.sim.ts'
-import { playerStart } from '#plugins/world3d/world3d.sim.ts'
+import { interact, playerStart } from '#plugins/world3d/world3d.sim.ts'
 
 const wrap = (a: number) => math.atan2(math.sin(a), math.cos(a))
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
@@ -95,6 +96,9 @@ export const player: Kind = {
     torch(me, w) {
       const c = def(w, me.kind).carry
       me.data.rig = me.data.rig === c.out ? c.away : c.out
+    },
+    use(me, w) {
+      interact(w, me)
     },
   },
 }

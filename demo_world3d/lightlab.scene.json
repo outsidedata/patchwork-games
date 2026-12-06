@@ -110,6 +110,11 @@
           "url": "/games/demo_world3d/assets/lightlab/lightlab.art.areas.json",
           "preload": true
         },
+        "lightlab.art.interactions": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/lightlab/lightlab.art.interactions.json",
+          "preload": true
+        },
         "lightlab.art_pictures": {
           "type": "texture",
           "url": "/games/demo_world3d/assets/lightlab/looks/lightlab.art.pictures.ktx2",
@@ -156,7 +161,10 @@
           }
         }
       },
-      "rooms": { "distance": 100, "hops": 1 },
+      "rooms": {
+        "distance": 100,
+        "hops": 1
+      },
       "sunbeam": {
         "map": 2048,
         "reach": 20,
@@ -292,6 +300,9 @@
       "mods": {
         "height": "terrain3d",
         "shapes": [
+          "world3d"
+        ],
+        "carry": [
           "world3d"
         ]
       }
@@ -500,6 +511,35 @@
         "normalBias": 0.05,
         "budget": 48
       }
+    },
+    "ui": {
+      "panels": {
+        "interaction": {
+          "anchor": "top-left",
+          "interaction": {
+            "style": "interaction",
+            "key": "E"
+          }
+        }
+      },
+      "styles": {
+        "interaction": {
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "fill": 16777215,
+          "stroke": {
+            "color": 0,
+            "width": 4,
+            "join": "round"
+          }
+        }
+      },
+      "mods": {
+        "behaviors": [
+          "world3d"
+        ]
+      }
     }
   },
   "plugins": [
@@ -520,7 +560,8 @@
     "world3d",
     "render3d",
     "lights3d",
-    "chasecamera3d"
+    "chasecamera3d",
+    "ui"
   ],
   "seats": 1,
   "prefabs": {

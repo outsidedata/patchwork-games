@@ -59,7 +59,9 @@ export function setup(row: Row, plugins: Plugins) {
   plugins.player.bind({
     stick: [{ keys: k.keys.stick, send: (x, y) => ['stick', x, y] }],
     hold: [{ keys: [k.keys.slow], send: v => ['slow', v > 0 ? 1 : 0] }],
-    press: { [k.keys.jump]: ['jump'], [k.keys.torch]: ['torch'] },
+    press: { [k.keys.jump]: ['jump'], [k.keys.torch]: ['torch'], [k.keys.use]: ['use'] },
+    // the use key is pressed once a hold, so a held key uses a thing once
+    release: { [k.keys.use]: () => {} },
     drag: { key: k.keys.drag, send: look },
     wheel: dy => ['zoom', dy],
   } satisfies Binds)
