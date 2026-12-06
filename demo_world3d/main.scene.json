@@ -116,7 +116,8 @@
       "place": "smallville.art",
       "rooms": {
         "distance": 100,
-        "hops": 1
+        "hops": 1,
+        "casters": 99
       },
       "lighting": {
         "outdoor": {
@@ -153,6 +154,19 @@
             "contrast": 1.05
           }
         }
+      },
+      "playerStart": "start",
+      "sunbeam": {
+        "map": 2048,
+        "reach": 20,
+        "bias": -0.0003,
+        "normalBias": 0.02
+      },
+      "mods": {
+        "sky": "skydome3d"
+      },
+      "areas": {
+        "reach": 1000
       }
     },
     "particle3d": {
@@ -367,7 +381,9 @@
     "npc3d": {
       "mods": {
         "route": "nav3d",
-        "behaviors": "fortress"
+        "behaviors": [
+          "fortress"
+        ]
       }
     },
     "shipped": {
@@ -425,6 +441,19 @@
       "mods": {
         "land": "terrain3d"
       }
+    },
+    "hair3d": {
+      "hairs": "smallville.art.hairs",
+      "mods": {
+        "skins": [
+          "world3d"
+        ],
+        "behaviors": [
+          "render3d"
+        ],
+        "keeper": "gpgpu3d",
+        "solids": "gpgpu3d"
+      }
     }
   },
   "plugins": [
@@ -444,6 +473,8 @@
     "skydome3d",
     "particle3d",
     "world3d",
+    "gpgpu3d",
+    "hair3d",
     "render3d",
     "lights3d",
     "chasecamera3d"

@@ -148,7 +148,8 @@
       "playerStart": "centre court south entrance/outside the parking doors",
       "rooms": {
         "distance": 100,
-        "hops": 1
+        "hops": 1,
+        "casters": 99
       },
       "sunbeam": {
         "map": 2048,
@@ -158,6 +159,9 @@
       },
       "mods": {
         "sky": "skydome3d"
+      },
+      "areas": {
+        "reach": 1000
       }
     },
     "particle3d": {
@@ -368,6 +372,20 @@
       "mods": {
         "land": "terrain3d"
       }
+    },
+    "lights3d": {
+      "grid": [
+        16,
+        9
+      ],
+      "slices": 24,
+      "shadows": {
+        "atlas": 4096,
+        "tile": 256,
+        "bias": 0.04,
+        "normalBias": 0.05,
+        "budget": 48
+      }
     }
   },
   "plugins": [
@@ -385,6 +403,7 @@
     "particle3d",
     "world3d",
     "render3d",
+    "lights3d",
     "chasecamera3d"
   ],
   "seats": 1,

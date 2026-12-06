@@ -124,7 +124,6 @@
     },
     "world3d": {
       "place": "lightlab.art",
-      "people": "person",
       "lighting": {
         "outdoor": {
           "exposure": 1,
@@ -163,7 +162,8 @@
       },
       "rooms": {
         "distance": 100,
-        "hops": 1
+        "hops": 1,
+        "casters": 99
       },
       "sunbeam": {
         "map": 2048,
@@ -173,6 +173,10 @@
       },
       "mods": {
         "sky": "skydome3d"
+      },
+      "playerStart": "sun room/outside the door",
+      "areas": {
+        "reach": 1000
       }
     },
     "particle3d": {
@@ -441,10 +445,7 @@
     },
     "npc3d": {
       "mods": {
-        "route": "nav3d",
-        "behaviors": [
-          "world3d"
-        ]
+        "route": "nav3d"
       }
     },
     "skydome3d": {

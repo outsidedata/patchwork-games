@@ -150,13 +150,37 @@
         }
       },
       "place": "officebuilding.art",
-      "people": "person"
+      "playerStart": "floor 3/open plan/cubicle 4/inside the opening",
+      "rooms": {
+        "distance": 100,
+        "hops": 1,
+        "casters": 99
+      },
+      "sunbeam": {
+        "map": 2048,
+        "reach": 20,
+        "bias": -0.0003,
+        "normalBias": 0.02
+      },
+      "mods": {
+        "sky": "skydome3d"
+      },
+      "areas": {
+        "reach": 1000
+      }
     },
     "particle3d": {
       "effects": "effects"
     },
     "supershader3d": {
-      "debug": { "colour": [0.5, 0.5, 0.5], "alpha": 0.5 },
+      "debug": {
+        "colour": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "alpha": 0.5
+      },
       "mods": {
         "looks": "world3d",
         "behaviors": [
@@ -331,10 +355,7 @@
     },
     "npc3d": {
       "mods": {
-        "route": "nav3d",
-        "behaviors": [
-          "world3d"
-        ]
+        "route": "nav3d"
       }
     },
     "skydome3d": {
@@ -387,6 +408,20 @@
       "mods": {
         "land": "terrain3d"
       }
+    },
+    "lights3d": {
+      "grid": [
+        16,
+        9
+      ],
+      "slices": 24,
+      "shadows": {
+        "atlas": 4096,
+        "tile": 256,
+        "bias": 0.04,
+        "normalBias": 0.05,
+        "budget": 48
+      }
     }
   },
   "plugins": [
@@ -406,6 +441,7 @@
     "particle3d",
     "world3d",
     "render3d",
+    "lights3d",
     "chasecamera3d"
   ],
   "seats": 1,
@@ -570,9 +606,6 @@
         0,
         -4
       ]
-    },
-    {
-      "is": "world3d"
     }
   ]
 }
