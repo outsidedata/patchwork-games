@@ -143,6 +143,17 @@ every override or ask the solvers refused, `[{ path, reason }]`, `path` the solv
 
 `yarn bake demo_world3d <scene>` (`spire`, `house`, …) bakes that one scene's place and nothing else, no bodies.
 
+The tavern's light is baked. `tavern.scene.json` gives `world.world3d.baked`, so baking the tavern ends with world3d's
+light bake (`plugins/world3d/world3d.lightbake.ts`): each of its rooms (the ground floor, the upper floor and the two
+chambers) lit once by the candles, sconces, rushlights and chandeliers standing in it, their soft shadows and the room's
+ambient occlusion, into a picture of its own, written beside the place as `assets/tavern/tavern.art.baked.json`,
+`tavern.art.baked.bin` and one `tavern.art.baked.<n>.bin` a room, the first two named in the scene's catalogue
+(`tavern.art.baked`, `tavern.art.bakedbin`). In the game, the room the camera is in is drawn by its picture, and that
+room's lamps do not shine through lights3d; the other rooms, the outside, you and the tavern's people draw as they do
+with no bake. Its numbers are `world.world3d.baked`'s: 20 texels a metre, 2 texels between charts, a triangle's middle
+moved 0.05 m to find its room, rays started 0.002 m off their surface, 32 shadow rays a texel at a lamp's 0.05 m ball,
+and 32 occlusion rays a texel reaching 0.5 m. A lamp moved in the library is lit once the tavern is baked again.
+
 ## Tests
 
 `yarn vitest run games/demo_world3d/demo_world3d.sim.test.ts`: you start on the town's start place and stand on it; a visitor walks the town to one of its places and stops on it at its height, its course written once
