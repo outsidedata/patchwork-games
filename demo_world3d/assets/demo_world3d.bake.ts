@@ -104,6 +104,5 @@ const chosen = process.argv[3]
 
 export default async (tools: Tools) => {
   await bakePlaces(tools, GAME, PLACES, chosen)
-  if (chosen) return
   await bakeRig(tools, { rig, into: here, merge: true })
 }
