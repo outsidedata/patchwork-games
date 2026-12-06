@@ -9,13 +9,15 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { tools } from '#scripts/bake.ts'
+import { section } from '#scripts/section.ts'
 import { bakePlaces } from '#plugins/world3d/world3d.bake.ts'
 import { GAME, PLACES } from './demo_world3d.bake.ts'
 
 const root = path.join(import.meta.dirname, '..', '..', '..')
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'bake-lightlab-'))
 try {
-  await bakePlaces(tools(root, process.env, work), GAME, PLACES, 'lightlab')
+  // the whole run a section (`scripts/section.ts`), its done line the bake's time
+  await section('bake lightlab', () => bakePlaces(tools(root, process.env, work), GAME, PLACES, 'lightlab'))
 } finally {
   fs.rmSync(work, { recursive: true, force: true })
 }
