@@ -115,93 +115,33 @@
           "url": "/games/demo_world3d/assets/tavern/tavern.art.interactions.json",
           "preload": true
         },
+        "tavern.art.world": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/tavern/tavern.art.world.json",
+          "preload": true
+        },
+        "tavern.art.lightmap": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/tavern/tavern.art.lightmap.json",
+          "preload": true
+        },
+        "tavern.art.lightmapbin": {
+          "type": "binary",
+          "url": "/games/demo_world3d/assets/tavern/tavern.art.lightmap.bin",
+          "preload": true
+        },
         "tavern.art_pictures": {
           "type": "texture",
           "url": "/games/demo_world3d/assets/tavern/looks/tavern.art.pictures.ktx2",
-          "preload": true
-        },
-        "tavern.art.baked": {
-          "type": "json",
-          "url": "/games/demo_world3d/assets/tavern/tavern.art.baked.json",
-          "preload": true
-        },
-        "tavern.art.bakedbin": {
-          "type": "binary",
-          "url": "/games/demo_world3d/assets/tavern/tavern.art.baked.bin",
           "preload": true
         }
       }
     },
     "world3d": {
-      "lighting": {
-        "outdoor": {
-          "exposure": 1,
-          "ambient": {
-            "color": "#000000",
-            "intensity": 0
-          },
-          "sky": 1,
-          "fog": {
-            "color": "#e6d6bd",
-            "density": 0.0003
-          },
-          "grade": {
-            "tint": "#ffffff",
-            "saturation": 1,
-            "contrast": 1
-          }
-        },
-        "indoor": {
-          "exposure": 1,
-          "ambient": {
-            "color": "#c8b8a0",
-            "intensity": 0.3
-          },
-          "sky": 0,
-          "fog": {
-            "color": "#2a241c",
-            "density": 0.02
-          },
-          "grade": {
-            "tint": "#ffd9a8",
-            "saturation": 0.9,
-            "contrast": 1.05
-          }
-        }
-      },
       "place": "tavern.art",
       "people": "person",
-      "playerStart": "outside the door",
-      "rooms": {
-        "distance": 100,
-        "hops": 1,
-        "casters": 99
-      },
-      "sunbeam": {
-        "map": 2048,
-        "reach": 20,
-        "bias": -0.0003,
-        "normalBias": 0.02
-      },
       "mods": {
         "sky": "skydome3d"
-      },
-      "areas": {
-        "reach": 1000
-      },
-      "baked": {
-        "texels": 20,
-        "padding": 2,
-        "facing": 0.05,
-        "bias": 0.002,
-        "lamp": {
-          "radius": 0.05,
-          "rays": 32
-        },
-        "ao": {
-          "rays": 32,
-          "reach": 0.5
-        }
       }
     },
     "particle3d": {

@@ -11,8 +11,8 @@
 //   stick   [x, z], the keys' way, right and forward.
 //   slow    whether the walk key is held.
 //   stood   whether `before` has stood it on its start.
-// `before` stands it once: in a scene that gives `world.world3d.playerStart`, on world3d's `playerStart`, the place
-// of the nav graph the bake marked `world3d_playerStart`; else on its slot's `start`, on the place whose data says
+// `before` stands it once: in a scene with a world3d place, on world3d's `playerStart`, the place of the nav graph the
+// place's overrides file marked `world3d_playerStart`; else on its slot's `start`, on the place whose data says
 // `start` in the nav3d graph the start's `graph` names (`root`), else at the start's `pos`. It faces the start's
 // `yaw`, and the camera is behind it. Each step it walks the definition's `run` metres a second (`walk` while `slow`) the way the
 // stick points from the camera's yaw, jumps on the jump key, and is animated.
@@ -53,8 +53,8 @@ export const player: Kind = {
     const d = me.data
     if (d.stood) return
     const start = w.find('start', s => s.data.slot === d.seat).data
-    // a scene naming world3d's player start stands it on world3d's `playerStart`
-    d.pos = w.world.world3d?.playerStart !== undefined ? playerStart(w).at : start.graph ? [...root(w, start.graph).point.at] : [...start.pos]
+    // a scene with a world3d place stands it on world3d's `playerStart`
+    d.pos = w.world.world3d?.place !== undefined ? playerStart(w).at : start.graph ? [...root(w, start.graph).point.at] : [...start.pos]
     d.yaw = start.yaw
     d.look = { ...d.look, yaw: start.yaw }
     d.stood = true
