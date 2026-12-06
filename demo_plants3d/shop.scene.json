@@ -90,6 +90,21 @@
           "url": "/games/demo_plants3d/assets/shop/plant_shop.art.rooms.json",
           "preload": true
         },
+        "plant_shop.art.interactions": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/shop/plant_shop.art.interactions.json",
+          "preload": true
+        },
+        "plant_shop.art.world": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/shop/plant_shop.art.world.json",
+          "preload": true
+        },
+        "plant_shop.art.areas": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/shop/plant_shop.art.areas.json",
+          "preload": true
+        },
         "plant_shop.art_pictures": {
           "type": "texture",
           "url": "/games/demo_plants3d/assets/shop/looks/plant_shop.art.pictures.ktx2",
@@ -390,6 +405,20 @@
           }
         }
       }
+    },
+    "nav3d": {
+      "mods": {
+        "graphs": [
+          "world3d"
+        ]
+      }
+    },
+    "lod3d": {
+      "mods": {
+        "hollows": [
+          "world3d"
+        ]
+      }
     }
   },
   "plugins": [
@@ -565,9 +594,6 @@
         0,
         0
       ]
-    },
-    {
-      "is": "world3d"
     },
     {
       "is": "stall"

@@ -330,6 +330,21 @@
           "url": "/games/demo_plants3d/assets/items/drip_line.item.json",
           "preload": true
         },
+        "conservatory.art.interactions": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/conservatory/conservatory.art.interactions.json",
+          "preload": true
+        },
+        "conservatory.art.world": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/conservatory/conservatory.art.world.json",
+          "preload": true
+        },
+        "conservatory.art.areas": {
+          "type": "json",
+          "url": "/games/demo_plants3d/assets/conservatory/conservatory.art.areas.json",
+          "preload": true
+        },
         "conservatory.art_pictures": {
           "type": "texture",
           "url": "/games/demo_plants3d/assets/conservatory/looks/conservatory.art.pictures.ktx2",
@@ -772,6 +787,20 @@
           "item": "drip_line"
         }
       }
+    },
+    "nav3d": {
+      "mods": {
+        "graphs": [
+          "world3d"
+        ]
+      }
+    },
+    "lod3d": {
+      "mods": {
+        "hollows": [
+          "world3d"
+        ]
+      }
     }
   },
   "plugins": [
@@ -1005,9 +1034,6 @@
         0,
         0
       ]
-    },
-    {
-      "is": "world3d"
     },
     {
       "is": "house"
