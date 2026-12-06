@@ -99,6 +99,11 @@
           "type": "json",
           "url": "/games/demo_world3d/assets/mall/mall.art.rooms.json",
           "preload": true
+        },
+        "mall.art.areas": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/mall/mall.art.areas.json",
+          "preload": true
         }
       }
     },
@@ -142,7 +147,8 @@
       "place": "mall.art",
       "playerStart": "centre court south entrance/outside the parking doors",
       "rooms": {
-        "distance": 100
+        "distance": 100,
+        "hops": 1
       },
       "sunbeam": {
         "map": 2048,
