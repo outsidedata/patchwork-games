@@ -32,16 +32,19 @@ muzzle flashes blue (`ion flash`, `ion haze`). R swaps the cell.
   it: the G95's item, damage, words (the `select` trigger and its modes, the `cycle` at 850 rounds a minute, the
   30-round `magazine`, the `eye` aim, the `cone` spread, the `hitscan` flight, the `kick`), its look (flash, smoke,
   tracer, impacts, marks), its points (`muzzle`, `port`, `stock`, `grip`, `support`, the magazine, the bolt catch, the
-  charging handle, the forward assist) and its moves; the X Bot's fit (its stock on the right shoulder, its elbows'
-  poles, its pouch and chest points); and the grips its hands make.
+  charging handle, the forward assist) and its moves; each gun's stance (the rifles and the RPG-7 `stand`, the Glock `pistol`) and its rest (the
+  RPG-7's stock on the X Bot's shoulder point); the X Bot's fit (the hand that holds the gun, its elbows' poles,
+  its pouch, chest and shoulder points); and the grips its hands make.
 - **The moves**, `assets/moves/*.move.json`, each one thing done with the gun, as cues for each hand, its fingers,
   the gun, the body, the gun's own clips and its parts: the carries `ready`, `aim`, `low` and `sprint`; the shots
   `shot` and `shot last`; and the acts `reload`, `reload empty`, `select semi`, `select auto`, `inspect`, `charge`
   and `check`; the RPG-7's, `launcher-*`; and the G95-L's pulse, `laser-pulse`, a shiver of the gun. The same moves are kept in the library
   (`$PATCHWORK_LIBRARY/guns3d/moves/`).
-- **The body** is the player's `player` row, an X Bot walked by walker and drawn by anim with the Rifle 8-Way
-  Locomotion Pack's clips (`assets/xbot.rig.json`). guns3d puts the gun at its shoulder and its hands where the moves
-  say, and ik3d bends its arms there (`world.ik3d.mods.limbs: "guns3d"`).
+- **The body** is the player's `player` row, an X Bot walked by walker and drawn by anim (`assets/xbot.rig.json`): in
+  the `stand` stance the Rifle 8-Way Locomotion Pack's clips, in the `pistol` stance the Pistol Handgun Locomotion
+  Pack's, the stance the held gun names. guns3d puts the gun in its right hand by the gun's grip, the RPG-7 slid onto
+  its shoulder, and its other hand where the moves say, and ik3d bends its arms there
+  (`world.ik3d.mods.limbs: "guns3d"`). How each gun is held is set in the guns3d workshop.
 - **The plates** are the range plugin's (`plugins/range/`): a plate knocked down by a round lies over for a few
   seconds and stands again.
 - **The marks** are decal3d's (`plugins/decal3d/`), cut from the triangles of the land where a round meets it, so

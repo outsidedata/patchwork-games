@@ -1,12 +1,15 @@
 // The row one seat possesses, and the body it plays: an X Bot (`as: "xbot"`) that walks on walker (its numbers
 // `world.walker.kinds.xbot`), is drawn and played by anim (`world.anim.kinds.xbot`, the Rifle 8-Way Locomotion
-// Pack's clips), and holds one of its definition's `guns` (the G95, the RPG-7, the G95-L, the G95-I and the Glock 17), each a gun of guns3d's sheet
+// Pack's and the Pistol Handgun Locomotion Pack's clips), and holds one of its definition's `guns` (the G95, the RPG-7, the G95-L, the G95-I and the Glock 17), each a gun of guns3d's sheet
 // (`assets/demo_guns3d.guns.json`), the one in its hands and its state its `gun`.
 // Every seat is sent every `player` row. Its own fields, beside walker's, anim's and guns3d's: `stick` [x, z], the
 // keys' way, right and forward; `fast`, the run key held; `aiming`, the aim key held; `lowered`, the gun lowered by
 // the lower key; `look` `{ yaw, pitch, dist, side }`, chasecamera3d's orbit about it, `lift` metres over its feet;
 // `turning` [x, y], how far a gamepad's right stick is pushed right and down; `aim`, the pitch anim lifts its upper
 // body by, radians up; and `stood`, once it stands on its slot's start.
+//
+// Its body stands, walks and runs in the stance of the gun it holds (the gun's `stance` in guns3d's sheet, written
+// into anim's `rig` each step): the rifle pack's clips for the rifles and the RPG-7, the pistol pack's for the Glock.
 //
 // How it holds the gun is its definition's `carries`, each a carry move of the gun's (`{ stand, aim, run, low }`):
 // `run` while it runs and walks, `aim` while the aim key is held, `low` while it is lowered, else `stand`, set each
@@ -76,6 +79,8 @@ export const player: Kind = {
     d.want = [wx * speed, wz * speed]
     d.face = d.look.yaw
     walk(me, w, dt, groundOf(w))
+    // the body stands in the stance its gun names, so it plays the clips made for that gun
+    d.rig = guns3d.gunOf(w, d.gun.name).stance
     animate(me, w, dt)
     const running = d.fast && (d.stick[0] !== 0 || d.stick[1] !== 0)
     guns3d.carry(me, w, running ? k.carries.run : d.aiming ? k.carries.aim : d.lowered ? k.carries.low : k.carries.stand)

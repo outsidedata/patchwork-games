@@ -1,6 +1,8 @@
 {
   "guns": {
     "g95": {
+      "stance": "stand",
+      "rest": null,
       "item": "g95",
       "damage": 1,
       "carry": "ready",
@@ -126,16 +128,8 @@
           "bone": "stock stock"
         },
         "grip": {
-          "at": [
-            0.03,
-            0.15,
-            0.085
-          ],
-          "turn": [
-            -90,
-            -90,
-            0
-          ]
+          "at": [0.03, 0.177, 0.071],
+          "turn": [-62.5, -79.5, 9.2]
         },
         "support": {
           "at": [
@@ -219,6 +213,8 @@
       }
     },
     "rpg7": {
+      "stance": "stand",
+      "rest": { "point": "stock", "on": "shoulder" },
       "item": "rpg7",
       "damage": 100,
       "carry": "ready",
@@ -299,7 +295,7 @@
         },
         "grip": {
           "at": [0.03, 0.615, 0.068],
-          "turn": [-90, -90, 0]
+          "turn": [-62.5, -79.5, 9.2]
         },
         "support": {
           "at": [-0.03, 0.485, 0.1],
@@ -329,6 +325,8 @@
       }
     },
     "g95-L": {
+      "stance": "stand",
+      "rest": null,
       "item": "g95",
       "damage": 1,
       "carry": "ready",
@@ -414,8 +412,8 @@
           "bone": "stock stock"
         },
         "grip": {
-          "at": [0.03, 0.15, 0.085],
-          "turn": [-90, -90, 0]
+          "at": [0.03, 0.177, 0.071],
+          "turn": [-62.5, -79.5, 9.2]
         },
         "support": {
           "at": [-0.098, 0.585, 0.166],
@@ -455,6 +453,8 @@
       }
     },
     "g95-I": {
+      "stance": "stand",
+      "rest": null,
       "item": "g95",
       "damage": 100,
       "carry": "ready",
@@ -540,8 +540,8 @@
           "bone": "stock stock"
         },
         "grip": {
-          "at": [0.03, 0.15, 0.085],
-          "turn": [-90, -90, 0]
+          "at": [0.03, 0.177, 0.071],
+          "turn": [-62.5, -79.5, 9.2]
         },
         "support": {
           "at": [-0.098, 0.585, 0.166],
@@ -581,6 +581,8 @@
       }
     },
     "glock17": {
+      "stance": "pistol",
+      "rest": null,
       "item": "glock17",
       "damage": 1,
       "carry": "ready",
@@ -668,8 +670,8 @@
           "at": [0, 0.02, 0.075]
         },
         "grip": {
-          "at": [0.03, -0.085, 0.03],
-          "turn": [-90, -90, 0]
+          "at": [0.005, -0.085, 0.06],
+          "turn": [-178.6, -77.6, -92.6]
         },
         "support": {
           "at": [-0.03, -0.085, 0.025],
@@ -721,20 +723,8 @@
           0.22
         ]
       },
-      "stock": {
-        "bone": "RightShoulder",
-        "at": [
-          -0.1403,
-          -0.0217,
-          0.0449
-        ],
-        "turn": [
-          0,
-          0,
-          0
-        ]
-      },
-            "poles": {
+      "hand": "RightHand",
+      "poles": {
         "left": [
           1,
           -1,
@@ -759,6 +749,11 @@
             0,
             0
           ]
+        },
+        "shoulder": {
+          "bone": "RightShoulder",
+          "at": [-0.0335, 0.2459, -0.0001],
+          "turn": [0, 0, 0]
         },
         "chest": {
           "bone": "Spine2",
