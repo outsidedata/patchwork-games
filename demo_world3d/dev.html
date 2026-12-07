@@ -44,10 +44,11 @@
       // The world3d folder's `god view` checkbox and the supershader3d folder's `lookDebug` checkbox are those plugins'
       // own panels (below).
       import { boot } from '#engine/engine.ts'
+      import { imported } from '#engine/browser.ts'
       import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
       import { loopback } from '#addons/loopback/loopback.addon.ts'
       import GUI from 'lil-gui'
-      import { panel as world3dPanel } from '#plugins/world3d/world3d.panel.ts'
+      import { panel as world3dPanel, lighting as lightingPreset } from '#plugins/world3d/world3d.panel.ts'
       import { panel as supershaderPanel } from '#plugins/supershader3d/supershader3d.panel.ts'
       import { bodies } from '#plugins/npc3d/npc3d.sim.ts'
       import { json, prepared } from '#plugins/loader/loader.sim.ts'
@@ -58,6 +59,11 @@
       import file from './demo_world3d.scene.json'
 
       file.prefabs.scenemanager.entry = new URLSearchParams(location.search).get('scene') ?? file.prefabs.scenemanager.entry
+      // `?lighting=<name>`, the world3d lighting preset laid into the scene entered before the boot (world3d's panel's
+      // `lighting` list sets it)
+      const entered = file.prefabs.scenemanager.scenes[file.prefabs.scenemanager.entry]
+      const enteredSim = new URL(entered.file.replace(/\.scene\.json$/, '.sim.ts'), import.meta.url).href
+      lightingPreset((await imported(enteredSim)).scene)
 
       // The town cut down before the boot: `?fog=1` keeps lights3d's fog, which is off when left out. It
       // reloads the page.
