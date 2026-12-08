@@ -122,7 +122,7 @@ test("in the light lab, its solver's bear stands at its den in the crowded room 
 }, 120000)
 
 // the home a bug was spawned at, by its `home` point
-const homeOf = (bugs: Bugs, r: Row) => Object.entries(bugs.homes).find(([, h]) => h.at.every((v, i) => v === r.data.home[i]))?.[0]
+const homeOf = (bugs: Bugs, r: Row) => Object.entries(bugs.landmarks).find(([, h]) => h.at.every((v, i) => v === r.data.home[i]))?.[0]
 
 // Each animal's speed over the ground while it goes between its dens, sampled each step it walks or flies with a goal,
 // against the pace of the clip it was told to go on: every animal goes at its own clip's speed, no speed given it.
