@@ -7,12 +7,14 @@ which way it faces and what it is doing, and item3d draws it, posed by its clips
 generated picture, flapping in flight and opening and closing perched. The bugs wander about their homes, land on
 the crate, the table, the stumps and the tilted board, rest there, and fly off when the seat's eye comes within
 their scare reach. Twelve species, two of each: monarch, swallowtail, painted lady, red admiral, peacock, cabbage
-white, morpho, luna, atlas, rosy maple, polyphemus and garden tiger.
+white, morpho, luna, atlas, rosy maple, polyphemus and garden tiger. Beside them, two each of the library's card bugs (`kit/bugs/generated/`): the dragonfly, bumblebee, asian giant
+hornet, horsefly, hoverfly, robber fly, crane fly, cicada, stag beetle, damselfly, tarantula hawk, hummingbird hawk moth,
+monarch butterfly, luna moth, ladybird, rhinoceros beetle, desert locust, housefly, mosquito, honeybee and green lacewing.
 
 Main has an orb web strung between the crate and the table: bugs3d works it out whole from the sheet's `webs.orb` and
 the shapes round its hub (mooring threads, frame, spokes, hub loops, scaffold, and a capture spiral deeper below the
-hub, with turnbacks), and plays its building like a puppet show, the spider (a sphere until it has its item) at the
-end of the silk. It is up in about a minute and a half; `finish the webs` on the dev page puts it up at once. A hero
+hub, with turnbacks), and plays its building like a puppet show, the spider (the library's tarantula, walking while it
+builds and still once the web is done) at the end of the silk. It is up in about a minute and a half; `finish the webs` on the dev page puts it up at once. A hero
 bug that flies into the finished web is caught there, frozen as it was, drawn as its sheet's `caught` item.
 
 Beside them, swarms: thousands of bugs at a time, each swarm one row on the server and its members moved and

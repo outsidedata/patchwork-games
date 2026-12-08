@@ -1,0 +1,70 @@
+{
+ "item": "horsefly_fly",
+ "kind": "bugs/generated/horsefly",
+ "keys": {
+  "Length": 0.022,
+  "Span": 0.045,
+  "Wings": "turbo",
+  "TopPrompt": "A CGI texture asset for a 3D game: the base colour map of a horsefly (Tabanus)'s stout body with no wings, seen from directly above, orthographic top view. Its broad head at the top centre almost all eye, its two huge compound eyes banded iridescent green and purple meeting in the middle, its stout grey thorax with faint dark stripes, its broad flat abdomen grey brown with a row of pale triangles down its middle to the bottom centre. The body lies exactly along the vertical middle of a square frame and fills 90% of its height. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "TopNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped",
+  "TopPictureSeeds": [
+   1
+  ],
+  "TopMegapixels": 1,
+  "TopAspect": "1:1 (Square)",
+  "TopCleanEdge": 225,
+  "BelowPrompt": "A CGI texture asset for a 3D game: the base colour map of a horsefly (Tabanus)'s stout body with no wings, seen from directly below, orthographic underside view. Its head at the top centre with its stout dagger mouthparts, the grey underside of its thorax with its six dark legs folded against it, its broad flat grey brown abdomen. The body lies exactly along the vertical middle of a square frame and fills 90% of its height. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "BelowNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped",
+  "BelowPictureSeeds": [
+   1
+  ],
+  "BelowMegapixels": 1,
+  "BelowAspect": "1:1 (Square)",
+  "BelowCleanEdge": 225,
+  "SidePrompt": "A CGI texture asset for a 3D game: the base colour map of a horsefly (Tabanus)'s stout body with no wings, seen exactly from its side, orthographic side profile view. Its huge rounded eye banded iridescent green and purple filling its head at the right, its short stout antennae, its dagger mouthparts below, its stout grey thorax with its dark legs hanging below, its broad flat grey brown abdomen to the left. The body lies exactly along the horizontal middle of a square frame and fills 90% of its width. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "SideNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped",
+  "SidePictureSeeds": [
+   1
+  ],
+  "SideMegapixels": 1,
+  "SideAspect": "1:1 (Square)",
+  "SideCleanEdge": 225,
+  "FrontPrompt": "A CGI texture asset for a 3D game: the base colour map of a horsefly (Tabanus)'s stout body with no wings, seen head-on from directly in front, orthographic front view: its broad head almost all eye, its two huge compound eyes banded iridescent green and purple, its short antennae and its stout mouthparts between them, its dark legs spread either side beneath it. Centred in a square frame, filling 60% of its width. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "FrontNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped",
+  "FrontPictureSeeds": [
+   1
+  ],
+  "FrontMegapixels": 1,
+  "FrontAspect": "1:1 (Square)",
+  "FrontCleanEdge": 225,
+  "BackPrompt": "A CGI texture asset for a 3D game: the base colour map of a horsefly (Tabanus)'s stout body with no wings, seen from directly behind, a rear view looking straight along the length of its body toward its head, so its body is foreshortened to almost nothing: the broad flat grey brown end of its abdomen in the very centre, its grey thorax and the back of its huge banded eyes behind it, its dark legs splayed out either side below. Centred in a square frame, filling 60% of its width. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "BackNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped, top view, seen from above, dorsal view, side view, full length of the body visible",
+  "BackPictureSeeds": [
+   1
+  ],
+  "BackMegapixels": 1,
+  "BackAspect": "1:1 (Square)",
+  "BackCleanEdge": 225,
+  "ForewingPrompt": "A CGI texture asset for a 3D game: the base colour map of a single horsefly wing laid flat, seen from directly above: a broad clear membrane faintly tinted smoky brown with a few dark brown blotches, a net of strong dark brown veins, a thick dark leading edge along its top. Its root at the left middle of a square frame, its tip at the right, the wing filling 95% of the frame's width. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "ForewingNegative": "body, head, insect, two wings, several wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, rim light, glow, text, label, frame, ground, white background, black background",
+  "ForewingPictureSeeds": [
+   1
+  ],
+  "ForewingMegapixels": 1,
+  "ForewingAspect": "1:1 (Square)",
+  "ForewingCleanEdge": 225
+ },
+ "materials": [
+  "horsefly_body",
+  "horsefly_wing"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": []
+ },
+ "spawns": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

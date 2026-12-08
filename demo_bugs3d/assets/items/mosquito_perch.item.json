@@ -1,0 +1,70 @@
+{
+ "item": "mosquito_perch",
+ "kind": "bugs/generated/mosquito",
+ "keys": {
+  "Length": 0.006,
+  "Span": 0.009,
+  "Wings": "stop",
+  "TopPrompt": "A CGI texture asset for a 3D game: the base colour map of an Asian tiger mosquito (Aedes albopictus)'s body with no wings, seen from directly above, orthographic top view. Its small black head with its long thin black proboscis pointing straight forward at the top centre, its two feathery antennae, its slim black thorax with one thin white stripe down its middle, its long slim black abdomen banded white down to the bottom centre. Its legs are held out of sight beneath it. The body lies exactly along the vertical middle of a square frame and fills 90% of its height. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "TopNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped",
+  "TopPictureSeeds": [
+   1
+  ],
+  "TopMegapixels": 1,
+  "TopAspect": "1:1 (Square)",
+  "TopCleanEdge": 225,
+  "BelowPrompt": "A CGI texture asset for a 3D game: the base colour map of an Asian tiger mosquito (Aedes albopictus)'s body with no wings, seen from directly below, orthographic underside view. Its long proboscis and small head at the top centre, its slim black thorax and its long slim black abdomen banded white. Its legs are held out of sight. The body lies exactly along the vertical middle of a square frame and fills 90% of its height. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "BelowNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped",
+  "BelowPictureSeeds": [
+   1
+  ],
+  "BelowMegapixels": 1,
+  "BelowAspect": "1:1 (Square)",
+  "BelowCleanEdge": 225,
+  "SidePrompt": "A CGI texture asset for a 3D game: the base colour map of an Asian tiger mosquito (Aedes albopictus)'s body with no wings, seen exactly from its side, orthographic side profile view. Its small black head with its long straight thin proboscis pointing forward and slightly down at the right, its humped black thorax with white scales, its long slim black abdomen banded white to the left, its six very long thin black legs ringed with white bands hanging straight down far below it, none reaching further forward than its proboscis or further back than its tail. Its body level. The body lies exactly along the horizontal middle of a square frame and fills 90% of its width. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "SideNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped, legs spread forward, legs spread back, body tilted",
+  "SidePictureSeeds": [
+   1
+  ],
+  "SideMegapixels": 1,
+  "SideAspect": "1:1 (Square)",
+  "SideCleanEdge": 225,
+  "FrontPrompt": "A CGI texture asset for a 3D game: the base colour map of an Asian tiger mosquito (Aedes albopictus)'s body with no wings, seen head-on from directly in front, orthographic front view: its small black head with its two dark eyes and its feathery antennae, its long thin proboscis pointing straight at the viewer, its long thin banded legs splayed out either side. Centred in a square frame, filling 60% of its width. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "FrontNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped",
+  "FrontPictureSeeds": [
+   1
+  ],
+  "FrontMegapixels": 1,
+  "FrontAspect": "1:1 (Square)",
+  "FrontCleanEdge": 225,
+  "BackPrompt": "A CGI texture asset for a 3D game: the base colour map of an Asian tiger mosquito (Aedes albopictus)'s body with no wings, seen end on from directly behind: the tip of its abdomen points straight at the viewer, so its whole body is hidden behind its own rear end and shows only as a small rounded shape in the middle, none of its length visible: the black tip of its abdomen banded white in the middle, its black thorax just showing above it, its very long thin black legs ringed white splayed out either side and down. Centred in a square frame, filling 60% of its width. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "BackNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped, top view, seen from above, dorsal view, side view, full length of the body visible, long body, elongated body, full length of the body, abdomen stretching away, legs seen from above",
+  "BackPictureSeeds": [
+   1
+  ],
+  "BackMegapixels": 1,
+  "BackAspect": "1:1 (Square)",
+  "BackCleanEdge": 225,
+  "ForewingPrompt": "A CGI texture asset for a 3D game: the base colour map of a single mosquito wing laid flat, seen from directly above: long and narrow, a clear glassy membrane faintly tinted grey, its veins fine dark lines fringed with tiny dark scales, a fringe of fine scales along its trailing edge. Its root at the left middle of a square frame, its tip at the right, the wing filling 95% of the frame's width. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "ForewingNegative": "body, head, insect, two wings, several wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, rim light, glow, text, label, frame, ground, white background, black background",
+  "ForewingPictureSeeds": [
+   1
+  ],
+  "ForewingMegapixels": 1,
+  "ForewingAspect": "1:1 (Square)",
+  "ForewingCleanEdge": 225
+ },
+ "materials": [
+  "mosquito_body",
+  "mosquito_wing"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": []
+ },
+ "spawns": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}
