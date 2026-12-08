@@ -15,7 +15,10 @@ on it side by side, idling.
   plays its rig's `still` role: the clip `assets/demo_animal3d.animals.json` names as its idle.
 - The floor is terrain3d's flat field with one checker layer (`assets/flat.json`, `assets/checker.mjs`).
 - `yarn bake demo_animal3d` builds the animals (`assets/demo_animal3d.items.json`), their looks, their rigs and the
-  checker (`assets/demo_animal3d.bake.ts`). None of it is committed.
+  checker (`assets/demo_animal3d.bake.ts`). None of it is committed. Each animal's rig is whole, for any game to load
+  as it is: every clip of its item, each measured off its glb by animal3d's measure (its length, how far and which way
+  it carries the body). The bones the measure reads are in `assets/demo_animal3d.measure.json`: an animal with none
+  there gets them picked off its skeleton by the bake and written in, and from then on the file is kept as it is.
 - `dev.html` is the testbed: `?scene=<scene>`, the frame rate, the step and the last errors.
 - W/S fly, A/D turn, Q/E tilt, Shift/Control up and down, the wheel paces.
 - Test: `yarn vitest run games/demo_animal3d`.

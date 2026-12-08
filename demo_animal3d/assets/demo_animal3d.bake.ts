@@ -8,19 +8,81 @@
 //   main.looks.json, looks/
 //                         the scene's one looks file and its pictures, by the `looks` tool, of every material the
 //                         animals are drawn in, its pictures' stack in the scene's catalogue
-//   <animal>.rig.json     each animal's rig: the one clip `demo_animal3d.animals.json` names as its idle, which its
-//                         `still` role plays, the clip checked against the item's own clips, and its
-//                         row of anim's table: the clip's length off the glb, going nowhere
+//   <animal>.rig.json     each animal's whole rig (`rigs`): every clip of its item, each measured, its `still` role
+//                         playing the idle `demo_animal3d.animals.json` names
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import type { Tools } from '#scripts/bake.ts'
+import * as THREE from 'three'
+import { measured, type Measure } from '#plugins/animal3d/animal3d.bake.ts'
 import { unpack } from '#plugins/supershader3d/supershader3d.glb.ts'
 
 const here = import.meta.dirname
 const root = path.join(here, '..', '..', '..')
 const URL = '/games/demo_animal3d/assets/'
 const SCENE = path.join(here, '..', 'main.scene.json')
+
+// Every animal's rig, whole, for any game to load as it is: every clip of its item, looping as the item says, its
+// still role the idle `demo_animal3d.animals.json` names, and anim's table of every clip measured off its glb by
+// animal3d's measure, on the bones `demo_animal3d.measure.json` names for it.
+// The bones animal3d's measure needs for an animal `demo_animal3d.measure.json` has none for, read off its glb at rest:
+// `front` its head, `back` its pelvis or hips, `feet` the lowest bone in each corner round the hips (left or right,
+// ahead or behind) within the lowest 15% of its height, `planted` 2% of its height. Written into the file, where it
+// stays as it is from then on and can be changed by hand.
+const NOT_A_FOOT = /^(bones|rootnode_0|rl_boneroot|n_all|locator|reference|root|rootmotion)$|tail|jaw|tongue|ear|wing|fin|belly|xtra|flipper|twist|nub|end$/i
+async function bonesOf(animal: string): Promise<Measure> {
+  const u = await unpack(new Uint8Array(fs.readFileSync(path.join(here, 'items', `${animal}.glb`))))
+  const bones = u.skin?.bones
+  if (!bones) throw new Error(`demo_animal3d's bake: the item ${animal} has no skin`)
+  const world: THREE.Matrix4[] = []
+  for (const b of bones) {
+    const local = new THREE.Matrix4().compose(new THREE.Vector3(...b.translation), new THREE.Quaternion(...b.rotation), new THREE.Vector3(...b.scale))
+    world.push(b.parent < 0 ? local : world[b.parent].clone().multiply(local))
+  }
+  const at = world.map(w => new THREE.Vector3().setFromMatrixPosition(w))
+  const names = bones.map(b => b.name.replace(/^\S+ /, ''))
+  const body = names.map((_, i) => i).filter(i => !NOT_A_FOOT.test(names[i]))
+  const low = Math.min(...body.map(i => at[i].y)), tall = Math.max(...body.map(i => at[i].y)) - low
+  const named = (re: RegExp) => names.findIndex(n => re.test(n) && !/twist|end|nub|null|target|ik|pole|roll|nose|neck/i.test(n))
+  const front = named(/head/i), back = named(/pelvis|hips?$/i)
+  if (front < 0 || back < 0) throw new Error(`demo_animal3d's bake: ${animal} has no bone named head, pelvis or hips; name its front and back in demo_animal3d.measure.json. Its bones: ${names.join(', ')}`)
+  const ahead = new THREE.Vector3(at[front].x - at[back].x, 0, at[front].z - at[back].z).normalize()
+  const left = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), ahead)
+  const corner: Record<string, number> = {}
+  for (const i of body.filter(i => at[i].y < low + 0.15 * tall)) {
+    const d = at[i].clone().sub(at[back])
+    if (Math.abs(d.dot(left)) < 0.02 * tall) continue
+    const k = (d.dot(left) > 0 ? 'L' : 'R') + (d.dot(ahead) > 0.15 * tall ? 'F' : 'B')
+    if (corner[k] === undefined || at[i].y < at[corner[k]].y - 1e-4) corner[k] = i
+  }
+  return { front: names[front], back: names[back], feet: Object.keys(corner).sort().map(k => names[corner[k]]), planted: +(0.02 * tall).toFixed(3), rows: 240 }
+}
+
+export async function rigs(clipsOf: Record<string, Record<string, { animation?: string; loop?: boolean }>>) {
+  const read = (file: string) => JSON.parse(fs.readFileSync(path.join(here, file), 'utf8'))
+  const animals: Record<string, { idle: string }> = read('demo_animal3d.animals.json')
+  const measures: Record<string, Measure> = read('demo_animal3d.measure.json')
+  for (const animal of Object.keys(animals)) if (!measures[animal]) {
+    measures[animal] = await bonesOf(animal)
+    console.log(`${animal}: bones picked into demo_animal3d.measure.json`, JSON.stringify(measures[animal]))
+  }
+  fs.writeFileSync(path.join(here, 'demo_animal3d.measure.json'), JSON.stringify(Object.fromEntries(Object.entries(measures).sort()), null, 1) + '\n')
+  for (const [animal, { idle }] of Object.entries(animals)) {
+    const clips = clipsOf[animal], m = measures[animal]
+    if (!clips) throw new Error(`demo_animal3d's bake: demo_animal3d.animals.json names ${animal}, which demo_animal3d.items.json has not`)
+    if (!clips[idle]) throw new Error(`demo_animal3d's bake: ${animal}'s idle ${idle} is not one of its clips: ${Object.keys(clips).join(', ')}`)
+    const table = await measured(animal, path.join(here, 'items', `${animal}.glb`), clips, m)
+    const rig = {
+      clips: Object.fromEntries(Object.keys(table).map(c => [c, { loop: clips[c].loop ?? false, stance: 'land' }])),
+      roles: { still: 'idle' },
+      stances: { land: { idle } },
+      table,
+    }
+    fs.writeFileSync(path.join(here, `${animal}.rig.json`), JSON.stringify(rig) + '\n')
+    console.log(`${animal}: ${Object.keys(table).length} clips measured`)
+  }
+}
 
 export default async ({ items, looks }: Tools) => {
   execFileSync(process.execPath, [path.join(here, 'checker.mjs')], { stdio: 'inherit' })
@@ -30,23 +92,7 @@ export default async ({ items, looks }: Tools) => {
   const made = await looks({ materials: built.materials, out: path.join(here, 'main.looks.json'), pictures: path.join(here, 'looks') })
   console.log('wrote', path.relative(root, path.join(here, 'main.looks.json')), `${made.materials.length} materials`)
 
-  const animals: Record<string, { idle: string }> = JSON.parse(fs.readFileSync(path.join(here, 'demo_animal3d.animals.json'), 'utf8'))
-  for (const [animal, { idle }] of Object.entries(animals)) {
-    const side = built.items[animal]
-    if (!side) throw new Error(`demo_animal3d's bake: demo_animal3d.animals.json names ${animal}, which demo_animal3d.items.json has not`)
-    const clips = side.clips.things[0].clips as Record<string, unknown>
-    if (!clips[idle]) throw new Error(`demo_animal3d's bake: ${animal}'s idle ${idle} is not one of its clips: ${Object.keys(clips).join(', ')}`)
-    // anim reads every clip's length from the rig's table; an animal that only stands goes nowhere, so its one row
-    // is the idle's length off the glb and no travel
-    const animation = (clips[idle] as { animation: string }).animation
-    const u = await unpack(new Uint8Array(fs.readFileSync(path.join(here, 'items', `${animal}.glb`))))
-    const a = u.animations.find(x => x.name === animation)
-    if (!a) throw new Error(`demo_animal3d's bake: ${animal}'s glb has no animation ${animation}`)
-    const dur = +(Math.max(...a.tracks.map(t => t.times[t.times.length - 1])) - Math.min(...a.tracks.map(t => t.times[0]))).toFixed(4)
-    const table = { [idle]: { dur, forward: 0, left: 0, yaw: 0, rise: 0, height: 0, low: 0, peak: 0, travel: [[0, 0, 0, 0], [dur, 0, 0, 0]] } }
-    const rig = { clips: { [idle]: { loop: true, stance: 'land' } }, roles: { still: 'idle' }, stances: { land: { idle } }, table }
-    fs.writeFileSync(path.join(here, `${animal}.rig.json`), JSON.stringify(rig, null, 2) + '\n')
-  }
+  await rigs(Object.fromEntries(Object.entries(built.items).map(([item, side]) => [item, side.clips.things[0].clips])))
 
   const scene = JSON.parse(fs.readFileSync(SCENE, 'utf8'))
   const assets: Record<string, { url: string }> = scene.world.loader.assets
