@@ -18,10 +18,11 @@ const here = import.meta.dirname
 const read = (file: string) => JSON.parse(fs.readFileSync(path.join(here, '..', file), 'utf8'))
 
 export default async ({ items, looks }: Tools) => {
-  const built = await items({ sheet: path.join(here, 'demo_bugs3d.items.json'), out: path.join(here, 'items') })
+  const sheet = path.join(here, 'demo_bugs3d.items.json')
+  const built = await items({ sheet, out: path.join(here, 'items') })
   const pictures = path.join(here, 'looks')
   fs.rmSync(pictures, { recursive: true, force: true })
-  const made = await looks({ materials: built.materials, out: path.join(here, 'bugs.looks.json'), pictures })
+  const made = await looks({ materials: built.materials, out: path.join(here, 'bugs.looks.json'), pictures, picture: JSON.parse(fs.readFileSync(sheet, 'utf8')).picture })
   console.log(`${Object.keys(built.items).length} bugs, ${made.materials.length} materials`)
   const url = '/games/demo_bugs3d/assets/'
   const scenes = read('demo_bugs3d.scene.json').prefabs.scenemanager.scenes as Record<string, { file: string }>
