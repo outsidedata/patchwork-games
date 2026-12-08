@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>demo_closeup3d dev</title>
+    <style>
+      body { margin: 0; background: #0b0b0e; display: grid; place-items: center; height: 100vh }
+      canvas { grid-area: 1 / 1 }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      // The testbed: index.html, and `window.dev` to drive it from a console or a test. `dev.room()` is the tavern's
+      // truth; `dev.go(landmark)` stands the seat 1.4 m in front of the person whose chain takes in that landmark, facing
+      // them, the camera behind; `dev.me()` is the seat's row.
+      // One manager truth and the scenes its row names, all in this tab, and one seat on them.
+      // The page holds one client, for the scene the seat is on: `view` makes it when the seat
+      // arrives and closes it when the seat leaves, and `mount` gives each one its canvases: the
+      // game's, and the UI's over it in the same grid cell, for a scene that names each.
+      import { boot } from '#engine/engine.ts'
+      import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
+      import { loopback } from '#addons/loopback/loopback.addon.ts'
+      import { sim } from './demo_closeup3d.sim.ts'
+      import file from './demo_closeup3d.scene.json'
+
+      const dt = file.prefabs.engine.dt
+      const truth = boot(file, sim)
+      const rooms = await load(truth, import.meta.url)
+      const page = view(link(loopback(accept(manager(truth)))), file, import.meta.url, (me, scene) => {
+        for (const surface of [me.plugins.render3d ?? me.plugins.render2d, me.plugins.ui]) {
+          if (!surface) continue
+          const canvas = document.createElement('canvas')
+          canvas.width = scene.prefabs.engine.width
+          canvas.height = scene.prefabs.engine.height
+          document.body.appendChild(canvas)
+          surface.mount(canvas)
+        }
+      })
+
+      const room = () => rooms.get('tavern')
+      const me = () => room().rows.find(r => r.kind === 'player')
+      window.dev = {
+        room, me, page,
+        go(landmark) {
+          const p = room().rows.find(r => r.kind === 'person' && r.data.chains.some(c => c.includes(landmark)))
+          const yaw = p.data.yaw
+          const at = [p.data.pos[0] + Math.sin(yaw) * 1.4, p.data.pos[1], p.data.pos[2] + Math.cos(yaw) * 1.4]
+          const face = yaw + Math.PI
+          Object.assign(me().data, { pos: at, yaw: face, look: { ...me().data.look, yaw: face } })
+        },
+      }
+
+      let last = performance.now(), owed = 0
+      const loop = async now => {
+        owed += Math.min((now - last) / 1000, 0.25)
+        last = now
+        page.input()
+        while (owed >= dt) { truth.step(dt); owed -= dt }
+        await page.frame(owed / dt)
+        requestAnimationFrame(loop)
+      }
+      requestAnimationFrame(loop)
+    </script>
+  </body>
+</html>

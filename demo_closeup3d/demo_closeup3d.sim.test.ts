@@ -1,0 +1,96 @@
+// demo_closeup3d: the manager booted as its page boots it and the tavern loaded, a seat in it. The seat walks up to the
+// barmaid, uses her, the camera's `t` eases in over the offer's `ease`, she stops and attends, the menu dives and
+// backs out, a choice's `buy` spends the purse, and leaving eases back and lets her go back to her loiter.
+import { expect, test } from 'vitest'
+import { boot, type Row, type Scene } from '#engine/engine.ts'
+import { connection, load, manager } from '#addons/scenemanager/scenemanager.addon.ts'
+import { sim } from './demo_closeup3d.sim.ts'
+import file from './demo_closeup3d.scene.json' with { type: 'json' }
+
+const DT = file.prefabs.engine.dt
+
+async function tavern() {
+  const truth = boot(file as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get('tavern')!
+  connection(manager(truth), () => {})
+  truth.step(DT)
+  const me = () => room.rows.find(r => r.kind === 'player')! as Row
+  let seq = 0
+  const act = (action: string, ...args: number[]) => {
+    room.inbox(0, { seq: ++seq, n: room.n, id: me().id, action, args })
+    truth.step(DT)
+  }
+  const steps = (s: number) => { for (let i = 0; i < Math.round(s / DT); i++) truth.step(DT) }
+  return { truth, room, me, act, steps }
+}
+
+test('walk up to the barmaid, use her, dive the menu, buy an ale, back out and leave', async () => {
+  const { room, me, act, steps } = await tavern()
+  steps(1)
+  const barmaid = room.rows.find(r => r.kind === 'person' && r.data.chains[0][0] === 'tavern_bar')!
+  const offer = room.world.closeup3d.offers[0]
+  // stood in front of the bar, out of reach first
+  me().data.pos = [1.85, 0.02, -14]
+  steps(0.2)
+  expect(me().data.closeup3d.near).toBe(null)
+  act('use')
+  expect(me().data.closeup3d.open).toBe(null)
+  me().data.pos = [barmaid.data.pos[0], barmaid.data.pos[1], barmaid.data.pos[2] + 1.4]
+  steps(0.2)
+  expect(me().data.closeup3d.near).toMatchObject({ offer: 0, thing: barmaid.id })
+
+  act('use')
+  const open = me().data.closeup3d.open
+  expect(open).toMatchObject({ offer: 0, thing: barmaid.id, phase: 'in', path: ['barmaid'] })
+  expect(barmaid.data.doing).toBe('listen')
+  expect(barmaid.data.clip).toBe('talking')
+  // a choice before the camera is there does nothing
+  act('choose', 0)
+  expect(me().data.closeup3d.open.path).toEqual(['barmaid'])
+  // in after `ease` seconds, to the step
+  const left = Math.round((1 - me().data.closeup3d.open.t) * offer.ease / DT)
+  for (let i = 0; i < left - 1; i++) act('stick', 0, -1)
+  expect(me().data.closeup3d.open.phase).toBe('in')
+  steps(DT)
+  expect(me().data.closeup3d.open).toMatchObject({ phase: 'open', t: 1 })
+  // the stick held all the way in moved nothing; it is let go
+  const at = [...me().data.pos]
+  act('stick', 0, 0)
+
+  act('choose', 0)
+  expect(me().data.closeup3d.open.path).toEqual(['barmaid', 'bar'])
+  act('choose', 0)
+  expect(me().data.purse).toEqual({ coins: 10, items: { ale: 1 } })
+  expect(me().data.closeup3d.open.path).toEqual(['barmaid', 'bar', 'served'])
+  act('back')
+  act('back')
+  expect(me().data.closeup3d.open.path).toEqual(['barmaid'])
+  steps(3)
+  expect(barmaid.data.doing).toBe('listen')
+  act('back')
+  expect(me().data.closeup3d.open.phase).toBe('out')
+  expect(barmaid.data.doing).toBe('loiter')
+  steps(offer.ease + DT)
+  expect(me().data.closeup3d.open).toBe(null)
+  expect(me().data.pos[0]).toBeCloseTo(at[0], 3)
+  expect(me().data.pos[2]).toBeCloseTo(at[2], 3)
+})
+
+test('a seated drinker stays seated, and one nobody offers is never near', async () => {
+  const { room, me, act, steps } = await tavern()
+  steps(1)
+  const old = room.rows.find(r => r.kind === 'person' && r.data.chains[0][0] === 'tavern_fireside_settle_a')!
+  const clip = old.data.clip
+  me().data.pos = [old.data.pos[0] + 1, old.data.pos[1], old.data.pos[2]]
+  steps(0.2)
+  expect(me().data.closeup3d.near).toMatchObject({ offer: 1, thing: old.id })
+  act('use')
+  expect(old.data.doing).toBe('heed')
+  expect(old.data.clip).toBe(clip)
+  const other = room.rows.find(r => r.kind === 'person' && r.data.chains[0][0] === 'tavern_seat_9a')!
+  act('back')
+  steps(2)
+  me().data.pos = [other.data.pos[0] + 1, other.data.pos[1], other.data.pos[2]]
+  steps(0.2)
+  expect(me().data.closeup3d.near).toBe(null)
+})

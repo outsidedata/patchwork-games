@@ -1,0 +1,1004 @@
+{
+  "world": {
+    "seed": 11,
+    "defs": "demo_closeup3d",
+    "loader": {
+      "assets": {
+        "field": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.field.json",
+          "preload": true
+        },
+        "grass": {
+          "type": "texture",
+          "url": "/games/demo_closeup3d/assets/ground/grass-color-2048.webp",
+          "wrap": "repeat"
+        },
+        "grassNormal": {
+          "type": "texture",
+          "url": "/games/demo_closeup3d/assets/ground/grass-normal-2048.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "tavern.art.glb": {
+          "type": "binary",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.glb",
+          "preload": true
+        },
+        "tavern.art.looks": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.looks.json",
+          "preload": true
+        },
+        "tavern.art.clips": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.clips.json",
+          "preload": true
+        },
+        "tavern.art.nav": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.nav.json",
+          "preload": true
+        },
+        "tavern.art.shapes3d": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.shapes3d.json",
+          "preload": true
+        },
+        "tavern.art.hollows": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.hollows.json",
+          "preload": true
+        },
+        "tavern.art.effects": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.effects.json",
+          "preload": true
+        },
+        "heroRig": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/player.rig.json",
+          "preload": true
+        },
+        "castle_walker": {
+          "type": "model",
+          "url": "/games/demo_closeup3d/assets/castle_walker.glb",
+          "preload": true
+        },
+        "castle_woman": {
+          "type": "model",
+          "url": "/games/demo_closeup3d/assets/castle_woman.glb",
+          "preload": true
+        },
+        "farmer_man": {
+          "type": "model",
+          "url": "/games/demo_closeup3d/assets/farmer_man.glb",
+          "preload": true
+        },
+        "farmer_woman": {
+          "type": "model",
+          "url": "/games/demo_closeup3d/assets/farmer_woman.glb",
+          "preload": true
+        },
+        "farmhand": {
+          "type": "model",
+          "url": "/games/demo_closeup3d/assets/farmhand.glb",
+          "preload": true
+        },
+        "torch": {
+          "type": "model",
+          "url": "/games/demo_closeup3d/assets/torch.glb",
+          "preload": true
+        },
+        "effects": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/effects.json",
+          "preload": true
+        },
+        "particles": {
+          "type": "sheet",
+          "url": "/games/demo_closeup3d/assets/particles/particles.json",
+          "preload": true
+        },
+        "tavern.art.crowd": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.crowd.json",
+          "preload": true
+        },
+        "tavern.art.hairs": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.hairs.json",
+          "preload": true
+        },
+        "tavern.art.rooms": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.rooms.json",
+          "preload": true
+        },
+        "tavern.art.areas": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.areas.json",
+          "preload": true
+        },
+        "tavern.art.interactions": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.interactions.json",
+          "preload": true
+        },
+        "tavern.art.world": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.world.json",
+          "preload": true
+        },
+        "tavern.art.lightmap": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.lightmap.json",
+          "preload": true
+        },
+        "tavern.art.lightmapbin": {
+          "type": "binary",
+          "url": "/games/demo_closeup3d/assets/tavern/tavern.art.lightmap.bin",
+          "preload": true
+        },
+        "tavern.art_pictures": {
+          "type": "texture",
+          "url": "/games/demo_closeup3d/assets/tavern/looks/tavern.art.pictures.ktx2",
+          "preload": true
+        },
+        "demo_closeup3d": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/demo_closeup3d.json",
+          "preload": true
+        }
+      }
+    },
+    "world3d": {
+      "place": "tavern.art",
+      "people": "person",
+      "mods": {
+        "sky": "skydome3d"
+      }
+    },
+    "particle3d": {
+      "effects": "effects"
+    },
+    "supershader3d": {
+      "debug": {
+        "colour": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "alpha": 0.5
+      },
+      "mods": {
+        "looks": "world3d",
+        "behaviors": [
+          "world3d"
+        ]
+      }
+    },
+    "terrain3d": {
+      "field": "field",
+      "rings": [
+        {
+          "reach": 64,
+          "seg": 128
+        },
+        {
+          "reach": 256,
+          "seg": 128
+        },
+        {
+          "reach": 1024,
+          "seg": 128
+        },
+        {
+          "reach": 4096,
+          "seg": 128
+        }
+      ],
+      "shadowReach": 256,
+      "budget": 8,
+      "seabed": false,
+      "preload": true
+    },
+    "shapes3d": {
+      "mods": {
+        "height": "terrain3d",
+        "shapes": [
+          "world3d"
+        ],
+        "carry": [
+          "world3d"
+        ]
+      }
+    },
+    "solids": {
+      "mods": {
+        "models": "shapes3d"
+      }
+    },
+    "instances3d": {
+      "cutout": 0.45,
+      "coverage": 0.25
+    },
+    "lod3d": {
+      "mods": {
+        "surfaces": [
+          "terrain3d"
+        ],
+        "seen": [
+          "terrain3d"
+        ],
+        "behaviors": [
+          "terrain3d",
+          "instances3d"
+        ],
+        "hollows": [
+          "world3d"
+        ]
+      },
+      "rings": [
+        60,
+        140,
+        320,
+        800
+      ],
+      "budget": 3,
+      "hollows": 22,
+      "remember": 100000,
+      "widest": 6,
+      "layers": {}
+    },
+    "walker": {
+      "kinds": {
+        "player": {
+          "radius": 0.3,
+          "height": 1.75,
+          "accel": 12,
+          "airAccel": 2,
+          "turnRate": 14,
+          "gravity": 20,
+          "jumpH": 1.1,
+          "step": 0.45,
+          "maxSlope": 0.9,
+          "slopeBand": 0.2,
+          "slide": 4,
+          "wade": 0.8,
+          "span": 0.3,
+          "probe": 0.5,
+          "seekSpeed": 3
+        }
+      },
+      "mods": {
+        "behaviors": "shapes3d"
+      }
+    },
+    "anim": {
+      "still": 0.05,
+      "shift": 0.75,
+      "leap": 0.5,
+      "landFall": 7.5,
+      "moves": 0.05,
+      "turns": 30,
+      "kinds": {
+        "player": {
+          "rig": "heroRig",
+          "model": "castle_walker",
+          "fade": 0.15,
+          "props": [
+            {
+              "model": "torch",
+              "bone": "LeftHand",
+              "at": [
+                0.175,
+                0.065,
+                0.015
+              ],
+              "turn": [
+                0,
+                0,
+                84
+              ]
+            }
+          ],
+          "reads": {
+            "pos": "pos",
+            "yaw": "yaw",
+            "vel": "vel",
+            "grounded": "grounded",
+            "limp": "limp"
+          }
+        }
+      }
+    },
+    "nav3d": {
+      "mods": {
+        "graphs": [
+          "world3d"
+        ]
+      }
+    },
+    "crowd3d": {
+      "bodies": {
+        "castle_walker": "castle_walker",
+        "castle_woman": "castle_woman",
+        "farmer_man": "farmer_man",
+        "farmer_woman": "farmer_woman",
+        "farmhand": "farmhand"
+      },
+      "clips": [
+        "idle",
+        "walk",
+        "run",
+        "sittingStill",
+        "sittingNeighbour",
+        "sittingCheer",
+        "bartending",
+        "talking",
+        "praying",
+        "praying2",
+        "praying3",
+        "praying4",
+        "praying5",
+        "injuredWalk"
+      ],
+      "rate": 30,
+      "kinds": [
+        "person"
+      ]
+    },
+    "npc3d": {
+      "mods": {
+        "route": "nav3d",
+        "behaviors": [
+          "world3d",
+          "closeup3d"
+        ]
+      }
+    },
+    "skydome3d": {
+      "day": 1200,
+      "look": {
+        "dayZenith": "#2a63b8",
+        "nightZenith": "#03050e",
+        "dayHorizon": "#e6d6bd",
+        "nightHorizon": "#0d0e1a",
+        "setZenith": "#47386b",
+        "setHorizon": "#fa7a38",
+        "sunHigh": "#fff4dc",
+        "sunLow": "#ff6b29",
+        "moon": "#8cadff",
+        "ground": "#4a4636",
+        "exposure": 1,
+        "nightOpen": 0.35,
+        "sunIntensity": 2.6,
+        "moonIntensity": 0.88,
+        "hemiDay": 1.1,
+        "hemiNight": 0.12,
+        "stars": 1,
+        "haze": 0.0005,
+        "mist": 0.01,
+        "starSize": 0.15,
+        "twinkle": 0.4,
+        "twinkles": 900,
+        "twinkleSpread": 5,
+        "sunShrink": [
+          0.05,
+          0.4
+        ],
+        "sunEdge": 0.85,
+        "moonEdge": 0.9,
+        "moonSize": 0.0045,
+        "radius": 1800,
+        "overcast": 0.2,
+        "envSun": 0.02,
+        "envMix": 0.05,
+        "envIntensity": 0.25
+      },
+      "shadow": {
+        "map": 2048,
+        "half": 60,
+        "near": 1,
+        "far": 200,
+        "bias": -0.0003,
+        "normalBias": 0.03
+      },
+      "mods": {
+        "land": "terrain3d"
+      }
+    },
+    "lights3d": {
+      "grid": [
+        16,
+        9
+      ],
+      "slices": 24,
+      "shadows": {
+        "atlas": 4096,
+        "tile": 256,
+        "bias": 0.04,
+        "normalBias": 0.05,
+        "budget": 48
+      }
+    },
+    "ui": {
+      "panels": {
+        "interaction": {
+          "anchor": "top-left",
+          "interaction": {
+            "style": "interaction",
+            "key": "E"
+          }
+        },
+        "closeup3d": {
+          "anchor": "bottom",
+          "at": [
+            0,
+            -24
+          ],
+          "size": [
+            720,
+            300
+          ],
+          "modal": true,
+          "layer": 2
+        },
+        "closeup3dPrompt": {
+          "anchor": "top-left"
+        },
+        "purse": {
+          "anchor": "top-right",
+          "at": [
+            -20,
+            20
+          ],
+          "size": [
+            260,
+            60
+          ]
+        }
+      },
+      "styles": {
+        "interaction": {
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "fill": 16777215,
+          "stroke": {
+            "color": 0,
+            "width": 4,
+            "join": "round"
+          }
+        },
+        "closeTitle": {
+          "fontFamily": "Georgia, serif",
+          "fontSize": 26,
+          "fontWeight": "bold",
+          "fill": 15980960
+        },
+        "closeText": {
+          "fontFamily": "Georgia, serif",
+          "fontSize": 20,
+          "fill": 15854816,
+          "lineHeight": 28
+        },
+        "closeButton": {
+          "size": [
+            400,
+            40
+          ],
+          "radius": 6,
+          "fill": 2826520,
+          "focus": 9067044,
+          "text": {
+            "fontFamily": "Georgia, serif",
+            "fontSize": 20,
+            "fill": 15854816
+          }
+        },
+        "purse": {
+          "fontFamily": "Georgia, serif",
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "fill": 15980960,
+          "stroke": {
+            "color": 0,
+            "width": 4,
+            "join": "round"
+          }
+        }
+      },
+      "mods": {
+        "behaviors": [
+          "world3d"
+        ]
+      },
+      "keys": {
+        "up": [
+          "ArrowUp",
+          "w"
+        ],
+        "down": [
+          "ArrowDown",
+          "s"
+        ],
+        "left": [
+          "ArrowLeft",
+          "a"
+        ],
+        "right": [
+          "ArrowRight",
+          "d"
+        ],
+        "press": [
+          "Enter",
+          " ",
+          "e"
+        ],
+        "back": [
+          "Escape",
+          "q"
+        ]
+      }
+    },
+    "shipped": {
+      "plugins": [
+        "tavern"
+      ]
+    },
+    "closeup3d": {
+      "offers": [
+        {
+          "landmark": [
+            "tavern_bar"
+          ],
+          "npc": {
+            "attend": "listen",
+            "leave": "loiter",
+            "face": true
+          },
+          "reach": 2.2,
+          "prompt": "Talk",
+          "lift": 2.0,
+          "view": {
+            "pos": [
+              -1.4,
+              1.6,
+              1.1
+            ],
+            "look": [
+              0,
+              1.45,
+              0
+            ],
+            "fov": 45
+          },
+          "ease": 0.8,
+          "curve": "smooth",
+          "menu": "barmaid"
+        },
+        {
+          "landmark": [
+            "tavern_fireside_settle_a"
+          ],
+          "npc": {
+            "attend": "heed",
+            "leave": "loiter",
+            "face": false
+          },
+          "reach": 2.0,
+          "prompt": "Talk",
+          "lift": 1.6,
+          "view": {
+            "pos": [
+              -1.3,
+              1.25,
+              1.0
+            ],
+            "look": [
+              0,
+              1.0,
+              0
+            ],
+            "fov": 45
+          },
+          "ease": 0.8,
+          "curve": "smooth",
+          "menu": "oldtimer"
+        },
+        {
+          "landmark": [
+            "tavern_seat_1a"
+          ],
+          "npc": {
+            "attend": "heed",
+            "leave": "loiter",
+            "face": false
+          },
+          "reach": 2.0,
+          "prompt": "Talk",
+          "lift": 1.6,
+          "view": {
+            "pos": [
+              -1.3,
+              1.25,
+              1.0
+            ],
+            "look": [
+              0,
+              1.0,
+              0
+            ],
+            "fov": 45
+          },
+          "ease": 0.8,
+          "curve": "smooth",
+          "menu": "drinker"
+        }
+      ],
+      "menus": {
+        "barmaid": {
+          "title": "Barmaid",
+          "text": "Welcome in, traveller. What will it be?",
+          "choices": [
+            {
+              "label": "Buy something",
+              "menu": "bar"
+            },
+            {
+              "label": "Any news?",
+              "menu": "news"
+            },
+            {
+              "label": "Leave",
+              "leave": true
+            }
+          ]
+        },
+        "bar": {
+          "title": "The bar",
+          "text": "Coin on the counter first.",
+          "choices": [
+            {
+              "label": "Ale (2 coins)",
+              "buy": {
+                "item": "ale",
+                "cost": 2
+              },
+              "menu": "served"
+            },
+            {
+              "label": "Bread (1 coin)",
+              "buy": {
+                "item": "bread",
+                "cost": 1
+              },
+              "menu": "served"
+            },
+            {
+              "label": "Stew (3 coins)",
+              "buy": {
+                "item": "stew",
+                "cost": 3
+              },
+              "menu": "served"
+            }
+          ]
+        },
+        "served": {
+          "title": "Barmaid",
+          "text": "There you are. Anything else?",
+          "choices": [
+            {
+              "label": "More",
+              "menu": "bar"
+            },
+            {
+              "label": "That is all",
+              "leave": true
+            }
+          ]
+        },
+        "news": {
+          "title": "Barmaid",
+          "text": "Riders came through from the north last night. They paid in old silver.",
+          "choices": [
+            {
+              "label": "Ask about the riders",
+              "menu": "riders"
+            },
+            {
+              "label": "Back",
+              "menu": "barmaid"
+            }
+          ]
+        },
+        "riders": {
+          "title": "Barmaid",
+          "text": "Ask the old man by the fire. He talked to them longest.",
+          "choices": [
+            {
+              "label": "Thanks",
+              "leave": true
+            }
+          ]
+        },
+        "oldtimer": {
+          "title": "Old man",
+          "text": "Hm? Sit, if you like. The fire is warm.",
+          "choices": [
+            {
+              "label": "Ask about the riders",
+              "menu": "oldriders"
+            },
+            {
+              "label": "Buy him an ale (2 coins)",
+              "buy": {
+                "item": "gift",
+                "cost": 2
+              },
+              "menu": "thanks"
+            },
+            {
+              "label": "Leave",
+              "leave": true
+            }
+          ]
+        },
+        "oldriders": {
+          "title": "Old man",
+          "text": "Six of them, cloaks wet from the pass. They asked the way to the spire and did not like the answer.",
+          "choices": [
+            {
+              "label": "Leave",
+              "leave": true
+            }
+          ]
+        },
+        "thanks": {
+          "title": "Old man",
+          "text": "Ha! You are all right, you are.",
+          "choices": [
+            {
+              "label": "Leave",
+              "leave": true
+            }
+          ]
+        },
+        "drinker": {
+          "title": "Drinker",
+          "text": "Can a man not drink in peace?",
+          "choices": [
+            {
+              "label": "Sorry",
+              "leave": true
+            }
+          ]
+        }
+      },
+      "look": {
+        "panel": "closeup3d",
+        "promptPanel": "closeup3dPrompt",
+        "key": "E",
+        "title": "closeTitle",
+        "text": "closeText",
+        "button": "closeButton",
+        "prompt": "interaction",
+        "box": {
+          "fill": 1182985,
+          "alpha": 0.86,
+          "radius": 10,
+          "pad": 20,
+          "gap": 12
+        }
+      },
+      "mods": {
+        "behaviors": [
+          "world3d",
+          "npc3d",
+          "tavern"
+        ]
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "supershader3d",
+    "terrain3d",
+    "crowd3d",
+    "anim",
+    "npc3d",
+    "nav3d",
+    "instances3d",
+    "lod3d",
+    "solids",
+    "skydome3d",
+    "particle3d",
+    "world3d",
+    "render3d",
+    "lights3d",
+    "chasecamera3d",
+    "ui",
+    "closeup3d",
+    "shipped"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "particle3d": {
+      "next": 1,
+      "live": []
+    },
+    "skydome3d": {
+      "t": 1167.5,
+      "rate": 0,
+      "doy": 138,
+      "lat": 45,
+      "phase": 0.538
+    },
+    "render3d": {
+      "camera": {
+        "fov": 60,
+        "near": 0.1,
+        "far": 2000,
+        "at": [
+          0,
+          6,
+          33
+        ],
+        "look": [
+          0,
+          2,
+          21
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "shadows": "soft",
+      "background": "#a9c3dc"
+    },
+    "start": {
+      "slot": 0,
+      "graph": "",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "npc3d": {
+      "time": 0,
+      "sounds": [],
+      "next": 1
+    },
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": false,
+      "sliding": false,
+      "speed": 0,
+      "side": 0,
+      "turned": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "stick": [
+        0,
+        0
+      ],
+      "slow": false,
+      "look": {
+        "yaw": 0,
+        "pitch": 0.25,
+        "dist": 6
+      },
+      "lift": 1.5,
+      "limp": false,
+      "rig": "torch",
+      "closeup3d": {
+        "near": null,
+        "open": null
+      },
+      "purse": {
+        "coins": 12,
+        "items": {}
+      }
+    },
+    "world3d": {
+      "peopled": false
+    },
+    "person": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "speed": 0,
+      "since": 0,
+      "body": "castle_walker",
+      "clip": "idle",
+      "holding": {},
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "chains": [],
+      "activities": {},
+      "at": "",
+      "going": "",
+      "transfer": ""
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "npc3d"
+    },
+    {
+      "is": "skydome3d"
+    },
+    {
+      "is": "particle3d"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "graph": "",
+      "yaw": 3.141592653589793,
+      "pos": [
+        12.72,
+        0,
+        0.3
+      ]
+    },
+    {
+      "is": "world3d"
+    }
+  ]
+}

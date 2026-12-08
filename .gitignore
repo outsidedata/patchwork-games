@@ -41,6 +41,7 @@
 !/demo_supershader3d/
 !/demo_terrain3d/
 !/demo_walker/
+!/demo_closeup3d/
 # demo_world3d's stronghold places are baked again by `yarn bake demo_world3d <scene>`; only their fields and their
 # overrides files (the game's own input to the solver) are kept
 /demo_world3d/assets/village/*
@@ -53,6 +54,10 @@
 /demo_world3d/assets/mall/*
 !/demo_world3d/assets/*/*.field.json
 !/demo_world3d/assets/*/*.overrides.json
+# demo_closeup3d's tavern, baked again by `yarn bake demo_closeup3d`; only its field and overrides file are kept
+/demo_closeup3d/assets/tavern/*
+!/demo_closeup3d/assets/tavern/*.field.json
+!/demo_closeup3d/assets/tavern/*.overrides.json
 # demo_plants3d's conservatory and shop, baked again by `yarn bake demo_plants3d <scene>`; only their fields and their
 # overrides files are kept
 /demo_plants3d/assets/conservatory/*
