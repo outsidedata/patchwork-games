@@ -43,6 +43,7 @@
 !/demo_walker/
 !/demo_closeup3d/
 !/demo_animal3d/
+!/demo_lighting/
 # demo_world3d's stronghold places are baked again by `yarn bake demo_world3d <scene>`; only their fields and their
 # overrides files (the game's own input to the solver) are kept
 /demo_world3d/assets/village/*
@@ -67,6 +68,12 @@
 !/demo_plants3d/assets/*/*.overrides.json
 # demo_bugs3d's conservatory, baked again by `yarn bake demo_bugs3d`
 /demo_bugs3d/assets/conservatory/
+# demo_lighting's light lab, baked again by `yarn bake demo_lighting`; only its field and its overrides file are kept
+/demo_lighting/assets/lightlab/*
+!/demo_lighting/assets/lightlab/*.field.json
+!/demo_lighting/assets/lightlab/*.overrides.json
+# demo_lighting's animals and bugs are baked by `yarn bake demo_lighting` and never committed
+/demo_lighting/assets/items/
 # no glb under any game's assets is committed: every one is made again by its game's bake
 **/assets/**/*.glb
 __pycache__/

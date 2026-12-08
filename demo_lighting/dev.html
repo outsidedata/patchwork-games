@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>demo_lighting dev</title>
+    <style>
+      body { margin: 0; background: #0b0b0e; display: grid; place-items: center; height: 100vh }
+      canvas { grid-area: 1 / 1 }
+      .lil-gui.root { max-height: 100vh; overflow-y: auto }
+      #readout { position: fixed; left: 8px; bottom: 8px; color: #e8e8e8; font: 13px monospace; white-space: pre; background: #000a; padding: 6px 8px }
+    </style>
+  </head>
+  <body>
+    <div id="readout"></div>
+    <script type="module">
+      // The testbed: index.html, the manager truth and the light lab in this tab, one seat over a loopback, stepped on the
+      // page's clock. The truths are on `window.__scenes`, the page on `window.__page`, the scene's client on
+      // `window.__client`, world3d's panel's function (`god`, `godAt`, `marks`) on `window.__world3d`. The panel holds
+      // world3d's folder (the god view, the `lighting` presets, `?lighting=<name>` laid into the scene before the boot),
+      // render3d's (the pixel ratio and `slots`) and shadow3d's (its switch, each part's box, numbers and draws). The
+      // readout: the frames of the last second, where the seat's body is, the room the camera is in, and the last errors.
+      import { boot } from '#engine/engine.ts'
+      import { imported } from '#engine/browser.ts'
+      import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
+      import { loopback } from '#addons/loopback/loopback.addon.ts'
+      import GUI from 'lil-gui'
+      import { panel as world3dPanel, lighting as lightingPreset } from '#plugins/world3d/world3d.panel.ts'
+      import { panel as render3dPanel } from '#plugins/render3d/render3d.panel.ts'
+      import { panel as shadowPanel } from '#plugins/shadow3d/shadow3d.panel.ts'
+      import { sim } from './demo_lighting.sim.ts'
+      import file from './demo_lighting.scene.json'
+
+      const entered = file.prefabs.scenemanager.scenes[file.prefabs.scenemanager.entry]
+      lightingPreset((await imported(new URL(entered.file.replace(/\.scene\.json$/, '.sim.ts'), import.meta.url).href)).scene)
+
+      const errors = []
+      const caught = e => {
+        errors.push(String(e?.message ?? e))
+        if (errors.length > 5) errors.shift()
+      }
+      addEventListener('error', e => caught(e.error ?? e.message))
+      addEventListener('unhandledrejection', e => caught(e.reason))
+      const written = console.error.bind(console)
+      console.error = (...a) => { caught(a.map(x => x?.message ?? x).join(' ')); written(...a) }
+      window.__errors = errors
+
+      const dt = file.prefabs.engine.dt
+      const truth = boot(file, sim)
+      window.__scenes = await load(truth, import.meta.url)
+      const page = view(link(loopback(accept(manager(truth)))), file, import.meta.url, (me, scene) => {
+        window.__client = me
+        for (const surface of [me.plugins.render3d ?? me.plugins.render2d, me.plugins.ui]) {
+          if (!surface) continue
+          const canvas = document.createElement('canvas')
+          canvas.width = scene.prefabs.engine.width
+          canvas.height = scene.prefabs.engine.height
+          document.body.appendChild(canvas)
+          surface.mount(canvas)
+        }
+      })
+      window.__page = page
+      const gui = new GUI()
+      const world3d = world3dPanel(gui)
+      const render3d = render3dPanel(gui)
+      const shadow = shadowPanel(gui)
+      window.__world3d = world3d
+      const room = window.__scenes.get(file.prefabs.scenemanager.entry)
+      const readout = document.getElementById('readout')
+      const frames = []
+      let last = performance.now(), owed = 0
+      const loop = async now => {
+        frames.push(now)
+        while (frames[0] < now - 1000) frames.shift()
+        owed += Math.min((now - last) / 1000, 0.25)
+        last = now
+        try {
+          page.input()
+          while (owed >= dt) { truth.step(dt); owed -= dt }
+          world3d(window.__client?.plugins)
+          await page.frame(owed / dt)
+          render3d(window.__client?.plugins)
+          shadow(window.__client?.plugins)
+        } catch (e) { caught(e) }
+        const p = room.rows.find(r => r.kind === 'player')
+        readout.textContent = [
+          `${frames.length} fps  step ${truth.n}`,
+          p?.data.pos ? `you (${p.data.pos.map(v => v.toFixed(2)).join(', ')})` : '',
+          (c => c?.world3d?.rooms().length ? `camera in ${c.world3d.room(c)?.name ?? 'no room'}` : '')(window.__client?.plugins),
+          ...errors,
+        ].join('\n')
+        requestAnimationFrame(loop)
+      }
+      requestAnimationFrame(loop)
+    </script>
+  </body>
+</html>
