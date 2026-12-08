@@ -22,11 +22,15 @@
       // members and what its row is doing, the frames drawn in the last second, and the last five
       // errors the page threw or wrote. The panel's `paused` (or the backquote key) stops the truth and the
       // page where they are, and `one step` (or n) steps once; `window.__step(n)` pauses and steps n steps. `finish the
-      // webs` tells every web row of the scene it is done, so it is finished at once.
+      // webs` tells every web row of the scene it is done, so it is finished at once. The `bugs3d` folder is bugs3d's
+      // panel: the walk shapes the world3d build delivered, and `blind`, which reloads the page with `?blind=1` or
+      // `?blind=0`, laid into every scene before the boot.
       import { boot } from '#engine/engine.ts'
       import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
       import { loopback } from '#addons/loopback/loopback.addon.ts'
       import GUI from 'lil-gui'
+      import { imported } from '#engine/browser.ts'
+      import { panel as bugs3dPanel, blind as bugs3dBlind } from '#plugins/bugs3d/bugs3d.panel.ts'
       import { sim } from './demo_bugs3d.sim.ts'
       import file from './demo_bugs3d.scene.json'
 
@@ -42,6 +46,12 @@
       console.error = (...a) => { caught(a.map(x => x?.message ?? x).join(' ')); written(...a) }
 
       file.prefabs.scenemanager.entry = new URLSearchParams(location.search).get('scene') ?? file.prefabs.scenemanager.entry
+
+      // `?blind=` laid into every scene before the boot: bugs3d's panel's switch (`plugins/bugs3d/bugs3d.panel.ts`)
+      for (const entry of Object.values(file.prefabs.scenemanager.scenes)) {
+        const { scene } = await imported(new URL(entry.file.replace(/\.scene\.json$/, '.sim.ts'), import.meta.url).href)
+        bugs3dBlind(scene)
+      }
 
       const dt = file.prefabs.engine.dt
       const truth = boot(file, sim)
@@ -76,6 +86,8 @@
       const reload = (key, value) => { const url = new URL(location.href); url.searchParams.set(key, value); location.href = url.href }
       gui.add(chosen, 'scene', Object.keys(file.prefabs.scenemanager.scenes)).onChange(s => reload('scene', s))
       const room = () => window.__scenes.get(chosen.scene)
+      // bugs3d's panel: the walk shapes the world3d build delivered, and `blind`
+      const bugs = bugs3dPanel(gui)
 
       // Paused, nothing steps and the page draws the newest step where it stands.
       const clock = { paused: false }
@@ -117,6 +129,7 @@
           page.input()
           while (owed >= dt) { truth.step(dt); owed -= dt }
           await page.frame(clock.paused ? 1 : owed / dt)
+          bugs(page.client?.plugins)
         } catch (e) { caught(e) }
         drawn.push(now)
         while (drawn[0] < now - 1000) drawn.shift()
