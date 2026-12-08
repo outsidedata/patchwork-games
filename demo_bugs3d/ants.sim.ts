@@ -6,10 +6,13 @@
 import type { Scene, Sim } from '#engine/engine.ts'
 import { scenemanager } from '#plugins/scenemanager/scenemanager.sim.ts'
 import { loader } from '#plugins/loader/loader.sim.ts'
+import { skydome3d } from '#plugins/skydome3d/skydome3d.sim.ts'
+import { particle3d } from '#plugins/particle3d/particle3d.sim.ts'
+import { world3d } from '#plugins/world3d/world3d.sim.ts'
 import { player } from './player.sim.ts'
 import { start } from './start.sim.ts'
 import file from './ants.scene.json' with { type: 'json' }
 
-export const sim: Sim = { scenemanager, loader, player, start, colony: {}, crate: {}, table: {}, stump: {}, board: {}, trail: {} }
+export const sim: Sim = { scenemanager, loader, skydome3d, particle3d, world3d, player, start, colony: {}, crate: {}, table: {}, stump: {}, board: {}, trail: {} }
 
 export const scene = file as Scene

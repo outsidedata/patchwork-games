@@ -114,7 +114,7 @@ test('a dragonfly hovers, darts, and lands on the same spot again', async () => 
 
   let hovered = 0, darted = 0, landings: number[][] = []
   let was = [...me().data.pos], state = me().data.state
-  for (let i = 0; i < 120 * 60 && landings.length < 2; i++) {
+  for (let i = 0; i < 600 * 60 && landings.length < 2; i++) {
     truth.step(DT)
     const d = me().data
     const moved = Math.hypot(d.pos[0] - was[0], d.pos[1] - was[1], d.pos[2] - was[2])

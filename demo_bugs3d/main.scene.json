@@ -14,9 +14,9 @@
           "url": "/games/demo_bugs3d/assets/bugs.json",
           "preload": true
         },
-        "bugs_looks": {
+        "effects": {
           "type": "json",
-          "url": "/games/demo_bugs3d/assets/bugs.looks.json",
+          "url": "/games/demo_bugs3d/assets/effects.json",
           "preload": true
         },
         "monarch_fly-glb": {
@@ -829,9 +829,74 @@
           "url": "/games/demo_bugs3d/assets/items/tarantula_still.item.json",
           "preload": true
         },
-        "bugs_pictures": {
+        "conservatory.art.glb": {
+          "type": "binary",
+          "url": "/games/demo_bugs3d/assets/conservatory/conservatory.art.glb",
+          "preload": true
+        },
+        "conservatory.art.looks": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/conservatory/conservatory.art.looks.json",
+          "preload": true
+        },
+        "conservatory.art.clips": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/conservatory/conservatory.art.clips.json",
+          "preload": true
+        },
+        "conservatory.art.shapes3d": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/conservatory/conservatory.art.shapes3d.json",
+          "preload": true
+        },
+        "conservatory.art.nav": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/conservatory/conservatory.art.nav.json",
+          "preload": true
+        },
+        "conservatory.art.hollows": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/conservatory/conservatory.art.hollows.json",
+          "preload": true
+        },
+        "conservatory.art.effects": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/conservatory/conservatory.art.effects.json",
+          "preload": true
+        },
+        "conservatory.art.crowd": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/conservatory/conservatory.art.crowd.json",
+          "preload": true
+        },
+        "conservatory.art.hairs": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/conservatory/conservatory.art.hairs.json",
+          "preload": true
+        },
+        "conservatory.art.interactions": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/conservatory/conservatory.art.interactions.json",
+          "preload": true
+        },
+        "conservatory.art.rooms": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/conservatory/conservatory.art.rooms.json",
+          "preload": true
+        },
+        "conservatory.art.world": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/conservatory/conservatory.art.world.json",
+          "preload": true
+        },
+        "conservatory.art.areas": {
+          "type": "json",
+          "url": "/games/demo_bugs3d/assets/conservatory/conservatory.art.areas.json",
+          "preload": true
+        },
+        "conservatory.art_pictures": {
           "type": "texture",
-          "url": "/games/demo_bugs3d/assets/looks/bugs.pictures.ktx2",
+          "url": "/games/demo_bugs3d/assets/conservatory/looks/conservatory.art.pictures.ktx2",
           "preload": true
         }
       }
@@ -923,6 +988,11 @@
             "thick": 0.03
           }
         }
+      },
+      "mods": {
+        "shapes": [
+          "world3d"
+        ]
       }
     },
     "solids": {
@@ -931,7 +1001,12 @@
       }
     },
     "supershader3d": {
-      "looks": "bugs_looks"
+      "mods": {
+        "looks": "world3d",
+        "behaviors": [
+          "world3d"
+        ]
+      }
     },
     "item3d": {
       "items": {
@@ -1260,6 +1335,91 @@
           "file": "tarantula_still-item"
         }
       }
+    },
+    "world3d": {
+      "place": "conservatory.art",
+      "mods": {
+        "sky": "skydome3d"
+      }
+    },
+    "particle3d": {
+      "effects": "effects"
+    },
+    "skydome3d": {
+      "day": 1200,
+      "look": {
+        "dayZenith": "#2a63b8",
+        "nightZenith": "#03050e",
+        "dayHorizon": "#e6d6bd",
+        "nightHorizon": "#0d0e1a",
+        "setZenith": "#47386b",
+        "setHorizon": "#fa7a38",
+        "sunHigh": "#fff4dc",
+        "sunLow": "#ff6b29",
+        "moon": "#8cadff",
+        "ground": "#4a4636",
+        "exposure": 1,
+        "nightOpen": 0.35,
+        "sunIntensity": 2.6,
+        "moonIntensity": 0.88,
+        "hemiDay": 1.1,
+        "hemiNight": 0.12,
+        "stars": 1,
+        "haze": 0.0005,
+        "mist": 0.01,
+        "starSize": 0.15,
+        "twinkle": 0.4,
+        "twinkles": 900,
+        "twinkleSpread": 5,
+        "sunShrink": [
+          0.05,
+          0.4
+        ],
+        "sunEdge": 0.85,
+        "moonEdge": 0.9,
+        "moonSize": 0.0045,
+        "radius": 1800,
+        "overcast": 0.2,
+        "envSun": 0.02,
+        "envMix": 0.05,
+        "envIntensity": 0.25
+      },
+      "shadow": {
+        "map": 2048,
+        "half": 60,
+        "near": 1,
+        "far": 200,
+        "bias": -0.0003,
+        "normalBias": 0.03
+      }
+    },
+    "lights3d": {
+      "grid": [
+        16,
+        9
+      ],
+      "slices": 24,
+      "shadows": {
+        "atlas": 4096,
+        "tile": 256,
+        "bias": 0.04,
+        "normalBias": 0.05,
+        "budget": 48
+      }
+    },
+    "nav3d": {
+      "mods": {
+        "graphs": [
+          "world3d"
+        ]
+      }
+    },
+    "lod3d": {
+      "mods": {
+        "hollows": [
+          "world3d"
+        ]
+      }
     }
   },
   "plugins": [
@@ -1269,9 +1429,12 @@
     "supershader3d",
     "item3d",
     "bugs3d",
-    "environment3d",
     "solids",
+    "skydome3d",
+    "particle3d",
+    "world3d",
     "render3d",
+    "lights3d",
     "chasecamera3d",
     "stats"
   ],
@@ -1286,35 +1449,6 @@
       "out": {}
     },
     "loader": {},
-    "environment3d": {
-      "sun": {
-        "color": "#fff3e0",
-        "power": 2.4,
-        "at": [
-          -3,
-          6,
-          5
-        ],
-        "shadow": {
-          "map": 2048,
-          "half": 3,
-          "near": 0.5,
-          "far": 20,
-          "distance": 10,
-          "bias": -0.0002,
-          "normalBias": 0.01
-        }
-      },
-      "sky": {
-        "color": "#e6eef5",
-        "ground": "#7c8a5c",
-        "power": 1.2
-      },
-      "floor": {
-        "size": 16,
-        "color": "#7f8f5a"
-      }
-    },
     "render3d": {
       "camera": {
         "fov": 45,
@@ -1443,6 +1577,17 @@
       "floor": 0,
       "spun": 0,
       "done": false
+    },
+    "particle3d": {
+      "next": 1,
+      "live": []
+    },
+    "skydome3d": {
+      "t": 600,
+      "rate": 0,
+      "doy": 138,
+      "lat": 45,
+      "phase": 0.538
     }
   },
   "actors": [
@@ -1453,12 +1598,18 @@
       "is": "loader"
     },
     {
+      "is": "skydome3d"
+    },
+    {
+      "is": "particle3d"
+    },
+    {
       "is": "start",
       "slot": 0,
       "pos": [
-        0,
-        0.5,
-        0
+        8.4,
+        0.526,
+        -3.6
       ],
       "yaw": 3.14159,
       "pitch": 0.3,
@@ -1467,45 +1618,45 @@
     {
       "is": "crate",
       "pos": [
-        -0.9,
-        0,
-        -0.4
+        7.5,
+        0.026,
+        -4
       ],
       "yaw": 0.4
     },
     {
       "is": "table",
       "pos": [
-        0.7,
-        0,
-        0.3
+        9.1,
+        0.026,
+        -3.3
       ],
       "yaw": -0.2
     },
     {
       "is": "stump",
       "pos": [
-        0.1,
-        0,
-        -1
+        8.5,
+        0.026,
+        -4.6
       ],
       "yaw": 0
     },
     {
       "is": "stump",
       "pos": [
-        -0.3,
-        0,
-        0.9
+        8.1,
+        0.026,
+        -2.7
       ],
       "yaw": 0
     },
     {
       "is": "board",
       "pos": [
-        1.2,
-        0.25,
-        -0.9
+        9.6,
+        0.276,
+        -4.5
       ],
       "yaw": 2.2
     },
@@ -1513,935 +1664,935 @@
       "is": "web",
       "web": "orb",
       "pos": [
-        -0.2,
-        0.25,
-        -0.1
+        8.2,
+        0.276,
+        -3.7
       ],
       "yaw": -0.412,
-      "floor": 0
+      "floor": 0.026
     },
     {
       "is": "bug",
       "bug": "monarch",
       "home": [
-        0.4,
-        0,
-        0
+        8.8,
+        0.026,
+        -3.6
       ],
       "pos": [
-        0.4,
-        0.8,
-        0
+        8.8,
+        0.826,
+        -3.6
       ]
     },
     {
       "is": "bug",
       "bug": "monarch",
       "home": [
-        -0.35,
-        0,
-        0.32
+        8.05,
+        0.026,
+        -3.28
       ],
       "pos": [
-        -0.35,
-        0.8,
-        0.32
+        8.05,
+        0.826,
+        -3.28
       ]
     },
     {
       "is": "bug",
       "bug": "swallowtail",
       "home": [
-        0.05,
-        0,
-        -0.56
+        8.45,
+        0.026,
+        -4.16
       ],
       "pos": [
-        0.05,
-        0.8,
-        -0.56
+        8.45,
+        0.826,
+        -4.16
       ]
     },
     {
       "is": "bug",
       "bug": "swallowtail",
       "home": [
-        0.39,
-        0,
-        0.51
+        8.79,
+        0.026,
+        -3.09
       ],
       "pos": [
-        0.39,
-        0.8,
-        0.51
+        8.79,
+        0.826,
+        -3.09
       ]
     },
     {
       "is": "bug",
       "bug": "painted_lady",
       "home": [
-        -0.71,
-        0,
-        -0.12
+        7.69,
+        0.026,
+        -3.72
       ],
       "pos": [
-        -0.71,
-        0.8,
-        -0.12
+        7.69,
+        0.826,
+        -3.72
       ]
     },
     {
       "is": "bug",
       "bug": "painted_lady",
       "home": [
-        0.67,
-        0,
-        -0.43
+        9.07,
+        0.026,
+        -4.03
       ],
       "pos": [
-        0.67,
-        0.8,
-        -0.43
+        9.07,
+        0.826,
+        -4.03
       ]
     },
     {
       "is": "bug",
       "bug": "red_admiral",
       "home": [
-        -0.22,
-        0,
-        0.85
+        8.18,
+        0.026,
+        -2.75
       ],
       "pos": [
-        -0.22,
-        0.8,
-        0.85
+        8.18,
+        0.826,
+        -2.75
       ]
     },
     {
       "is": "bug",
       "bug": "red_admiral",
       "home": [
-        -0.45,
-        0,
-        -0.85
+        7.95,
+        0.026,
+        -4.45
       ],
       "pos": [
-        -0.45,
-        0.8,
-        -0.85
+        7.95,
+        0.826,
+        -4.45
       ]
     },
     {
       "is": "bug",
       "bug": "peacock",
       "home": [
-        0.98,
-        0,
-        0.35
+        9.38,
+        0.026,
+        -3.25
       ],
       "pos": [
-        0.98,
-        0.8,
-        0.35
+        9.38,
+        0.826,
+        -3.25
       ]
     },
     {
       "is": "bug",
       "bug": "peacock",
       "home": [
-        -0.37,
-        0,
-        0.16
+        8.03,
+        0.026,
+        -3.44
       ],
       "pos": [
-        -0.37,
-        0.8,
-        0.16
+        8.03,
+        0.826,
+        -3.44
       ]
     },
     {
       "is": "bug",
       "bug": "cabbage_white",
       "home": [
-        0.2,
-        0,
-        -0.44
+        8.6,
+        0.026,
+        -4.04
       ],
       "pos": [
-        0.2,
-        0.8,
-        -0.44
+        8.6,
+        0.826,
+        -4.04
       ]
     },
     {
       "is": "bug",
       "bug": "cabbage_white",
       "home": [
-        0.17,
-        0,
-        0.53
+        8.57,
+        0.026,
+        -3.07
       ],
       "pos": [
-        0.17,
-        0.8,
-        0.53
+        8.57,
+        0.826,
+        -3.07
       ]
     },
     {
       "is": "bug",
       "bug": "morpho",
       "home": [
-        -0.56,
-        0,
-        -0.31
+        7.84,
+        0.026,
+        -3.91
       ],
       "pos": [
-        -0.56,
-        0.8,
-        -0.31
+        7.84,
+        0.826,
+        -3.91
       ]
     },
     {
       "is": "bug",
       "bug": "morpho",
       "home": [
-        0.7,
-        0,
-        -0.16
+        9.1,
+        0.026,
+        -3.76
       ],
       "pos": [
-        0.7,
-        0.8,
-        -0.16
+        9.1,
+        0.826,
+        -3.76
       ]
     },
     {
       "is": "bug",
       "bug": "luna",
       "home": [
-        -0.45,
-        0,
-        0.66
+        7.95,
+        0.026,
+        -2.94
       ],
       "pos": [
-        -0.45,
-        0.8,
-        0.66
+        7.95,
+        0.826,
+        -2.94
       ]
     },
     {
       "is": "bug",
       "bug": "luna",
       "home": [
-        -0.13,
-        0,
-        -0.87
+        8.27,
+        0.026,
+        -4.47
       ],
       "pos": [
-        -0.13,
-        0.8,
-        -0.87
+        8.27,
+        0.826,
+        -4.47
       ]
     },
     {
       "is": "bug",
       "bug": "atlas",
       "home": [
-        0.74,
-        0,
-        0.61
+        9.14,
+        0.026,
+        -2.99
       ],
       "pos": [
-        0.74,
-        0.8,
-        0.61
+        9.14,
+        0.826,
+        -2.99
       ]
     },
     {
       "is": "bug",
       "bug": "atlas",
       "home": [
-        -1.04,
-        0,
-        0.06
+        7.36,
+        0.026,
+        -3.54
       ],
       "pos": [
-        -1.04,
-        0.8,
-        0.06
+        7.36,
+        0.826,
+        -3.54
       ]
     },
     {
       "is": "bug",
       "bug": "rosy_maple",
       "home": [
-        0.28,
-        0,
-        -0.29
+        8.68,
+        0.026,
+        -3.89
       ],
       "pos": [
-        0.28,
-        0.8,
-        -0.29
+        8.68,
+        0.826,
+        -3.89
       ]
     },
     {
       "is": "bug",
       "bug": "rosy_maple",
       "home": [
-        -0.01,
-        0,
-        0.48
+        8.39,
+        0.026,
+        -3.12
       ],
       "pos": [
-        -0.01,
-        0.8,
-        0.48
+        8.39,
+        0.826,
+        -3.12
       ]
     },
     {
       "is": "bug",
       "bug": "polyphemus",
       "home": [
-        -0.37,
-        0,
-        -0.42
+        8.03,
+        0.026,
+        -4.02
       ],
       "pos": [
-        -0.37,
-        0.8,
-        -0.42
+        8.03,
+        0.826,
+        -4.02
       ]
     },
     {
       "is": "bug",
       "bug": "polyphemus",
       "home": [
-        0.64,
-        0,
-        0.07
+        9.04,
+        0.026,
+        -3.53
       ],
       "pos": [
-        0.64,
-        0.8,
-        0.07
+        9.04,
+        0.826,
+        -3.53
       ]
     },
     {
       "is": "bug",
       "bug": "garden_tiger",
       "home": [
-        -0.58,
-        0,
-        0.42
+        7.82,
+        0.026,
+        -3.18
       ],
       "pos": [
-        -0.58,
-        0.8,
-        0.42
+        7.82,
+        0.826,
+        -3.18
       ]
     },
     {
       "is": "bug",
       "bug": "garden_tiger",
       "home": [
-        0.16,
-        0,
-        -0.78
+        8.56,
+        0.026,
+        -4.38
       ],
       "pos": [
-        0.16,
-        0.8,
-        -0.78
+        8.56,
+        0.826,
+        -4.38
       ]
     },
     {
       "is": "bug",
       "bug": "dragonfly",
       "home": [
-        0.7,
-        0,
-        0.3
+        9.1,
+        0.026,
+        -3.3
       ],
       "pos": [
-        0.7,
-        0.9,
-        0.3
+        9.1,
+        0.926,
+        -3.3
       ]
     },
     {
       "is": "bug",
       "bug": "dragonfly",
       "home": [
-        -0.9,
-        0,
-        -0.4
+        7.5,
+        0.026,
+        -4
       ],
       "pos": [
-        -0.9,
-        0.9,
-        -0.4
+        7.5,
+        0.926,
+        -4
       ]
     },
     {
       "is": "bug",
       "bug": "asian_giant_hornet",
       "home": [
-        0.35,
-        0,
-        0
+        8.75,
+        0.026,
+        -3.6
       ],
       "pos": [
-        0.35,
-        0.9,
-        0
+        8.75,
+        0.926,
+        -3.6
       ]
     },
     {
       "is": "bug",
       "bug": "asian_giant_hornet",
       "home": [
-        -0.34,
-        0,
-        0.31
+        8.06,
+        0.026,
+        -3.29
       ],
       "pos": [
-        -0.34,
-        0.9,
-        0.31
+        8.06,
+        0.926,
+        -3.29
       ]
     },
     {
       "is": "bug",
       "bug": "bumblebee",
       "home": [
-        0.05,
-        0,
-        -0.56
+        8.45,
+        0.026,
+        -4.16
       ],
       "pos": [
-        0.05,
-        0.9,
-        -0.56
+        8.45,
+        0.926,
+        -4.16
       ]
     },
     {
       "is": "bug",
       "bug": "bumblebee",
       "home": [
-        0.41,
-        0,
-        0.54
+        8.81,
+        0.026,
+        -3.06
       ],
       "pos": [
-        0.41,
-        0.9,
-        0.54
+        8.81,
+        0.926,
+        -3.06
       ]
     },
     {
       "is": "bug",
       "bug": "cicada",
       "home": [
-        -0.77,
-        0,
-        -0.14
+        7.63,
+        0.026,
+        -3.74
       ],
       "pos": [
-        -0.77,
-        0.9,
-        -0.14
+        7.63,
+        0.926,
+        -3.74
       ]
     },
     {
       "is": "bug",
       "bug": "cicada",
       "home": [
-        0.75,
-        0,
-        -0.48
+        9.15,
+        0.026,
+        -4.08
       ],
       "pos": [
-        0.75,
-        0.9,
-        -0.48
+        9.15,
+        0.926,
+        -4.08
       ]
     },
     {
       "is": "bug",
       "bug": "crane_fly",
       "home": [
-        -0.26,
-        0,
-        0.97
+        8.14,
+        0.026,
+        -2.63
       ],
       "pos": [
-        -0.26,
-        0.9,
-        0.97
+        8.14,
+        0.926,
+        -2.63
       ]
     },
     {
       "is": "bug",
       "bug": "crane_fly",
       "home": [
-        -0.16,
-        0,
-        -0.31
+        8.24,
+        0.026,
+        -3.91
       ],
       "pos": [
-        -0.16,
-        0.9,
-        -0.31
+        8.24,
+        0.926,
+        -3.91
       ]
     },
     {
       "is": "bug",
       "bug": "damselfly",
       "home": [
-        0.43,
-        0,
-        0.16
+        8.83,
+        0.026,
+        -3.44
       ],
       "pos": [
-        0.43,
-        0.9,
-        0.16
+        8.83,
+        0.926,
+        -3.44
       ]
     },
     {
       "is": "bug",
       "bug": "damselfly",
       "home": [
-        -0.52,
-        0,
-        0.22
+        7.88,
+        0.026,
+        -3.38
       ],
       "pos": [
-        -0.52,
-        0.9,
-        0.22
+        7.88,
+        0.926,
+        -3.38
       ]
     },
     {
       "is": "bug",
       "bug": "desert_locust",
       "home": [
-        0.29,
-        0,
-        -0.61
+        8.69,
+        0.026,
+        -4.21
       ],
       "pos": [
-        0.29,
-        0.9,
-        -0.61
+        8.69,
+        0.926,
+        -4.21
       ]
     },
     {
       "is": "bug",
       "bug": "desert_locust",
       "home": [
-        0.23,
-        0,
-        0.75
+        8.63,
+        0.026,
+        -2.85
       ],
       "pos": [
-        0.23,
-        0.9,
-        0.75
+        8.63,
+        0.926,
+        -2.85
       ]
     },
     {
       "is": "bug",
       "bug": "green_lacewing",
       "home": [
-        -0.77,
-        0,
-        -0.45
+        7.63,
+        0.026,
+        -4.05
       ],
       "pos": [
-        -0.77,
-        0.9,
-        -0.45
+        7.63,
+        0.926,
+        -4.05
       ]
     },
     {
       "is": "bug",
       "bug": "green_lacewing",
       "home": [
-        0.98,
-        0,
-        -0.21
+        9.38,
+        0.026,
+        -3.81
       ],
       "pos": [
-        0.98,
-        0.9,
-        -0.21
+        9.38,
+        0.926,
+        -3.81
       ]
     },
     {
       "is": "bug",
       "bug": "card_honeybee",
       "home": [
-        -0.2,
-        0,
-        0.29
+        8.2,
+        0.026,
+        -3.31
       ],
       "pos": [
-        -0.2,
-        0.9,
-        0.29
+        8.2,
+        0.926,
+        -3.31
       ]
     },
     {
       "is": "bug",
       "bug": "card_honeybee",
       "home": [
-        -0.06,
-        0,
-        -0.45
+        8.34,
+        0.026,
+        -4.05
       ],
       "pos": [
-        -0.06,
-        0.9,
-        -0.45
+        8.34,
+        0.926,
+        -4.05
       ]
     },
     {
       "is": "bug",
       "bug": "horsefly",
       "home": [
-        0.43,
-        0,
-        0.37
+        8.83,
+        0.026,
+        -3.23
       ],
       "pos": [
-        0.43,
-        0.9,
-        0.37
+        8.83,
+        0.926,
+        -3.23
       ]
     },
     {
       "is": "bug",
       "bug": "horsefly",
       "home": [
-        -0.67,
-        0,
-        0.03
+        7.73,
+        0.026,
+        -3.57
       ],
       "pos": [
-        -0.67,
-        0.9,
-        0.03
+        7.73,
+        0.926,
+        -3.57
       ]
     },
     {
       "is": "bug",
       "bug": "housefly",
       "home": [
-        0.56,
-        0,
-        -0.55
+        8.96,
+        0.026,
+        -4.15
       ],
       "pos": [
-        0.56,
-        0.9,
-        -0.55
+        8.96,
+        0.926,
+        -4.15
       ]
     },
     {
       "is": "bug",
       "bug": "housefly",
       "home": [
-        -0.04,
-        0,
-        0.89
+        8.36,
+        0.026,
+        -2.71
       ],
       "pos": [
-        -0.04,
-        0.9,
-        0.89
+        8.36,
+        0.926,
+        -2.71
       ]
     },
     {
       "is": "bug",
       "bug": "hoverfly",
       "home": [
-        -0.64,
-        0,
-        -0.77
+        7.76,
+        0.026,
+        -4.37
       ],
       "pos": [
-        -0.64,
-        0.9,
-        -0.77
+        7.76,
+        0.926,
+        -4.37
       ]
     },
     {
       "is": "bug",
       "bug": "hoverfly",
       "home": [
-        0.35,
-        0,
-        0.05
+        8.75,
+        0.026,
+        -3.55
       ],
       "pos": [
-        0.35,
-        0.9,
-        0.05
+        8.75,
+        0.926,
+        -3.55
       ]
     },
     {
       "is": "bug",
       "bug": "hummingbird_hawk_moth",
       "home": [
-        -0.38,
-        0,
-        0.26
+        8.02,
+        0.026,
+        -3.34
       ],
       "pos": [
-        -0.38,
-        0.9,
-        0.26
+        8.02,
+        0.926,
+        -3.34
       ]
     },
     {
       "is": "bug",
       "bug": "hummingbird_hawk_moth",
       "home": [
-        0.12,
-        0,
-        -0.55
+        8.52,
+        0.026,
+        -4.15
       ],
       "pos": [
-        0.12,
-        0.9,
-        -0.55
+        8.52,
+        0.926,
+        -4.15
       ]
     },
     {
       "is": "bug",
       "bug": "ladybird",
       "home": [
-        0.34,
-        0,
-        0.59
+        8.74,
+        0.026,
+        -3.01
       ],
       "pos": [
-        0.34,
-        0.9,
-        0.59
+        8.74,
+        0.926,
+        -3.01
       ]
     },
     {
       "is": "bug",
       "bug": "ladybird",
       "home": [
-        -0.75,
-        0,
-        -0.24
+        7.65,
+        0.026,
+        -3.84
       ],
       "pos": [
-        -0.75,
-        0.9,
-        -0.24
+        7.65,
+        0.926,
+        -3.84
       ]
     },
     {
       "is": "bug",
       "bug": "luna_moth",
       "home": [
-        0.81,
-        0,
-        -0.37
+        9.21,
+        0.026,
+        -3.97
       ],
       "pos": [
-        0.81,
-        0.9,
-        -0.37
+        9.21,
+        0.926,
+        -3.97
       ]
     },
     {
       "is": "bug",
       "bug": "luna_moth",
       "home": [
-        -0.39,
-        0,
-        0.92
+        8.01,
+        0.026,
+        -2.68
       ],
       "pos": [
-        -0.39,
-        0.9,
-        0.92
+        8.01,
+        0.926,
+        -2.68
       ]
     },
     {
       "is": "bug",
       "bug": "monarch_butterfly",
       "home": [
-        -0.12,
-        0,
-        -0.33
+        8.28,
+        0.026,
+        -3.93
       ],
       "pos": [
-        -0.12,
-        0.9,
-        -0.33
+        8.28,
+        0.926,
+        -3.93
       ]
     },
     {
       "is": "bug",
       "bug": "monarch_butterfly",
       "home": [
-        0.41,
-        0,
-        0.21
+        8.81,
+        0.026,
+        -3.39
       ],
       "pos": [
-        0.41,
-        0.9,
-        0.21
+        8.81,
+        0.926,
+        -3.39
       ]
     },
     {
       "is": "bug",
       "bug": "mosquito",
       "home": [
-        -0.55,
-        0,
-        0.14
+        7.85,
+        0.026,
+        -3.46
       ],
       "pos": [
-        -0.55,
-        0.9,
-        0.14
+        7.85,
+        0.926,
+        -3.46
       ]
     },
     {
       "is": "bug",
       "bug": "mosquito",
       "home": [
-        0.37,
-        0,
-        -0.57
+        8.77,
+        0.026,
+        -4.17
       ],
       "pos": [
-        0.37,
-        0.9,
-        -0.57
+        8.77,
+        0.926,
+        -4.17
       ]
     },
     {
       "is": "bug",
       "bug": "rhinoceros_beetle",
       "home": [
-        0.13,
-        0,
-        0.77
+        8.53,
+        0.026,
+        -2.83
       ],
       "pos": [
-        0.13,
-        0.9,
-        0.77
+        8.53,
+        0.926,
+        -2.83
       ]
     },
     {
       "is": "bug",
       "bug": "rhinoceros_beetle",
       "home": [
-        -0.71,
-        0,
-        -0.55
+        7.69,
+        0.026,
+        -4.15
       ],
       "pos": [
-        -0.71,
-        0.9,
-        -0.55
+        7.69,
+        0.926,
+        -4.15
       ]
     },
     {
       "is": "bug",
       "bug": "robber_fly",
       "home": [
-        1,
-        0,
-        -0.08
+        9.4,
+        0.026,
+        -3.68
       ],
       "pos": [
-        1,
-        0.9,
-        -0.08
+        9.4,
+        0.926,
+        -3.68
       ]
     },
     {
       "is": "bug",
       "bug": "robber_fly",
       "home": [
-        -0.24,
-        0,
-        0.26
+        8.16,
+        0.026,
+        -3.34
       ],
       "pos": [
-        -0.24,
-        0.9,
-        0.26
+        8.16,
+        0.926,
+        -3.34
       ]
     },
     {
       "is": "bug",
       "bug": "card_stag_beetle",
       "home": [
-        0,
-        0,
-        -0.46
+        8.4,
+        0.026,
+        -4.06
       ],
       "pos": [
-        0,
-        0.9,
-        -0.46
+        8.4,
+        0.926,
+        -4.06
       ]
     },
     {
       "is": "bug",
       "bug": "card_stag_beetle",
       "home": [
-        0.38,
-        0,
-        0.42
+        8.78,
+        0.026,
+        -3.18
       ],
       "pos": [
-        0.38,
-        0.9,
-        0.42
+        8.78,
+        0.926,
+        -3.18
       ]
     },
     {
       "is": "bug",
       "bug": "tarantula_hawk",
       "home": [
-        -0.67,
-        0,
-        -0.06
+        7.73,
+        0.026,
+        -3.66
       ],
       "pos": [
-        -0.67,
-        0.9,
-        -0.06
+        7.73,
+        0.926,
+        -3.66
       ]
     },
     {
       "is": "bug",
       "bug": "tarantula_hawk",
       "home": [
-        0.62,
-        0,
-        -0.47
+        9.02,
+        0.026,
+        -4.07
       ],
       "pos": [
-        0.62,
-        0.9,
-        -0.47
+        9.02,
+        0.926,
+        -4.07
       ]
     }
   ]
