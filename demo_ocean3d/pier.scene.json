@@ -1,0 +1,353 @@
+{
+  "world": {
+    "defs": "demo_ocean3d",
+    "depth": 10000,
+    "loader": {
+      "assets": {
+        "demo_ocean3d": {
+          "type": "json",
+          "url": "/games/demo_ocean3d/assets/demo_ocean3d.json",
+          "preload": true
+        }
+      }
+    },
+    "ocean3d": {
+      "windSpeed": 7,
+      "windDeg": 30,
+      "fetchKm": 120,
+      "swellScale": 0.6,
+      "swellDeg": 65,
+      "amp": 1,
+      "chop": 0.9,
+      "foamRecovery": 0.35,
+      "seed": 731,
+      "patches": [
+        480,
+        64,
+        10
+      ],
+      "shoalDepth": 2,
+      "shoalFloor": 0,
+      "repeat": 200,
+      "weather": {
+        "windRef": 12,
+        "floor": 0.3
+      },
+      "light": {
+        "sun": [
+          0.45,
+          0.35,
+          0.82
+        ],
+        "sunColor": "#fff2db",
+        "zenith": "#2961b3",
+        "horizon": "#bdd1e0"
+      },
+      "deep": "#0b2a2f",
+      "scatter": "#1f6a66",
+      "glow": 0.3,
+      "glowPower": 4,
+      "glint": 1.4,
+      "glintPower": 480,
+      "foamColour": "#e8f0f0",
+      "foamJ": [
+        0.5,
+        0.8
+      ],
+      "bubbles": 2,
+      "bubbleEdge": 0.25,
+      "alpha": 0.55,
+      "clearDepth": 8,
+      "rings": 120,
+      "segs": 192,
+      "far": 6000,
+      "depthHalf": 1200,
+      "depthMax": 32,
+      "depthRes": 256,
+      "depthRows": 8,
+      "mods": {
+        "things": [
+          "shapes3d"
+        ],
+        "behaviors": [
+          "shapes3d"
+        ]
+      },
+      "wash": {
+        "width": 1.2,
+        "count": 16,
+        "rise": 2
+      }
+    },
+    "shapes3d": {
+      "kinds": {
+        "pile": {
+          "shape": {
+            "cylinder": {
+              "radius": 0.5,
+              "height": 6
+            }
+          },
+          "look": {
+            "colour": "#6b4f3a",
+            "roughness": 0.9,
+            "sides": 16
+          }
+        },
+        "post": {
+          "shape": {
+            "box": {
+              "size": [
+                0.8,
+                6,
+                0.8
+              ]
+            }
+          },
+          "look": {
+            "colour": "#8a8f98",
+            "roughness": 0.8
+          }
+        },
+        "wall": {
+          "shape": {
+            "box": {
+              "size": [
+                10,
+                5,
+                1.2
+              ]
+            }
+          },
+          "look": {
+            "colour": "#9aa0a8",
+            "roughness": 0.8
+          }
+        },
+        "ramp": {
+          "shape": {
+            "plane": {
+              "size": [
+                6,
+                14
+              ],
+              "tilt": 0.2
+            }
+          },
+          "look": {
+            "colour": "#b9b2a2",
+            "roughness": 0.9,
+            "thick": 0.6
+          }
+        }
+      }
+    },
+    "solids": {
+      "mods": {
+        "models": "shapes3d"
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "solids",
+    "ocean3d",
+    "render3d",
+    "chasecamera3d",
+    "stats"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "ocean3d": {
+      "t": 0
+    },
+    "render3d": {
+      "camera": {
+        "fov": 62,
+        "near": 0.1,
+        "far": 12000,
+        "at": [
+          0,
+          6,
+          0
+        ],
+        "look": [
+          0,
+          4,
+          40
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "background": "#bdd1e0",
+      "ao": {
+        "on": false,
+        "radius": 0.8,
+        "thickness": 0.3,
+        "falloff": 1,
+        "scale": 1.5,
+        "intensity": 0.8,
+        "samples": 16
+      },
+      "bloom": {
+        "strength": 0.2,
+        "radius": 0.4,
+        "threshold": 4
+      }
+    },
+    "sun": {},
+    "start": {
+      "slot": 0,
+      "at": [
+        0,
+        0
+      ],
+      "up": 6,
+      "yaw": 0,
+      "pitch": 0.1
+    },
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "look": {
+        "yaw": 0,
+        "pitch": 0.1,
+        "dist": 0.1
+      },
+      "lift": 0,
+      "stick": [
+        0,
+        0
+      ],
+      "up": false,
+      "down": false,
+      "fast": false,
+      "pace": 1
+    },
+    "pile": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "post": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "wall": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "ramp": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "ocean3d"
+    },
+    {
+      "is": "sun"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "at": [
+        0,
+        0
+      ],
+      "up": 6,
+      "yaw": 0,
+      "pitch": 0.1
+    },
+    {
+      "is": "pile",
+      "pos": [
+        -7,
+        -3,
+        18
+      ]
+    },
+    {
+      "is": "pile",
+      "pos": [
+        -7,
+        -3,
+        24
+      ]
+    },
+    {
+      "is": "pile",
+      "pos": [
+        -7,
+        -3,
+        30
+      ]
+    },
+    {
+      "is": "post",
+      "pos": [
+        3,
+        -3,
+        16
+      ],
+      "yaw": 0.4
+    },
+    {
+      "is": "wall",
+      "pos": [
+        10,
+        -3,
+        32
+      ],
+      "yaw": 0.5
+    },
+    {
+      "is": "ramp",
+      "pos": [
+        -1,
+        0,
+        42
+      ],
+      "yaw": 0
+    }
+  ]
+}

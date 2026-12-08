@@ -40,3 +40,11 @@ test('a seat joins open, its eye stands over the sea on its start, the stick fli
     expect(r.data.normal).toEqual(normal)
   }
 })
+
+test('pier loads beside open with its shapes standing in the sea, and steps', async () => {
+  const truth = boot(file as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get('pier')!
+  room.step(DT)
+  expect(room.rows.filter(r => ['pile', 'post', 'wall', 'ramp'].includes(r.kind)).map(r => r.kind)).toEqual(['pile', 'pile', 'pile', 'post', 'wall', 'ramp'])
+  expect(room.world.ocean3d.mods).toEqual({ things: ['shapes3d'], behaviors: ['shapes3d'] })
+})
