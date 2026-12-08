@@ -1,4 +1,4 @@
-// demo_animal3d: the manager booted as its server boots it. main holds one row of each of the 26 rigged animals of the
+// demo_animal3d: the manager booted as its server boots it. main holds one row of each rigged animal of the
 // pro-ng kit, and after five seconds every one still stands where the scene put it, playing its idle.
 import { expect, test } from 'vitest'
 import { boot, type Scene } from '#engine/engine.ts'
@@ -9,7 +9,7 @@ import animals from './assets/demo_animal3d.animals.json' with { type: 'json' }
 
 const DT = file.prefabs.engine.dt
 
-test('all 26 animals stand where they were put, each on its idle', async () => {
+test('every animal stands where they were put, each on its idle', async () => {
   const truth = boot(structuredClone(file) as Scene, sim)
   const room = (await load(truth, new URL('./', import.meta.url).href)).get('main')!
   const rows = () => room.rows.filter(r => r.kind in animals)
