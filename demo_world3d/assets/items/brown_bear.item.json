@@ -1,0 +1,546 @@
+{
+ "item": "brown_bear",
+ "kind": "animals/rigged/brown_bear",
+ "keys": {
+  "Size": 1,
+  "Torso": [
+   1,
+   1,
+   1
+  ],
+  "Neck": [
+   1,
+   1,
+   1
+  ],
+  "Head": [
+   1,
+   1,
+   1
+  ],
+  "Jaw": [
+   1,
+   1,
+   1
+  ],
+  "Tail": [
+   1,
+   1,
+   1
+  ],
+  "Legs": [
+   1,
+   1,
+   1
+  ],
+  "Playing": "none"
+ },
+ "materials": [
+  "rigged_brown_bear_body",
+  "rigged_brown_bear_head",
+  "rigged_brown_bear_teeth"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [
+   {
+    "thing": "brown_bear",
+    "kind": "animals/rigged/brown_bear",
+    "row": 0,
+    "clips": {
+     "Attack_IdleAngry_01_High": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.03333,
+      "animation": "brown_bear Attack_IdleAngry_01_High"
+     },
+     "Attack_IdleAngry_01_Low": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4,
+      "animation": "brown_bear Attack_IdleAngry_01_Low"
+     },
+     "Attack_IdleAngry_02_High": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.03333,
+      "animation": "brown_bear Attack_IdleAngry_02_High"
+     },
+     "Attack_Run_01_AttackF": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.86667,
+      "animation": "brown_bear Attack_Run_01_AttackF"
+     },
+     "Attack_Run_01_Turn": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.63333,
+      "animation": "brown_bear Attack_Run_01_Turn"
+     },
+     "CanonBall": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.1,
+      "animation": "brown_bear CanonBall"
+     },
+     "Death_Idle_R01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.36667,
+      "animation": "brown_bear Death_Idle_R01"
+     },
+     "Death_Idle_R01_poses": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1,
+      "animation": "brown_bear Death_Idle_R01_poses"
+     },
+     "Death_IdleHind_F01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2,
+      "animation": "brown_bear Death_IdleHind_F01"
+     },
+     "Death_IdleHind_F01_poses": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1,
+      "animation": "brown_bear Death_IdleHind_F01_poses"
+     },
+     "Death_Lying_R01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.76667,
+      "animation": "brown_bear Death_Lying_R01"
+     },
+     "Death_Lying_R01_DeathPose": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1,
+      "animation": "brown_bear Death_Lying_R01_DeathPose"
+     },
+     "Death_Sitting_R01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1,
+      "animation": "brown_bear Death_Sitting_R01"
+     },
+     "Death_Sitting_R01_poses": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1,
+      "animation": "brown_bear Death_Sitting_R01_poses"
+     },
+     "Hit_Idle_F01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.86667,
+      "animation": "brown_bear Hit_Idle_F01"
+     },
+     "Hit_IdleHind_F01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.9,
+      "animation": "brown_bear Hit_IdleHind_F01"
+     },
+     "Hit_Lying_R01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.5,
+      "animation": "brown_bear Hit_Lying_R01"
+     },
+     "Hit_Sitting_F01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.53333,
+      "animation": "brown_bear Hit_Sitting_F01"
+     },
+     "Hit_Walk_L01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.36667,
+      "animation": "brown_bear Hit_Walk_L01"
+     },
+     "Idle": {
+      "start": "off",
+      "loop": true,
+      "seconds": 7.36667,
+      "animation": "brown_bear Idle"
+     },
+     "Idle_1": {
+      "start": "off",
+      "loop": true,
+      "seconds": 6.66667,
+      "animation": "brown_bear Idle_1"
+     },
+     "Idle_2": {
+      "start": "off",
+      "loop": true,
+      "seconds": 6.66667,
+      "animation": "brown_bear Idle_2"
+     },
+     "Idle_Breathing_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.33333,
+      "animation": "brown_bear Idle_Breathing_01"
+     },
+     "Idle_to_IdleAngry": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.36667,
+      "animation": "brown_bear Idle_to_IdleAngry"
+     },
+     "Idle_to_IdleHind": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3,
+      "animation": "brown_bear Idle_to_IdleHind"
+     },
+     "Idle_to_Lying": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.03333,
+      "animation": "brown_bear Idle_to_Lying"
+     },
+     "Idle_to_Run": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.16667,
+      "animation": "brown_bear Idle_to_Run"
+     },
+     "Idle_to_Run_3f": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.26667,
+      "animation": "brown_bear Idle_to_Run_3f"
+     },
+     "Idle_to_Sitting": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4,
+      "animation": "brown_bear Idle_to_Sitting"
+     },
+     "Idle_to_Sneak": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.63333,
+      "animation": "brown_bear Idle_to_Sneak"
+     },
+     "Idle_to_Sneak_3f": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.73333,
+      "animation": "brown_bear Idle_to_Sneak_3f"
+     },
+     "Idle_to_Sprint": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1,
+      "animation": "brown_bear Idle_to_Sprint"
+     },
+     "Idle_to_Sprint_3f": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.13333,
+      "animation": "brown_bear Idle_to_Sprint_3f"
+     },
+     "Idle_to_Trot": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.36667,
+      "animation": "brown_bear Idle_to_Trot"
+     },
+     "Idle_to_Trot_3f": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.46667,
+      "animation": "brown_bear Idle_to_Trot_3f"
+     },
+     "Idle_to_Walk": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.36667,
+      "animation": "brown_bear Idle_to_Walk"
+     },
+     "Idle_to_Walk_3f": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.46667,
+      "animation": "brown_bear Idle_to_Walk_3f"
+     },
+     "Idle_to_WalkSlow": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.36667,
+      "animation": "brown_bear Idle_to_WalkSlow"
+     },
+     "Idle_to_WalkSlow_3f": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.46667,
+      "animation": "brown_bear Idle_to_WalkSlow_3f"
+     },
+     "IdleAngry_Breathing_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4,
+      "animation": "brown_bear IdleAngry_Breathing_01"
+     },
+     "IdleAngry_Breathing_02": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4,
+      "animation": "brown_bear IdleAngry_Breathing_02"
+     },
+     "IdleAngry_to_Idle": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.36667,
+      "animation": "brown_bear IdleAngry_to_Idle"
+     },
+     "IdleHind_Breathing_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5,
+      "animation": "brown_bear IdleHind_Breathing_01"
+     },
+     "IdleHind_Idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5,
+      "animation": "brown_bear IdleHind_Idle_01"
+     },
+     "IdleHind_Idle_02": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5,
+      "animation": "brown_bear IdleHind_Idle_02"
+     },
+     "IdleHind_to_Idle": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.36667,
+      "animation": "brown_bear IdleHind_to_Idle"
+     },
+     "IdleHind_to_Lying": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.9,
+      "animation": "brown_bear IdleHind_to_Lying"
+     },
+     "IdleHind_to_Sitting": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4.36667,
+      "animation": "brown_bear IdleHind_to_Sitting"
+     },
+     "Loco_RunL": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.56667,
+      "animation": "brown_bear Loco_RunL"
+     },
+     "Lying_Breathing_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4.13333,
+      "animation": "brown_bear Lying_Breathing_01"
+     },
+     "Lying_Idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4.13333,
+      "animation": "brown_bear Lying_Idle_01"
+     },
+     "Lying_Idle_02": {
+      "start": "off",
+      "loop": true,
+      "seconds": 8.3,
+      "animation": "brown_bear Lying_Idle_02"
+     },
+     "Lying_to_Idle": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4,
+      "animation": "brown_bear Lying_to_Idle"
+     },
+     "Lying_to_IdleHind": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4.7,
+      "animation": "brown_bear Lying_to_IdleHind"
+     },
+     "Lying_to_Sitting": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5.36667,
+      "animation": "brown_bear Lying_to_Sitting"
+     },
+     "Run": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.56667,
+      "animation": "brown_bear Run"
+     },
+     "RunR": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.56667,
+      "animation": "brown_bear RunR"
+     },
+     "Sitting_Breathing_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5,
+      "animation": "brown_bear Sitting_Breathing_01"
+     },
+     "Sitting_Idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5,
+      "animation": "brown_bear Sitting_Idle_01"
+     },
+     "Sitting_Idle_02": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5.03333,
+      "animation": "brown_bear Sitting_Idle_02"
+     },
+     "Sitting_to_Idle": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5,
+      "animation": "brown_bear Sitting_to_Idle"
+     },
+     "Sitting_to_IdleHind": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5,
+      "animation": "brown_bear Sitting_to_IdleHind"
+     },
+     "Sitting_to_Lying": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.83333,
+      "animation": "brown_bear Sitting_to_Lying"
+     },
+     "SittingSpec_Breathing01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5,
+      "animation": "brown_bear SittingSpec_Breathing01"
+     },
+     "Sneak": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5.36667,
+      "animation": "brown_bear Sneak"
+     },
+     "SneakL": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5.36667,
+      "animation": "brown_bear SneakL"
+     },
+     "SneakR": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5.36667,
+      "animation": "brown_bear SneakR"
+     },
+     "Sprint": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.5,
+      "animation": "brown_bear Sprint"
+     },
+     "SprintL": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.5,
+      "animation": "brown_bear SprintL"
+     },
+     "SprintR": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.5,
+      "animation": "brown_bear SprintR"
+     },
+     "Trot": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.7,
+      "animation": "brown_bear Trot"
+     },
+     "TrotL": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.7,
+      "animation": "brown_bear TrotL"
+     },
+     "TrotR": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.7,
+      "animation": "brown_bear TrotR"
+     },
+     "TurnL": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.7,
+      "animation": "brown_bear TurnL"
+     },
+     "TurnR": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.7,
+      "animation": "brown_bear TurnR"
+     },
+     "Walk": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.7,
+      "animation": "brown_bear Walk"
+     },
+     "WalkL": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.7,
+      "animation": "brown_bear WalkL"
+     },
+     "WalkR": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.7,
+      "animation": "brown_bear WalkR"
+     },
+     "WalkSlow": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.7,
+      "animation": "brown_bear WalkSlow"
+     },
+     "WalkSlowL": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.7,
+      "animation": "brown_bear WalkSlowL"
+     },
+     "WalkSlowR": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.7,
+      "animation": "brown_bear WalkSlowR"
+     }
+    }
+   }
+  ],
+  "joints": []
+ },
+ "spawns": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

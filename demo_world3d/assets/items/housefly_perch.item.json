@@ -1,0 +1,70 @@
+{
+ "item": "housefly_perch",
+ "kind": "bugs/generated/housefly",
+ "keys": {
+  "Length": 0.007,
+  "Span": 0.014,
+  "Wings": "stop",
+  "TopPrompt": "A CGI texture asset for a 3D game: the base colour map of a housefly (Musca domestica)'s body with no wings, seen from directly above, orthographic top view. Its broad head with its two big red brown eyes at the top centre, its grey thorax with four dark lengthwise stripes and short black bristles, its rounded grey abdomen chequered with dark patches and a yellowish tinge at its sides down to the bottom centre. The body lies exactly along the vertical middle of a square frame and fills 90% of its height. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "TopNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped",
+  "TopPictureSeeds": [
+   1
+  ],
+  "TopMegapixels": 1,
+  "TopAspect": "1:1 (Square)",
+  "TopCleanEdge": 225,
+  "BelowPrompt": "A CGI texture asset for a 3D game: the base colour map of a housefly (Musca domestica)'s body with no wings, seen from directly below, orthographic underside view. Its head with its red brown eyes and its spongy mouthparts folded under at the top centre, its six thin black hairy legs folded against its grey thorax, its pale grey abdomen. The body lies exactly along the vertical middle of a square frame and fills 90% of its height. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "BelowNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped",
+  "BelowPictureSeeds": [
+   1
+  ],
+  "BelowMegapixels": 1,
+  "BelowAspect": "1:1 (Square)",
+  "BelowCleanEdge": 225,
+  "SidePrompt": "A CGI texture asset for a 3D game: the base colour map of a housefly (Musca domestica)'s body with no wings, seen exactly from its side, orthographic side profile view. Its big red brown eye filling its head at the right, its spongy mouthparts hanging down, its grey bristly thorax with dark stripes, its six thin black hairy legs below, its rounded chequered grey abdomen to the left. The body lies exactly along the horizontal middle of a square frame and fills 90% of its width. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "SideNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped",
+  "SidePictureSeeds": [
+   2
+  ],
+  "SideMegapixels": 1,
+  "SideAspect": "1:1 (Square)",
+  "SideCleanEdge": 225,
+  "FrontPrompt": "A CGI texture asset for a 3D game: the base colour map of a housefly (Musca domestica)'s body with no wings, seen head-on from directly in front, orthographic front view: its two huge red brown eyes nearly meeting on top, its grey face between them, its short antennae, its spongy mouthparts hanging below, its thin black legs splayed either side. Centred in a square frame, filling 60% of its width. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "FrontNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped",
+  "FrontPictureSeeds": [
+   1
+  ],
+  "FrontMegapixels": 1,
+  "FrontAspect": "1:1 (Square)",
+  "FrontCleanEdge": 225,
+  "BackPrompt": "A CGI texture asset for a 3D game: the base colour map of a housefly (Musca domestica)'s body with no wings, seen from directly behind, a rear view looking straight along the length of its body toward its head, so its body is foreshortened to almost nothing: the rounded tip of its chequered grey abdomen in the very centre, its thorax behind it, its thin black legs splayed out below. Centred in a square frame, filling 60% of its width. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "BackNegative": "wings, wing, membrane, veined wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, glossy, shiny, wet, rim light, glow, text, label, frame, ground, flower, leaf, plant, twig, several insects, cropped, top view, seen from above, dorsal view, side view, full length of the body visible",
+  "BackPictureSeeds": [
+   1
+  ],
+  "BackMegapixels": 1,
+  "BackAspect": "1:1 (Square)",
+  "BackCleanEdge": 225,
+  "ForewingPrompt": "A CGI texture asset for a 3D game: the base colour map of a single housefly wing laid flat, seen from directly above: a clear glassy membrane faintly tinted grey, a few fine brown veins, one of them bending sharply upward near the tip, a thin dark leading edge along its top. Its root at the left middle of a square frame, its tip at the right, the wing filling 95% of the frame's width. Even, flat, shadowless light, matte, sharp focus throughout, ultra detailed macro, scientific illustration accuracy.",
+  "ForewingNegative": "body, head, insect, two wings, several wings, shadow, drop shadow, specular highlight, sheen, glare, reflection, rim light, glow, text, label, frame, ground, white background, black background",
+  "ForewingPictureSeeds": [
+   1
+  ],
+  "ForewingMegapixels": 1,
+  "ForewingAspect": "1:1 (Square)",
+  "ForewingCleanEdge": 225
+ },
+ "materials": [
+  "housefly_body",
+  "housefly_wing"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": []
+ },
+ "spawns": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

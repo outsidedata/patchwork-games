@@ -7,7 +7,7 @@ import { boot, type Row, type Scene, type W } from '#engine/engine.ts'
 import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
 import { graph } from '#plugins/nav3d/nav3d.sim.ts'
 import { bodies } from '#plugins/npc3d/npc3d.sim.ts'
-import { GRAPH } from '#plugins/world3d/world3d.sim.ts'
+import { GRAPH, animalsOf, bugsOf, type Bugs } from '#plugins/world3d/world3d.sim.ts'
 import { sim } from './demo_world3d.sim.ts'
 import { root } from './player.sim.ts'
 import file from './demo_world3d.scene.json' with { type: 'json' }
@@ -91,3 +91,33 @@ test('in the tavern, each person loiters on a clip of a loiter verb of its landm
     }
   }
 })
+
+test("in the light lab, its solver's bear stands at its den in the crowded room and goes between its dens on the animals' own verbs; its bugs live at their homes", async () => {
+  const { truth, room } = await main('lightlab')
+  const animals = animalsOf(room as unknown as W)
+  const bugs = bugsOf(room as unknown as W)
+  const bears = room.rows.filter(r => r.kind === 'bear') as Row[]
+  expect(bears.length).toBe(1)
+  const bear = bears[0]
+  expect(bear.data.at.startsWith('crowded room/')).toBe(true)
+  // the animals' verbs' clips and none of the people's
+  const clips = animals.verbs.flatMap(v => v.clips)
+  const flies = room.rows.filter(r => r.kind === 'bug' && bugs.bugs.find(b => b.home === homeOf(bugs, r))?.bug === 'fly')
+  const butterflies = room.rows.filter(r => r.kind === 'bug' && bugs.bugs.find(b => b.home === homeOf(bugs, r))?.bug === 'butterfly')
+  expect(flies.length).toBe(6)
+  expect(butterflies.length).toBe(12)
+  const dens = new Set<string>([bear.data.at])
+  for (let i = 0; i < 120 / DT; i++) {
+    truth.step(DT)
+    dens.add(bear.data.at)
+    if (bear.data.doing === 'den') expect(clips).toContain(bear.data.clip)
+  }
+  expect(dens.size).toBeGreaterThan(1)
+  for (const b of [...flies, ...butterflies]) {
+    const [x, , z] = b.data.pos, [hx, , hz] = b.data.home
+    expect(Math.hypot(x - hx, z - hz)).toBeLessThan(3)
+  }
+}, 120000)
+
+// the home a bug was spawned at, by its `home` point
+const homeOf = (bugs: Bugs, r: Row) => Object.entries(bugs.homes).find(([, h]) => h.at.every((v, i) => v === r.data.home[i]))?.[0]
