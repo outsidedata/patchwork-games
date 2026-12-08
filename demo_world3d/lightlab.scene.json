@@ -130,6 +130,16 @@
           "url": "/games/demo_world3d/assets/bugs.json",
           "preload": true
         },
+        "crow-rig": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/crow.rig.json",
+          "preload": true
+        },
+        "labrador-rig": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/labrador.rig.json",
+          "preload": true
+        },
         "brown_bear-glb": {
           "type": "binary",
           "url": "/games/demo_world3d/assets/items/brown_bear.glb",
@@ -138,6 +148,26 @@
         "brown_bear-item": {
           "type": "json",
           "url": "/games/demo_world3d/assets/items/brown_bear.item.json",
+          "preload": true
+        },
+        "crow-glb": {
+          "type": "binary",
+          "url": "/games/demo_world3d/assets/items/crow.glb",
+          "preload": true
+        },
+        "crow-item": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/items/crow.item.json",
+          "preload": true
+        },
+        "labrador-glb": {
+          "type": "binary",
+          "url": "/games/demo_world3d/assets/items/labrador.glb",
+          "preload": true
+        },
+        "labrador-item": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/items/labrador.item.json",
           "preload": true
         },
         "monarch_fly-glb": {
@@ -265,6 +295,16 @@
           "url": "/games/demo_world3d/assets/items/brown_bear.table.json",
           "preload": true
         },
+        "labrador-table": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/items/labrador.table.json",
+          "preload": true
+        },
+        "crow-table": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/items/crow.table.json",
+          "preload": true
+        },
         "lightlab.art_pictures": {
           "type": "texture",
           "url": "/games/demo_world3d/assets/lightlab/looks/lightlab.art.pictures.ktx2",
@@ -287,7 +327,11 @@
       "mods": {
         "sky": "skydome3d"
       },
-      "animals": "bear",
+      "animals": {
+        "bear": "bear",
+        "bird": "bird",
+        "dog": "dog"
+      },
       "bugs": "bug"
     },
     "particle3d": {
@@ -494,6 +538,40 @@
           "span": 0.4,
           "probe": 0.6,
           "seekSpeed": 1
+        },
+        "bird": {
+          "radius": 0.15,
+          "height": 0.25,
+          "accel": 6,
+          "turnRate": 8,
+          "turnMax": 8,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.15,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0.1,
+          "span": 0.1,
+          "probe": 0.2,
+          "seekSpeed": 1
+        },
+        "dog": {
+          "radius": 0.3,
+          "height": 0.8,
+          "accel": 6,
+          "turnRate": 6,
+          "turnMax": 6,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.3,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0.5,
+          "span": 0.2,
+          "probe": 0.4,
+          "seekSpeed": 1
         }
       },
       "mods": {
@@ -551,6 +629,32 @@
             "limp": "limp"
           },
           "measured": "brown_bear-table"
+        },
+        "bird": {
+          "rig": "crow-rig",
+          "item": "crow",
+          "fade": 0.2,
+          "reads": {
+            "pos": "pos",
+            "yaw": "yaw",
+            "vel": "vel",
+            "grounded": "grounded",
+            "limp": "limp"
+          },
+          "measured": "crow-table"
+        },
+        "dog": {
+          "rig": "labrador-rig",
+          "item": "labrador",
+          "fade": 0.25,
+          "reads": {
+            "pos": "pos",
+            "yaw": "yaw",
+            "vel": "vel",
+            "grounded": "grounded",
+            "limp": "limp"
+          },
+          "measured": "labrador-table"
         }
       },
       "mods": {
@@ -595,6 +699,9 @@
         "route": "nav3d",
         "behaviors": [
           "world3d"
+        ],
+        "bodies": [
+          "animal3d"
         ]
       }
     },
@@ -723,6 +830,14 @@
           "glb": "brown_bear-glb",
           "file": "brown_bear-item"
         },
+        "crow": {
+          "glb": "crow-glb",
+          "file": "crow-item"
+        },
+        "labrador": {
+          "glb": "labrador-glb",
+          "file": "labrador-item"
+        },
         "monarch_fly": {
           "glb": "monarch_fly-glb",
           "file": "monarch_fly-item"
@@ -771,6 +886,30 @@
           "glb": "housefly_perch-glb",
           "file": "housefly_perch-item"
         }
+      }
+    },
+    "flyer3d": {
+      "kinds": {
+        "bird": {
+          "radius": 0.15,
+          "accel": 4,
+          "turnRate": 4,
+          "turnMax": 3,
+          "climb": 3,
+          "dive": 3,
+          "clearance": 2,
+          "ceiling": 8,
+          "bank": 0.5,
+          "bankMax": 0.7,
+          "pitch": 0.08,
+          "pitchMax": 0.4,
+          "lean": 4,
+          "perch": 0.4,
+          "seekSpeed": 5
+        }
+      },
+      "mods": {
+        "height": "terrain3d"
       }
     }
   },
@@ -987,7 +1126,9 @@
       "activities": {},
       "at": "",
       "going": "",
-      "transfer": ""
+      "transfer": "",
+      "pace": 0,
+      "clips": {}
     },
     "bug": {
       "bug": "",
@@ -1021,6 +1162,124 @@
       "on": null,
       "hover": 0,
       "haunt": null
+    },
+    "bird": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "rig": "ground",
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "body": "crow",
+      "clip": "Look",
+      "chains": [],
+      "activities": {},
+      "at": "",
+      "going": "",
+      "transfer": "",
+      "pace": 0,
+      "clips": {},
+      "walking": false
+    },
+    "dog": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "rig": "land",
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "body": "labrador",
+      "clip": "Idle",
+      "chains": [],
+      "activities": {},
+      "at": "",
+      "going": "",
+      "transfer": "",
+      "pace": 0,
+      "clips": {}
     }
   },
   "actors": [

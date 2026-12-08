@@ -8,6 +8,7 @@ import { connection, load, manager, type Down } from '#addons/scenemanager/scene
 import { graph } from '#plugins/nav3d/nav3d.sim.ts'
 import { bodies } from '#plugins/npc3d/npc3d.sim.ts'
 import { GRAPH, animalsOf, bugsOf, type Bugs } from '#plugins/world3d/world3d.sim.ts'
+import { paceOf } from '#plugins/animal3d/animal3d.npc3d.ts'
 import { sim } from './demo_world3d.sim.ts'
 import { root } from './player.sim.ts'
 import file from './demo_world3d.scene.json' with { type: 'json' }
@@ -96,12 +97,13 @@ test("in the light lab, its solver's bear stands at its den in the crowded room 
   const { truth, room } = await main('lightlab')
   const animals = animalsOf(room as unknown as W)
   const bugs = bugsOf(room as unknown as W)
+  expect(animals.animals.map(a => a.animal).sort()).toEqual(['bear', 'bird', 'dog'])
   const bears = room.rows.filter(r => r.kind === 'bear') as Row[]
   expect(bears.length).toBe(1)
   const bear = bears[0]
   expect(bear.data.at.startsWith('crowded room/')).toBe(true)
-  // the animals' verbs' clips and none of the people's
-  const clips = animals.verbs.flatMap(v => v.clips)
+  // the bear's own clips of the animals' verbs, and none of the people's
+  const clips = Object.values(bear.data.clips as Record<string, string[]>).flat()
   const flies = room.rows.filter(r => r.kind === 'bug' && bugs.bugs.find(b => b.home === homeOf(bugs, r))?.bug === 'fly')
   const butterflies = room.rows.filter(r => r.kind === 'bug' && bugs.bugs.find(b => b.home === homeOf(bugs, r))?.bug === 'butterfly')
   expect(flies.length).toBe(6)
@@ -121,3 +123,53 @@ test("in the light lab, its solver's bear stands at its den in the crowded room 
 
 // the home a bug was spawned at, by its `home` point
 const homeOf = (bugs: Bugs, r: Row) => Object.entries(bugs.homes).find(([, h]) => h.at.every((v, i) => v === r.data.home[i]))?.[0]
+
+// Each animal's speed over the ground while it goes between its dens, sampled each step it walks or flies with a goal,
+// against the pace of the clip it was told to go on: every animal goes at its own clip's speed, no speed given it.
+test("in the light lab, the bear, the dog and the bird each go at the speed of the clip they go on; the bird flies, lands and walks", async () => {
+  const { truth, room } = await main('lightlab')
+  const w = room as unknown as W
+  const of = (kind: string) => room.rows.find(r => r.kind === kind) as Row
+  const kinds = ['bear', 'dog', 'bird']
+  const near: Record<string, number> = Object.fromEntries(kinds.map(k => [k, 0]))
+  const steps: Record<string, number> = Object.fromEntries(kinds.map(k => [k, 0]))
+  // each step it walks on its gears: the clip anim plays goes as fast as its pace, so it plays at rate 1, its feet planted
+  const played: Record<string, number> = Object.fromEntries(kinds.map(k => [k, 0]))
+  const planted: Record<string, number> = Object.fromEntries(kinds.map(k => [k, 0]))
+  let flew = false, landed = false, walked = false
+  for (let i = 0; i < 240 / DT; i++) {
+    truth.step(DT)
+    for (const kind of kinds) {
+      const me = of(kind)
+      if (me.data.goal === null || !me.data.clip) continue
+      const told = me.data.pace as number
+      const [vx, , vz] = me.data.vel as number[]
+      const speed = Math.hypot(vx, vz)
+      // a step past the start's speeding up and the end's slowing down: at the clip's pace within 5%
+      if (speed > 0.5 * told) {
+        steps[kind]++
+        if (Math.abs(speed - told) <= 0.05 * told) near[kind]++
+        if (me.data.state === 'loco' && me.data.grounded) {
+          played[kind]++
+          if (Math.abs(paceOf(me, w, me.data.clip) - told) <= 0.05 * told) planted[kind]++
+        }
+      }
+    }
+    const bird = of('bird')
+    if (!bird.data.grounded) flew = true
+    if (flew && bird.data.grounded) landed = true
+    if (landed && bird.data.walking && bird.data.goal !== null) walked = true
+  }
+  for (const kind of kinds) {
+    expect(steps[kind], kind).toBeGreaterThan(0)
+    expect(near[kind] / steps[kind], kind).toBeGreaterThan(0.8)
+    if (played[kind]) expect(planted[kind] / played[kind], kind).toBeGreaterThan(0.95)
+  }
+  expect(played.dog).toBeGreaterThan(0)
+  expect(played.bear).toBeGreaterThan(0)
+  expect(played.bird).toBeGreaterThan(0)
+  expect([paceOf(of('dog'), w, 'walk_fwd_01'), paceOf(of('dog'), w, 'trot_fwd_01')]).toContain(of('dog').data.pace)
+  expect(flew).toBe(true)
+  expect(landed).toBe(true)
+  expect(walked).toBe(true)
+}, 240000)

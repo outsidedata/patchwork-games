@@ -1,0 +1,663 @@
+{
+ "item": "labrador",
+ "kind": "animals/rigged/labrador",
+ "keys": {
+  "Size": 0.83,
+  "Torso": [
+   1,
+   1,
+   1
+  ],
+  "Neck": [
+   1,
+   1,
+   1
+  ],
+  "Head": [
+   1,
+   1,
+   1
+  ],
+  "Jaw": [
+   1,
+   1,
+   1
+  ],
+  "Ears": [
+   1,
+   1,
+   1
+  ],
+  "Tail": [
+   1,
+   1,
+   1
+  ],
+  "Legs": [
+   1,
+   1,
+   1
+  ],
+  "Playing": "none"
+ },
+ "materials": [
+  "rigged_labrador_body"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [
+   {
+    "thing": "labrador",
+    "kind": "animals/rigged/labrador",
+    "row": 0,
+    "clips": {
+     "canter_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.16667,
+      "animation": "labrador canter_fwd_01"
+     },
+     "canter_fwd_to_idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.16667,
+      "animation": "labrador canter_fwd_to_idle_01"
+     },
+     "hopping_water_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.83333,
+      "animation": "labrador hopping_water_fwd_01"
+     },
+     "Idle": {
+      "start": "off",
+      "loop": true,
+      "seconds": 11.25,
+      "animation": "labrador Idle"
+     },
+     "idle_bark_04_warning": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.91667,
+      "animation": "labrador idle_bark_04_warning"
+     },
+     "idle_drop_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.08333,
+      "animation": "labrador idle_drop_01"
+     },
+     "idle_lay_one_off_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4.625,
+      "animation": "labrador idle_lay_one_off_01"
+     },
+     "idle_lay_one_off_02": {
+      "start": "off",
+      "loop": true,
+      "seconds": 8.33333,
+      "animation": "labrador idle_lay_one_off_02"
+     },
+     "idle_lay_to_idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.91667,
+      "animation": "labrador idle_lay_to_idle_01"
+     },
+     "idle_lay_to_idle_sit": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.83333,
+      "animation": "labrador idle_lay_to_idle_sit"
+     },
+     "idle_lay_to_walk_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.54167,
+      "animation": "labrador idle_lay_to_walk_fwd_01"
+     },
+     "idle_one_off_chin_drag_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 6.25,
+      "animation": "labrador idle_one_off_chin_drag_01"
+     },
+     "idle_one_off_dig_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 7.5,
+      "animation": "labrador idle_one_off_dig_01"
+     },
+     "idle_one_off_shuffle_turn_lft_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5.04167,
+      "animation": "labrador idle_one_off_shuffle_turn_lft_01"
+     },
+     "idle_one_off_shuffle_turn_rgt_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.75,
+      "animation": "labrador idle_one_off_shuffle_turn_rgt_01"
+     },
+     "idle_pose_to_jump_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.58333,
+      "animation": "labrador idle_pose_to_jump_fwd_01"
+     },
+     "idle_retrieve_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.75,
+      "animation": "labrador idle_retrieve_01"
+     },
+     "idle_shake_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5.66667,
+      "animation": "labrador idle_shake_01"
+     },
+     "idle_shake_02": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.33333,
+      "animation": "labrador idle_shake_02"
+     },
+     "idle_sit_one_off_scratch_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 7.29167,
+      "animation": "labrador idle_sit_one_off_scratch_01"
+     },
+     "idle_sit_one_off_step_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4.91667,
+      "animation": "labrador idle_sit_one_off_step_01"
+     },
+     "idle_sit_one_off_step_02": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4.91667,
+      "animation": "labrador idle_sit_one_off_step_02"
+     },
+     "idle_sit_to_idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.29167,
+      "animation": "labrador idle_sit_to_idle_01"
+     },
+     "idle_sit_to_idle_lay_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4.66667,
+      "animation": "labrador idle_sit_to_idle_lay_01"
+     },
+     "idle_sit_to_walk_fwd": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.5,
+      "animation": "labrador idle_sit_to_walk_fwd"
+     },
+     "idle_sniff_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.41667,
+      "animation": "labrador idle_sniff_01"
+     },
+     "idle_sniff_one_off_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.41667,
+      "animation": "labrador idle_sniff_one_off_01"
+     },
+     "idle_sniff_to_idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.08333,
+      "animation": "labrador idle_sniff_to_idle_01"
+     },
+     "idle_sniff_to_trot_sniff": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.08333,
+      "animation": "labrador idle_sniff_to_trot_sniff"
+     },
+     "idle_sniff_to_walk_sniff_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.375,
+      "animation": "labrador idle_sniff_to_walk_sniff_01"
+     },
+     "idle_step_bwd_long_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.75,
+      "animation": "labrador idle_step_bwd_long_01"
+     },
+     "idle_step_bwd_short_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.625,
+      "animation": "labrador idle_step_bwd_short_01"
+     },
+     "idle_to_aggressive_pose_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.29167,
+      "animation": "labrador idle_to_aggressive_pose_01"
+     },
+     "idle_to_canter_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.41667,
+      "animation": "labrador idle_to_canter_fwd_01"
+     },
+     "idle_to_dodge_backstep_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.08333,
+      "animation": "labrador idle_to_dodge_backstep_01"
+     },
+     "idle_to_dodge_lft_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.25,
+      "animation": "labrador idle_to_dodge_lft_01"
+     },
+     "idle_to_idle_lay_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 4.58333,
+      "animation": "labrador idle_to_idle_lay_01"
+     },
+     "idle_to_idle_sit_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.33333,
+      "animation": "labrador idle_to_idle_sit_01"
+     },
+     "idle_to_idle_sniff_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.875,
+      "animation": "labrador idle_to_idle_sniff_01"
+     },
+     "idle_to_run_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.29167,
+      "animation": "labrador idle_to_run_fwd_01"
+     },
+     "idle_to_sneak_idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.875,
+      "animation": "labrador idle_to_sneak_idle_01"
+     },
+     "idle_to_sneak_idle_02": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.04167,
+      "animation": "labrador idle_to_sneak_idle_02"
+     },
+     "idle_to_sprint_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.58333,
+      "animation": "labrador idle_to_sprint_fwd_01"
+     },
+     "idle_to_sprint_fwd_directional": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.58333,
+      "animation": "labrador idle_to_sprint_fwd_directional"
+     },
+     "idle_to_trot_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.75,
+      "animation": "labrador idle_to_trot_fwd_01"
+     },
+     "idle_to_walk_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.91667,
+      "animation": "labrador idle_to_walk_fwd_01"
+     },
+     "idle_to_walk_fwd_sniff_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.25,
+      "animation": "labrador idle_to_walk_fwd_sniff_01"
+     },
+     "idle_turn_135_rgt_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.125,
+      "animation": "labrador idle_turn_135_rgt_01"
+     },
+     "idle_turn_135_rgt_to_walk_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3,
+      "animation": "labrador idle_turn_135_rgt_to_walk_fwd_01"
+     },
+     "idle_turn_180_lft_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.75,
+      "animation": "labrador idle_turn_180_lft_01"
+     },
+     "idle_turn_180_rgt_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.95833,
+      "animation": "labrador idle_turn_180_rgt_01"
+     },
+     "idle_turn_180_rgt_to_walk_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.79167,
+      "animation": "labrador idle_turn_180_rgt_to_walk_fwd_01"
+     },
+     "idle_turn_180_rgt_v02": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.75,
+      "animation": "labrador idle_turn_180_rgt_v02"
+     },
+     "idle_turn_45_rgt_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.5,
+      "animation": "labrador idle_turn_45_rgt_01"
+     },
+     "idle_turn_45_rgt_to_walk_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.33333,
+      "animation": "labrador idle_turn_45_rgt_to_walk_fwd_01"
+     },
+     "idle_turn_90_rgt_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.41667,
+      "animation": "labrador idle_turn_90_rgt_01"
+     },
+     "idle_turn_90_rgt_to_walk_fwd": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.33333,
+      "animation": "labrador idle_turn_90_rgt_to_walk_fwd"
+     },
+     "interact_bed_elmer_pet_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.25,
+      "animation": "labrador interact_bed_elmer_pet_01"
+     },
+     "interact_bed_lay_exist_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 11.20833,
+      "animation": "labrador interact_bed_lay_exist_01"
+     },
+     "interact_bed_sleep_exist_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 9.16667,
+      "animation": "labrador interact_bed_sleep_exist_01"
+     },
+     "interact_elmer_pet_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.25,
+      "animation": "labrador interact_elmer_pet_01"
+     },
+     "interact_elmer_pet_02": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.25,
+      "animation": "labrador interact_elmer_pet_02"
+     },
+     "interact_elmer_treat_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.25,
+      "animation": "labrador interact_elmer_treat_01"
+     },
+     "interact_elmer_trick_paw_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.25,
+      "animation": "labrador interact_elmer_trick_paw_01"
+     },
+     "run_carry_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.5,
+      "animation": "labrador run_carry_01"
+     },
+     "run_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.5,
+      "animation": "labrador run_fwd_01"
+     },
+     "run_fwd_to_idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.70833,
+      "animation": "labrador run_fwd_to_idle_01"
+     },
+     "sneak_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.5,
+      "animation": "labrador sneak_fwd_01"
+     },
+     "sneak_fwd_bank_lft_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.5,
+      "animation": "labrador sneak_fwd_bank_lft_01"
+     },
+     "sneak_fwd_bank_rgt_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.5,
+      "animation": "labrador sneak_fwd_bank_rgt_01"
+     },
+     "sneak_idle_to_idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.66667,
+      "animation": "labrador sneak_idle_to_idle_01"
+     },
+     "sneak_idle_to_sneak_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.33333,
+      "animation": "labrador sneak_idle_to_sneak_01"
+     },
+     "sneak_to_idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.25,
+      "animation": "labrador sneak_to_idle_01"
+     },
+     "sneak_to_sneak_idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.54167,
+      "animation": "labrador sneak_to_sneak_idle_01"
+     },
+     "sprint_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.41667,
+      "animation": "labrador sprint_fwd_01"
+     },
+     "sprint_fwd_to_idle": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.54167,
+      "animation": "labrador sprint_fwd_to_idle"
+     },
+     "sprint_fwd_to_idle_sharp_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.41667,
+      "animation": "labrador sprint_fwd_to_idle_sharp_01"
+     },
+     "sprint_jump_to_swim_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.70833,
+      "animation": "labrador sprint_jump_to_swim_01"
+     },
+     "sprint_retrieve_108_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.75,
+      "animation": "labrador sprint_retrieve_108_01"
+     },
+     "sprint_retrieve_directional": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.75,
+      "animation": "labrador sprint_retrieve_directional"
+     },
+     "swim_bank_lft_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.375,
+      "animation": "labrador swim_bank_lft_01"
+     },
+     "swim_bank_rgt_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.375,
+      "animation": "labrador swim_bank_rgt_01"
+     },
+     "swim_carry_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.91667,
+      "animation": "labrador swim_carry_fwd_01"
+     },
+     "swim_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.375,
+      "animation": "labrador swim_fwd_01"
+     },
+     "track_bark_harvest_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.08333,
+      "animation": "labrador track_bark_harvest_01"
+     },
+     "trot_carry_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.66667,
+      "animation": "labrador trot_carry_01"
+     },
+     "trot_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.66667,
+      "animation": "labrador trot_fwd_01"
+     },
+     "trot_fwd_nervous_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.75,
+      "animation": "labrador trot_fwd_nervous_01"
+     },
+     "trot_fwd_to_idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.29167,
+      "animation": "labrador trot_fwd_to_idle_01"
+     },
+     "trot_sniff_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.66667,
+      "animation": "labrador trot_sniff_01"
+     },
+     "trot_sniff_to_idle_sniff_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.08333,
+      "animation": "labrador trot_sniff_to_idle_sniff_01"
+     },
+     "walk_fwd_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.16667,
+      "animation": "labrador walk_fwd_01"
+     },
+     "walk_fwd_bank_lft_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.16667,
+      "animation": "labrador walk_fwd_bank_lft_01"
+     },
+     "walk_fwd_bank_rgt_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.16667,
+      "animation": "labrador walk_fwd_bank_rgt_01"
+     },
+     "walk_fwd_sniff_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.875,
+      "animation": "labrador walk_fwd_sniff_01"
+     },
+     "walk_fwd_sniff_bank_lft_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.875,
+      "animation": "labrador walk_fwd_sniff_bank_lft_01"
+     },
+     "walk_fwd_sniff_bank_rgt_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 1.875,
+      "animation": "labrador walk_fwd_sniff_bank_rgt_01"
+     },
+     "walk_fwd_sniff_multi_cycle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.5,
+      "animation": "labrador walk_fwd_sniff_multi_cycle_01"
+     },
+     "walk_fwd_sniff_to_idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.16667,
+      "animation": "labrador walk_fwd_sniff_to_idle_01"
+     },
+     "walk_fwd_to_idle_01": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.41667,
+      "animation": "labrador walk_fwd_to_idle_01"
+     }
+    }
+   }
+  ],
+  "joints": []
+ },
+ "spawns": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

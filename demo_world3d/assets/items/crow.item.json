@@ -1,0 +1,136 @@
+{
+ "item": "crow",
+ "kind": "animals/rigged/crow",
+ "keys": {
+  "Size": 1,
+  "Torso": [
+   1,
+   1,
+   1
+  ],
+  "Neck": [
+   1,
+   1,
+   1
+  ],
+  "Head": [
+   1,
+   1,
+   1
+  ],
+  "Beak": [
+   1,
+   1,
+   1
+  ],
+  "Wings": [
+   1,
+   1,
+   1
+  ],
+  "Tail": [
+   1,
+   1,
+   1
+  ],
+  "Legs": [
+   1,
+   1,
+   1
+  ],
+  "Playing": "none"
+ },
+ "materials": [
+  "rigged_crow_body",
+  "rigged_crow_feathers"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [
+   {
+    "thing": "crow",
+    "kind": "animals/rigged/crow",
+    "row": 0,
+    "clips": {
+     "CSFly": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.5,
+      "animation": "crow CSFly"
+     },
+     "Float": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.5,
+      "animation": "crow Float"
+     },
+     "Fly": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.5,
+      "animation": "crow Fly"
+     },
+     "FlyUp": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.79167,
+      "animation": "crow FlyUp"
+     },
+     "JFly": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.91667,
+      "animation": "crow JFly"
+     },
+     "JFly2": {
+      "start": "off",
+      "loop": true,
+      "seconds": 2.5,
+      "animation": "crow JFly2"
+     },
+     "JFlyAll": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5.83333,
+      "animation": "crow JFlyAll"
+     },
+     "Jump": {
+      "start": "off",
+      "loop": true,
+      "seconds": 3.33333,
+      "animation": "crow Jump"
+     },
+     "Look": {
+      "start": "off",
+      "loop": true,
+      "seconds": 5.95833,
+      "animation": "crow Look"
+     },
+     "Look2": {
+      "start": "off",
+      "loop": true,
+      "seconds": 11.20833,
+      "animation": "crow Look2"
+     },
+     "Walk": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.83333,
+      "animation": "crow Walk"
+     },
+     "WalkSpeed": {
+      "start": "off",
+      "loop": true,
+      "seconds": 0.83333,
+      "animation": "crow WalkSpeed"
+     }
+    }
+   }
+  ],
+  "joints": []
+ },
+ "spawns": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}
