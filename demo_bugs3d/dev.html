@@ -31,6 +31,9 @@
       import GUI from 'lil-gui'
       import { imported } from '#engine/browser.ts'
       import { panel as bugs3dPanel, blind as bugs3dBlind } from '#plugins/bugs3d/bugs3d.panel.ts'
+      import { panel as world3dPanel, lighting as lightingPreset } from '#plugins/world3d/world3d.panel.ts'
+      import { panel as render3dPanel } from '#plugins/render3d/render3d.panel.ts'
+      import { panel as supershaderPanel } from '#plugins/supershader3d/supershader3d.panel.ts'
       import { sim } from './demo_bugs3d.sim.ts'
       import file from './demo_bugs3d.scene.json'
 
@@ -47,10 +50,12 @@
 
       file.prefabs.scenemanager.entry = new URLSearchParams(location.search).get('scene') ?? file.prefabs.scenemanager.entry
 
-      // `?blind=` laid into every scene before the boot: bugs3d's panel's switch (`plugins/bugs3d/bugs3d.panel.ts`)
+      // `?blind=` laid into every scene before the boot: bugs3d's panel's switch (`plugins/bugs3d/bugs3d.panel.ts`);
+      // and `?lighting=`, world3d's panel's lighting preset (`plugins/world3d/world3d.panel.ts`)
       for (const entry of Object.values(file.prefabs.scenemanager.scenes)) {
         const { scene } = await imported(new URL(entry.file.replace(/\.scene\.json$/, '.sim.ts'), import.meta.url).href)
         bugs3dBlind(scene)
+        lightingPreset(scene)
       }
 
       const dt = file.prefabs.engine.dt
@@ -88,6 +93,12 @@
       const room = () => window.__scenes.get(chosen.scene)
       // bugs3d's panel: the walk shapes the world3d build delivered, and `blind`
       const bugs = bugs3dPanel(gui)
+      // supershader3d's panel: the debug look, and a checkbox for each of its three calls (solid, relief, seeThrough)
+      const supershader = supershaderPanel(gui)
+      // world3d's panel: the god view, the rooms and lamps drawn, the lighting preset, the indoor and outdoor looks
+      const world3d = world3dPanel(gui)
+      // render3d's panel: the pixel ratio
+      const render3d = render3dPanel(gui)
 
       // Paused, nothing steps and the page draws the newest step where it stands.
       const clock = { paused: false }
@@ -128,8 +139,11 @@
         try {
           page.input()
           while (owed >= dt) { truth.step(dt); owed -= dt }
+          world3d(page.client?.plugins)
           await page.frame(clock.paused ? 1 : owed / dt)
           bugs(page.client?.plugins)
+          supershader(page.client?.plugins)
+          render3d(page.client?.plugins)
         } catch (e) { caught(e) }
         drawn.push(now)
         while (drawn[0] < now - 1000) drawn.shift()
