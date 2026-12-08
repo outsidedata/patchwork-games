@@ -1,9 +1,9 @@
 // demo_bugs3d: the manager booted as its page boots it and main loaded; a seat joins. The bugs fly about their homes,
-// and in time land on the crate, the table, the stumps and the board, perched on the face shapes3d hands them; the seat
-// walks its eye up to a perched bug and the bug takes off. In bees, the honeybees' swarm row flies to the flowerbeds'
+// and in time land on the conservatory's shapes, perched on the face shapes3d hands them; the seat walks its eye up to
+// the nearest perched bug and the bug takes off. In bees, the honeybees' swarm row flies to the flowerbeds'
 // guide points, lands on a shape and says which in `on`, and takes fright. A dragonfly hovers, still while it flies,
-// darts from each place to the next, and lands on the same spot every time. Main's web holds no bug while it is built;
-// finished, it holds a hero bug at the point it flew into it, on its sheet, and keeps it there.
+// darts from each place to the next, and lands on the same spot every time. No scene places a web now, so the test
+// spawns main's old one, strung where it stood; it holds no bug while it is built; finished, it holds a hero bug at the point it flew into it, on its sheet, and keeps it there.
 import { expect, test } from 'vitest'
 import { boot, type Row, type Scene } from '#engine/engine.ts'
 import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
@@ -45,9 +45,10 @@ test('bugs land on the shapes, and one flies off when the seat comes near', asyn
     expect(on).toBe(true)
   }
 
-  // the seat walks its eye to the first perched bug, and before it is there the bug is flying
-  const target = perched[0]
+  // the seat walks its eye to the nearest perched bug (some perch metres up the conservatory, out of its reach), and before it is there the bug is flying
   const eye = () => room.rows.find((r: Row) => r.kind === 'player')!
+  const away = (b: Row) => Math.hypot(...b.data.pos.map((v: number, k: number) => v - eye().data.pos[k]))
+  const target = perched.reduce((a, b) => (away(b) < away(a) ? b : a))
   let flew = false
   for (let i = 0; i < 10 * 60 && !flew; i++) {
     const { pos, look } = eye().data
@@ -84,9 +85,10 @@ test('the honeybees fly to the guide points, land on a shape and say which, and 
   const aimed = swarm().data.aim
   expect(guides.some((g: number[]) => Math.hypot(g[0] - aimed[0], g[1] - aimed[1], g[2] - aimed[2]) < 1e-9)).toBe(true)
 
-  // in time it lands, and `on` names the shape it is on
+  // in time it lands, and `on` names the shape it is on (the conservatory's nearest, high over the beds, about two
+  // minutes away)
   let landed = false
-  for (let i = 0; i < 60 * 60 && !landed; i++) {
+  for (let i = 0; i < 180 * 60 && !landed; i++) {
     truth.step(DT)
     landed = swarm().data.state === 'perch'
   }
@@ -140,6 +142,10 @@ test("main's web holds nothing while it is built; finished, it holds a bug where
   const room = (await load(truth, import.meta.url)).get('main')! as any
   connection(manager(truth), () => {})
   truth.step(DT)
+  // the crate and the table it is strung between, where they stood
+  room.spawn('crate', { pos: [7.5, 0.026, -4], yaw: 0.4 })
+  room.spawn('table', { pos: [9.1, 0.026, -3.3], yaw: -0.2 })
+  room.spawn('web', { web: 'orb', pos: [8.2, 0.276, -3.7], yaw: -0.412, floor: 0.026 })
   const web = room.rows.find((r: Row) => r.kind === 'web')
   const caught = (): Row[] => room.rows.filter((r: Row) => r.kind === 'bug' && r.data.state === 'caught')
 
