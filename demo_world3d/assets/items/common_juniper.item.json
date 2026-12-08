@@ -1,0 +1,37 @@
+{
+ "item": "common_juniper",
+ "kind": "nature/moab/plants/common_juniper",
+ "keys": {
+  "Height": 3.5,
+  "Width": 1.6,
+  "Branches": 40,
+  "Sprig": 0.45,
+  "Lean": 4,
+  "Seed": 1,
+  "Prompt": "a transparent background cgi texture map for uv texturing\n\nA single sprig of common juniper foliage. Dense clusters of short, sharp, blue-green needles in whorls of three along a thin reddish-brown woody stem, with a few dusty pale-blue berries.\n\nThe stem enters from the bottom centre and the sprig fans upward, filling 90% of a square frame, photographed flat from directly above, orthographic view.\n\nSoft, flat, overcast light, matte foliage, muted natural colour, sharp focus throughout, photorealistic macro photograph,\n\non a transparent background.\n\ntransparent background",
+  "Negative": "rim light, backlight, glow, halo, outline, white edge, shadow, painterly, illustration, oversharpened, HDR, saturated, text, frame, cedar, cypress, flat scale leaves",
+  "PictureSeeds": [
+   1000,
+   1001,
+   1002,
+   1003
+  ],
+  "Megapixels": 1,
+  "Aspect": "1:1 (Square)",
+  "CleanEdge": 225
+ },
+ "materials": [
+  "juniper_bark",
+  "common_juniper_sprig",
+  "common_juniper_card"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": []
+ },
+ "spawns": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

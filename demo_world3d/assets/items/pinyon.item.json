@@ -1,0 +1,36 @@
+{
+ "item": "pinyon",
+ "kind": "nature/moab/plants/pinyon",
+ "keys": {
+  "Height": 5,
+  "Cones": 6,
+  "Sprig": 0.75,
+  "Seed": 2,
+  "Prompt": "a transparent background cgi texture map for uv texturing\n\nA single sprig of two-needle pinyon pine. Short stiff curved dark green needles in pairs, crowded densely all round a scaly grey-brown twig.\n\nThe stem enters from the bottom centre and the sprig fans upward, filling 90% of a square frame, photographed flat from directly above, orthographic view.\n\nSoft, flat, overcast light, matte foliage, muted natural colour, sharp focus throughout, photorealistic macro photograph,\n\non a transparent background.\n\ntransparent background",
+  "Negative": "rim light, backlight, glow, halo, outline, white edge, shadow, painterly, illustration, oversharpened, HDR, saturated, text, frame, long needles, scale leaves, cones",
+  "PictureSeeds": [
+   1000,
+   1001,
+   1002,
+   1003
+  ],
+  "Megapixels": 1,
+  "Aspect": "1:1 (Square)",
+  "CleanEdge": 225
+ },
+ "materials": [
+  "pinyon_bark",
+  "pinyon_sprig",
+  "pinyon_cone",
+  "pinyon_card"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": []
+ },
+ "spawns": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}
