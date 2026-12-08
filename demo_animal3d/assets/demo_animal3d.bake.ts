@@ -9,11 +9,13 @@
 //                         the scene's one looks file and its pictures, by the `looks` tool, of every material the
 //                         animals are drawn in, its pictures' stack in the scene's catalogue
 //   <animal>.rig.json     each animal's rig: the one clip `demo_animal3d.animals.json` names as its idle, which its
-//                         `still` role plays, the clip checked against the item's own clips
+//                         `still` role plays, the clip checked against the item's own clips, and its
+//                         row of anim's table: the clip's length off the glb, going nowhere
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import type { Tools } from '#scripts/bake.ts'
+import { unpack } from '#plugins/supershader3d/supershader3d.glb.ts'
 
 const here = import.meta.dirname
 const root = path.join(here, '..', '..', '..')
@@ -34,7 +36,15 @@ export default async ({ items, looks }: Tools) => {
     if (!side) throw new Error(`demo_animal3d's bake: demo_animal3d.animals.json names ${animal}, which demo_animal3d.items.json has not`)
     const clips = side.clips.things[0].clips as Record<string, unknown>
     if (!clips[idle]) throw new Error(`demo_animal3d's bake: ${animal}'s idle ${idle} is not one of its clips: ${Object.keys(clips).join(', ')}`)
-    const rig = { clips: { [idle]: { loop: true, stance: 'land' } }, roles: { still: 'idle' }, stances: { land: { idle } } }
+    // anim reads every clip's length from the rig's table; an animal that only stands goes nowhere, so its one row
+    // is the idle's length off the glb and no travel
+    const animation = (clips[idle] as { animation: string }).animation
+    const u = await unpack(new Uint8Array(fs.readFileSync(path.join(here, 'items', `${animal}.glb`))))
+    const a = u.animations.find(x => x.name === animation)
+    if (!a) throw new Error(`demo_animal3d's bake: ${animal}'s glb has no animation ${animation}`)
+    const dur = +(Math.max(...a.tracks.map(t => t.times[t.times.length - 1])) - Math.min(...a.tracks.map(t => t.times[0]))).toFixed(4)
+    const table = { [idle]: { dur, forward: 0, left: 0, yaw: 0, rise: 0, height: 0, low: 0, peak: 0, travel: [[0, 0, 0, 0], [dur, 0, 0, 0]] } }
+    const rig = { clips: { [idle]: { loop: true, stance: 'land' } }, roles: { still: 'idle' }, stances: { land: { idle } }, table }
     fs.writeFileSync(path.join(here, `${animal}.rig.json`), JSON.stringify(rig, null, 2) + '\n')
   }
 

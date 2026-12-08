@@ -19,8 +19,8 @@ const COLUMNS = 12, GAP = 7
 const write = (file, o) => fs.writeFileSync(file, JSON.stringify(o, null, 1) + '\n')
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'))
 
-const animals = fs.readdirSync(kit).filter(f => f.endsWith('.studio.defaults.json')).map(f => f.replace('.studio.defaults.json', '')).sort()
-const stand = read(path.join(here, 'demo_animal3d.stand.json')).stand
+const { stand, skip } = read(path.join(here, 'demo_animal3d.stand.json'))
+const animals = fs.readdirSync(kit).filter(f => f.endsWith('.studio.defaults.json')).map(f => f.replace('.studio.defaults.json', '')).filter(a => !skip.includes(a)).sort()
 
 const items = {}, idles = {}
 for (const a of animals) {
