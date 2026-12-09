@@ -1432,7 +1432,10 @@
         "far": 200,
         "bias": -0.0003,
         "normalBias": 0.03
-      }
+      },
+      "off": [
+        "shadow"
+      ]
     },
     "lights3d": {
       "grid": [
@@ -1461,6 +1464,55 @@
           "world3d"
         ]
       }
+    },
+    "shadow3d": {
+      "map": 4096,
+      "parts": {
+        "near": {
+          "at": [
+            0,
+            0
+          ],
+          "texels": 2048,
+          "half": 30,
+          "near": 1,
+          "far": 200,
+          "bias": -0.0003,
+          "normalBias": 0.03,
+          "blend": 4
+        },
+        "far": {
+          "at": [
+            2048,
+            0
+          ],
+          "texels": 2048,
+          "half": 60,
+          "near": 1,
+          "far": 200,
+          "bias": -0.0003,
+          "normalBias": 0.03,
+          "step": 10,
+          "turn": 0.02
+        },
+        "room": {
+          "at": [
+            1024,
+            2048
+          ],
+          "texels": 1024,
+          "near": 0,
+          "bias": -0.0003,
+          "normalBias": 0.03
+        }
+      },
+      "mods": {
+        "sun": "skydome3d",
+        "room": "world3d",
+        "still": [
+          "world3d"
+        ]
+      }
     }
   },
   "plugins": [
@@ -1475,6 +1527,7 @@
     "skydome3d",
     "particle3d",
     "world3d",
+    "shadow3d",
     "render3d",
     "lights3d",
     "chasecamera3d",

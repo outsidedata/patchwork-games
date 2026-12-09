@@ -105,6 +105,21 @@
           "url": "/games/demo_world3d/assets/smallville.art.rooms.json",
           "preload": true
         },
+        "smallville.art.interactions": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/smallville.art.interactions.json",
+          "preload": true
+        },
+        "smallville.art.world": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/smallville.art.world.json",
+          "preload": true
+        },
+        "smallville.art.areas": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/smallville.art.areas.json",
+          "preload": true
+        },
         "smallville.art_pictures": {
           "type": "texture",
           "url": "/games/demo_world3d/assets/looks/smallville.art.pictures.ktx2",
@@ -389,7 +404,10 @@
       },
       "mods": {
         "land": "terrain3d"
-      }
+      },
+      "off": [
+        "shadow"
+      ]
     },
     "hair3d": {
       "hairs": "smallville.art.hairs",
@@ -402,6 +420,69 @@
         ],
         "keeper": "gpgpu3d",
         "solids": "gpgpu3d"
+      }
+    },
+    "shadow3d": {
+      "map": 4096,
+      "parts": {
+        "near": {
+          "at": [
+            0,
+            0
+          ],
+          "texels": 2048,
+          "half": 30,
+          "near": 1,
+          "far": 200,
+          "bias": -0.0003,
+          "normalBias": 0.03,
+          "blend": 4
+        },
+        "far": {
+          "at": [
+            2048,
+            0
+          ],
+          "texels": 2048,
+          "half": 60,
+          "near": 1,
+          "far": 200,
+          "bias": -0.0003,
+          "normalBias": 0.03,
+          "step": 10,
+          "turn": 0.02
+        },
+        "hero": {
+          "at": [
+            0,
+            2048
+          ],
+          "texels": 1024,
+          "half": 2.5,
+          "near": 0.5,
+          "far": 60,
+          "bias": -0.0003,
+          "normalBias": 0.01
+        },
+        "room": {
+          "at": [
+            1024,
+            2048
+          ],
+          "texels": 1024,
+          "near": 0,
+          "bias": -0.0003,
+          "normalBias": 0.03
+        }
+      },
+      "mods": {
+        "sun": "skydome3d",
+        "hero": "anim",
+        "room": "world3d",
+        "still": [
+          "terrain3d",
+          "world3d"
+        ]
       }
     }
   },
@@ -422,6 +503,7 @@
     "skydome3d",
     "particle3d",
     "world3d",
+    "shadow3d",
     "gpgpu3d",
     "hair3d",
     "render3d",

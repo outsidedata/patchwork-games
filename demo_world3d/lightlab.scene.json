@@ -140,6 +140,21 @@
           "url": "/games/demo_world3d/assets/labrador.rig.json",
           "preload": true
         },
+        "lightlab.art_pictures": {
+          "type": "texture",
+          "url": "/games/demo_world3d/assets/lightlab/looks/lightlab.art.pictures.ktx2",
+          "preload": true
+        },
+        "lightlab.art.animals": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/lightlab/lightlab.art.animals.json",
+          "preload": true
+        },
+        "lightlab.art.bugs": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/lightlab/lightlab.art.bugs.json",
+          "preload": true
+        },
         "brown_bear-glb": {
           "type": "binary",
           "url": "/games/demo_world3d/assets/items/brown_bear.glb",
@@ -343,21 +358,6 @@
         "crow-table": {
           "type": "json",
           "url": "/games/demo_world3d/assets/items/crow.table.json",
-          "preload": true
-        },
-        "lightlab.art_pictures": {
-          "type": "texture",
-          "url": "/games/demo_world3d/assets/lightlab/looks/lightlab.art.pictures.ktx2",
-          "preload": true
-        },
-        "lightlab.art.animals": {
-          "type": "json",
-          "url": "/games/demo_world3d/assets/lightlab/lightlab.art.animals.json",
-          "preload": true
-        },
-        "lightlab.art.bugs": {
-          "type": "json",
-          "url": "/games/demo_world3d/assets/lightlab/lightlab.art.bugs.json",
           "preload": true
         }
       }
@@ -868,7 +868,10 @@
       },
       "mods": {
         "land": "terrain3d"
-      }
+      },
+      "off": [
+        "shadow"
+      ]
     },
     "lights3d": {
       "grid": [
@@ -1041,6 +1044,69 @@
       "mods": {
         "height": "terrain3d"
       }
+    },
+    "shadow3d": {
+      "map": 4096,
+      "parts": {
+        "near": {
+          "at": [
+            0,
+            0
+          ],
+          "texels": 2048,
+          "half": 30,
+          "near": 1,
+          "far": 200,
+          "bias": -0.0003,
+          "normalBias": 0.03,
+          "blend": 4
+        },
+        "far": {
+          "at": [
+            2048,
+            0
+          ],
+          "texels": 2048,
+          "half": 60,
+          "near": 1,
+          "far": 200,
+          "bias": -0.0003,
+          "normalBias": 0.03,
+          "step": 10,
+          "turn": 0.02
+        },
+        "hero": {
+          "at": [
+            0,
+            2048
+          ],
+          "texels": 1024,
+          "half": 2.5,
+          "near": 0.5,
+          "far": 60,
+          "bias": -0.0003,
+          "normalBias": 0.01
+        },
+        "room": {
+          "at": [
+            1024,
+            2048
+          ],
+          "texels": 1024,
+          "near": 0,
+          "bias": -0.0003,
+          "normalBias": 0.03
+        }
+      },
+      "mods": {
+        "sun": "skydome3d",
+        "hero": "anim",
+        "room": "world3d",
+        "still": [
+          "terrain3d",
+          "world3d"
+        ]
+      }
     }
   },
   "plugins": [
@@ -1062,6 +1128,7 @@
     "skydome3d",
     "particle3d",
     "world3d",
+    "shadow3d",
     "render3d",
     "lights3d",
     "chasecamera3d",

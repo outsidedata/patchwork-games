@@ -373,16 +373,7 @@
       }
     },
     "world3d": {
-      "place": "lightlab.art",
-      "mods": {
-        "sky": "skydome3d"
-      },
-      "animals": {
-        "bear": "bear",
-        "bird": "bird",
-        "dog": "dog"
-      },
-      "bugs": "bug"
+      "place": "lightlab.art"
     },
     "particle3d": {
       "effects": "effects"
@@ -404,12 +395,6 @@
           0.5
         ],
         "alpha": 0.5
-      },
-      "mods": {
-        "looks": "world3d",
-        "behaviors": [
-          "world3d"
-        ]
       },
       "cost": {
         "scale": [
@@ -507,13 +492,7 @@
     },
     "shapes3d": {
       "mods": {
-        "height": "terrain3d",
-        "shapes": [
-          "world3d"
-        ],
-        "carry": [
-          "world3d"
-        ]
+        "height": "terrain3d"
       }
     },
     "solids": {
@@ -539,57 +518,6 @@
           "span": 0.3,
           "probe": 0.5,
           "seekSpeed": 3
-        },
-        "bear": {
-          "radius": 0.5,
-          "height": 1.4,
-          "accel": 6,
-          "turnRate": 5,
-          "turnMax": 5,
-          "gravity": 9.8,
-          "jumpH": 0,
-          "step": 0.5,
-          "maxSlope": 0.8,
-          "slopeBand": 0.1,
-          "slide": 2,
-          "wade": 0.8,
-          "span": 0.4,
-          "probe": 0.6,
-          "seekSpeed": 1
-        },
-        "bird": {
-          "radius": 0.15,
-          "height": 0.25,
-          "accel": 6,
-          "turnRate": 8,
-          "turnMax": 8,
-          "gravity": 9.8,
-          "jumpH": 0,
-          "step": 0.15,
-          "maxSlope": 0.8,
-          "slopeBand": 0.1,
-          "slide": 2,
-          "wade": 0.1,
-          "span": 0.1,
-          "probe": 0.2,
-          "seekSpeed": 1
-        },
-        "dog": {
-          "radius": 0.3,
-          "height": 0.8,
-          "accel": 6,
-          "turnRate": 6,
-          "turnMax": 6,
-          "gravity": 9.8,
-          "jumpH": 0,
-          "step": 0.3,
-          "maxSlope": 0.8,
-          "slopeBand": 0.1,
-          "slide": 2,
-          "wade": 0.5,
-          "span": 0.2,
-          "probe": 0.4,
-          "seekSpeed": 1
         }
       },
       "mods": {
@@ -634,56 +562,10 @@
             "grounded": "grounded",
             "limp": "limp"
           }
-        },
-        "bear": {
-          "rig": "brown_bear-rig",
-          "item": "brown_bear",
-          "fade": 0.3,
-          "reads": {
-            "pos": "pos",
-            "yaw": "yaw",
-            "vel": "vel",
-            "grounded": "grounded",
-            "limp": "limp"
-          },
-          "measured": "brown_bear-table"
-        },
-        "bird": {
-          "rig": "crow-rig",
-          "item": "crow",
-          "fade": 0.2,
-          "reads": {
-            "pos": "pos",
-            "yaw": "yaw",
-            "vel": "vel",
-            "grounded": "grounded",
-            "limp": "limp"
-          },
-          "measured": "crow-table"
-        },
-        "dog": {
-          "rig": "labrador-rig",
-          "item": "labrador",
-          "fade": 0.25,
-          "reads": {
-            "pos": "pos",
-            "yaw": "yaw",
-            "vel": "vel",
-            "grounded": "grounded",
-            "limp": "limp"
-          },
-          "measured": "labrador-table"
         }
       },
       "mods": {
         "models": "item3d"
-      }
-    },
-    "nav3d": {
-      "mods": {
-        "graphs": [
-          "world3d"
-        ]
       }
     },
     "crowd3d": {
@@ -712,138 +594,10 @@
         "person"
       ]
     },
-    "npc3d": {
-      "mods": {
-        "route": "nav3d",
-        "behaviors": [
-          "world3d"
-        ],
-        "bodies": [
-          "animal3d"
-        ]
-      }
-    },
     "skydome3d": {
-      "day": 1200,
-      "look": {
-        "dayZenith": "#2a63b8",
-        "nightZenith": "#03050e",
-        "dayHorizon": "#e6d6bd",
-        "nightHorizon": "#0d0e1a",
-        "setZenith": "#47386b",
-        "setHorizon": "#fa7a38",
-        "sunHigh": "#fff4dc",
-        "sunLow": "#ff6b29",
-        "moon": "#8cadff",
-        "ground": "#4a4636",
-        "exposure": 1,
-        "nightOpen": 0.35,
-        "sunIntensity": 2.6,
-        "moonIntensity": 0.88,
-        "hemiDay": 1.1,
-        "hemiNight": 0.12,
-        "stars": 1,
-        "haze": 0.0005,
-        "mist": 0.01,
-        "starSize": 0.15,
-        "twinkle": 0.4,
-        "twinkles": 900,
-        "twinkleSpread": 5,
-        "sunShrink": [
-          0.05,
-          0.4
-        ],
-        "sunEdge": 0.85,
-        "moonEdge": 0.9,
-        "moonSize": 0.0045,
-        "radius": 1800,
-        "overcast": 0.2,
-        "envSun": 0.02,
-        "envMix": 0.05,
-        "envIntensity": 0.25
-      },
-      "shadow": {
-        "map": 2048,
-        "half": 60,
-        "near": 1,
-        "far": 200,
-        "bias": -0.0003,
-        "normalBias": 0.03
-      },
       "mods": {
         "land": "terrain3d"
-      },
-      "off": [
-        "shadow"
-      ]
-    },
-    "lights3d": {
-      "grid": [
-        16,
-        9
-      ],
-      "slices": 24,
-      "shadows": {
-        "atlas": 4096,
-        "tile": 256,
-        "bias": 0.04,
-        "normalBias": 0.05,
-        "budget": 48
       }
-    },
-    "ui": {
-      "panels": {
-        "interaction": {
-          "anchor": "top-left",
-          "interaction": {
-            "style": "interaction",
-            "key": "E"
-          }
-        }
-      },
-      "styles": {
-        "interaction": {
-          "fontFamily": "Arial, sans-serif",
-          "fontSize": 20,
-          "fontWeight": "bold",
-          "fill": 16777215,
-          "stroke": {
-            "color": 0,
-            "width": 4,
-            "join": "round"
-          }
-        }
-      },
-      "mods": {
-        "behaviors": [
-          "world3d"
-        ]
-      }
-    },
-    "bugs3d": {
-      "sheet": "bugs",
-      "blind": false,
-      "kinds": [
-        "bug"
-      ],
-      "swarms": [],
-      "scare": [
-        "player"
-      ],
-      "cut": 0.5,
-      "mods": {
-        "perches": [
-          "shapes3d"
-        ],
-        "behaviors": [
-          "shapes3d"
-        ],
-        "items": "item3d"
-      },
-      "webs": [],
-      "still": [
-        "caught"
-      ]
     },
     "item3d": {
       "items": {
@@ -925,60 +679,8 @@
         }
       }
     },
-    "flyer3d": {
-      "kinds": {
-        "bird": {
-          "radius": 0.15,
-          "accel": 4,
-          "turnRate": 4,
-          "turnMax": 3,
-          "climb": 3,
-          "dive": 3,
-          "clearance": 2,
-          "ceiling": 8,
-          "bank": 0.5,
-          "bankMax": 0.7,
-          "pitch": 0.08,
-          "pitchMax": 0.4,
-          "lean": 4,
-          "perch": 0.4,
-          "seekSpeed": 5
-        }
-      },
-      "mods": {
-        "height": "terrain3d"
-      }
-    },
     "shadow3d": {
-      "map": 4096,
       "parts": {
-        "near": {
-          "at": [
-            0,
-            0
-          ],
-          "texels": 2048,
-          "half": 30,
-          "near": 1,
-          "far": 200,
-          "bias": -0.0003,
-          "normalBias": 0.03,
-          "blend": 4
-        },
-        "far": {
-          "at": [
-            2048,
-            0
-          ],
-          "texels": 2048,
-          "half": 60,
-          "near": 1,
-          "far": 200,
-          "bias": -0.0003,
-          "normalBias": 0.03,
-          "step": 10,
-          "turn": 0.02
-        },
         "hero": {
           "at": [
             0,
@@ -990,25 +692,12 @@
           "far": 60,
           "bias": -0.0003,
           "normalBias": 0.01
-        },
-        "room": {
-          "at": [
-            1024,
-            2048
-          ],
-          "texels": 1024,
-          "near": 0,
-          "bias": -0.0003,
-          "normalBias": 0.03
         }
       },
       "mods": {
-        "sun": "skydome3d",
         "hero": "anim",
-        "room": "world3d",
         "still": [
-          "terrain3d",
-          "world3d"
+          "terrain3d"
         ]
       }
     }
@@ -1028,11 +717,7 @@
     "nav3d",
     "solids",
     "skydome3d",
-    "particle3d",
     "world3d",
-    "shadow3d",
-    "render3d",
-    "lights3d",
     "chasecamera3d",
     "ui"
   ],
@@ -1047,22 +732,10 @@
       "out": {}
     },
     "loader": {},
-    "particle3d": {
-      "next": 1,
-      "live": []
-    },
-    "skydome3d": {
-      "t": 600,
-      "rate": 0,
-      "doy": 138,
-      "lat": 45,
-      "phase": 0.538
-    },
     "render3d": {
       "camera": {
         "fov": 60,
         "near": 0.1,
-        "far": 2000,
         "at": [
           0,
           6,
@@ -1074,14 +747,9 @@
           21
         ]
       },
-      "pixelRatio": 1,
-      "tone": "neutral",
-      "exposure": 1,
-      "shadows": "soft",
       "background": "#a9c3dc"
     },
     "start": {
-      "slot": 0,
       "graph": "",
       "pos": [
         0,
@@ -1089,11 +757,6 @@
         0
       ],
       "yaw": 0
-    },
-    "npc3d": {
-      "time": 0,
-      "sounds": [],
-      "next": 1
     },
     "player": {
       "seat": 0,
@@ -1134,9 +797,6 @@
       "limp": false,
       "rig": "free"
     },
-    "world3d": {
-      "peopled": false
-    },
     "person": {
       "pos": [
         0,
@@ -1170,215 +830,6 @@
       "at": "",
       "going": "",
       "transfer": ""
-    },
-    "bear": {
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        0,
-        0,
-        0
-      ],
-      "yaw": 0,
-      "vel": [
-        0,
-        0,
-        0
-      ],
-      "grounded": true,
-      "sliding": false,
-      "speed": 0,
-      "want": [
-        0,
-        0
-      ],
-      "face": null,
-      "jump": false,
-      "side": 0,
-      "turned": 0,
-      "rig": "land",
-      "limp": false,
-      "rest": null,
-      "goal": null,
-      "stalled": 0,
-      "gap": null,
-      "pitch": 0,
-      "roll": 0,
-      "look": 0,
-      "gaze": null,
-      "seen": [],
-      "noticing": {},
-      "facts": [],
-      "doing": "",
-      "until": 0,
-      "wake": 0,
-      "arrived": false,
-      "told": null,
-      "route": null,
-      "since": 0,
-      "body": "brown_bear",
-      "clip": "Idle_Breathing_01",
-      "chains": [],
-      "activities": {},
-      "at": "",
-      "going": "",
-      "transfer": "",
-      "pace": 0,
-      "clips": {}
-    },
-    "bug": {
-      "bug": "",
-      "home": [
-        0,
-        0,
-        0
-      ],
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "head": [
-        0,
-        0,
-        1
-      ],
-      "up": [
-        0,
-        1,
-        0
-      ],
-      "state": "fly",
-      "aim": null,
-      "spot": null,
-      "tired": null,
-      "rest": 0,
-      "t": 0,
-      "phase": null,
-      "on": null,
-      "hover": 0,
-      "haunt": null
-    },
-    "bird": {
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        0,
-        0,
-        0
-      ],
-      "yaw": 0,
-      "vel": [
-        0,
-        0,
-        0
-      ],
-      "grounded": true,
-      "sliding": false,
-      "speed": 0,
-      "want": [
-        0,
-        0,
-        0
-      ],
-      "face": null,
-      "jump": false,
-      "side": 0,
-      "turned": 0,
-      "rig": "ground",
-      "limp": false,
-      "rest": null,
-      "goal": null,
-      "stalled": 0,
-      "gap": null,
-      "pitch": 0,
-      "roll": 0,
-      "look": 0,
-      "gaze": null,
-      "seen": [],
-      "noticing": {},
-      "facts": [],
-      "doing": "",
-      "until": 0,
-      "wake": 0,
-      "arrived": false,
-      "told": null,
-      "route": null,
-      "since": 0,
-      "body": "crow",
-      "clip": "Look",
-      "chains": [],
-      "activities": {},
-      "at": "",
-      "going": "",
-      "transfer": "",
-      "pace": 0,
-      "clips": {},
-      "walking": false
-    },
-    "dog": {
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        0,
-        0,
-        0
-      ],
-      "yaw": 0,
-      "vel": [
-        0,
-        0,
-        0
-      ],
-      "grounded": true,
-      "sliding": false,
-      "speed": 0,
-      "want": [
-        0,
-        0
-      ],
-      "face": null,
-      "jump": false,
-      "side": 0,
-      "turned": 0,
-      "rig": "land",
-      "limp": false,
-      "rest": null,
-      "goal": null,
-      "stalled": 0,
-      "gap": null,
-      "pitch": 0,
-      "roll": 0,
-      "look": 0,
-      "gaze": null,
-      "seen": [],
-      "noticing": {},
-      "facts": [],
-      "doing": "",
-      "until": 0,
-      "wake": 0,
-      "arrived": false,
-      "told": null,
-      "route": null,
-      "since": 0,
-      "body": "labrador",
-      "clip": "Idle",
-      "chains": [],
-      "activities": {},
-      "at": "",
-      "going": "",
-      "transfer": "",
-      "pace": 0,
-      "clips": {}
     }
   },
   "actors": [
@@ -1407,9 +858,6 @@
         0,
         -3
       ]
-    },
-    {
-      "is": "world3d"
     }
   ]
 }
