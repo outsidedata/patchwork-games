@@ -2,6 +2,721 @@
  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
  "things": [
   {
+   "thing": "north west tower/tower door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 1,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -60.0
+         ],
+         [
+          1.4,
+          0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "north west tower/tower door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.4,
+          -60.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "north west tower/tower door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "north east tower/tower door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 3,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -60.0
+         ],
+         [
+          1.4,
+          0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "north east tower/tower door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.4,
+          -60.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "north east tower/tower door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "south west tower/tower door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 5,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -60.0
+         ],
+         [
+          1.4,
+          0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "south west tower/tower door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.4,
+          -60.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "south west tower/tower door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "south east tower/tower door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 7,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -60.0
+         ],
+         [
+          1.4,
+          0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "south east tower/tower door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.4,
+          -60.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "south east tower/tower door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "keep/hall door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 26,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          70.0
+         ],
+         [
+          1.4,
+          -0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "keep/hall door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -0.0
+         ],
+         [
+          1.4,
+          70.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "keep/hall door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "kitchen/kitchen door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 102,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -80.0
+         ],
+         [
+          1.4,
+          0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "kitchen/kitchen door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.4,
+          -80.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "kitchen/kitchen door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "store/store door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 130,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          100.0
+         ],
+         [
+          1.4,
+          -0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "store/store door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -0.0
+         ],
+         [
+          1.4,
+          100.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "store/store door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "chapel/chapel door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 174,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -75.0
+         ],
+         [
+          1.4,
+          0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "chapel/chapel door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.4,
+          -75.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "chapel/chapel door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "armoury/armoury door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 194,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          85.0
+         ],
+         [
+          1.4,
+          -0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "armoury/armoury door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -0.0
+         ],
+         [
+          1.4,
+          85.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "armoury/armoury door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "lodging/chamber door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 212,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -25.0
+         ],
+         [
+          1.4,
+          0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "lodging/chamber door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.4,
+          -25.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "lodging/chamber door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "tavern/tavern door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 311,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -90.0
+         ],
+         [
+          1.4,
+          0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "tavern/tavern door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          0.0
+         ],
+         [
+          1.4,
+          -90.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "tavern/tavern door leaf shut"
+    }
+   }
+  },
+  {
    "thing": "tavern/tavern/tavern fan",
    "kind": "modern/colonial/interior/ceiling_fan",
    "row": 334,
@@ -34,6 +749,461 @@
       }
      },
      "animation": "tavern/tavern/tavern fan spin"
+    }
+   }
+  },
+  {
+   "thing": "workshop/workshop door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 348,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          110.0
+         ],
+         [
+          1.4,
+          -0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "workshop/workshop door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -0.0
+         ],
+         [
+          1.4,
+          110.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "workshop/workshop door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "hut west 1/hut door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 365,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          95.0
+         ],
+         [
+          1.4,
+          -0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "hut west 1/hut door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -0.0
+         ],
+         [
+          1.4,
+          95.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "hut west 1/hut door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "hut west 2/hut door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 375,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          95.0
+         ],
+         [
+          1.4,
+          -0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "hut west 2/hut door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -0.0
+         ],
+         [
+          1.4,
+          95.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "hut west 2/hut door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "hut west 3/hut door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 385,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          95.0
+         ],
+         [
+          1.4,
+          -0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "hut west 3/hut door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -0.0
+         ],
+         [
+          1.4,
+          95.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "hut west 3/hut door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "hut east 1/hut door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 395,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          95.0
+         ],
+         [
+          1.4,
+          -0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "hut east 1/hut door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -0.0
+         ],
+         [
+          1.4,
+          95.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "hut east 1/hut door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "hut east 2/hut door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 405,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          95.0
+         ],
+         [
+          1.4,
+          -0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "hut east 2/hut door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -0.0
+         ],
+         [
+          1.4,
+          95.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "hut east 2/hut door leaf shut"
+    }
+   }
+  },
+  {
+   "thing": "round hut/round hut door leaf",
+   "kind": "fantasy/medieval/village/door_leaf",
+   "row": 414,
+   "clips": {
+    "open": {
+     "about": "The board door swung open on its strap hinges, round its pintles, from shut.",
+     "how": "A player uses it (E) while it is shut.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          80.0
+         ],
+         [
+          1.4,
+          -0.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "round hut/round hut door leaf open"
+    },
+    "shut": {
+     "about": "The board door swung back shut into its opening.",
+     "how": "A player uses it (E) while it is open.",
+     "start": "off",
+     "loop": false,
+     "seconds": 1.4,
+     "tracks": {
+      "leaf": {
+       "turn": {
+        "axis": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "keys": [
+         [
+          0.0,
+          -0.0
+         ],
+         [
+          1.4,
+          80.0
+         ]
+        ]
+       }
+      }
+     },
+     "animation": "round hut/round hut door leaf shut"
     }
    }
   }
