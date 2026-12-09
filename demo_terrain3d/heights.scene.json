@@ -1,0 +1,122 @@
+{
+  "world": {
+    "terrain3d": {
+      "field": "heights",
+      "rings": [
+        {
+          "reach": 128,
+          "seg": 128
+        },
+        {
+          "reach": 512,
+          "seg": 128
+        },
+        {
+          "reach": 2048,
+          "seg": 64
+        }
+      ],
+      "shadowReach": 0,
+      "budget": 8,
+      "preload": true,
+      "seabed": false
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "store",
+    "player",
+    "terrain3d",
+    "skydome3d",
+    "render3d",
+    "chasecamera3d"
+  ],
+  "seats": 4,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "render3d": {
+      "camera": {
+        "fov": 62,
+        "near": 0.1,
+        "far": 12000,
+        "at": [
+          0,
+          80,
+          -450
+        ],
+        "look": [
+          0,
+          0,
+          0
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "shadows": "none"
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "skydome3d"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "at": [
+        0,
+        -450
+      ],
+      "up": 90,
+      "yaw": 0,
+      "pitch": 0.25
+    },
+    {
+      "is": "start",
+      "slot": 1,
+      "at": [
+        10,
+        -450
+      ],
+      "up": 90,
+      "yaw": 0,
+      "pitch": 0.25
+    },
+    {
+      "is": "start",
+      "slot": 2,
+      "at": [
+        20,
+        -450
+      ],
+      "up": 90,
+      "yaw": 0,
+      "pitch": 0.25
+    },
+    {
+      "is": "start",
+      "slot": 3,
+      "at": [
+        30,
+        -450
+      ],
+      "up": 90,
+      "yaw": 0,
+      "pitch": 0.25
+    }
+  ]
+}

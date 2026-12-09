@@ -9,6 +9,11 @@
         "uhd": { "type": "json", "url": "/games/demo_terrain3d/assets/uhd.json", "preload": true },
         "hd": { "type": "json", "url": "/games/demo_terrain3d/assets/hd.json", "preload": true },
         "lofi": { "type": "json", "url": "/games/demo_terrain3d/assets/lofi.json", "preload": true },
+        "heights": { "type": "json", "url": "/games/demo_terrain3d/assets/heights.json", "preload": true },
+        "heights-mound": { "type": "pixels", "url": "/games/demo_terrain3d/assets/heights/mound.png", "preload": true },
+        "heights-crater": { "type": "pixels", "url": "/games/demo_terrain3d/assets/heights/crater.png", "preload": true },
+        "heights-letter": { "type": "pixels", "url": "/games/demo_terrain3d/assets/heights/letter.png", "preload": true },
+        "heights-checker": { "type": "texture", "url": "/games/demo_terrain3d/assets/heights/checker.png", "wrap": "repeat" },
         "weathers": { "type": "json", "url": "/games/demo_terrain3d/assets/weathers.json", "preload": true },
         "tour": { "type": "json", "url": "/games/demo_terrain3d/assets/tour.json", "preload": true },
         "helvetiker": { "type": "json", "url": "/games/demo_terrain3d/assets/helvetiker_bold.typeface.json", "preload": true },
@@ -117,7 +122,8 @@
       "scenes": {
         "uhd": { "file": "uhd.scene.json", "suspend": true },
         "hd": { "file": "hd.scene.json", "suspend": true },
-        "lofi": { "file": "lofi.scene.json", "suspend": true }
+        "lofi": { "file": "lofi.scene.json", "suspend": true },
+        "heights": { "file": "heights.scene.json", "suspend": true }
       },
       "dt": 0.016666666666666666,
       "entry": "uhd",
