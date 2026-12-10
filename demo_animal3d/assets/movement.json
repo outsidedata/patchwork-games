@@ -1,0 +1,108 @@
+{
+ "player": {
+  "eye": "chase",
+  "camera": {
+   "minPitch": -0.5,
+   "maxPitch": 1.3,
+   "minDist": 3,
+   "maxDist": 40,
+   "zoom": 0.0015
+  },
+  "sens": 0.004,
+  "keys": {
+   "stick": [
+    [
+     "a",
+     "ArrowLeft"
+    ],
+    [
+     "d",
+     "ArrowRight"
+    ],
+    [
+     "w",
+     "ArrowUp"
+    ],
+    [
+     "s",
+     "ArrowDown"
+    ]
+   ],
+   "drag": "Mouse2",
+   "slots": {
+    "attack": [
+     "f"
+    ],
+    "sleep": [
+     "z"
+    ]
+   }
+  }
+ },
+ "alligator": {
+  "item": "alligator",
+  "measure": "alligator-verbs",
+  "turn": 3,
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "slots": {
+   "move": "walk",
+   "stand": "idle",
+   "attack": "attack"
+  }
+ },
+ "rat": {
+  "item": "rat",
+  "measure": "rat-verbs",
+  "turn": 6,
+  "tilt": {
+   "along": 0.1,
+   "across": 0.05,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "slots": {
+   "move": "walk",
+   "stand": "idle",
+   "sleep": {
+    "in": "idle_to_lie",
+    "hold": "lie",
+    "out": "lie_to_idle"
+   }
+  }
+ },
+ "elephant": {
+  "item": "elephant",
+  "measure": "elephant-verbs",
+  "turn": 2,
+  "tilt": {
+   "along": 1,
+   "across": 0.5,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "slots": {
+   "move": "walk",
+   "stand": "idle",
+   "attack": "attack_head",
+   "sleep": {
+    "in": "idle_to_lie",
+    "hold": "lie",
+    "out": "lie_to_idle"
+   }
+  }
+ }
+}

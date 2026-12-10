@@ -1,18 +1,35 @@
 // The seat's eye, for the row that is `mine`: render3d's camera at the row's `pos`, looking along its
 // `view` [yaw, pitch], set whole as a quaternion every frame. W and S fly forward and back, A and D
-// turn, Q and E tilt up and down, Shift climbs and Control sinks, the wheel paces.
+// turn, Q and E tilt up and down, Shift climbs and Control sinks, the wheel paces. That is the definition's `eye` `fly`
+// (`main`). With the eye `chase` (`movement`) the row is the animal itself: its definition's `keys.stick` walk it, the
+// mouse dragged with `keys.drag` held turns the view by `sens` a pixel, the keys of `keys.slots` press that slot, the wheel zooms, and chasecamera3d follows the row.
 import type * as THREE from 'three'
 import type { Row } from '#engine/engine.ts'
 import type { Plugins } from '#engine/browser.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
-import type { Binds } from '#plugins/player/player.plugin.ts'
+import type { Binds, Input } from '#plugins/player/player.plugin.ts'
 
 let ours = false
+let chasing = false
 let turn: THREE.Euler
 
 export function setup(row: Row, plugins: Plugins) {
   ours = row.data.mine === true
   if (!ours) return
+  const k = def(plugins.wire, row.kind)
+  chasing = k.eye === 'chase'
+  if (chasing) {
+    const press: Record<string, Input> = {}
+    for (const [slot, keys] of Object.entries(k.keys.slots as Record<string, string[]>)) for (const key of keys) press[key] = ['slot', slot]
+    plugins.player.bind({
+      press,
+      stick: [{ keys: k.keys.stick, send: (x, y) => ['stick', x, y] }],
+      drag: { key: k.keys.drag, send: (dx, dy) => ['look', -dx * k.sens, dy * k.sens] },
+      wheel: dy => ['zoom', dy],
+    } satisfies Binds)
+    plugins.chasecamera3d.follow(row.id)
+    return
+  }
   turn = new (plugins.render3d.THREE as typeof THREE).Euler(0, 0, 0, 'YXZ')
   const { turnRate, tiltRate } = def(plugins.wire, row.kind)
   let turned = performance.now()
@@ -33,7 +50,7 @@ export function setup(row: Row, plugins: Plugins) {
 }
 
 export function tick(row: Row, plugins: Plugins) {
-  if (!ours) return
+  if (!ours || chasing) return
   const camera: THREE.PerspectiveCamera | undefined = plugins.render3d.camera
   if (!camera) return
   camera.position.fromArray(row.data.pos)

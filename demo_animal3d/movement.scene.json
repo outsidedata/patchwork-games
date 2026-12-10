@@ -1,0 +1,254 @@
+{
+  "world": {
+    "seed": 1,
+    "defs": "movement",
+    "loader": {
+      "assets": {
+        "flat": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/flat.json",
+          "preload": true
+        },
+        "checker": {
+          "type": "texture",
+          "url": "/games/demo_animal3d/assets/checker.png",
+          "wrap": "repeat"
+        },
+        "looks": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/main.looks.json",
+          "preload": true
+        },
+        "alligator-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/alligator.glb",
+          "preload": true
+        },
+        "alligator-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/alligator.item.json",
+          "preload": true
+        },
+        "main_pictures": {
+          "type": "texture",
+          "url": "/games/demo_animal3d/assets/looks/main.pictures.ktx2",
+          "preload": true
+        },
+        "movement": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/movement.json",
+          "preload": true
+        },
+        "alligator-verbs": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/alligator.verbs.json",
+          "preload": true
+        },
+        "rat-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/rat.glb",
+          "preload": true
+        },
+        "rat-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/rat.item.json",
+          "preload": true
+        },
+        "elephant-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/elephant.glb",
+          "preload": true
+        },
+        "elephant-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/elephant.item.json",
+          "preload": true
+        },
+        "rat-verbs": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/rat.verbs.json",
+          "preload": true
+        },
+        "elephant-verbs": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/elephant.verbs.json",
+          "preload": true
+        }
+      }
+    },
+    "supershader3d": {
+      "looks": "looks"
+    },
+    "item3d": {
+      "items": {
+        "alligator": {
+          "glb": "alligator-glb",
+          "file": "alligator-item"
+        },
+        "rat": {
+          "glb": "rat-glb",
+          "file": "rat-item"
+        },
+        "elephant": {
+          "glb": "elephant-glb",
+          "file": "elephant-item"
+        }
+      }
+    },
+    "terrain3d": {
+      "field": "flat",
+      "rings": [
+        {
+          "reach": 64,
+          "seg": 64
+        },
+        {
+          "reach": 256,
+          "seg": 64
+        }
+      ],
+      "shadowReach": 64,
+      "budget": 8,
+      "seabed": false
+    },
+    "animal3d": {
+      "slots": {
+        "move": "move",
+        "stand": "stand",
+        "attack": "once",
+        "sleep": "state"
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "supershader3d",
+    "item3d",
+    "terrain3d",
+    "animal3d",
+    "environment3d",
+    "render3d",
+    "chasecamera3d",
+    "stats"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 960,
+      "height": 540
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "render3d": {
+      "camera": {
+        "fov": 60,
+        "near": 0.1,
+        "far": 400,
+        "at": [
+          0,
+          25,
+          -60
+        ],
+        "look": [
+          0,
+          0,
+          0
+        ]
+      },
+      "pixelRatio": 2,
+      "tone": "neutral",
+      "exposure": 1.2,
+      "shadows": "soft",
+      "background": "#9fb4cc"
+    },
+    "environment3d": {
+      "sun": {
+        "at": [
+          12,
+          30,
+          -10
+        ],
+        "color": "#ffe9d6",
+        "power": 2.2,
+        "shadow": {
+          "map": 2048,
+          "half": 60,
+          "near": 1,
+          "far": 200,
+          "distance": 100,
+          "bias": -0.0004,
+          "normalBias": 0.03
+        }
+      },
+      "sky": {
+        "color": "#b8c8e0",
+        "ground": "#404040",
+        "power": 1
+      }
+    },
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "as": "alligator",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "pitch": 0,
+      "roll": 0,
+      "stick": [
+        0,
+        0
+      ],
+      "go": [
+        0,
+        0
+      ],
+      "press": null,
+      "doing": null,
+      "phase": "",
+      "look": {
+        "yaw": 0,
+        "pitch": 0.35,
+        "dist": 9
+      },
+      "lift": 0.8,
+      "verb": "",
+      "clipT": 0
+    },
+    "start": {
+      "slot": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    }
+  ]
+}
