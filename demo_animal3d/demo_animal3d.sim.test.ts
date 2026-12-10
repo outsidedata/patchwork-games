@@ -135,6 +135,7 @@ test('[ and ] change the seat to the previous and next animal, in place, standin
   press('slot', 'attack')
   truth.step(DT)
   const at = [...me().data.pos]
+  const list = (defs as unknown as { player: { animals: string[] } }).player.animals
   const seen: string[] = []
   for (const dir of [1, 1, 1, -1]) {
     press('animal', dir)
@@ -144,5 +145,114 @@ test('[ and ] change the seat to the previous and next animal, in place, standin
     expect(me().data.verb).toBe((animalDefs[me().data.as].slots.stand as string))
     expect(me().data.doing).toBeNull()
   }
-  expect(seen).toEqual(['rat', 'elephant', 'alligator', 'elephant'])
+  expect(seen).toEqual([list[1], list[2], list[3], list[2]])
+  for (let i = 0; i < list.length - 2; i++) press('animal', 1)
+  truth.step(DT)
+  expect(me().data.as).toBe(list[0])
+})
+
+// The pond: `assets/pond.json`'s heightmap, its middle 45 m ahead of the start, its water deeper than any animal's wade
+// from z = 30 to z = 60 along x = 0. An animal is put at the shore at z = 20, facing the water.
+type Water = { wade: number; float: number; climb: number }
+const waterOf = (animal: string) => (defs as unknown as Record<string, { water: Water }>)[animal].water
+const slotsOf = (animal: string) => animalDefs[animal].slots as Record<string, string>
+
+async function atShore(animal: string) {
+  const seat = await seatAs(animal)
+  seat.me().data.pos = [0, 0, 20]
+  seat.truth.step(DT)
+  return seat
+}
+
+test('the duck held forward walks into the pond, paddles across on its surface verb, and walks out the far side', async () => {
+  const { truth, me, press } = await atShore('duck')
+  press('stick', 0, -1)
+  const modes: string[] = []
+  let paddled = false
+  for (let i = 0; i < 400 / DT && me().data.pos[2] < 70; i++) {
+    truth.step(DT)
+    const d = me().data
+    if (modes[modes.length - 1] !== d.mode) modes.push(d.mode)
+    if (d.mode === 'paddle') {
+      paddled = true
+      expect(d.verb).toBe(slotsOf('duck').paddle)
+      expect(d.pos[1]).toBeCloseTo(-waterOf('duck').float, 6)
+    } else expect(d.verb).toBe(slotsOf('duck').move)
+  }
+  expect(paddled).toBe(true)
+  expect(modes).toEqual(['walk', 'paddle', 'walk'])
+  expect(me().data.pos[2]).toBeGreaterThan(60)
+  expect(me().data.pos[1]).toBe(0)
+})
+
+test('the rat held forward goes no further into the pond than it wades', async () => {
+  const { truth, me, press } = await atShore('rat')
+  press('stick', 0, -1)
+  for (let i = 0; i < 120 / DT; i++) truth.step(DT)
+  expect(me().data.mode).toBe('walk')
+  expect(me().data.pos[2]).toBeGreaterThan(25)
+  expect(me().data.pos[1]).toBeGreaterThanOrEqual(-waterOf('rat').wade - 0.01)
+})
+
+test('the duck takes off with K, climbs under S, turns left under A, comes down under W and walks', async () => {
+  const { truth, me, press } = await seatAs('duck')
+  press('slot', 'fly')
+  truth.step(DT)
+  expect(me().data.mode).toBe('fly')
+  expect(me().data.verb).toBe(slotsOf('duck').fly)
+  press('stick', 0, 1)
+  for (let i = 0; i < 60; i++) truth.step(DT)
+  expect(me().data.pos[1]).toBeGreaterThan(1)
+  const yaw = me().data.yaw
+  press('stick', -1, 0)
+  for (let i = 0; i < 30; i++) truth.step(DT)
+  expect(me().data.yaw).toBeGreaterThan(yaw)
+  press('stick', 0, -1)
+  for (let i = 0; i < 600 && me().data.mode === 'fly'; i++) truth.step(DT)
+  expect(me().data.mode).toBe('walk')
+  expect(me().data.pos[1]).toBe(0)
+})
+
+test('the bear has no fly verb: K does nothing', async () => {
+  const { truth, me, press } = await seatAs('bear')
+  press('slot', 'fly')
+  truth.step(DT)
+  expect(me().data.mode).toBe('walk')
+})
+
+test('the alligator dives with Q, swims forward under W and not under S, rises under E and paddles again', async () => {
+  const { truth, me, press, until } = await atShore('alligator')
+  press('stick', 0, -1)
+  until(() => me().data.mode === 'paddle')
+  for (let i = 0; i < 4 / DT; i++) truth.step(DT)
+  press('stick', 0, 0)
+  press('rise', -1)
+  truth.step(DT)
+  expect(me().data.mode).toBe('swim')
+  for (let i = 0; i < 60; i++) truth.step(DT)
+  const surface = -waterOf('alligator').float
+  expect(me().data.pos[1]).toBeLessThan(surface)
+  expect(me().data.verb).toBe(slotsOf('alligator').swim)
+  press('rise', 0)
+  const z0 = me().data.pos[2]
+  press('stick', 0, 1)
+  for (let i = 0; i < 30; i++) truth.step(DT)
+  expect(me().data.pos[2]).toBe(z0)
+  press('stick', 0, -1)
+  for (let i = 0; i < 30; i++) truth.step(DT)
+  expect(me().data.pos[2]).toBeGreaterThan(z0)
+  press('stick', 0, 0)
+  press('rise', 1)
+  until(() => me().data.mode === 'paddle')
+  expect(me().data.pos[1]).toBeCloseTo(surface, 6)
+})
+
+test('the duck has no underwater verb: Q at the surface does nothing', async () => {
+  const { truth, me, press, until } = await atShore('duck')
+  press('stick', 0, -1)
+  until(() => me().data.mode === 'paddle')
+  press('stick', 0, 0)
+  press('rise', -1)
+  for (let i = 0; i < 30; i++) truth.step(DT)
+  expect(me().data.mode).toBe('paddle')
 })

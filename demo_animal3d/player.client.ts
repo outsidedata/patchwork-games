@@ -2,7 +2,7 @@
 // `view` [yaw, pitch], set whole as a quaternion every frame. W and S fly forward and back, A and D
 // turn, Q and E tilt up and down, Shift climbs and Control sinks, the wheel paces. That is the definition's `eye` `fly`
 // (`main`). With the eye `chase` (`movement`) the row is the animal itself: its definition's `keys.stick` walk it, the
-// mouse dragged with `keys.drag` held turns the view by `sens` a pixel, the keys of `keys.slots` press that slot, the wheel zooms, and chasecamera3d follows the row.
+// mouse dragged with `keys.drag` held turns the view by `sens` a pixel, the keys of `keys.slots` press that slot, the two of `keys.rise` lower and raise it underwater, the wheel zooms, and chasecamera3d follows the row.
 import type * as THREE from 'three'
 import type { Row } from '#engine/engine.ts'
 import type { Plugins } from '#engine/browser.ts'
@@ -25,6 +25,7 @@ export function setup(row: Row, plugins: Plugins) {
     plugins.player.bind({
       press,
       stick: [{ keys: k.keys.stick, send: (x, y) => ['stick', x, y] }],
+      axis: [{ keys: k.keys.rise, send: v => ['rise', v] }],
       drag: { key: k.keys.drag, send: (dx, dy) => ['look', -dx * k.sens, dy * k.sens] },
       wheel: dy => ['zoom', dy],
     } satisfies Binds)

@@ -4,11 +4,6 @@
     "defs": "movement",
     "loader": {
       "assets": {
-        "flat": {
-          "type": "json",
-          "url": "/games/demo_animal3d/assets/flat.json",
-          "preload": true
-        },
         "checker": {
           "type": "texture",
           "url": "/games/demo_animal3d/assets/checker.png",
@@ -73,6 +68,76 @@
           "type": "json",
           "url": "/games/demo_animal3d/assets/elephant.verbs.json",
           "preload": true
+        },
+        "pond": {
+          "type": "pixels",
+          "url": "/games/demo_animal3d/assets/pond.png",
+          "preload": true
+        },
+        "pondfield": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/pond.json",
+          "preload": true
+        },
+        "bald_eagle-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/bald_eagle.glb",
+          "preload": true
+        },
+        "bald_eagle-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/bald_eagle.item.json",
+          "preload": true
+        },
+        "bald_eagle-verbs": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/bald_eagle.verbs.json",
+          "preload": true
+        },
+        "duck-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/duck.glb",
+          "preload": true
+        },
+        "duck-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/duck.item.json",
+          "preload": true
+        },
+        "duck-verbs": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/duck.verbs.json",
+          "preload": true
+        },
+        "goose-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/goose.glb",
+          "preload": true
+        },
+        "goose-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/goose.item.json",
+          "preload": true
+        },
+        "goose-verbs": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/goose.verbs.json",
+          "preload": true
+        },
+        "bear-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/bear.glb",
+          "preload": true
+        },
+        "bear-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/bear.item.json",
+          "preload": true
+        },
+        "bear-verbs": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/bear.verbs.json",
+          "preload": true
         }
       }
     },
@@ -92,11 +157,27 @@
         "elephant": {
           "glb": "elephant-glb",
           "file": "elephant-item"
+        },
+        "bald_eagle": {
+          "glb": "bald_eagle-glb",
+          "file": "bald_eagle-item"
+        },
+        "duck": {
+          "glb": "duck-glb",
+          "file": "duck-item"
+        },
+        "goose": {
+          "glb": "goose-glb",
+          "file": "goose-item"
+        },
+        "bear": {
+          "glb": "bear-glb",
+          "file": "bear-item"
         }
       }
     },
     "terrain3d": {
-      "field": "flat",
+      "field": "pondfield",
       "rings": [
         {
           "reach": 64,
@@ -109,14 +190,25 @@
       ],
       "shadowReach": 64,
       "budget": 8,
-      "seabed": false
+      "seabed": true
     },
     "animal3d": {
       "slots": {
         "move": "move",
         "stand": "stand",
         "attack": "once",
-        "sleep": "state"
+        "sleep": "state",
+        "paddle": "paddle",
+        "float": "float",
+        "swim": "swim",
+        "fly": "fly"
+      }
+    },
+    "kinematics3d": {
+      "mods": {
+        "behaviors": [
+          "animal3d"
+        ]
       }
     }
   },
@@ -221,7 +313,16 @@
       },
       "lift": 0.8,
       "verb": "",
-      "clipT": 0
+      "clipT": 0,
+      "mode": "walk",
+      "rise": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "landed": false
     },
     "start": {
       "slot": 0,

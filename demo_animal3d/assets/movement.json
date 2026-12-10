@@ -35,17 +35,32 @@
     ],
     "sleep": [
      "z"
+    ],
+    "fly": [
+     "k"
     ]
    },
    "animal": {
     "[": -1,
     "]": 1
-   }
+   },
+   "rise": [
+    [
+     "q"
+    ],
+    [
+     "e"
+    ]
+   ]
   },
   "animals": [
    "alligator",
    "rat",
-   "elephant"
+   "elephant",
+   "bald_eagle",
+   "duck",
+   "goose",
+   "bear"
   ]
  },
  "alligator": {
@@ -64,7 +79,15 @@
   "slots": {
    "move": "walk",
    "stand": "idle",
-   "attack": "attack"
+   "attack": "attack",
+   "paddle": "swim_surface",
+   "float": "swim_surface_idle",
+   "swim": "swim_underwater"
+  },
+  "water": {
+   "wade": 0.3,
+   "float": 0.15,
+   "climb": 1
   }
  },
  "rat": {
@@ -88,6 +111,11 @@
     "hold": "lie",
     "out": "lie_to_idle"
    }
+  },
+  "water": {
+   "wade": 0.05,
+   "float": 0.02,
+   "climb": 1
   }
  },
  "elephant": {
@@ -112,6 +140,123 @@
     "hold": "lie",
     "out": "lie_to_idle"
    }
+  },
+  "water": {
+   "wade": 1.5,
+   "float": 1,
+   "climb": 1
+  }
+ },
+ "bald_eagle": {
+  "item": "bald_eagle",
+  "measure": "bald_eagle-verbs",
+  "turn": 3,
+  "tilt": {
+   "along": 0.25,
+   "across": 0.15,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "water": {
+   "wade": 0.15,
+   "float": 0.1,
+   "climb": 1
+  },
+  "air": {
+   "climb": 2
+  },
+  "slots": {
+   "move": "walk",
+   "stand": "idle",
+   "paddle": "swim",
+   "float": "idle_water",
+   "fly": "fly"
+  }
+ },
+ "duck": {
+  "item": "duck",
+  "measure": "duck-verbs",
+  "turn": 4,
+  "tilt": {
+   "along": 0.15,
+   "across": 0.08,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "water": {
+   "wade": 0.1,
+   "float": 0.05,
+   "climb": 1
+  },
+  "air": {
+   "climb": 2
+  },
+  "slots": {
+   "move": "walk",
+   "stand": "idle",
+   "paddle": "swim",
+   "float": "swim",
+   "fly": "fly"
+  }
+ },
+ "goose": {
+  "item": "goose",
+  "measure": "goose-verbs",
+  "turn": 4,
+  "tilt": {
+   "along": 0.2,
+   "across": 0.1,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "water": {
+   "wade": 0.1,
+   "float": 0.05,
+   "climb": 1
+  },
+  "air": {
+   "climb": 2
+  },
+  "slots": {
+   "move": "walk",
+   "stand": "idle",
+   "paddle": "swim",
+   "float": "swim",
+   "fly": "fly"
+  }
+ },
+ "bear": {
+  "item": "bear",
+  "measure": "bear-verbs",
+  "turn": 2.5,
+  "tilt": {
+   "along": 0.8,
+   "across": 0.4,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "water": {
+   "wade": 0.8,
+   "float": 0.4,
+   "climb": 1
+  },
+  "slots": {
+   "move": "walk",
+   "stand": "idle",
+   "paddle": "swim",
+   "float": "swim_idle"
   }
  }
 }
