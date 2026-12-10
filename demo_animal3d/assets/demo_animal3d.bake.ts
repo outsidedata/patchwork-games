@@ -9,10 +9,8 @@
 //                         the scene's one looks file and its pictures, by the `looks` tool, of every material the
 //                         animals are drawn in, its pictures' stack in the scene's catalogue
 //   <animal>.rig.json     each animal's rig (`rigs`): its one clip, its row's clip in the scene (its kit default verb),
-//                         measured, its `still` role; the animal the movement scene plays (its `player` kind's item)
-//                         also every clip of its item named by a gait verb of `demo_animal3d.gaits.json`, each a loop
-//                         gear anim picks by speed,
-//                         but for a take that carries the body nowhere, which is left out
+//                         measured, its `still` role, and the gait clips `demo_animal3d.gaits.json` lists for it
+//                         (verbs of its item), each a loop gear anim picks by speed
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -65,8 +63,7 @@ export async function rigs(clipsOf: Record<string, Record<string, { animation?: 
   const read = (file: string) => JSON.parse(fs.readFileSync(path.join(here, file), 'utf8'))
   const rows: Record<string, { clip: string }> = JSON.parse(fs.readFileSync(SCENE, 'utf8')).prefabs
   const measures: Record<string, Measure> = read('demo_animal3d.measure.json')
-  const gaits: string[] = read('demo_animal3d.gaits.json')
-  const played: string = JSON.parse(fs.readFileSync(path.join(here, '..', 'movement.scene.json'), 'utf8')).world.anim.kinds.player.item
+  const gaits: Record<string, string[]> = read('demo_animal3d.gaits.json')
   for (const animal of Object.keys(clipsOf)) if (!measures[animal]) {
     measures[animal] = await bonesOf(animal)
     console.log(`${animal}: bones picked into demo_animal3d.measure.json`, JSON.stringify(measures[animal]))
@@ -74,11 +71,9 @@ export async function rigs(clipsOf: Record<string, Record<string, { animation?: 
   fs.writeFileSync(path.join(here, 'demo_animal3d.measure.json'), JSON.stringify(Object.fromEntries(Object.entries(measures).sort()), null, 1) + '\n')
   for (const [animal, clips] of Object.entries(clipsOf)) {
     const idle = rows[animal].clip, m = measures[animal]
-    const gears = animal === played ? gaits.filter(g => clips[g] && g !== idle) : []
-    const all = await measured(animal, path.join(here, 'items', `${animal}.glb`), Object.fromEntries([idle, ...gears].map(c => [c, clips[c]])), m)
-    // a gait whose take carries the body nowhere (no tracks, or walked on the spot) is no gear: anim refuses it
-    const table = Object.fromEntries(Object.entries(all).filter(([c, t]) => !gears.includes(c) || (t.dur > 0 && Math.hypot(t.forward, t.left) > 0)))
-    for (const c of Object.keys(all)) if (!table[c]) console.log(`${animal}: its ${c} carries it nowhere, left out`)
+    const gears = gaits[animal] ?? []
+    for (const g of gears) if (!clips[g]) throw new Error(`demo_animal3d's bake: demo_animal3d.gaits.json gives ${animal} the gait ${g}, which its item has no clip of`)
+    const table = await measured(animal, path.join(here, 'items', `${animal}.glb`), Object.fromEntries([idle, ...gears].map(c => [c, clips[c]])), m)
     const rig = {
       clips: Object.fromEntries(Object.keys(table).map(c => [c, { loop: clips[c].loop ?? false, ...(gears.includes(c) ? { gear: 0 } : {}), stance: 'land' }])),
       roles: { still: 'idle' },
