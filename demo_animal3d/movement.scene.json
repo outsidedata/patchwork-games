@@ -210,6 +210,64 @@
           "animal3d"
         ]
       }
+    },
+    "ocean3d": {
+      "windSpeed": 4,
+      "windDeg": 30,
+      "fetchKm": 3,
+      "swellScale": 0,
+      "swellDeg": 65,
+      "amp": 0.05,
+      "chop": 0.9,
+      "foamRecovery": 0.35,
+      "seed": 731,
+      "patches": [
+        240,
+        40,
+        9
+      ],
+      "shoalDepth": 2,
+      "shoalFloor": 0,
+      "repeat": 200,
+      "weather": {
+        "windRef": 12,
+        "floor": 0.3
+      },
+      "light": {
+        "sun": [
+          0.45,
+          0.35,
+          0.82
+        ],
+        "sunColor": "#fff2db",
+        "zenith": "#2961b3",
+        "horizon": "#bdd1e0"
+      },
+      "deep": "#0b2a2f",
+      "scatter": "#1f6a66",
+      "glow": 0.3,
+      "glowPower": 4,
+      "glint": 1.4,
+      "glintPower": 480,
+      "foamColour": "#e8f0f0",
+      "foamJ": [
+        0.5,
+        0.8
+      ],
+      "bubbles": 2,
+      "bubbleEdge": 0.25,
+      "alpha": 0.55,
+      "clearDepth": 8,
+      "rings": 120,
+      "segs": 192,
+      "far": 400,
+      "depthHalf": 1200,
+      "depthMax": 32,
+      "depthRes": 256,
+      "depthRows": 8,
+      "mods": {
+        "land": "terrain3d"
+      }
     }
   },
   "plugins": [
@@ -219,6 +277,7 @@
     "supershader3d",
     "item3d",
     "terrain3d",
+    "ocean3d",
     "animal3d",
     "environment3d",
     "render3d",
@@ -332,6 +391,9 @@
         0
       ],
       "yaw": 0
+    },
+    "ocean3d": {
+      "t": 0
     }
   },
   "actors": [
@@ -350,6 +412,9 @@
         0
       ],
       "yaw": 0
+    },
+    {
+      "is": "ocean3d"
     }
   ]
 }

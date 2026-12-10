@@ -6,9 +6,10 @@ import type { Scene, Sim } from '#engine/engine.ts'
 import { scenemanager } from '#plugins/scenemanager/scenemanager.sim.ts'
 import { loader } from '#plugins/loader/loader.sim.ts'
 import { controlled } from '#plugins/animal3d/animal3d.sim.ts'
+import { ocean3d } from '#plugins/ocean3d/ocean3d.sim.ts'
 import { start } from './start.sim.ts'
 import file from './movement.scene.json' with { type: 'json' }
 
-export const sim: Sim = { scenemanager, loader, player: controlled, start }
+export const sim: Sim = { scenemanager, loader, ocean3d, player: controlled, start }
 
 export const scene = file as Scene
