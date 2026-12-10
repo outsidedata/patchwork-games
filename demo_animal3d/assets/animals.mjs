@@ -2,11 +2,10 @@
 // kind with a `<animal>.studio.defaults.json`): `node games/demo_animal3d/assets/animals.mjs`, then `yarn bake
 // demo_animal3d`. It writes:
 //   demo_animal3d.items.json    each animal an item of its kit kind, on its kit defaults, playing none
-//   demo_animal3d.animals.json  each animal's idle: its kit default `Playing`, or for an animal whose default is none,
-//                               the clip `demo_animal3d.stand.json` names
 //   demo_animal3d.json          each animal's definition (animal3d's `animal`, npc3d with no behaviours), the eye's kept
-//   ../main.scene.json          each animal's rig in the catalogue, its walker and anim kind, its row, and one actor
-//                               of it, side by side in rows of COLUMNS, GAP metres apart; the rest of the scene kept
+//   ../main.scene.json          each animal's rig in the catalogue, its walker and anim kind, its row playing its kit
+//                               default `Playing` (a verb: idle, or swim or look), and one actor of it, side by side in
+//                               rows of COLUMNS, GAP metres apart; the rest of the scene kept
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -19,19 +18,15 @@ const COLUMNS = 12, GAP = 7
 const write = (file, o) => fs.writeFileSync(file, JSON.stringify(o, null, 1) + '\n')
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'))
 
-const { stand, skip } = read(path.join(here, 'demo_animal3d.stand.json'))
-const animals = fs.readdirSync(kit).filter(f => f.endsWith('.studio.defaults.json')).map(f => f.replace('.studio.defaults.json', '')).filter(a => !skip.includes(a)).sort()
+const animals = fs.readdirSync(kit).filter(f => f.endsWith('.studio.defaults.json')).map(f => f.replace('.studio.defaults.json', '')).sort()
 
 const items = {}, idles = {}
 for (const a of animals) {
   const keys = read(path.join(kit, `${a}.studio.defaults.json`))
-  const idle = keys.Playing === 'none' ? stand[a] : keys.Playing
-  if (!idle) throw new Error(`animals.mjs: ${a}'s kit default Playing is none and demo_animal3d.stand.json names no clip for it`)
-  idles[a] = { idle }
+  idles[a] = keys.Playing
   items[a] = { kind: `animals/rigged/${a}`, keys: { ...keys, Playing: 'none' } }
 }
 write(path.join(here, 'demo_animal3d.items.json'), { picture: 256, items })
-write(path.join(here, 'demo_animal3d.animals.json'), idles)
 
 const defsFile = path.join(here, 'demo_animal3d.json')
 const defs = { player: read(defsFile).player }
@@ -66,7 +61,7 @@ animals.forEach((a, i) => {
   w.loader.assets[`${a}-rig`] = { type: 'json', url: `${URL}${a}.rig.json`, preload: true }
   w.walker.kinds[a] = walk
   w.anim.kinds[a] = { rig: `${a}-rig`, item: a, fade: 0.3, reads }
-  scene.prefabs[a] = { ...row, body: a, clip: idles[a].idle }
+  scene.prefabs[a] = { ...row, body: a, clip: idles[a] }
   const at = [(i % COLUMNS - (COLUMNS - 1) / 2) * GAP, 0, (Math.floor(i / COLUMNS) - (rows - 1) / 2) * GAP]
   scene.actors.push({ is: a, pos: at, to: [...at], yaw: Math.PI })
 })

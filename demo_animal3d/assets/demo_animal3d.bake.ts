@@ -8,8 +8,8 @@
 //   main.looks.json, looks/
 //                         the scene's one looks file and its pictures, by the `looks` tool, of every material the
 //                         animals are drawn in, its pictures' stack in the scene's catalogue
-//   <animal>.rig.json     each animal's whole rig (`rigs`): every clip of its item, each measured, its `still` role
-//                         playing the idle `demo_animal3d.animals.json` names
+//   <animal>.rig.json     each animal's rig (`rigs`): its one clip, its row's clip in the scene (its kit default verb),
+//                         measured, its `still` role
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -23,9 +23,8 @@ const root = path.join(here, '..', '..', '..')
 const URL = '/games/demo_animal3d/assets/'
 const SCENE = path.join(here, '..', 'main.scene.json')
 
-// Every animal's rig, whole, for any game to load as it is: every clip of its item, looping as the item says, its
-// still role the idle `demo_animal3d.animals.json` names, and anim's table of every clip measured off its glb by
-// animal3d's measure, on the bones `demo_animal3d.measure.json` names for it.
+// Every animal's rig: the one clip it plays, its row's clip in the scene, looping as the item says, its still role,
+// and anim's table of it measured off its glb by animal3d's measure, on the bones `demo_animal3d.measure.json` names for it.
 // The bones animal3d's measure needs for an animal `demo_animal3d.measure.json` has none for, read off its glb at rest:
 // `front` its head, `back` its pelvis or hips, `feet` the lowest bone in each corner round the hips (left or right,
 // ahead or behind) within the lowest 15% of its height, `planted` 2% of its height. Written into the file, where it
@@ -61,18 +60,16 @@ async function bonesOf(animal: string): Promise<Measure> {
 
 export async function rigs(clipsOf: Record<string, Record<string, { animation?: string; loop?: boolean }>>) {
   const read = (file: string) => JSON.parse(fs.readFileSync(path.join(here, file), 'utf8'))
-  const animals: Record<string, { idle: string }> = read('demo_animal3d.animals.json')
+  const rows: Record<string, { clip: string }> = JSON.parse(fs.readFileSync(SCENE, 'utf8')).prefabs
   const measures: Record<string, Measure> = read('demo_animal3d.measure.json')
-  for (const animal of Object.keys(animals)) if (!measures[animal]) {
+  for (const animal of Object.keys(clipsOf)) if (!measures[animal]) {
     measures[animal] = await bonesOf(animal)
     console.log(`${animal}: bones picked into demo_animal3d.measure.json`, JSON.stringify(measures[animal]))
   }
   fs.writeFileSync(path.join(here, 'demo_animal3d.measure.json'), JSON.stringify(Object.fromEntries(Object.entries(measures).sort()), null, 1) + '\n')
-  for (const [animal, { idle }] of Object.entries(animals)) {
-    const clips = clipsOf[animal], m = measures[animal]
-    if (!clips) throw new Error(`demo_animal3d's bake: demo_animal3d.animals.json names ${animal}, which demo_animal3d.items.json has not`)
-    if (!clips[idle]) throw new Error(`demo_animal3d's bake: ${animal}'s idle ${idle} is not one of its clips: ${Object.keys(clips).join(', ')}`)
-    const table = await measured(animal, path.join(here, 'items', `${animal}.glb`), clips, m)
+  for (const [animal, clips] of Object.entries(clipsOf)) {
+    const idle = rows[animal].clip, m = measures[animal]
+    const table = await measured(animal, path.join(here, 'items', `${animal}.glb`), { [idle]: clips[idle] }, m)
     const rig = {
       clips: Object.fromEntries(Object.keys(table).map(c => [c, { loop: clips[c].loop ?? false, stance: 'land' }])),
       roles: { still: 'idle' },
