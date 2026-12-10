@@ -21,6 +21,7 @@ export function setup(row: Row, plugins: Plugins) {
   if (chasing) {
     const press: Record<string, Input> = {}
     for (const [slot, keys] of Object.entries(k.keys.slots as Record<string, string[]>)) for (const key of keys) press[key] = ['slot', slot]
+    for (const [key, dir] of Object.entries(k.keys.animal as Record<string, number>)) press[key] = ['animal', dir]
     plugins.player.bind({
       press,
       stick: [{ keys: k.keys.stick, send: (x, y) => ['stick', x, y] }],

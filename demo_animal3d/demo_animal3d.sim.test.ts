@@ -129,3 +129,20 @@ describe.each(['alligator', 'rat', 'elephant'])('the seat as the %s', animal => 
     expect(me().data.verb).toBe(move)
   })
 })
+
+test('[ and ] change the seat to the previous and next animal, in place, standing', async () => {
+  const { truth, me, press } = await seatAs('alligator')
+  press('slot', 'attack')
+  truth.step(DT)
+  const at = [...me().data.pos]
+  const seen: string[] = []
+  for (const dir of [1, 1, 1, -1]) {
+    press('animal', dir)
+    truth.step(DT)
+    seen.push(me().data.as)
+    expect(me().data.pos).toEqual(at)
+    expect(me().data.verb).toBe((animalDefs[me().data.as].slots.stand as string))
+    expect(me().data.doing).toBeNull()
+  }
+  expect(seen).toEqual(['rat', 'elephant', 'alligator', 'elephant'])
+})
