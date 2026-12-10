@@ -1,9 +1,6 @@
 // The seat's eye, for the row that is `mine`: render3d's camera at the row's `pos`, looking along its
 // `view` [yaw, pitch], set whole as a quaternion every frame. W and S fly forward and back, A and D
-// turn, Q and E tilt up and down, Shift climbs and Control sinks, the wheel paces. That is the definition's `eye`
-// `fly` (main's). With `eye` `chase` (movement's) the row is the alligator (`rider.sim.ts`): the definition's `keys`
-// walk it (`stick`) and hold `fast`, the mouse dragged with `drag` held sends `look` with its pixels times `sens`, the
-// wheel `zoom`, and chasecamera3d holds the camera on the row.
+// turn, Q and E tilt up and down, Shift climbs and Control sinks, the wheel paces.
 import type * as THREE from 'three'
 import type { Row } from '#engine/engine.ts'
 import type { Plugins } from '#engine/browser.ts'
@@ -16,17 +13,6 @@ let turn: THREE.Euler
 export function setup(row: Row, plugins: Plugins) {
   ours = row.data.mine === true
   if (!ours) return
-  const k = def(plugins.wire, row.kind)
-  if (k.eye === 'chase') {
-    plugins.player.bind({
-      stick: [{ keys: k.keys.stick, send: (x, y) => ['stick', x, y] }],
-      hold: [{ keys: [k.keys.fast], send: v => ['fast', v > 0 ? 1 : 0] }],
-      drag: { key: k.keys.drag, send: (dx, dy) => ['look', -dx * k.sens, dy * k.sens] },
-      wheel: dy => ['zoom', dy],
-    } satisfies Binds)
-    plugins.chasecamera3d.follow(row.id)
-    return
-  }
   turn = new (plugins.render3d.THREE as typeof THREE).Euler(0, 0, 0, 'YXZ')
   const { turnRate, tiltRate } = def(plugins.wire, row.kind)
   let turned = performance.now()
@@ -47,7 +33,7 @@ export function setup(row: Row, plugins: Plugins) {
 }
 
 export function tick(row: Row, plugins: Plugins) {
-  if (!ours || def(plugins.wire, row.kind).eye === 'chase') return
+  if (!ours) return
   const camera: THREE.PerspectiveCamera | undefined = plugins.render3d.camera
   if (!camera) return
   camera.position.fromArray(row.data.pos)
