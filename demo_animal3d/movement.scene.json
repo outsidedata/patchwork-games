@@ -201,7 +201,10 @@
         "paddle": "paddle",
         "float": "float",
         "swim": "swim",
-        "fly": "fly"
+        "fly": "fly",
+        "takeoff": "takeoff",
+        "glide": "glide",
+        "land": "land"
       }
     },
     "kinematics3d": {
@@ -381,7 +384,11 @@
         0
       ],
       "grounded": true,
-      "landed": false
+      "landed": false,
+      "flight": "",
+      "step": 0,
+      "base": 0,
+      "vy": 0
     },
     "start": {
       "slot": 0,

@@ -166,14 +166,24 @@
    "climb": 1
   },
   "air": {
-   "climb": 2
+   "climb": 2,
+   "gravity": 9.8,
+   "lift": 9.5,
+   "flap": 11.3,
+   "sag": 2,
+   "floor": 1.5,
+   "reach": 2.5,
+   "launch": 3
   },
   "slots": {
    "move": "walk",
    "stand": "idle",
    "paddle": "swim",
    "float": "idle_water",
-   "fly": "fly"
+   "fly": "fly",
+   "takeoff": "idle_to_fly_4",
+   "glide": "glide",
+   "land": "fly_to_idle_4"
   }
  },
  "duck": {
@@ -195,14 +205,29 @@
    "climb": 1
   },
   "air": {
-   "climb": 2
+   "climb": 2,
+   "gravity": 9.8,
+   "lift": 9.3,
+   "flap": 11.8,
+   "sag": 1.5,
+   "floor": 1,
+   "reach": 2,
+   "launch": 4
   },
   "slots": {
    "move": "walk",
    "stand": "idle",
    "paddle": "swim",
    "float": "swim",
-   "fly": "fly"
+   "fly": "fly",
+   "takeoff": [
+    "take_off_run",
+    "take_off"
+   ],
+   "land": [
+    "land_approach",
+    "land"
+   ]
   }
  },
  "goose": {
@@ -224,14 +249,30 @@
    "climb": 1
   },
   "air": {
-   "climb": 2
+   "climb": 2,
+   "gravity": 9.8,
+   "lift": 9.3,
+   "flap": 11.8,
+   "sag": 1.5,
+   "floor": 1,
+   "reach": 2,
+   "launch": 4
   },
   "slots": {
    "move": "walk",
    "stand": "idle",
    "paddle": "swim",
    "float": "swim",
-   "fly": "fly"
+   "fly": "fly",
+   "takeoff": [
+    "take_off_run",
+    "take_off"
+   ],
+   "glide": "glide",
+   "land": [
+    "land_approach",
+    "land"
+   ]
   }
  },
  "bear": {

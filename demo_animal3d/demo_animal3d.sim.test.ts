@@ -156,6 +156,8 @@ test('[ and ] change the seat to the previous and next animal, in place, standin
 type Water = { wade: number; float: number; climb: number }
 const waterOf = (animal: string) => (defs as unknown as Record<string, { water: Water }>)[animal].water
 const slotsOf = (animal: string) => animalDefs[animal].slots as Record<string, string>
+const listOf = (animal: string, slot: string) => animalDefs[animal].slots[slot] as string[]
+const airOf = (animal: string) => (defs as unknown as Record<string, { air: { floor: number; reach: number; sag: number } }>)[animal].air
 
 async function atShore(animal: string) {
   const seat = await seatAs(animal)
@@ -194,23 +196,57 @@ test('the rat held forward goes no further into the pond than it wades', async (
   expect(me().data.pos[1]).toBeGreaterThanOrEqual(-waterOf('rat').wade - 0.01)
 })
 
-test('the duck takes off with K, climbs under S, turns left under A, comes down under W and walks', async () => {
-  const { truth, me, press } = await seatAs('duck')
+test('the duck takes off with K on its takeoff verbs, climbs under S, turns under A, comes down under W to its floor and lands only on K near it', async () => {
+  const { truth, me, press, until } = await seatAs('duck')
+  const air = airOf('duck')
   press('slot', 'fly')
   truth.step(DT)
   expect(me().data.mode).toBe('fly')
-  expect(me().data.verb).toBe(slotsOf('duck').fly)
+  expect(me().data.verb).toBe(listOf('duck', 'takeoff')[0])
+  until(() => me().data.flight === 'flap')
+  expect(me().data.pos[1]).toBeGreaterThan(0.5)
   press('stick', 0, 1)
-  for (let i = 0; i < 60; i++) truth.step(DT)
-  expect(me().data.pos[1]).toBeGreaterThan(1)
+  for (let i = 0; i < 120; i++) truth.step(DT)
+  expect(me().data.verb).toBe(slotsOf('duck').fly)
+  expect(me().data.pos[1]).toBeGreaterThan(air.reach + 1)
+  // high up, K does nothing
+  press('slot', 'fly')
+  truth.step(DT)
+  expect(me().data.flight).not.toBe('land')
   const yaw = me().data.yaw
   press('stick', -1, 0)
   for (let i = 0; i < 30; i++) truth.step(DT)
   expect(me().data.yaw).toBeGreaterThan(yaw)
   press('stick', 0, -1)
-  for (let i = 0; i < 600 && me().data.mode === 'fly'; i++) truth.step(DT)
-  expect(me().data.mode).toBe('walk')
-  expect(me().data.pos[1]).toBe(0)
+  for (let i = 0; i < 600; i++) truth.step(DT)
+  expect(me().data.mode).toBe('fly')
+  const low = me().data.pos[1]
+  press('slot', 'fly')
+  truth.step(DT)
+  expect(me().data.verb).toBe(listOf('duck', 'land')[0])
+  until(() => me().data.mode === 'walk')
+  // it held at its floor over the ground it then landed on
+  expect(low - me().data.pos[1]).toBeCloseTo(air.floor, 1)
+})
+
+test('the goose let go coasts on its glide, sinks, and flaps back up; the duck, with no glide, flaps', async () => {
+  for (const bird of ['goose', 'duck']) {
+    const { truth, me, press, until } = await seatAs(bird)
+    press('slot', 'fly')
+    truth.step(DT)
+    until(() => me().data.flight === 'flap')
+    press('stick', 0, 1)
+    for (let i = 0; i < 120; i++) truth.step(DT)
+    press('stick', 0, 0)
+    const base = me().data.pos[1]
+    until(() => me().data.flight === 'coast')
+    expect(me().data.verb).toBe(bird === 'goose' ? slotsOf('goose').glide : slotsOf('duck').fly)
+    until(() => me().data.flight === 'flap')
+    expect(me().data.pos[1]).toBeLessThan(base)
+    expect(me().data.verb).toBe(slotsOf(bird).fly)
+    until(() => me().data.flight === 'coast')
+    expect(me().data.pos[1]).toBeGreaterThanOrEqual(base - airOf(bird).sag)
+  }
 })
 
 test('the bear has no fly verb: K does nothing', async () => {
