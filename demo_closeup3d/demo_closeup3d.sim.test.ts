@@ -3,6 +3,7 @@
 // backs out, a choice's `buy` spends the purse, and leaving eases back and lets her go back to her loiter.
 import { expect, test } from 'vitest'
 import { boot, type Row, type Scene } from '#engine/engine.ts'
+import { def } from '#plugins/loader/loader.sim.ts'
 import { connection, load, manager } from '#addons/scenemanager/scenemanager.addon.ts'
 import { sim } from './demo_closeup3d.sim.ts'
 import file from './demo_closeup3d.scene.json' with { type: 'json' }
@@ -158,4 +159,56 @@ test('the vault: walk to the safe, open the close-up, a wrong code is refused, C
   steps(offer.ease + DT)
   expect(me().data.closeup3d.open).toBe(null)
   expect(me().data.keypad).toBe(null)
+})
+
+// A stick's axes pointing at `deg` (0 up, clockwise, y down), `r` of the way out.
+const stickAt = (deg: number, r = 1) => [Math.sin(deg * Math.PI / 180) * r, -Math.cos(deg * Math.PI / 180) * r]
+
+test('the vault: the second safe is picked with both sticks within 5° of their marks', async () => {
+  const { room, me, act, steps } = await vault()
+  const safe = room.rows.find(r => r.kind === 'safe')!
+  const pick = room.rows.find(r => r.kind === 'picksafe')!
+  const offer = room.world.closeup3d.offers[1]
+  steps(0.5)
+  me().data.pos = [pick.data.pos[0], 0, pick.data.pos[2] + 1.2]
+  steps(0.2)
+  expect(me().data.closeup3d.near).toMatchObject({ offer: 1, thing: pick.id })
+
+  act('use')
+  const { targets } = me().data.lockpick
+  expect(me().data.lockpick.sticks).toEqual([null, null])
+  steps(offer.ease + DT)
+  const [a, b] = targets as number[]
+  // resting sticks point nowhere
+  act('pick', 0.1, 0.1, 0, 0)
+  expect(me().data.lockpick.sticks).toEqual([null, null])
+  const hold = def(room, 'picksafe').lockpick.hold
+  // one stick on its mark, the other 6° off: nothing is held
+  act('pick', ...stickAt(a + 4), ...stickAt(b - 6))
+  steps(hold + 0.5)
+  expect(me().data.lockpick.held).toBe(0)
+  expect(pick.data.open).toBe(false)
+  // both within 5° for under the hold, then one off: the hold is lost and it stays shut
+  act('pick', ...stickAt(a + 4), ...stickAt(b - 4.5))
+  steps(hold - 0.5)
+  expect(me().data.lockpick.held).toBeGreaterThan(hold - 0.6)
+  expect(pick.data.open).toBe(false)
+  act('pick', ...stickAt(a + 4), ...stickAt(b - 6))
+  expect(me().data.lockpick.held).toBe(0)
+  // both on for the whole hold: open within a step of it, and the keypad safe is still shut
+  act('pick', ...stickAt(a + 4), ...stickAt(b - 4.5))
+  steps(hold - 2 * DT)
+  expect(pick.data.open).toBe(false)
+  steps(3 * DT)
+  expect(pick.data.open).toBe(true)
+  expect(safe.data.open).toBe(false)
+
+  act('back')
+  steps(offer.ease + DT)
+  expect(me().data.closeup3d.open).toBe(null)
+  expect(me().data.lockpick).toBe(null)
+
+  // a new use draws new marks
+  act('use')
+  expect(me().data.lockpick.targets).not.toEqual(targets)
 })

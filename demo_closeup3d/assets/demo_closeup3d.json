@@ -276,7 +276,7 @@
     "glow": 0.35
    },
    "words": {
-    "title": "SECURE \u00b7 4 DIGIT",
+    "title": "SECURE · 4 DIGIT",
     "open": "OPEN",
     "wrong": "ERR",
     "wrongFill": "-",
@@ -292,6 +292,49 @@
     "hint": "keypadHint"
    },
    "hint": "Arrows and Enter work the keys\nEsc / Q backs out"
+  }
+ },
+ "picksafe": {
+  "lockpick": {
+   "tolerance": 5,
+   "deadzone": 0.3,
+   "circles": {
+    "radius": 70,
+    "gap": 40,
+    "pad": [
+     24,
+     24
+    ],
+    "plate": "#1d2126",
+    "plateRadius": 14,
+    "ring": "#8a929c",
+    "ringWidth": 4,
+    "target": "#e2b347",
+    "targetSize": 9,
+    "needle": "#7fd0ff",
+    "needleWidth": 4,
+    "hit": "#5fe08a",
+    "open": "#5fe08a"
+   },
+   "words": {
+    "title": "LOCK",
+    "left": "LEFT STICK",
+    "right": "RIGHT STICK",
+    "open": "OPEN"
+   },
+   "styles": {
+    "title": "keypadHint",
+    "label": "keypadHint"
+   },
+   "hint": "Point each stick at its gold mark\nEsc / Q backs out",
+   "hold": 2,
+   "meter": {
+    "height": 14,
+    "radius": 7,
+    "gap": 22,
+    "back": "#2c3238",
+    "fill": "#5fe08a"
+   }
   }
  }
 }

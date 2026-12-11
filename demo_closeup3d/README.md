@@ -12,6 +12,14 @@ pad) choose, and Escape or Q backs out. The purse is top right.
   OPEN and the green lamp; a wrong code shows ERR until the next key. Every colour, size and word of the keypad is the
   safe's definition's `keypad`, and its fonts are in `assets/fonts/` (Share Tech Mono, Barlow Condensed, OFL).
   Escape or Q backs out. `dev.html?scene=vault` plays it.
+- The vault's second safe, `picksafe`, the same model 1.5 m to the right: walk up, press E, and two circles come up,
+  each with a gold mark at an angle picked at random on each use. Point the left stick at the left mark and the right
+  stick at the right one; while both are within `tolerance` (5°) a meter under them fills, and once they have
+  stayed there for `hold` seconds (2) the safe opens. Off either mark and the meter empties. Its numbers and look are its
+  definition's `lockpick` in `assets/demo_closeup3d.json`.
+- `picksafe.sim.ts`, `picksafe.client.ts`: the second safe's `open` and `since`, drawn as the first.
+- `plugins/lockpick`: the `lockpick` word and the act `pick` (`lockpick.closeup3d.ts`), and the gamepad's sticks
+  read and the circles drawn in the box (`lockpick.plugin.ts`).
 - `safe.sim.ts`, `safe.client.ts`: the safe's `open` and `since`, and the safe drawn through item3d's `mesh`, posed by
   its `unlocked` and `open` clips.
 - `plugins/keypad`: the `keypad` word and the acts `key`, `clear`, `enter` and `back` (`keypad.closeup3d.ts`), and the keypad drawn in
