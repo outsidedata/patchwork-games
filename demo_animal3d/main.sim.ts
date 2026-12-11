@@ -1,7 +1,8 @@
 // The kinds of main and the main.scene.json file next to this one: a checkerboard floor (terrain3d's flat field, one
 // checker layer) with every rigged animal of the library's pro-ng kit standing on it. Each animal is its own kind, run
-// by animal3d's `animal` (`plugins/animal3d`): its definition (`assets/demo_animal3d.json`) gives no behaviours, so
-// npc3d leaves it standing and anim plays its rig's `still` role, its row's clip: its kit default verb (idle, swim, look).
+// by animal3d's `animal` on its `animal_item` body (`plugins/animal3d`): its definition (`assets/demo_animal3d.json`) gives
+// its item, its measured table and no behaviours, so npc3d leaves it standing, playing its row's `verb`, its kit default
+// (idle, swim, look), drawn as its item by animal3d.plugin.
 import type { Scene, Sim } from '#engine/engine.ts'
 import { scenemanager } from '#plugins/scenemanager/scenemanager.sim.ts'
 import { loader } from '#plugins/loader/loader.sim.ts'
@@ -11,7 +12,7 @@ import { player } from './player.sim.ts'
 import { start } from './start.sim.ts'
 import file from './main.scene.json' with { type: 'json' }
 
-const animals = Object.fromEntries(Object.keys(file.world.anim.kinds).map(kind => [kind, animal]))
+const animals = Object.fromEntries(Object.keys(file.world.walker.kinds).map(kind => [kind, animal]))
 
 export const sim: Sim = { ...animals, scenemanager, loader, npc3d, player, start }
 

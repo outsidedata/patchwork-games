@@ -1,5 +1,5 @@
 // demo_animal3d: the manager booted as its server boots it. main holds one row of each rigged animal of the
-// pro-ng kit, and after five seconds every one still stands where the scene put it, playing its idle.
+// pro-ng kit, and after five seconds every one still stands where the scene put it, playing its idle verb.
 import { describe, expect, test } from 'vitest'
 import { boot, type Scene } from '#engine/engine.ts'
 import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
@@ -13,8 +13,8 @@ import elephantVerbs from './assets/elephant.verbs.json' with { type: 'json' }
 import defs from './assets/movement.json' with { type: 'json' }
 
 const DT = file.prefabs.engine.dt
-const animals = Object.keys(main.world.anim.kinds)
-const clipOf = (kind: string) => (main.prefabs as unknown as Record<string, { clip: string }>)[kind].clip
+const animals = Object.keys(main.world.walker.kinds)
+const verbOf = (kind: string) => (main.prefabs as unknown as Record<string, { verb: string }>)[kind].verb
 
 test('every animal stands where they were put, each on its idle', async () => {
   const truth = boot(structuredClone(file) as Scene, sim)
@@ -26,7 +26,7 @@ test('every animal stands where they were put, each on its idle', async () => {
   for (const r of rows()) {
     const [x, , z] = r.data.pos, [sx, , sz] = start[r.kind]
     expect(Math.hypot(x - sx, z - sz), r.kind).toBeLessThan(0.01)
-    expect(r.data.clip, r.kind).toBe(clipOf(r.kind))
+    expect(r.data.verb, r.kind).toBe(verbOf(r.kind))
   }
 })
 

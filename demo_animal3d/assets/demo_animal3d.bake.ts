@@ -11,9 +11,10 @@
 //   <animal>.verbs.json   every verb the animal has a clip for, each measured (`measured`, animal3d's `table` row):
 //                         the pace of a verb is its `forward` over its `dur`. The clips are named by the library's verbs,
 //                         the same on every animal, so no animal's own clip name is written anywhere
-//   <animal>.rig.json     each animal's rig (`rigs`): its row's clip in the scene (its kit default verb) and each verb
-//                         of GEARS the animal has a clip for, all measured, its `still` role; a gear verb is a loop
-//                         with gear 0, so anim walks the body on it at the clip's own pace
+//   items/<animal>.table.json
+//                         the same measured verbs as `{ table }`, the measured table animal3d's `animal_item` body plays
+//                         the main scene's animals by (the definition's `measure`), `<animal>-table` in the catalogue,
+//                         as demo_world3d's bake writes its items' tables
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -27,8 +28,7 @@ const root = path.join(here, '..', '..', '..')
 const URL = '/games/demo_animal3d/assets/'
 const SCENE = path.join(here, '..', 'main.scene.json')
 
-// Every animal's rig: the one clip it plays, its row's clip in the scene, looping as the item says, its still role,
-// and anim's table of it measured off its glb by animal3d's measure, on the bones `demo_animal3d.measure.json` names for it.
+// Every animal's measured verbs, on the bones `demo_animal3d.measure.json` names for it.
 // The bones animal3d's measure needs for an animal `demo_animal3d.measure.json` has none for, read off its glb at rest:
 // `front` its head, `back` its pelvis or hips, `feet` the lowest bone in each corner round the hips (left or right,
 // ahead or behind) within the lowest 15% of its height, `planted` 2% of its height. Written into the file, where it
@@ -62,13 +62,8 @@ async function bonesOf(animal: string): Promise<Measure> {
   return { front: names[front], back: names[back], feet: Object.keys(corner).sort().map(k => names[corner[k]]), planted: +(0.02 * tall).toFixed(3), rows: 240 }
 }
 
-// The verbs a rig holds as gears besides its row's clip: the clips are named by the library's verbs, the same on every
-// animal, so no animal's own clip name is written anywhere.
-const GEARS = ['walk']
-
-export async function rigs(clipsOf: Record<string, Record<string, { animation?: string; loop?: boolean }>>) {
+export async function tables(clipsOf: Record<string, Record<string, { animation?: string; loop?: boolean }>>) {
   const read = (file: string) => JSON.parse(fs.readFileSync(path.join(here, file), 'utf8'))
-  const rows: Record<string, { clip: string }> = JSON.parse(fs.readFileSync(SCENE, 'utf8')).prefabs
   const measures: Record<string, Measure> = read('demo_animal3d.measure.json')
   for (const animal of Object.keys(clipsOf)) if (!measures[animal]) {
     measures[animal] = await bonesOf(animal)
@@ -76,19 +71,10 @@ export async function rigs(clipsOf: Record<string, Record<string, { animation?: 
   }
   fs.writeFileSync(path.join(here, 'demo_animal3d.measure.json'), JSON.stringify(Object.fromEntries(Object.entries(measures).sort()), null, 1) + '\n')
   for (const [animal, clips] of Object.entries(clipsOf)) {
-    const idle = rows[animal].clip, m = measures[animal]
-    const gears = GEARS.filter(g => clips[g])
-    const table = await measured(animal, path.join(here, 'items', `${animal}.glb`), { [idle]: clips[idle], ...Object.fromEntries(gears.map(g => [g, clips[g]])) }, m)
-    const rig = {
-      clips: Object.fromEntries(Object.keys(table).map(c => [c, { loop: clips[c].loop ?? false, stance: 'land', ...(gears.includes(c) ? { gear: 0 } : {}) }])),
-      roles: { still: 'idle' },
-      stances: { land: { idle } },
-      table,
-    }
-    fs.writeFileSync(path.join(here, `${animal}.rig.json`), JSON.stringify(rig) + '\n')
-    const measuredVerbs = await measured(animal, path.join(here, 'items', `${animal}.glb`), clips, m)
-    fs.writeFileSync(path.join(here, `${animal}.verbs.json`), JSON.stringify(measuredVerbs) + '\n')
-    console.log(`${animal}: ${Object.keys(table).length} clips measured`)
+    const table = await measured(animal, path.join(here, 'items', `${animal}.glb`), clips, measures[animal])
+    fs.writeFileSync(path.join(here, `${animal}.verbs.json`), JSON.stringify(table) + '\n')
+    fs.writeFileSync(path.join(here, 'items', `${animal}.table.json`), JSON.stringify({ table }) + '\n')
+    console.log(`${animal}: ${Object.keys(table).length} verbs measured`)
   }
 }
 
@@ -100,7 +86,7 @@ export default async ({ items, looks }: Tools) => {
   const made = await looks({ materials: built.materials, out: path.join(here, 'main.looks.json'), pictures: path.join(here, 'looks') })
   console.log('wrote', path.relative(root, path.join(here, 'main.looks.json')), `${made.materials.length} materials`)
 
-  await rigs(Object.fromEntries(Object.entries(built.items).map(([item, side]) => [item, side.clips.things[0].clips])))
+  await tables(Object.fromEntries(Object.entries(built.items).map(([item, side]) => [item, side.clips.things[0].clips])))
 
   const scene = JSON.parse(fs.readFileSync(SCENE, 'utf8'))
   const assets: Record<string, { url: string }> = scene.world.loader.assets
@@ -110,6 +96,7 @@ export default async ({ items, looks }: Tools) => {
     assets[`${item}-glb`] = { type: 'binary', url: `${URL}items/${item}.glb`, preload: true } as never
     assets[`${item}-item`] = { type: 'json', url: `${URL}items/${item}.item.json`, preload: true } as never
     scene.world.item3d.items[item] = { glb: `${item}-glb`, file: `${item}-item` }
+    assets[`${item}-table`] = { type: 'json', url: `${URL}items/${item}.table.json`, preload: true } as never
   }
   if (made.stack) assets[made.stack.asset] = { type: 'texture', url: `${URL}looks/${made.stack.file}`, preload: true } as never
   fs.writeFileSync(SCENE, JSON.stringify(scene, null, 2) + '\n')
