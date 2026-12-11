@@ -2,15 +2,15 @@
   "animals": {
     "bear": {
       "body": "brown_bear",
-      "verbs": { "prowl": ["Walk"], "sniff": ["Idle_1", "Idle_2"], "rest": ["Lying_Breathing_01", "Sitting_Breathing_01"] }
+      "verbs": { "prowl": ["walk"], "sniff": ["idle"], "rest": ["sit", "lie"] }
     },
     "dog": {
       "body": "labrador",
-      "verbs": { "prowl": ["walk_fwd_01", "trot_fwd_01"], "sniff": ["idle_sniff_01", "Idle"], "rest": ["idle_lay_one_off_01", "idle_sit_one_off_scratch_01"] }
+      "verbs": { "prowl": ["walk"], "sniff": ["idle"], "rest": ["sit", "lie"] }
     },
     "bird": {
       "body": "crow",
-      "verbs": { "fly": ["Fly"], "prowl": ["Walk"], "sniff": ["Look", "Look2"] }
+      "verbs": { "fly": ["fly"], "prowl": ["walk"], "sniff": ["idle"] }
     }
   }
 }
