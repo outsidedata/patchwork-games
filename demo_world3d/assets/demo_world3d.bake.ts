@@ -3,59 +3,59 @@
 // pro-ng in one build (`pro-ng/build.mjs`: the textures, the cut, the pack and the ways), run on core's Blender, and
 // copied in. Each place is world3d's (`plugins/world3d/world3d.sim.ts`): the bake writes the scene's
 // `world.world3d.place` and an entry of its catalogue for each of world3d's parts, `<place>.<part>`, every one
-// `preload`ed, in place of the entries of an earlier bake. The town's files:
-//   smallville.town.glb
-//                 the library's pro-ng town (its scene `pro-ng/scenes/castle/smallville/smallville.town.json`), each building cut into
+// `preload`ed, in place of the entries of an earlier bake. The light lab's files, in `lightlab/`:
+//   lightlab.art.glb
+//                 the library's stronghold solver `lightlab` built into a pro-ng scene, each building cut into
 //                 one solid in Blender (`pro-ng/procedural.py`): the solids, each face in the material its building's
 //                 `material` names for its side, the roofs' coverings, the timber and the kit, each vertex its
 //                 material's number and what its look reads, and on its node `pro-ng` the course table's rows and
 //                 how its attributes make the shader's inputs,
 //                 compressed by `pro-ng/pack.mjs`, drawn by world3d through supershader3d. A kit thing
-//                 that moves (the tavern's ceiling fan) skins the mesh `kit`: its joints and weights, the skin's bones
+//                 that moves skins the mesh `kit`: its joints and weights, the skin's bones
 //                 under the node `kit bones`, an animation `<thing> <clip>` for each clip of bones, morph targets for
 //                 each clip of poses
-//   smallville.town.clips.json
+//   lightlab.art.clips.json
 //                 each moving kit thing's clips as its kind wrote them (about, how, start, loop, seconds, and the
 //                 glTF animation or the poses it plays), which procedural.py writes beside the glb and world3d
 //                 plays (its `clip`)
-//   smallville.town.effects.json
+//   lightlab.art.effects.json
 //                 the particle3d effects that burn in the town, `{ spawns: [{ effect, at, dir }] }`, which world3d
 //                 emits; `effects.json` lists the file, so particle3d holds its effects
-//   smallville.town.looks.json, looks/<file>.webp, looks/smallville.town.pictures.ktx2
+//   lightlab.art.looks.json, looks/<file>.webp, looks/lightlab.art.pictures.ktx2
 //                 the town's one shader, supershader3d's file, and the pictures it reads, which pack.mjs writes
 //                 beside the glb (`pro-ng/look_bake.mjs`) from the library's looks and `pro-ng/materials.json`: every
 //                 material the town draws, its settings then moved out of uniforms into supershader3d's settings
 //                 table and its pictures made one KTX2 array, its `stack`, by supershader3d's `bakeLooks`
 //                 (`plugins/supershader3d/supershader3d.bake.ts`). The stack alone is listed in main's catalogue
-//                 (`main.scene.json`), as `smallville.town_pictures`, by its `listStack`, the entries of an earlier bake's
+//                 (`main.scene.json`), as `lightlab.art_pictures`, by its `listStack`, the entries of an earlier bake's
 //                 pictures and stack taken out first; supershader3d binds it and never asks for the pictures one by one.
-//   smallville.town.shapes3d.json
+//   lightlab.art.shapes3d.json
 //                 what a walker stands on and bumps into, shapes3d's shapes file, which procedural.py writes beside the
 //                 glb (`pro-ng/shapes.py`): `kinds`, every kind's shape, and `shapes`, each one's `kind`, `pos` and `yaw`
-//   smallville.town.nav.json
+//   lightlab.art.nav.json
 //                 the town's ways, nav3d's graph of shapes, from its files' metadata (`pro-ng/town_nav.py`, no Blender)
-//   smallville.town.crowd.json
+//   lightlab.art.crowd.json
 //                 the place's people, which town_nav.py writes beside the nav graph: `verbs` (`{id, type}`),
 //                 `activities` (`{id, verbs}`), `landmarks` (`{<whole name>: {at, yaw, activities}}`) and `people`
 //                 (`{person, chains, activities?}`); the bake adds each verb's `clips` and each person's `model` from
 //                 demo_world3d.verbs.json, the names player.rig.json gives the clips and the bodies
-//   smallville.town.terrain3d_layers.json
+//   lightlab.art.terrain3d_layers.json
 //                 terrain3d's painted layer that flattens the ground under the whole town to 0, one flatten stroke,
 //                 which procedural.py writes beside the glb; for a place laid on the land (`at`, below), what its
 //                 solver cut into the land instead: its streets benched, its pads flattened, its ways painted
 //   <place>.refusals.json
 //                 a stronghold place's refusals, `[{ path, reason }]`: everything its run refused, each with the path
 //                 of names from the top solver down to the one that said it (stronghold's build.mjs)
-//   smallville.town.hollows.json
+//   lightlab.art.hollows.json
 //                 the boxes lod3d draws no grass, trees or stones in: one round each building standing at elevation 0,
 //                 which procedural.py writes beside the glb, handed to lod3d by world3d (`world3d.lod3d.ts`)
-//   demo_world3d.field.json
-//                 terrain3d's field, written by hand but for its `layers`, which the bake sets to the town's layer
+//   lightlab.field.json
+//                 terrain3d's field, written by hand but for its `layers`, which the bake sets to the place's layer
 //   ground/grass-color-2048.webp, ground/grass-normal-2048.webp
 //                 the ground's grass, cut by core's bake from `cc0-textures.json` before this file runs
 // Change the town, a material or a look in the library and bake again.
 //   castle_walker.glb, castle_woman.glb
-//                 the people of every scene: the player, castle_walker, drawn by anim, and every visitor,
+//                 the people: the player, castle_walker, drawn by anim, and every person,
 //                 castle_woman, drawn by crowd3d, each with every clip of `player.rig.json` (idle, walk, run,
 //                 jump, the torch stance's tcidle, tcwalk, tcrun, tcjump, and every clip the crowd files' verbs play)
 //                 baked onto it by anim's bake (`bakeRig`, `plugins/anim/anim.bake.ts`, which runs
@@ -67,7 +67,7 @@
 //                 the light lab's animals and bugs, each a kit item of the library's pro-ng, every item of
 //                 `demo_world3d.items.json` (the brown bear, `animals/rigged/brown_bear`, and each bug in each state it
 //                 is drawn in, `kit/bugs/`), by the bake's `items` tool, before the light lab is baked: the scene
-//                 `lightlab.scene.json` names each as `<item>-glb` and `<item>-item` in its catalogue and in
+//                 `main.scene.json` names each as `<item>-glb` and `<item>-item` in its catalogue and in
 //                 `world.item3d.items`, an earlier bake's taken out first, and the light lab's one looks file draws their
 //                 materials after its own (its place's `materials`).
 //   items/<item>.table.json
@@ -99,28 +99,17 @@ const rig = path.join(here, 'player.rig.json')
 // its override strings, `{ "<key chain>": value }`, handed to its solver in its asks: each one either resolves on
 // what the solvers placed or is refused in the run, by its key chain. World3d's `bakePlaces` (`plugins/world3d/world3d.bake.ts`) bakes them, each
 // by its `bakePlace`, with the game's `GAME`: this folder, its url, the verbs table and the rig.
-// `yarn bake demo_world3d <scene>` bakes that scene's place alone (its scene file's name: `main`, `village`, `cathedral`), and not the bodies; `yarn bake demo_world3d` bakes every place and the bodies.
+// `yarn bake demo_world3d <scene>` bakes that scene's place alone (its scene file's name: `main`), and not the bodies; `yarn bake demo_world3d` bakes every place and the bodies.
 // `lightlab.bake.ts` beside this file bakes the light lab alone, run by hand, with nothing else of the game's bake.
 export const PLACES: Place[] = [
-  { stronghold: 'winterfell/smallville', folder: '', scene: 'main.scene.json', field: 'demo_world3d.field.json', overrides: 'smallville.overrides.json' },
-  { stronghold: 'winterfell/village', folder: 'village', scene: 'village.scene.json', field: 'village/village.field.json', overrides: 'village/village.overrides.json' },
-  { stronghold: 'winterfell/tavern', folder: 'tavern', scene: 'tavern.scene.json', field: 'tavern/tavern.field.json', overrides: 'tavern/tavern.overrides.json' },
-  { stronghold: 'winterfell/spire', folder: 'spire', scene: 'spire.scene.json', field: 'spire/spire.field.json', overrides: 'spire/spire.overrides.json' },
-  { stronghold: 'colonial/yard', folder: 'house', scene: 'house.scene.json', field: 'house/house.field.json', overrides: 'house/house.overrides.json' },
-  { stronghold: 'lightlab', folder: 'lightlab', scene: 'lightlab.scene.json', field: 'lightlab/lightlab.field.json', overrides: 'lightlab/lightlab.overrides.json' },
-  { stronghold: 'officebuilding', folder: 'office', scene: 'office.scene.json', field: 'office/office.field.json', overrides: 'office/office.overrides.json' },
-  { stronghold: 'rome/countryside', folder: 'rome', scene: 'rome.scene.json', field: 'rome/rome.field.json', at: [-1050, 1050], overrides: 'rome/rome.overrides.json' },
-  { stronghold: 'diner', folder: 'diner', scene: 'diner.scene.json', field: 'diner/diner.field.json', overrides: 'diner/diner.overrides.json' },
-  { stronghold: 'mansion', folder: 'mansion', scene: 'mansion.scene.json', field: 'mansion/mansion.field.json', overrides: 'mansion/mansion.overrides.json' },
-  { stronghold: 'gothic/cathedral', folder: 'cathedral', scene: 'cathedral.scene.json', field: 'cathedral/cathedral.field.json', at: [0, 0], overrides: 'cathedral/cathedral.overrides.json' },
-  { stronghold: 'mall', folder: 'mall', scene: 'mall.scene.json', field: 'mall/mall.field.json', at: [0, 0], overrides: 'mall/mall.overrides.json' },
+  { stronghold: 'lightlab', folder: 'lightlab', scene: 'main.scene.json', field: 'lightlab/lightlab.field.json', overrides: 'lightlab/lightlab.overrides.json' },
 ]
 export const GAME = {
   assets: here, url: '/games/demo_world3d/assets/', verbs: path.join(here, 'demo_world3d.verbs.json'), rig,
   animals: path.join(here, 'demo_world3d.animals.json'), bugs: path.join(here, 'demo_world3d.bugs.json'),
 }
 // the scene whose place draws the items, and the folder they are written into (under this one)
-const ITEMS = { scene: 'lightlab.scene.json', folder: 'items', sheet: 'demo_world3d.items.json', measure: 'demo_world3d.measure.json' }
+const ITEMS = { scene: 'main.scene.json', folder: 'items', sheet: 'demo_world3d.items.json', measure: 'demo_world3d.measure.json' }
 
 // The items built and named in their scene, and its place handed their materials (the header's items).
 export async function bakeItems(tools: Tools) {
