@@ -120,24 +120,9 @@
           "url": "/games/demo_world3d/assets/lightlab/lightlab.art.world.json",
           "preload": true
         },
-        "brown_bear-rig": {
-          "type": "json",
-          "url": "/games/demo_world3d/assets/brown_bear.rig.json",
-          "preload": true
-        },
         "bugs": {
           "type": "json",
           "url": "/games/demo_world3d/assets/bugs.json",
-          "preload": true
-        },
-        "crow-rig": {
-          "type": "json",
-          "url": "/games/demo_world3d/assets/crow.rig.json",
-          "preload": true
-        },
-        "labrador-rig": {
-          "type": "json",
-          "url": "/games/demo_world3d/assets/labrador.rig.json",
           "preload": true
         },
         "brown_bear-glb": {
@@ -733,45 +718,9 @@
             "limp": "limp"
           }
         },
-        "bear": {
-          "rig": "brown_bear-rig",
-          "item": "brown_bear",
-          "fade": 0.3,
-          "reads": {
-            "pos": "pos",
-            "yaw": "yaw",
-            "vel": "vel",
-            "grounded": "grounded",
-            "limp": "limp"
-          },
-          "measured": "brown_bear-table"
-        },
-        "bird": {
-          "rig": "crow-rig",
-          "item": "crow",
-          "fade": 0.2,
-          "reads": {
-            "pos": "pos",
-            "yaw": "yaw",
-            "vel": "vel",
-            "grounded": "grounded",
-            "limp": "limp"
-          },
-          "measured": "crow-table"
-        },
-        "dog": {
-          "rig": "labrador-rig",
-          "item": "labrador",
-          "fade": 0.25,
-          "reads": {
-            "pos": "pos",
-            "yaw": "yaw",
-            "vel": "vel",
-            "grounded": "grounded",
-            "limp": "limp"
-          },
-          "measured": "labrador-table"
-        }
+        "bear": null,
+        "bird": null,
+        "dog": null
       },
       "mods": {
         "models": "item3d"
@@ -1299,7 +1248,6 @@
       "jump": false,
       "side": 0,
       "turned": 0,
-      "rig": "land",
       "limp": false,
       "rest": null,
       "goal": null,
@@ -1327,7 +1275,9 @@
       "going": "",
       "transfer": "",
       "pace": 0,
-      "clips": {}
+      "clips": {},
+      "verb": "idle",
+      "clipT": 0
     },
     "bug": {
       "bug": "",
@@ -1391,7 +1341,6 @@
       "jump": false,
       "side": 0,
       "turned": 0,
-      "rig": "ground",
       "limp": false,
       "rest": null,
       "goal": null,
@@ -1420,7 +1369,9 @@
       "transfer": "",
       "pace": 0,
       "clips": {},
-      "walking": false
+      "walking": false,
+      "verb": "look",
+      "clipT": 0
     },
     "dog": {
       "pos": [
@@ -1450,7 +1401,6 @@
       "jump": false,
       "side": 0,
       "turned": 0,
-      "rig": "land",
       "limp": false,
       "rest": null,
       "goal": null,
@@ -1478,7 +1428,9 @@
       "going": "",
       "transfer": "",
       "pace": 0,
-      "clips": {}
+      "clips": {},
+      "verb": "idle",
+      "clipT": 0
     }
   },
   "actors": [
