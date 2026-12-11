@@ -111,7 +111,7 @@ async function vault() {
   return { room, me, act, steps }
 }
 
-test('the vault: walk to the safe, open the close-up, a wrong code is cleared, 1234 opens it', async () => {
+test('the vault: walk to the safe, open the close-up, a wrong code is refused, CLR and ENT, 1234 opens it', async () => {
   const { room, me, act, steps } = await vault()
   const safe = room.rows.find(r => r.kind === 'safe')!
   const offer = room.world.closeup3d.offers[0]
@@ -124,20 +124,35 @@ test('the vault: walk to the safe, open the close-up, a wrong code is cleared, 1
   expect(me().data.closeup3d.near).toMatchObject({ offer: 0, thing: safe.id })
 
   act('use')
-  expect(me().data.keypad).toEqual({ entered: '' })
+  expect(me().data.keypad).toEqual({ entered: '', said: null })
   steps(offer.ease + DT)
   expect(me().data.closeup3d.open.phase).toBe('open')
 
+  // a wrong code is refused and stays refused until the next key
   for (const d of [1, 1, 1]) act('key', d)
-  expect(me().data.keypad).toEqual({ entered: '111' })
+  expect(me().data.keypad).toEqual({ entered: '111', said: null })
   act('key', 1)
-  expect(me().data.keypad).toEqual({ entered: '' })
+  expect(me().data.keypad).toEqual({ entered: '', said: 'wrong' })
   expect(safe.data.open).toBe(false)
+  act('key', 5)
+  expect(me().data.keypad).toEqual({ entered: '5', said: null })
+
+  // CLR clears; ENT on a short code refuses it, and on none does nothing
+  act('clear')
+  expect(me().data.keypad).toEqual({ entered: '', said: null })
+  act('enter')
+  expect(me().data.keypad).toEqual({ entered: '', said: null })
+  for (const d of [1, 2]) act('key', d)
+  act('enter')
+  expect(me().data.keypad).toEqual({ entered: '', said: 'wrong' })
 
   for (const d of [1, 2, 3]) act('key', d)
-  expect(me().data.keypad).toEqual({ entered: '123' })
+  expect(me().data.keypad).toEqual({ entered: '123', said: null })
   act('key', 4)
   expect(safe.data.open).toBe(true)
+  // an open safe takes no more keys
+  act('key', 7)
+  expect(me().data.keypad).toEqual({ entered: '1234', said: null })
 
   act('back')
   steps(offer.ease + DT)

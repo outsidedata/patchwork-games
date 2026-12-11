@@ -50,6 +50,14 @@
           "type": "json",
           "url": "/games/demo_closeup3d/assets/items/safe.shapes3d.json",
           "preload": true
+        },
+        "lcdFont": {
+          "type": "font",
+          "url": "/games/demo_closeup3d/assets/fonts/share-tech-mono.woff2"
+        },
+        "plateFont": {
+          "type": "font",
+          "url": "/games/demo_closeup3d/assets/fonts/barlow-condensed-700.woff2"
         }
       }
     },
@@ -163,14 +171,22 @@
             -24
           ],
           "size": [
-            720,
-            300
+            420,
+            465
           ],
           "modal": true,
           "layer": 2
         },
         "closeup3dPrompt": {
           "anchor": "top-left"
+        },
+        "keypadHint": {
+          "anchor": "bottom-right",
+          "at": [
+            -40,
+            -32
+          ],
+          "layer": 3
         }
       },
       "styles": {
@@ -200,18 +216,44 @@
             "fill": 15854816
           }
         },
-        "keypadButton": {
-          "size": [
-            80,
-            56
-          ],
-          "radius": 6,
-          "fill": 2826520,
-          "focus": 9067044,
-          "text": {
-            "fontFamily": "Georgia, serif",
-            "fontSize": 26,
-            "fill": 15854816
+        "keypadTitle": {
+          "fontFamily": "plateFont",
+          "fontSize": 15,
+          "fill": "#3b4047",
+          "letterSpacing": 2.7
+        },
+        "keypadLcd": {
+          "fontFamily": "lcdFont",
+          "fontSize": 46,
+          "fill": "#22301a",
+          "letterSpacing": 14
+        },
+        "keypadStatus": {
+          "fontFamily": "lcdFont",
+          "fontSize": 15,
+          "fill": "#2f4224"
+        },
+        "keypadLabel": {
+          "fontFamily": "plateFont",
+          "fontSize": 30,
+          "fill": "#f1f2f3"
+        },
+        "keypadLetters": {
+          "fontFamily": "plateFont",
+          "fontSize": 11,
+          "fill": "#a9aeb5",
+          "letterSpacing": 2.2
+        },
+        "keypadHint": {
+          "fontFamily": "plateFont",
+          "fontSize": 16,
+          "fill": "#e4e7eb",
+          "align": "right",
+          "lineHeight": 24,
+          "stroke": {
+            "color": "#111316",
+            "width": 4,
+            "join": "round"
           }
         }
       },
@@ -278,10 +320,10 @@
         "key": "E",
         "prompt": "closeTitle",
         "box": {
-          "fill": 1182985,
-          "alpha": 0.86,
-          "radius": 10,
-          "pad": 20,
+          "fill": 0,
+          "alpha": 0,
+          "radius": 0,
+          "pad": 0,
           "gap": 12
         }
       },

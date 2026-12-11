@@ -20,7 +20,7 @@
 // It is closeup3d's seat (`plugins/closeup3d`): each step closeup3d's `step` runs on it, and while it is `busy`, from
 // using a person until the camera has eased back, it stands still and its camera does not turn or zoom. `use` uses
 // the person in reach first (closeup3d's `use`), and the door it is offered only when there is none. The tavern's talk
-// acts `choose` and `back` (`plugins/tavern/tavern.closeup3d.ts`) are its own, and the vault's keypad's `key` and `back`
+// acts `choose` and `back` (`plugins/tavern/tavern.closeup3d.ts`) are its own, and the vault's keypad's `key`, `clear`, `enter` and `back`
 // (`plugins/keypad/keypad.closeup3d.ts`): `back` runs the tavern's, then the keypad's, each doing nothing outside its own
 // use. `use` uses world3d's thing only in a scene with a world3d place. Its `purse` is `{ coins, items }`, which the tavern's `buy` spends.
 // The acts are the page's keys: `stick(x, y)` (y down, as a stick reads), `look(dyaw, dpitch)` within
@@ -112,6 +112,8 @@ export const player: Kind = {
     },
     ...talk,
     key: pad.key,
+    clear: pad.clear,
+    enter: pad.enter,
     back(me, w) {
       talk.back(me, w)
       pad.back(me, w)

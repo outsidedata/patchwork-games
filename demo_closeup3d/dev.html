@@ -13,6 +13,7 @@
       // The testbed: index.html, and `window.dev` to drive it from a console or a test. `dev.room()` is the tavern's
       // truth; `dev.go(landmark)` stands the seat 1.4 m in front of the person whose chain takes in that landmark, facing
       // them, the camera behind; `dev.me()` is the seat's row.
+      // Every truth by its scene's name is `window.__scenes`, and the page `window.__page` (using-the-dev-page).
       // One manager truth and the scenes its row names, all in this tab, and one seat on them.
       // The page holds one client, for the scene the seat is on: `view` makes it when the seat
       // arrives and closes it when the seat leaves, and `mount` gives each one its canvases: the
@@ -28,6 +29,7 @@
       const dt = file.prefabs.engine.dt
       const truth = boot(file, sim)
       const rooms = await load(truth, import.meta.url)
+      window.__scenes = rooms
       const page = view(link(loopback(accept(manager(truth)))), file, import.meta.url, (me, scene) => {
         for (const surface of [me.plugins.render3d ?? me.plugins.render2d, me.plugins.ui]) {
           if (!surface) continue
@@ -38,6 +40,7 @@
           surface.mount(canvas)
         }
       })
+      window.__page = page
 
       const room = () => rooms.get('tavern')
       const me = () => room().rows.find(r => r.kind === 'player')

@@ -104,21 +104,194 @@
  "safe": {
   "code": "1234",
   "keypad": {
-   "keys": [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7",
-    "8",
-    "9",
-    "0"
-   ],
    "columns": 3,
-   "entered": "closeTitle",
-   "button": "keypadButton"
+   "gap": 12,
+   "pad": [
+    30,
+    26
+   ],
+   "keys": [
+    {
+     "label": "1",
+     "letters": "",
+     "act": "key",
+     "arg": 1,
+     "face": "dark"
+    },
+    {
+     "label": "2",
+     "letters": "ABC",
+     "act": "key",
+     "arg": 2,
+     "face": "dark"
+    },
+    {
+     "label": "3",
+     "letters": "DEF",
+     "act": "key",
+     "arg": 3,
+     "face": "dark"
+    },
+    {
+     "label": "4",
+     "letters": "GHI",
+     "act": "key",
+     "arg": 4,
+     "face": "dark"
+    },
+    {
+     "label": "5",
+     "letters": "JKL",
+     "act": "key",
+     "arg": 5,
+     "face": "dark"
+    },
+    {
+     "label": "6",
+     "letters": "MNO",
+     "act": "key",
+     "arg": 6,
+     "face": "dark"
+    },
+    {
+     "label": "7",
+     "letters": "PQRS",
+     "act": "key",
+     "arg": 7,
+     "face": "dark"
+    },
+    {
+     "label": "8",
+     "letters": "TUV",
+     "act": "key",
+     "arg": 8,
+     "face": "dark"
+    },
+    {
+     "label": "9",
+     "letters": "WXYZ",
+     "act": "key",
+     "arg": 9,
+     "face": "dark"
+    },
+    {
+     "label": "CLR",
+     "act": "clear",
+     "face": "red"
+    },
+    {
+     "label": "0",
+     "letters": "",
+     "act": "key",
+     "arg": 0,
+     "face": "dark"
+    },
+    {
+     "label": "ENT",
+     "act": "enter",
+     "face": "green"
+    }
+   ],
+   "faces": {
+    "dark": {
+     "top": "#4a4f57",
+     "bottom": "#2f3338"
+    },
+    "red": {
+     "top": "#c4543f",
+     "bottom": "#8f3223"
+    },
+    "green": {
+     "top": "#5c9a4e",
+     "bottom": "#3b6c31"
+    }
+   },
+   "key": {
+    "size": [
+     112,
+     62
+    ],
+    "radius": 9,
+    "depth": 4,
+    "lip": "#2b2e33",
+    "shine": "#ffffff",
+    "rim": "#ffd36b",
+    "letters": 30
+   },
+   "plate": {
+    "width": 420,
+    "radius": 14,
+    "stops": [
+     [
+      0,
+      "#c9ced4"
+     ],
+     [
+      0.45,
+      "#8d939b"
+     ],
+     [
+      0.7,
+      "#b3b9c0"
+     ],
+     [
+      1,
+      "#7a8088"
+     ]
+    ],
+    "edge": "#ffffff",
+    "grain": "#ffffff",
+    "screw": {
+     "size": 14,
+     "inset": 10,
+     "light": "#eef0f2",
+     "dark": "#6b7078",
+     "slot": "#555a61"
+    }
+   },
+   "lcd": {
+    "height": 74,
+    "bezel": 6,
+    "well": "#1d2024",
+    "stops": [
+     [
+      0,
+      "#9fbf7a"
+     ],
+     [
+      1,
+      "#7fa25c"
+     ]
+    ],
+    "pad": 18,
+    "slot": "_"
+   },
+   "lamps": {
+    "size": 12,
+    "gap": 8,
+    "red": "#ff4a35",
+    "redOff": "#5a2a24",
+    "green": "#5cff6a",
+    "greenOff": "#24452a",
+    "glow": 0.35
+   },
+   "words": {
+    "title": "SECURE \u00b7 4 DIGIT",
+    "open": "OPEN",
+    "wrong": "ERR",
+    "wrongFill": "-",
+    "openStatus": "UNLOCKED",
+    "wrongStatus": "DENIED"
+   },
+   "styles": {
+    "title": "keypadTitle",
+    "lcd": "keypadLcd",
+    "status": "keypadStatus",
+    "label": "keypadLabel",
+    "letters": "keypadLetters",
+    "hint": "keypadHint"
+   },
+   "hint": "Arrows and Enter work the keys\nEsc / Q backs out"
   }
  }
 }
