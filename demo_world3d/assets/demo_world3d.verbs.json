@@ -1,25 +1,89 @@
 {
   "verbs": {
-    "walk": ["walk"],
-    "limp": ["injuredWalk"],
-    "talk": ["talking"],
-    "hammer": ["workingOnDevice"],
-    "pick_up": ["pickingUpObject"],
-    "drink_seated": ["sittingStill"],
-    "talk_seated": ["sittingNeighbour"],
-    "laugh_seated": ["sittingCheer"],
-    "serve": ["bartending"],
-    "worship": ["praying", "praying2", "praying3", "praying4", "praying5"]
+    "walk": [
+      "walk"
+    ],
+    "limp": [
+      "injuredWalk"
+    ],
+    "talk": [
+      "talking"
+    ],
+    "hammer": [
+      "workingOnDevice"
+    ],
+    "pick_up": [
+      "pickingUpObject"
+    ],
+    "drink_seated": [
+      "sittingStill"
+    ],
+    "talk_seated": [
+      "sittingNeighbour"
+    ],
+    "laugh_seated": [
+      "sittingCheer"
+    ],
+    "serve": [
+      "bartending"
+    ],
+    "worship": [
+      "praying",
+      "praying2",
+      "praying3",
+      "praying4",
+      "praying5"
+    ],
+    "kneel_pray": [
+      "praying"
+    ],
+    "sleep": [
+      "sittingStill"
+    ],
+    "sit_up": [
+      "sittingStill"
+    ],
+    "wash": [
+      "workingOnDevice"
+    ],
+    "make_bed": [
+      "pickingUpObject"
+    ],
+    "pass_out": [
+      "sittingStill"
+    ],
+    "carry": [
+      "walk"
+    ]
   },
   "people": {
     "old_woman": "castle_woman",
     "smith": "castle_walker",
-    "tavern_drinker": ["castle_walker", "farmer_man", "farmer_woman", "farmhand"],
+    "tavern_drinker": [
+      "castle_walker",
+      "farmer_man",
+      "farmer_woman",
+      "farmhand"
+    ],
     "barmaid": "castle_woman",
     "father": "castle_walker",
     "mother": "castle_woman",
     "child": "castle_walker",
     "priest": "castle_walker",
-    "canon": "castle_walker"
+    "canon": "castle_walker",
+    "chambermaid": "castle_woman",
+    "drunk": [
+      "castle_walker",
+      "farmer_man",
+      "farmhand"
+    ],
+    "guest": [
+      "castle_walker",
+      "farmer_woman"
+    ],
+    "lodger": [
+      "farmer_man",
+      "farmhand"
+    ]
   }
 }
