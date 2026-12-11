@@ -1,0 +1,208 @@
+{
+ "things": {
+  "house 1/door": {
+   "kind": "fantasy/medieval/village/door_leaf",
+   "interaction": "door",
+   "at": [
+    12.21,
+    13.545,
+    -67.7
+   ],
+   "reach": 1.6,
+   "start": "open",
+   "states": {
+    "shut": {
+     "clip": "shut",
+     "word": "Open"
+    },
+    "open": {
+     "clip": "open",
+     "word": "Shut"
+    }
+   },
+   "next": {
+    "shut": "open",
+    "open": "shut"
+   },
+   "clips": {
+    "shut": {
+     "seconds": 1.4
+    },
+    "open": {
+     "seconds": 1.4
+    }
+   },
+   "bones": {
+    "house 1/door leaf": {
+     "pivot": [
+      11.71,
+      12.52,
+      -67.92
+     ],
+     "clips": {
+      "shut": {
+       "turn": [
+        [
+         0.0,
+         -5.0
+        ],
+        [
+         1.4,
+         -95.0
+        ]
+       ]
+      },
+      "open": {
+       "turn": [
+        [
+         0.0,
+         -95.0
+        ],
+        [
+         1.4,
+         -5.0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "bakehouse 1/door": {
+   "kind": "fantasy/medieval/village/door_leaf",
+   "interaction": "door",
+   "at": [
+    30.03,
+    12.375,
+    -67.2
+   ],
+   "reach": 1.6,
+   "start": "open",
+   "states": {
+    "shut": {
+     "clip": "shut",
+     "word": "Open"
+    },
+    "open": {
+     "clip": "open",
+     "word": "Shut"
+    }
+   },
+   "next": {
+    "shut": "open",
+    "open": "shut"
+   },
+   "clips": {
+    "shut": {
+     "seconds": 1.4
+    },
+    "open": {
+     "seconds": 1.4
+    }
+   },
+   "bones": {
+    "bakehouse 1/door leaf": {
+     "pivot": [
+      29.53,
+      11.35,
+      -67.42
+     ],
+     "clips": {
+      "shut": {
+       "turn": [
+        [
+         0.0,
+         -5.0
+        ],
+        [
+         1.4,
+         -95.0
+        ]
+       ]
+      },
+      "open": {
+       "turn": [
+        [
+         0.0,
+         -95.0
+        ],
+        [
+         1.4,
+         -5.0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  },
+  "chapel 1/lower floor/door": {
+   "kind": "fantasy/medieval/village/door_leaf",
+   "interaction": "door",
+   "at": [
+    72.08,
+    8.02,
+    -68.0
+   ],
+   "reach": 1.6,
+   "start": "open",
+   "states": {
+    "shut": {
+     "clip": "shut",
+     "word": "Open"
+    },
+    "open": {
+     "clip": "open",
+     "word": "Shut"
+    }
+   },
+   "next": {
+    "shut": "open",
+    "open": "shut"
+   },
+   "clips": {
+    "shut": {
+     "seconds": 1.4
+    },
+    "open": {
+     "seconds": 1.4
+    }
+   },
+   "bones": {
+    "chapel 1/lower floor/door leaf": {
+     "pivot": [
+      71.43,
+      6.92,
+      -68.32
+     ],
+     "clips": {
+      "shut": {
+       "turn": [
+        [
+         0.0,
+         20.0
+        ],
+        [
+         1.4,
+         -70.0
+        ]
+       ]
+      },
+      "open": {
+       "turn": [
+        [
+         0.0,
+         -70.0
+        ],
+        [
+         1.4,
+         20.0
+        ]
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

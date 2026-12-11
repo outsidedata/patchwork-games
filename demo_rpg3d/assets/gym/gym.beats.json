@@ -1,0 +1,85 @@
+{
+  "beats": {
+    "warned": {
+      "about": "The old woman has told you the graves won't lie still. Her quest is offered, not taken.",
+      "class": "fighter",
+      "at": "old_woman 1",
+      "off": 2,
+      "facts": { "heard.graves": 1 }
+    },
+    "graves taken": {
+      "about": "Restless Graves taken, no zombies put down yet, standing off the graveyard.",
+      "class": "fighter",
+      "at": "graveyard 1.zombie 1",
+      "off": 12,
+      "facts": { "heard.graves": 1, "quest.graves": 3, "quest.graves.kill.zombie": 0 }
+    },
+    "graves 3 of 5": {
+      "about": "Three of the five zombies put down, in the graveyard, a little hurt.",
+      "class": "fighter",
+      "at": "graveyard 1.zombie 1",
+      "off": 8,
+      "health": 70,
+      "facts": { "heard.graves": 1, "quest.graves": 3, "quest.graves.kill.zombie": 3, "killed.zombie": 3, "world.killed.zombie": 3 },
+      "items": [{ "item": "gold", "count": 7 }, { "item": "boneShard", "count": 2 }]
+    },
+    "graves to hand in": {
+      "about": "All five put down, back before the old woman to hand the quest in.",
+      "class": "fighter",
+      "at": "old_woman 1",
+      "off": 2,
+      "facts": { "heard.graves": 1, "quest.graves": 1, "quest.graves.kill.zombie": 5, "killed.zombie": 5, "world.killed.zombie": 5 },
+      "items": [{ "item": "gold", "count": 12 }, { "item": "boneShard", "count": 3 }, { "item": "graveRing", "count": 1 }]
+    },
+    "graves handed in": {
+      "about": "The graves are quiet. Gold, a grave ring and four iron bars, standing at the smith's.",
+      "class": "fighter",
+      "at": "smithy 1.smith 1",
+      "off": 2,
+      "facts": { "heard.graves": 1, "quest.graves": 6, "quest.graves.kill.zombie": 5, "killed.zombie": 5, "world.killed.zombie": 5, "world.graves.cleared": 1 },
+      "items": [{ "item": "gold", "count": 27 }, { "item": "graveRing", "count": 1 }, { "item": "ironBar", "count": 4 }]
+    },
+    "to the barrow": {
+      "about": "An iron sword forged and blessed, in hand, standing outside the barrow before it wakes.",
+      "class": "fighter",
+      "at": "barrow 1.barrow_king 1",
+      "off": 14,
+      "facts": { "heard.graves": 1, "quest.graves": 6, "quest.graves.kill.zombie": 5, "killed.zombie": 5, "world.killed.zombie": 5, "world.graves.cleared": 1, "recipe.ironSword": 1 },
+      "items": [{ "item": "gold", "count": 7 }, { "item": "ironSword", "count": 1, "enchant": "blessedEdge", "hold": true }]
+    },
+    "barrow king phase 1": {
+      "about": "The Barrow King awake and at full health, a few metres off.",
+      "class": "fighter",
+      "at": "barrow 1.barrow_king 1",
+      "off": 5,
+      "facts": { "heard.graves": 1, "quest.graves": 6, "quest.graves.kill.zombie": 5, "killed.zombie": 5, "world.killed.zombie": 5, "world.graves.cleared": 1, "recipe.ironSword": 1, "world.barrow.woken": 1 },
+      "items": [{ "item": "gold", "count": 7 }, { "item": "ironSword", "count": 1, "enchant": "blessedEdge", "hold": true }]
+    },
+    "barrow king phase 2": {
+      "about": "The Barrow King at half health in his second phase, his servants risen.",
+      "class": "fighter",
+      "at": "barrow 1.barrow_king 1",
+      "off": 5,
+      "facts": { "heard.graves": 1, "quest.graves": 6, "quest.graves.kill.zombie": 5, "killed.zombie": 5, "world.killed.zombie": 5, "world.graves.cleared": 1, "recipe.ironSword": 1, "world.barrow.woken": 1, "world.barrow.risen": 1 },
+      "items": [{ "item": "gold", "count": 7 }, { "item": "ironSword", "count": 1, "enchant": "blessedEdge", "hold": true }],
+      "things": { "barrow 1.barrow_king 1": { "health": 50, "phase": 2, "done": [1, 4] } }
+    },
+    "barrow king nearly dead": {
+      "about": "The Barrow King one blow from dying, in his second phase.",
+      "class": "fighter",
+      "at": "barrow 1.barrow_king 1",
+      "off": 3,
+      "facts": { "heard.graves": 1, "quest.graves": 6, "quest.graves.kill.zombie": 5, "killed.zombie": 5, "world.killed.zombie": 5, "world.graves.cleared": 1, "recipe.ironSword": 1, "world.barrow.woken": 1, "world.barrow.risen": 1 },
+      "items": [{ "item": "gold", "count": 7 }, { "item": "ironSword", "count": 1, "enchant": "blessedEdge", "hold": true }],
+      "things": { "barrow 1.barrow_king 1": { "health": 3, "phase": 2, "done": [1, 4] } }
+    },
+    "barrow won": {
+      "about": "The Barrow King dead, his blade and the barrow yours.",
+      "class": "fighter",
+      "at": "barrow 1.barrow_king 1",
+      "off": 3,
+      "facts": { "heard.graves": 1, "quest.graves": 6, "quest.graves.kill.zombie": 5, "killed.zombie": 5, "world.killed.zombie": 5, "world.graves.cleared": 1, "recipe.ironSword": 1, "world.barrow.woken": 2, "killed.barrow_king": 1, "world.killed.barrow_king": 1 },
+      "items": [{ "item": "gold", "count": 57 }, { "item": "ironSword", "count": 1, "enchant": "blessedEdge", "hold": true }, { "item": "barrowBlade", "count": 1 }, { "item": "graveRing", "count": 2 }]
+    }
+  }
+}

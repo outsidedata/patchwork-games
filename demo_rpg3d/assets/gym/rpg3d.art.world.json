@@ -1,0 +1,148 @@
+{
+  "outdoor": {
+    "exposure": 1,
+    "ambient": {
+      "color": "#000000",
+      "intensity": 0
+    },
+    "sky": 1,
+    "fog": {
+      "color": "#e6d6bd",
+      "density": 0.0003
+    },
+    "grade": {
+      "tint": "#ffffff",
+      "saturation": 1,
+      "contrast": 1
+    }
+  },
+  "indoor": {
+    "exposure": 1,
+    "ambient": {
+      "color": "#c8b8a0",
+      "intensity": 0.3
+    },
+    "sky": 0,
+    "fog": {
+      "color": "#2a241c",
+      "density": 0.02
+    },
+    "grade": {
+      "tint": "#ffd9a8",
+      "saturation": 0.9,
+      "contrast": 1.05
+    }
+  },
+  "rooms": {
+    "distance": 100,
+    "hops": 1
+  },
+  "lamps": {
+    "distance": 100,
+    "hops": 1,
+    "casters": 4
+  },
+  "areas": {
+    "reach": 1000
+  },
+  "sunbeam": {
+    "reach": 20
+  },
+  "sky": {
+    "plugin": "skydome3d",
+    "settings": {
+      "day": 1200,
+      "look": {
+        "dayZenith": "#2a63b8",
+        "nightZenith": "#03050e",
+        "dayHorizon": "#e6d6bd",
+        "nightHorizon": "#0d0e1a",
+        "setZenith": "#47386b",
+        "setHorizon": "#fa7a38",
+        "sunHigh": "#fff4dc",
+        "sunLow": "#ff6b29",
+        "moon": "#8cadff",
+        "ground": "#4a4636",
+        "exposure": 1,
+        "nightOpen": 0.35,
+        "sunIntensity": 2.6,
+        "moonIntensity": 0.88,
+        "hemiDay": 1.1,
+        "hemiNight": 0.12,
+        "stars": 1,
+        "haze": 0.0005,
+        "mist": 0.01,
+        "starSize": 0.15,
+        "twinkle": 0.4,
+        "twinkles": 900,
+        "twinkleSpread": 5,
+        "sunShrink": [
+          0.05,
+          0.4
+        ],
+        "sunEdge": 0.85,
+        "moonEdge": 0.9,
+        "moonSize": 0.0045,
+        "radius": 1800,
+        "overcast": 0.2,
+        "envSun": 0.02,
+        "envMix": 0.05,
+        "envIntensity": 0.25
+      },
+      "shadow": {
+        "map": 2048,
+        "half": 60,
+        "near": 1,
+        "far": 200,
+        "bias": -0.0003,
+        "normalBias": 0.03
+      },
+      "mods": {
+        "land": "terrain3d"
+      }
+    }
+  },
+  "time": {
+    "t": 1167.5,
+    "rate": 0,
+    "doy": 138,
+    "lat": 45,
+    "phase": 0.538
+  },
+  "lights3d": {
+    "grid": [
+      16,
+      9
+    ],
+    "slices": 24,
+    "shadows": {
+      "atlas": 4096,
+      "tile": 256,
+      "bias": 0.04,
+      "normalBias": 0.05,
+      "budget": 48
+    }
+  },
+  "holds": [
+    "people",
+    "things",
+    "lights3d"
+  ],
+  "crowd3d": {
+    "clips": [
+      "idle",
+      "walk",
+      "talking",
+      "workingOnDevice",
+      "pickingUpObject",
+      "praying",
+      "praying2",
+      "praying3",
+      "praying4",
+      "praying5"
+    ],
+    "bodies": {
+      "old_woman": "old_woman"
+    }
+  }
+}

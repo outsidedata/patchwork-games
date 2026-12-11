@@ -1,0 +1,569 @@
+{
+ "effects": {
+  "fantasy/medieval/village/chimney/core": [
+   {
+    "n": [
+     2,
+     3
+    ],
+    "every": 0.025,
+    "life": [
+     1,
+     1.6
+    ],
+    "size": [
+     0.06,
+     0.1
+    ],
+    "grow": 3,
+    "spread": 0.15,
+    "speed": [
+     0.8,
+     1.1
+    ],
+    "drag": 0.3,
+    "jitter": [
+     0.03,
+     0,
+     0.03
+    ],
+    "tint": 5920595,
+    "tint1": 9078658,
+    "a0": 0.2,
+    "a1": 0,
+    "spin": 1.2
+   }
+  ],
+  "fantasy/medieval/village/chimney/column": [
+   {
+    "n": [
+     3,
+     4
+    ],
+    "every": 0.03,
+    "life": [
+     7,
+     10
+    ],
+    "size": [
+     0.08,
+     0.14
+    ],
+    "grow": 7,
+    "dir": [
+     0.25,
+     1,
+     0
+    ],
+    "spread": 0.18,
+    "speed": [
+     0.7,
+     1
+    ],
+    "g": -0.08,
+    "drag": 0.12,
+    "jitter": [
+     0.05,
+     0,
+     0.05
+    ],
+    "tint": 9210503,
+    "tint1": 13158600,
+    "a0": 0.09,
+    "a1": 0,
+    "spin": 0.5
+   }
+  ],
+  "fantasy/medieval/village/chimney/haze": [
+   {
+    "every": 0.1,
+    "life": [
+     9,
+     13
+    ],
+    "size": [
+     0.3,
+     0.45
+    ],
+    "grow": 6,
+    "dir": [
+     0.25,
+     1,
+     0
+    ],
+    "spread": 0.3,
+    "speed": [
+     0.5,
+     0.7
+    ],
+    "g": -0.06,
+    "drag": 0.12,
+    "jitter": [
+     0.1,
+     0,
+     0.1
+    ],
+    "tint": 10921638,
+    "tint1": 13421772,
+    "a0": 0.035,
+    "a1": 0,
+    "spin": 0.3
+   }
+  ],
+  "fantasy/medieval/village/chimney/gust": [
+   {
+    "n": [
+     3,
+     4
+    ],
+    "every": 1.4,
+    "life": [
+     3,
+     5
+    ],
+    "size": [
+     0.1,
+     0.16
+    ],
+    "grow": 6,
+    "dir": [
+     0.25,
+     1,
+     0
+    ],
+    "spread": 0.25,
+    "speed": [
+     0.9,
+     1.2
+    ],
+    "g": -0.1,
+    "drag": 0.2,
+    "jitter": [
+     0.05,
+     0,
+     0.05
+    ],
+    "tint": 7236455,
+    "tint1": 11184810,
+    "a0": 0.14,
+    "a1": 0,
+    "spin": 0.8
+   }
+  ],
+  "fantasy/medieval/village/chimney/puff": [
+   {
+    "effect": "fantasy/medieval/village/chimney/core"
+   },
+   {
+    "effect": "fantasy/medieval/village/chimney/column"
+   },
+   {
+    "effect": "fantasy/medieval/village/chimney/haze"
+   },
+   {
+    "effect": "fantasy/medieval/village/chimney/gust"
+   }
+  ],
+  "fantasy/medieval/village/hearth/flame": [
+   {
+    "n": [
+     4,
+     6
+    ],
+    "every": 0.03,
+    "life": [
+     0.25,
+     0.5
+    ],
+    "size": [
+     0.04,
+     0.075
+    ],
+    "grow": -1.4,
+    "spread": 0.3,
+    "speed": [
+     0.25,
+     0.5
+    ],
+    "g": -0.6,
+    "jitter": [
+     0.05,
+     0.01,
+     0.05
+    ],
+    "tint": 16762928,
+    "tint1": 14694400,
+    "a0": 0.7,
+    "a1": 0,
+    "add": true,
+    "gain": 1.4
+   }
+  ],
+  "fantasy/medieval/village/hearth/sparks": [
+   {
+    "every": 0.12,
+    "life": [
+     0.6,
+     1.2
+    ],
+    "size": [
+     0.006,
+     0.01
+    ],
+    "spread": 0.5,
+    "speed": [
+     0.8,
+     1.6
+    ],
+    "g": 0.6,
+    "drag": 0.4,
+    "jitter": [
+     0.1,
+     0,
+     0.1
+    ],
+    "tint": 16773280,
+    "tint1": 16742400,
+    "a0": 1,
+    "a1": 0,
+    "add": true,
+    "gain": 2
+   }
+  ],
+  "fantasy/medieval/village/hearth/smoke": [
+   {
+    "n": [
+     2,
+     3
+    ],
+    "every": 0.08,
+    "life": [
+     2.0,
+     3.2
+    ],
+    "size": [
+     0.05,
+     0.08
+    ],
+    "grow": 2.5,
+    "spread": 0.3,
+    "speed": [
+     0.4,
+     0.7
+    ],
+    "g": -0.15,
+    "drag": 0.4,
+    "jitter": [
+     0.08,
+     0,
+     0.08
+    ],
+    "tint": 5263440,
+    "tint1": 8421504,
+    "a0": 0.12,
+    "a1": 0,
+    "spin": 0.6
+   }
+  ],
+  "fantasy/medieval/village/hearth/glow": [
+   {
+    "lamp": {
+     "at": [
+      0,
+      0.3,
+      0
+     ],
+     "tint": 16742954,
+     "intensity": 3,
+     "distance": 8,
+     "decay": 2,
+     "flicker": 0.3
+    }
+   }
+  ],
+  "fantasy/medieval/village/hearth/fire": [
+   {
+    "effect": "fantasy/medieval/village/hearth/glow"
+   },
+   {
+    "effect": "fantasy/medieval/village/hearth/flame"
+   },
+   {
+    "effect": "fantasy/medieval/village/hearth/sparks"
+   },
+   {
+    "effect": "fantasy/medieval/village/hearth/smoke",
+    "at": [
+     0,
+     0.4,
+     0
+    ]
+   }
+  ],
+  "fantasy/medieval/village/forge/flame": [
+   {
+    "n": [
+     4,
+     6
+    ],
+    "every": 0.03,
+    "life": [
+     0.2,
+     0.4
+    ],
+    "size": [
+     0.015,
+     0.03
+    ],
+    "grow": -1.5,
+    "spread": 0.3,
+    "speed": [
+     0.2,
+     0.45
+    ],
+    "g": -0.5,
+    "jitter": [
+     0.16,
+     0.01,
+     0.13
+    ],
+    "tint": 16762928,
+    "tint1": 14694400,
+    "a0": 0.7,
+    "a1": 0,
+    "add": true,
+    "gain": 1.4
+   }
+  ],
+  "fantasy/medieval/village/forge/sparks": [
+   {
+    "every": 0.12,
+    "life": [
+     0.5,
+     1.1
+    ],
+    "size": [
+     0.006,
+     0.01
+    ],
+    "spread": 0.5,
+    "speed": [
+     0.8,
+     1.6
+    ],
+    "g": 0.6,
+    "drag": 0.4,
+    "jitter": [
+     0.1,
+     0,
+     0.08
+    ],
+    "tint": 16773280,
+    "tint1": 16742400,
+    "a0": 1,
+    "a1": 0,
+    "add": true,
+    "gain": 2
+   }
+  ],
+  "fantasy/medieval/village/forge/glow": [
+   {
+    "lamp": {
+     "at": [
+      0,
+      0.4,
+      0.15
+     ],
+     "tint": 16742954,
+     "intensity": 3,
+     "distance": 7,
+     "decay": 2,
+     "flicker": 0.3
+    }
+   }
+  ],
+  "fantasy/medieval/village/forge/fire": [
+   {
+    "effect": "fantasy/medieval/village/forge/glow"
+   },
+   {
+    "effect": "fantasy/medieval/village/forge/flame"
+   },
+   {
+    "effect": "fantasy/medieval/village/forge/sparks"
+   }
+  ],
+  "fantasy/medieval/village/forge/smoke": [
+   {
+    "n": [
+     1,
+     2
+    ],
+    "every": 0.12,
+    "life": [
+     2.5,
+     4
+    ],
+    "size": [
+     0.12,
+     0.2
+    ],
+    "grow": 3,
+    "spread": 0.3,
+    "speed": [
+     0.4,
+     0.7
+    ],
+    "g": -0.15,
+    "drag": 0.4,
+    "jitter": [
+     0.1,
+     0,
+     0.1
+    ],
+    "tint": 6316128,
+    "tint1": 9474192,
+    "a0": 0.35,
+    "a1": 0,
+    "spin": 0.5
+   }
+  ]
+ },
+ "spawns": [
+  {
+   "thing": "house 1/chimney",
+   "effect": "fantasy/medieval/village/chimney/puff",
+   "area": 1,
+   "at": [
+    7.3,
+    20.87,
+    -70.61
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "house 1/chimney",
+   "effect": "fantasy/medieval/village/chimney/puff",
+   "area": 1,
+   "at": [
+    7.3,
+    20.7548,
+    -70.21
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "house 1/hearth",
+   "effect": "fantasy/medieval/village/hearth/fire",
+   "area": 1,
+   "at": [
+    8.841,
+    12.755,
+    -70.4035
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "bakehouse 1/chimney",
+   "effect": "fantasy/medieval/village/chimney/puff",
+   "area": 2,
+   "at": [
+    31.825,
+    19.82,
+    -74.7
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "bakehouse 1/chimney",
+   "effect": "fantasy/medieval/village/chimney/puff",
+   "area": 2,
+   "at": [
+    32.175,
+    19.7048,
+    -74.7
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "smithy 1/chimney",
+   "effect": "fantasy/medieval/village/chimney/puff",
+   "area": 3,
+   "at": [
+    51.425,
+    18.66,
+    -82.42
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "smithy 1/chimney",
+   "effect": "fantasy/medieval/village/chimney/puff",
+   "area": 3,
+   "at": [
+    51.975,
+    18.5448,
+    -82.42
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "smithy 1/forge",
+   "effect": "fantasy/medieval/village/forge/fire",
+   "area": 3,
+   "at": [
+    51.862,
+    10.19,
+    -80.597
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  },
+  {
+   "thing": "smithy 1/forge",
+   "effect": "fantasy/medieval/village/forge/smoke",
+   "area": 3,
+   "at": [
+    51.862,
+    13.41,
+    -80.857
+   ],
+   "dir": [
+    0.0,
+    1.0,
+    -0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "world": {},
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666
+    },
+    "scenemanager": {
+      "scenes": {
+        "gym": {
+          "file": "gym.scene.json",
+          "suspend": true
+        }
+      },
+      "dt": 0.016666666666666666,
+      "entry": "gym",
+      "port": 9005
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    }
+  ],
+  "plugins": [
+    "scenemanager"
+  ],
+  "seats": 1
+}

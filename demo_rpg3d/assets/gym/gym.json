@@ -1,0 +1,308 @@
+{
+  "torch": { "effect": "walltorch" },
+  "zombie": {
+    "body": "walker",
+    "sight": { "eye": 1.6, "at": 1.2, "cone": 160, "range": 15, "kinds": ["player"] },
+    "look": { "rate": 3, "reach": 60 },
+    "notice": { "time": 0.5, "fall": 1 },
+    "memory": 6,
+    "think": 0.5,
+    "stay": 0.5,
+    "whim": 0.1,
+    "react": [0.1, 0.3],
+    "arrive": 1,
+    "stall": { "speed": 0.2, "time": 1 },
+    "dies": "die",
+    "prey": ["player"],
+    "attributes": { "health": 3, "maxHealth": 3 },
+    "abilities": ["bite"],
+    "loot": "graves",
+    "hit": { "clip": "hit", "from": 0.33 },
+    "fx": { "rise": "zombie_rise", "risen": { "by": "barrow_king", "phase": 2, "range": 25, "effect": "grave_rise" }, "death": "death_puff" },
+    "behaviors": {
+      "idle": { "weight": 0.1, "clips": ["idle"], "for": [2, 4] },
+      "hunt": { "at": "prey", "weight": 10, "range": 15, "near": 0.5, "speed": 1, "clip": "walk" },
+      "die": { "clip": "death", "for": 30, "commit": true }
+    }
+  },
+  "zombie_man": {
+    "body": "walker",
+    "sight": { "eye": 1.6, "at": 1.2, "cone": 160, "range": 15, "kinds": ["player"] },
+    "look": { "rate": 3, "reach": 60 },
+    "notice": { "time": 0.5, "fall": 1 },
+    "memory": 6,
+    "think": 0.5,
+    "stay": 0.5,
+    "whim": 0.1,
+    "react": [0.1, 0.3],
+    "arrive": 1,
+    "stall": { "speed": 0.2, "time": 1 },
+    "dies": "die",
+    "prey": ["player"],
+    "attributes": { "health": 5, "maxHealth": 5 },
+    "abilities": ["bite"],
+    "loot": "gravesMan",
+    "hit": { "clip": "hit", "from": 0.33 },
+    "fx": { "rise": "zombie_rise", "risen": { "by": "barrow_king", "phase": 2, "range": 25, "effect": "grave_rise" }, "death": "death_puff" },
+    "behaviors": {
+      "idle": { "weight": 0.1, "clips": ["idle"], "for": [2, 4] },
+      "hunt": { "at": "prey", "weight": 10, "range": 15, "near": 0.5, "speed": 1, "clip": "walk" },
+      "die": { "clip": "death", "for": 30, "commit": true }
+    }
+  },
+  "barrow_king": {
+    "body": "walker",
+    "sight": { "eye": 1.8, "at": 1.4, "cone": 200, "range": 18, "kinds": ["player"] },
+    "look": { "rate": 3, "reach": 60 },
+    "notice": { "time": 0.3, "fall": 1 },
+    "memory": 10,
+    "think": 0.5,
+    "stay": 0.5,
+    "whim": 0.1,
+    "react": [0.1, 0.2],
+    "arrive": 1.2,
+    "stall": { "speed": 0.2, "time": 1 },
+    "dies": "die",
+    "prey": ["player"],
+    "attributes": { "health": 40, "maxHealth": 40 },
+    "abilities": ["kingBite"],
+    "loot": "barrow",
+    "script": "barrowKing",
+    "boss": true,
+    "hit": { "clip": "hit", "from": 0.33 },
+    "fx": {
+      "wake": "king_wake",
+      "phases": { "1": "king_aura_p1", "2": "king_aura_p2" },
+      "enter": { "2": "king_phase2" },
+      "casts": {
+        "cleave": { "cast": "king_cleave_windup", "blow": "king_cleave" },
+        "slam": { "cast": "king_slam_tell", "blow": "king_slam" }
+      },
+      "death": "king_death"
+    },
+    "behaviors": {
+      "idle": { "weight": 0.1, "clips": ["idle"], "for": [2, 4] },
+      "hunt": { "at": "prey", "weight": 10, "range": 25, "near": 0.5, "speed": 1, "clip": "walk" },
+      "die": { "clip": "death", "for": 60, "commit": true }
+    }
+  },
+  "player": {
+    "body": "walker",
+    "sens": 0.004,
+    "camera": { "minPitch": -0.5, "maxPitch": 1.3, "minDist": 2, "maxDist": 14, "zoom": 0.0015, "turn": 2.6, "tilt": 1.6, "step": 120 },
+    "keys": {
+      "stick": [["a", "ArrowLeft", "PadStickLeft"], ["d", "ArrowRight", "PadStickRight"], ["w", "ArrowUp", "PadStickUp"], ["s", "ArrowDown", "PadStickDown"]],
+      "look": ["PadRightStickLeft", "PadRightStickRight", "PadRightStickUp", "PadRightStickDown"],
+      "fast": ["Shift", "Pad7"],
+      "guard": ["Control", "Pad9"],
+      "motions": {
+        "jump": [" ", "Pad0"],
+        "use": ["e", "Pad2"],
+        "light": ["j", "Mouse0", "Pad5"],
+        "heavy": ["k", "Pad10"],
+        "skill": ["r", "Pad6"],
+        "special": ["q", "Pad1"],
+        "draw": ["x", "Pad11"]
+      },
+      "target": ["Tab", "Pad4"],
+      "talk": ["f", "Pad3"],
+      "leave": ["Escape"],
+      "choose": [["1"], ["2"], ["3"], ["4"]],
+      "nearer": ["Pad12"],
+      "further": ["Pad13"],
+      "drag": "Mouse2"
+    },
+    "target": { "range": 30 },
+    "ward": "warded",
+    "fx": {
+      "hand": "RightHand",
+      "casts": {
+        "slash": { "effect": "sword_trail", "at": "hand" },
+        "strike": { "effect": "sword_trail", "at": "hand" },
+        "charge": { "effect": "charge_trail", "at": "feet" },
+        "arcaneBolt": { "effect": "arcane_cast", "at": "hand" },
+        "firebolt": { "effect": "fire_cast", "at": "hand" },
+        "frostRing": { "effect": "frost_cast", "at": "hand" }
+      },
+      "struck": { "slash": "slash_hit", "strike": "strike_hit", "charge": "charge_hit" },
+      "delivered": { "frostRing": "frost_ring" },
+      "tagOn": { "rallied": "rally", "warded": "ward_up" },
+      "broken": { "warded": { "effect": "ward_break", "left": 0.1 } },
+      "block": "shield_block",
+      "impacts": { "firebolt": "fire_impact", "arcane": "arcane_impact" }
+    },
+    "talk": { "reach": 3 },
+    "release": { "effect": "risen" },
+    "hud": {
+      "panel": { "fill": "#08090b", "alpha": 0.84, "edge": "#000000", "inner": "#ffffff", "innerAlpha": 0.07 },
+      "window": { "fill": "#0c0d10", "alpha": 1, "edge": "#000000", "inner": "#ffffff", "innerAlpha": 0.07 },
+      "titleBar": { "fill": "#000000", "alpha": 1 },
+      "slot": { "fill": "#16181c", "alpha": 1, "edge": "#000000", "inner": "#30343b" },
+      "empty": { "fill": "#000000", "alpha": 0.35, "edge": "#000000", "inner": "#ffffff", "innerAlpha": 0.05 },
+      "row": { "fill": "#ffffff", "alpha": 0.04 },
+      "picked": { "fill": "#ffd100", "alpha": 0.12, "mark": 2 },
+      "short": { "fill": "#2846c8", "alpha": 0.5 },
+      "icon": { "name": "icon.{name}", "inset": 2, "ring": 1 },
+      "cooldown": { "fill": "#000000", "alpha": 0.7, "from": -90, "steps": 72 },
+      "coin": { "r": 5, "y": 9, "gap": 3, "fill": "#e6b400", "edge": "#000000", "shine": "#fff2a0" },
+      "colours": {
+        "health": "#2fae3c", "healthLow": "#c4302b", "low": 0.35, "mana": "#2f6fd6",
+        "hostile": "#ff5a46", "friendly": "#4fd16a",
+        "lit": "#ffd100", "edge": "#000000", "picked": "#ffd100", "dim": "#6f747c",
+        "worn": "#4fd16a", "enchant": "#c98bff", "enough": "#4fd16a", "short": "#ff6a5a"
+      },
+      "classColours": { "fighter": "#c79c6e", "wizard": "#69ccf0" },
+      "quality": { "grey": "#9d9d9d", "common": "#ffffff", "fine": "#1eff00", "rare": "#0070dd" },
+      "grades": { "grey": "Grey", "common": "Common", "fine": "Fine", "rare": "Rare" },
+      "classes": { "weapon": "Weapon", "chest": "Chest" },
+      "attributes": { "health": "Health", "maxHealth": "Max health", "mana": "Mana", "maxMana": "Max mana", "power": "Power" },
+      "abilities": { "slash": "Slash", "strike": "Strike", "charge": "Charge", "rally": "Rally", "arcaneBolt": "Arcane bolt", "frostRing": "Frost ring", "ward": "Ward", "firebolt": "Firebolt" },
+      "columns": ["Attribute", "Base", "Gear", "Total"],
+      "plates": {
+        "old_woman": { "name": "Old woman", "up": 2.0 },
+        "smith": { "name": "Smith", "title": "<Blacksmith>", "up": 2.1 },
+        "priest": { "name": "Priest", "title": "<Enchanter>", "up": 2.1 },
+        "zombie": { "name": "Zombie", "up": 2.1 },
+        "zombie_man": { "name": "Zombie man", "up": 2.1 },
+        "barrow_king": { "name": "The Barrow King", "up": 2.3 }
+      },
+      "sayUp": 30,
+      "plateBar": [45, -3],
+      "markUp": 18,
+      "float": { "up": 2.4, "life": 1.2, "rise": 40 },
+      "unit": {
+        "size": [240, 54], "name": [6, 3], "pct": [234, 4],
+        "health": [6, 21], "healthN": [120, 28], "mana": [6, 38], "manaN": [120, 43.5],
+        "auras": [0, -28], "targetAuras": [0, -28]
+      },
+      "auras": { "size": [24, 24], "step": 26, "left": [12, 23] },
+      "gold": { "n": [160, 4] },
+      "tracker": { "x": 260, "step": 42, "line": 19 },
+      "loot": { "life": 4, "at": [210, 2] },
+      "bars": { "size": [46, 46], "step": 49, "pad": [4, 4], "gap": 12, "key": [43, 2], "cost": [4, 45], "held": 2 },
+      "boss": { "size": [480, 48], "name": [240, 4], "bar": [5, 27], "pct": [240, 34] },
+      "frame": { "bar": 24, "title": [9, 3], "hint": [9, 5] },
+      "talk": {
+        "size": [560, 210], "line": [12, 34], "wrap": 536,
+        "choices": [8, 106], "choiceStep": 25, "choiceSize": [544, 23], "choiceN": [9, 4], "choiceSay": [28, 2]
+      },
+      "bag": {
+        "size": [560, 336], "grid": [9, 34], "columns": 6, "rows": 6, "step": 43, "cell": [40, 40], "picked": 2,
+        "countAt": [38, 39], "markAt": [4, 2], "enchantAt": [37, 2], "goldH": [9, 306], "gold": [266, 304],
+        "card": {
+          "at": [280, 34], "size": [271, 293], "pad": 10, "icon": [10, 10], "iconSize": [40, 40], "name": [58, 10], "kind": [58, 31],
+          "lines": 64, "lineStep": 20, "price": 222, "acts": 250, "actStep": [128, 32]
+        }
+      },
+      "character": {
+        "size": [560, 236], "equipped": [10, 34], "firstRow": 20, "rowStep": 50, "rowSize": [264, 46],
+        "icon": [3, 3], "iconSize": [40, 40], "name": [50, 5], "whereY": 25, "offX": 160, "offY": 11,
+        "attributes": [292, 34], "cols": [0, 150, 205, 255], "attrStep": 26, "attrWidth": 266, "bandPad": 6, "bandUp": 4
+      },
+      "quests": {
+        "size": [640, 360], "list": [9, 34], "listStep": 30, "listSize": [200, 27], "pad": [10, 4],
+        "title": [222, 34], "details": [222, 62], "wrap": 406, "todo": [222, 170], "lineStep": 24, "progressY": 46, "countX": 170, "countUp": 6,
+        "reward": [222, 272], "rewardY": 18, "rewardStep": 40, "rewardSize": [36, 36], "goldX": 70, "goldY": 10, "handInY": 60
+      },
+      "forge": {
+        "size": [460, 330], "first": [9, 34], "step": 96, "rowSize": [442, 90], "icon": [6, 6], "iconSize": [40, 40], "name": [54, 6],
+        "reagents": 28, "reagentStep": 17, "focusY": 66, "makeX": 342, "makeY": 8
+      },
+      "shop": {
+        "size": [660, 340], "sale": [9, 34], "firstRow": 20, "rowStep": 46, "rowSize": [340, 42], "icon": [3, 3], "iconSize": [36, 36], "name": [46, 3], "leftY": 22,
+        "priceX": 272, "priceY": 3, "buyX": 280, "buyY": 10,
+        "sell": [360, 34], "smallStep": 30, "smallSize": [290, 27], "smallIcon": [2, 2], "smallIconSize": [23, 23], "smallName": [32, 4], "sellPriceX": 222, "sellX": 230, "smallButtonY": 3,
+        "backGap": 12
+      },
+      "trainer": { "size": [440, 300], "first": [9, 34], "step": 50, "rowSize": [422, 46], "icon": [3, 3], "iconSize": [40, 40], "name": [50, 4], "needsY": 24, "costX": 350, "learnX": 358, "learnY": 12 },
+      "enchanter": {
+        "size": [620, 360], "enchants": [9, 34], "firstRow": 20, "enchantStep": 112, "enchantSize": [290, 106], "pad": 9, "doesY": 27, "reagents": 48, "reagentStep": 17, "feeX": 280,
+        "weapons": [310, 34], "weaponStep": 30, "weaponSize": [300, 27], "icon": [2, 2], "iconSize": [23, 23], "name": [32, 4], "whereX": 292, "gap": 10, "lineStep": 4
+      },
+      "death": { "title": [300, 80], "button": [210, 190] },
+      "classPick": {
+        "title": [640, 34], "first": [211, 494], "step": 538, "size": [320, 206], "pad": 12, "about": 44, "stats": 92,
+        "abilities": 112, "ability": [36, 36], "abilityStep": 40, "button": 162, "shown": ["health", "mana", "power"]
+      },
+      "words": {
+        "of": "{n} / {most}", "percent": "{n}%", "handIn": "Done: hand it in",
+        "objective": "{what} {has} / {count}", "trackLine": "- {line}", "join": ", ", "dot": " · ", "lootItem": "{name} ×{count}", "lootGold": "+{n} gold",
+        "add": "{sign}{n} {attribute}", "multiply": "×{n} {attribute}", "heal": "+{n}", "hurt": "-{n}", "talkLeave": "F to leave",
+        "handInMark": "?", "questMark": "!", "bag": "Bag", "bagKey": "B to close", "goldHeading": "Gold", "wornMark": "W", "enchantMark": "●",
+        "equipped": "Equipped: {what}", "enchanted": "{name}: {what}", "sellsFor": "Sells for",
+        "offBar": "Off the bar", "onBar": "Put on bar", "takeOff": "Take off", "wear": "Wear", "sell": "Sell", "drop": "Drop",
+        "character": "You", "characterKey": "C to close", "equippedHeading": "Equipped", "inHands": "In your hands · quick bar {slot}", "wornIn": "Worn · {class}",
+        "attributesHeading": "Attributes", "gear": "+{n}", "quests": "Quest log", "questsKey": "L to close", "noQuests": "No quests taken.",
+        "todoHeading": "To do", "rewardHeading": "Reward", "handInTo": "Hand it in to {who}.",
+        "forge": "Forge", "forgeKey": "G to close", "noRecipes": "You know no recipes yet.", "reagent": "{name} {has} / {count}",
+        "atFocus": "At the anvil", "notAtFocus": "Not at the anvil", "forgeIt": "Forge",
+        "forSale": "For sale", "always": "Always in stock", "soldOut": "Sold out", "left": "{n} left", "buy": "Buy",
+        "sellHeading": "Sell", "buyBackHeading": "Buy back", "buyBack": "Buy back",
+        "teaches": "{who} teaches", "known": "Known", "learn": "Learn",
+        "enchantHeading": "Enchant", "fee": "Fee", "onWhich": "On which {class}", "inYourHands": "in your hands", "worn": "worn", "inBag": "in your bag",
+        "replaces": "This replaces its {name}.", "enchantFor": "Enchant · {n} gold",
+        "died": "You died", "release": "Get up at the village", "pickClass": "Choose your class", "playAs": "Play as {name}"
+      }
+    },
+    "lineup": {
+      "depth": 4.2, "across": [-0.42, 0.42], "feet": -0.26, "face": 18,
+      "backdrop": { "depth": 30, "inner": "#1a1d24", "outer": "#000000", "innerAlpha": 0.82, "outerAlpha": 0.97 },
+      "disc": { "radius": 0.62, "height": 0.04, "alpha": 0.55 },
+      "light": { "sky": "#f2efe8", "ground": "#2a2018", "hemisphere": 0.9, "key": 2.6, "keyAt": [-2, 3, 1], "rimAt": [0, 1.6, -0.9], "distance": 5 },
+      "lit": { "disc": 1, "rim": 80 },
+      "dim": { "disc": 0.35, "rim": 6 },
+      "near": 0.05, "far": 60
+    },
+    "ring": { "inner": 0.45, "outer": 0.6, "colour": "#ffd400" },
+    "cast": { "ahead": 0.6, "up": 1.4, "aimUp": 1.2 },
+    "aimOf": {},
+    "buffer": {
+      "hold": 0.4,
+      "cancel": {
+        "*": { "*": 0.85 },
+        "light": { "light": 0.45, "heavy": 0.45, "use": 0.3, "*": 0.7 },
+        "heavy": { "light": 0.6, "heavy": 0.6, "use": 0.4, "*": 0.8 },
+        "special": { "use": 0.4, "*": 0.75 },
+        "use": { "light": 0.6, "heavy": 0.6, "use": 0.65, "*": 0.75 },
+        "hit": { "use": 0.5, "*": 0.8 },
+        "die": { "*": 1 }
+      }
+    }
+  },
+  "visitor": {
+    "body": "crowd3d",
+    "sight": { "eye": 1.6, "at": 1.4, "cone": 110, "range": 10, "kinds": [] },
+    "look": { "rate": 3, "reach": 0 },
+    "notice": { "time": 1, "fall": 1 },
+    "memory": 1,
+    "think": 30,
+    "stay": 0.5,
+    "whim": 1,
+    "react": [0.3, 1],
+    "behaviors": {
+      "tour": {
+        "weight": 1,
+        "graph": "place",
+        "clip": "walk",
+        "speed": 1.4,
+        "stand": "idle",
+        "stay": [2, 8]
+      }
+    }
+  },
+  "person": {
+    "body": "crowd3d",
+    "sight": { "eye": 1.6, "at": 1.4, "cone": 110, "range": 10, "kinds": [] },
+    "look": { "rate": 3, "reach": 0 },
+    "notice": { "time": 1, "fall": 1 },
+    "memory": 1,
+    "think": 30,
+    "stay": 0.5,
+    "whim": 1,
+    "react": [0.3, 1],
+    "behaviors": {
+      "loiter": { "weight": 1, "for": [4, 10] },
+      "transfer": { "weight": 1, "speed": 1.4, "for": [4, 10] }
+    }
+  }
+}
