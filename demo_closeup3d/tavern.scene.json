@@ -130,6 +130,11 @@
           "url": "/games/demo_closeup3d/assets/tavern/tavern.art.world.json",
           "preload": true
         },
+        "demo_closeup3d": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/demo_closeup3d.json",
+          "preload": true
+        },
         "tavern.art.lightmap": {
           "type": "json",
           "url": "/games/demo_closeup3d/assets/tavern/tavern.art.lightmap.json",
@@ -143,11 +148,6 @@
         "tavern.art_pictures": {
           "type": "texture",
           "url": "/games/demo_closeup3d/assets/tavern/looks/tavern.art.pictures.ktx2",
-          "preload": true
-        },
-        "demo_closeup3d": {
-          "type": "json",
-          "url": "/games/demo_closeup3d/assets/demo_closeup3d.json",
           "preload": true
         }
       }
@@ -564,7 +564,7 @@
           },
           "reach": 2.2,
           "prompt": "Talk",
-          "lift": 2.0,
+          "lift": 2,
           "view": {
             "pos": [
               -1.4,
@@ -580,7 +580,7 @@
           },
           "ease": 0.8,
           "curve": "smooth",
-          "menu": "barmaid"
+          "dialogue": "barmaid"
         },
         {
           "landmark": [
@@ -591,25 +591,25 @@
             "leave": "loiter",
             "face": false
           },
-          "reach": 2.0,
+          "reach": 2,
           "prompt": "Talk",
           "lift": 1.6,
           "view": {
             "pos": [
               -1.3,
               1.25,
-              1.0
+              1
             ],
             "look": [
               0,
-              1.0,
+              1,
               0
             ],
             "fov": 45
           },
           "ease": 0.8,
           "curve": "smooth",
-          "menu": "oldtimer"
+          "dialogue": "oldtimer"
         },
         {
           "landmark": [
@@ -620,27 +620,49 @@
             "leave": "loiter",
             "face": false
           },
-          "reach": 2.0,
+          "reach": 2,
           "prompt": "Talk",
           "lift": 1.6,
           "view": {
             "pos": [
               -1.3,
               1.25,
-              1.0
+              1
             ],
             "look": [
               0,
-              1.0,
+              1,
               0
             ],
             "fov": 45
           },
           "ease": 0.8,
           "curve": "smooth",
-          "menu": "drinker"
+          "dialogue": "drinker"
         }
       ],
+      "look": {
+        "panel": "closeup3d",
+        "promptPanel": "closeup3dPrompt",
+        "key": "E",
+        "prompt": "interaction",
+        "box": {
+          "fill": 1182985,
+          "alpha": 0.86,
+          "radius": 10,
+          "pad": 20,
+          "gap": 12
+        }
+      },
+      "mods": {
+        "behaviors": [
+          "world3d",
+          "npc3d",
+          "tavern"
+        ]
+      }
+    },
+    "tavern": {
       "menus": {
         "barmaid": {
           "title": "Barmaid",
@@ -782,27 +804,9 @@
         }
       },
       "look": {
-        "panel": "closeup3d",
-        "promptPanel": "closeup3dPrompt",
-        "key": "E",
         "title": "closeTitle",
         "text": "closeText",
-        "button": "closeButton",
-        "prompt": "interaction",
-        "box": {
-          "fill": 1182985,
-          "alpha": 0.86,
-          "radius": 10,
-          "pad": 20,
-          "gap": 12
-        }
-      },
-      "mods": {
-        "behaviors": [
-          "world3d",
-          "npc3d",
-          "tavern"
-        ]
+        "button": "closeButton"
       }
     },
     "shadow3d": {
@@ -994,6 +998,7 @@
         "near": null,
         "open": null
       },
+      "dialogue": null,
       "purse": {
         "coins": 12,
         "items": {}

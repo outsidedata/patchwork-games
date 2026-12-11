@@ -1,8 +1,8 @@
 // One seat's `player` row (`player.sim.ts`). anim draws the body, every seat's. For the
 // seat's own row, the one that is `mine`, its keys and mouse, and the camera, which chasecamera3d holds on
 // the row. Every key is the player's definition's `keys`, each naming the act of its name: the stick
-// (left, right, forward and back), `slow` held, `jump`, `torch`, `use` and `back` (closeup3d's, out of a menu, which
-// the ui leaves to the game while closeup3d's menu is up). The mouse dragged with `drag` held sends `look`
+// (left, right, forward and back), `slow` held, `jump`, `torch`, `use` and `back` (the tavern's, out of a menu, which
+// the ui leaves to the game while the tavern's menu is up). The mouse dragged with `drag` held sends `look`
 // with its pixels times `sens`, right turning the view right and down tilting it down; the wheel sends
 // `zoom` with the pixels it turned.
 //   The props anim hangs on every body (`world.anim.kinds.player.props`, the stick) cast shadows as the
