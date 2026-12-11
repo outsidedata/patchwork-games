@@ -5,6 +5,14 @@ barmaid (buy ale, bread or stew, or ask for news), the old man by the fire, and 
 Walk up to one, press E, and the camera eases in and the menu comes up. Arrows and Enter (or the mouse, or a
 pad) choose, and Escape or Q backs out. The purse is top right.
 
+- `vault.scene.json`: the vault, the tavern's player on a checkerboard floor (a shapes3d `floor` drawn by solids) with
+  the kit safe (`modern/office/storage/safe`, item3d's item `safe`). Walk up, press E, and the keypad comes up in the
+  close-up's box: click the keys, which show above it. 1234 opens the safe (its `code`, in `assets/demo_closeup3d.json`);
+  a wrong code is refused and cleared. Escape or Q backs out. `dev.html?scene=vault` plays it.
+- `safe.sim.ts`, `safe.client.ts`: the safe's `open` and `since`, and the safe drawn through item3d's `mesh`, posed by
+  its `unlocked` and `open` clips.
+- `plugins/keypad`: the `keypad` word and the acts `key` and `back` (`keypad.closeup3d.ts`), and the keypad drawn in
+  the box (`keypad.plugin.ts`).
 - `tavern.scene.json`: the tavern as demo_world3d has it, plus `world.closeup3d` (the offers and menus) and the
   ui's panels, styles and keys.
 - `player.sim.ts`, `player.client.ts`: demo_world3d's player with closeup3d's `step`, `use`, `busy` and acts,
@@ -14,7 +22,8 @@ pad) choose, and Escape or Q backs out. The purse is top right.
 - `assets/demo_closeup3d.json`: demo_world3d's definitions, with the person's `listen` and `heed`, both
   closeup3d's `attend`.
 - `assets/`: the tavern as demo_world3d's bake wrote it. `yarn bake demo_closeup3d` bakes it again from the
-  library (`assets/demo_closeup3d.bake.ts`).
+  library (`assets/demo_closeup3d.bake.ts`), with the vault's safe (`assets/demo_closeup3d.items.json`) and its
+  looks (`assets/vault.looks.json`).
 
 `index.html` plays it, and `dev.html` adds `window.dev`: `dev.go('tavern_bar')` stands the seat in front of
 whoever's chain takes in that landmark. `demo_closeup3d.sim.test.ts` proves a whole use on the booted game.

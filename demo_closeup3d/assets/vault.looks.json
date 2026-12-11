@@ -1,0 +1,558 @@
+{
+ "about": "the shader of vault.looks.json, put together from its materials' looks by the library's pro-ng/material/compose.js",
+ "picture": 1024,
+ "materials": [
+  {
+   "name": "brass",
+   "look": "brass",
+   "call": "solid",
+   "colour": [
+    0.7912979403326302,
+    0.019382360956935723,
+    0.25015828472995344
+   ]
+  },
+  {
+   "name": "felt",
+   "look": "felt",
+   "call": "solid",
+   "colour": [
+    0.7912979403326302,
+    0.0466650863368801,
+    0.019382360956935723
+   ]
+  },
+  {
+   "name": "plastic_black",
+   "look": "plastic",
+   "call": "solid",
+   "colour": [
+    0.02315336617811041,
+    0.013702083047289686,
+    0.033104766570885055
+   ]
+  },
+  {
+   "name": "rubber_black",
+   "look": "rubber",
+   "call": "solid",
+   "colour": [
+    0.033104766570885055,
+    0.033104766570885055,
+    0.026241221894849898
+   ]
+  },
+  {
+   "name": "aluminium",
+   "look": "brushed_metal",
+   "call": "solid",
+   "colour": [
+    0.6444796819705821,
+    0.7156935005064807,
+    0.7912979403326302
+   ]
+  },
+  {
+   "name": "chrome",
+   "look": "chrome",
+   "call": "solid",
+   "colour": [
+    0.7912979403326302,
+    0.8713671191987973,
+    1
+   ]
+  },
+  {
+   "name": "paint_structure_grey",
+   "look": "painted_metal",
+   "call": "solid",
+   "colour": [
+    0.04970656598412723,
+    0.0595112381629812,
+    0.06662593864377289
+   ]
+  },
+  {
+   "name": "paint_charcoal",
+   "look": "painted_metal",
+   "call": "solid",
+   "colour": [
+    0.025186859627361627,
+    0.027320891639074897,
+    0.03189603307301153
+   ]
+  },
+  {
+   "name": "bank_banknotes",
+   "look": "banknote_stack",
+   "call": "solid",
+   "colour": [
+    0.341914424908661,
+    0.39157247774972326,
+    0.26225065752969623
+   ]
+  },
+  {
+   "name": "bank_paper",
+   "look": "document",
+   "call": "solid",
+   "colour": [
+    0.8631572134541023,
+    0.7912979403326302,
+    0.6038273388553378
+   ]
+  }
+ ],
+ "vertexPars": "uniform highp sampler2D lookSettings;\n\nattribute float lookId;\nattribute vec3 lookInfo;\nattribute vec3 s0;\nattribute vec3 s1;\nattribute vec4 s2;\nattribute vec2 s3;\nflat varying float vLookId;\nvarying vec3 vLookInfo;\nvarying vec2 vLookUv;\nvarying vec3 vLookWorld;\nvarying vec3 vLookWN;\nvarying vec3 vS0;\nvarying vec3 vS1;\nvarying vec4 vS2;\nvarying vec2 vS3;\n",
+ "vertexMain": "\nvLookId = lookId;\nvLookInfo = lookInfo;\nvLookUv = uv;\nvLookWorld = (modelMatrix * vec4(position, 1.0)).xyz;\nvLookWN = normalize(mat3(modelMatrix) * normal);\nvS0 = s0;\nvS1 = s1;\nvS2 = s2;\nvS3 = s3;\nswitch (int(lookId + 0.5)) {\n  default: break;\n}\n",
+ "calls": {
+  "solid": {
+   "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "fragmentPars": "uniform highp sampler2D lookSettings;\n\nflat varying float vLookId;\nvarying vec3 vLookInfo;\nvarying vec2 vLookUv;\nvarying vec3 vLookWorld;\nvarying vec3 vLookWN;\nvarying vec3 vS0;\nvarying vec3 vS1;\nvarying vec4 vS2;\nvarying vec2 vS3;\n#define s0 vS0\n#define s1 vS1\n#define s2 vS2\n#define s3 vS3\nuniform float lookView;\nuniform float lookDebug;\n// the looks' clock: seconds, one for every look of the scene, set each frame by the page (install.js's `time`) or the\n// game (core's supershader3d). It grows without end, and a hash of a large number is no longer random, so a look never\n// feeds it to its noise as it is: it takes it through kcycle or kloop, whose numbers stay inside one period.\nuniform float lookTime;\n// the uv's change across the pixel, worked out once where every pixel of the quad runs it, so a picture read inside a\n// look's branch still knows its sharpness\nvec2 lookGx, lookGy;\n// the slot s3's change across the pixel, worked out beside them, for a picture laid by a place the geometry gives in s3\nvec2 lookS3x, lookS3y;\n\nfloat kh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }\nfloat kh1(float x) { return fract(sin(x * 91.7) * 43758.5453); }\nfloat kn(vec2 p) {\n  vec2 i = floor(p), f = fract(p);\n  vec2 u = f * f * (3.0 - 2.0 * f);\n  return mix(mix(kh(i), kh(i + vec2(1, 0)), u.x), mix(kh(i + vec2(0, 1)), kh(i + vec2(1, 1)), u.x), u.y);\n}\nfloat kfbm(vec2 p) {\n  float a = 0.5, s = 0.0;\n  for (int i = 0; i < 5; i++) { s += a * kn(p); p = p * 2.03 + 17.1; a *= 0.5; }\n  return s / 0.97;\n}\nfloat kfbm4(vec2 p) {\n  float a = 0.5, s = 0.0;\n  for (int i = 0; i < 4; i++) { s += a * kn(p); p = p * 2.03 + 17.1; a *= 0.5; }\n  return s;\n}\n// a feature f metres across fades to its mean where it is finer than a pixel\nfloat kfade(float f) { vec2 fw = abs(lookGx) + abs(lookGy); return clamp(1.5 - (fw.x + fw.y) / f, 0.0, 1.0); }\n// a see-through body's alpha: the share 'through' of what is behind shows, less as the body darkens it, 'att' the\n// colour left after 'attDist' metres of it and 'thick' metres the depth looked through (vec3(1.0) for a body that\n// tints nothing)\nfloat kthrough(float through, vec3 att, float thick, float attDist) {\n  return clamp(1.0 - through * dot(pow(att, vec3(thick / attDist)), vec3(1.0 / 3.0)), 0.0, 1.0);\n}\n// cells of jittered seeds: the distance to the nearest, its number (0 to 1), and how far the second is past it\nfloat kvor(vec2 p, out float id, out float edge) {\n  vec2 i = floor(p), f = fract(p);\n  float d1 = 8.0, d2 = 8.0;\n  vec2 best = vec2(0.0);\n  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {\n    vec2 o = vec2(x, y);\n    vec2 c = i + o;\n    vec2 r = o + vec2(kh(c), kh(c + 7.3)) - f;\n    float d = dot(r, r);\n    if (d < d1) { d2 = d1; d1 = d; best = c; } else if (d < d2) { d2 = d; }\n  }\n  id = kh(best + 3.7);\n  edge = sqrt(d2) - sqrt(d1);\n  return sqrt(d1);\n}\n// a dimple field: the distance to the nearest of jittered cells' seeds\nfloat kcell(vec2 p) {\n  vec2 i = floor(p), f = fract(p);\n  float d = 8.0;\n  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {\n    vec2 o = vec2(x, y);\n    vec2 r = o + vec2(kh(i + o), kh(i + o + 7.3)) - f;\n    d = min(d, dot(r, r));\n  }\n  return sqrt(d);\n}\n// courses: the row along v, the piece in it along u (each row offset), where in the piece (0 to 1 each way)\nvec4 kcourse(vec2 uv, float row, float wide, float jitter, float seed, out vec2 id) {\n  float r = floor(uv.y / row);\n  float shift = kh1(r + seed) * wide;\n  float w = wide * (1.0 - jitter * 0.5 + jitter * kh(vec2(r, floor((uv.x + shift) / wide) + seed)));\n  float x = (uv.x + shift) / w;\n  id = vec2(r, floor(x));\n  return vec4(fract(x), fract(uv.y / row), r, w);\n}\n// marble's veins: thin lines wandering through a warped field, the main ones and finer ones across them\nfloat kveins(vec2 p, float seed) {\n  float w = kfbm(p * 1.3 + seed) * 4.0;\n  float a = pow(1.0 - abs(sin((p.x * 1.6 + p.y * 0.6 + w) * 3.14159)), 22.0);\n  float b = pow(1.0 - abs(sin((p.y * 2.7 - p.x * 1.1 + kfbm(p * 2.6 + seed + 7.0) * 3.0) * 3.14159)), 50.0);\n  return clamp(a + 0.6 * b, 0.0, 1.0);\n}\n// wood's grain along u: its rings' lines (late wood 1, early 0) wandering across v, and its fibres\nfloat kring(vec2 uv, float seed, float rings) {\n  float w = kfbm(vec2(uv.x * 0.35, uv.y * 2.0) + seed) * 1.6;\n  return smoothstep(0.5, 0.95, fract(uv.y * rings + w + uv.x * 0.04));\n}\nfloat kfibre(vec2 uv, float seed) { return kn(vec2(uv.x * 3.0, uv.y * 420.0) + seed) * kfade(0.003); }\n// how strongly a cloth's weave shows: a plain weave of threads t metres across, over and under\nfloat kweave(vec2 uv, float t) {\n  vec2 q = uv / t;\n  float warp = sin(q.x * 3.14159), weft = sin(q.y * 3.14159);\n  float over = step(0.0, warp * weft);\n  return mix(0.5, mix(0.8, 1.08, over) * (0.85 + 0.15 * abs(over > 0.5 ? weft : warp)), kfade(t * 2.0));\n}\n// a cycle of `period` seconds: how far through it the clock is, 0 to 1, for a look that pulses or goes round (anything\n// of 6.28318 times it, a sin or a turn, comes back to where it began with no seam)\nfloat kcycle(float period) { return fract(lookTime / period); }\n// a drift that never repeats, for a look that flows, boils or creeps: two phases of one cycle of `period` seconds, half\n// a cycle apart, each 0 to 1 (x and y), and the share of the first (z). A look moves its pattern on by each phase, reads\n// it at both and mixes them by z; each phase jumps back to 0 only where its share is 0, so the drift shows no seam\nvec3 kloop(float period) { float a = fract(lookTime / period); return vec3(a, fract(a + 0.5), 1.0 - abs(2.0 * a - 1.0)); }\n// value noise in three numbers whose third repeats every `n` cells (a whole number): a pattern that churns in place,\n// for what boils, breathes or glows and fades, never sliding as a drift does. Given p.z = kcycle(period) * n it changes\n// n cells' worth over the period and comes back to where it began at its end with no seam, so nothing is mixed and\n// nothing shows twice\nfloat kh3(vec3 c) { return fract(sin(dot(c, vec3(127.1, 311.7, 74.7))) * 43758.5453123); }\nfloat kn3(vec3 p, float n) {\n  vec3 i = floor(p), f = fract(p);\n  vec3 u = f * f * (3.0 - 2.0 * f);\n  float z0 = mod(i.z, n), z1 = mod(i.z + 1.0, n);\n  float a0 = mix(mix(kh3(vec3(i.xy, z0)), kh3(vec3(i.xy + vec2(1, 0), z0)), u.x),\n                 mix(kh3(vec3(i.xy + vec2(0, 1), z0)), kh3(vec3(i.xy + vec2(1, 1), z0)), u.x), u.y);\n  float a1 = mix(mix(kh3(vec3(i.xy, z1)), kh3(vec3(i.xy + vec2(1, 0), z1)), u.x),\n                 mix(kh3(vec3(i.xy + vec2(0, 1), z1)), kh3(vec3(i.xy + vec2(1, 1), z1)), u.x), u.y);\n  return mix(a0, a1, u.z);\n}\n// four sizes of it, each finer one churning twice as fast and still repeating on the same cycle\nfloat kfbm3(vec3 p, float n) {\n  float a = 0.5, s = 0.0;\n  for (int i = 0; i < 4; i++) { s += a * kn3(p, n); p = vec3(p.xy * 2.03 + 17.1, p.z * 2.0); n *= 2.0; a *= 0.5; }\n  return s / 0.9375;\n}\n// the normal bent by a height field, as three's bump map bends it (perturbNormalArb)\nvec3 kitBump(vec3 pos, vec3 n, float h, float faceDirection) {\n  vec3 sx = dFdx(pos), sy = dFdy(pos);\n  vec3 r1 = cross(sy, n), r2 = cross(n, sx);\n  float det = dot(sx, r1) * faceDirection;\n  vec2 dh = vec2(dFdx(h), dFdy(h));\n  vec3 grad = sign(det) * (dh.x * r1 + dh.y * r2);\n  return normalize(abs(det) * n - grad);\n}\n// a normal in the surface's own ways (u, v, out) turned into the view's, the ways found from the uv's change across\n// the pixel, as three's normal map without tangents finds them (getTangentFrame)\nvec3 lookPerturb(vec3 n, vec3 nts, float faceDirection) {\n  vec3 q0 = dFdx(-vViewPosition), q1 = dFdy(-vViewPosition);\n  vec3 q1perp = cross(q1, n), q0perp = cross(n, q0);\n  vec3 T = q1perp * lookGx.x + q0perp * lookGy.x;\n  vec3 B = q1perp * lookGx.y + q0perp * lookGy.y;\n  float det = max(dot(T, T), dot(B, B));\n  float scale = det == 0.0 ? 0.0 : faceDirection * inversesqrt(det);\n  return normalize(T * (nts.x * scale) + B * (nts.y * scale) + n * nts.z);\n}\n\nstruct Look {\n  vec3 colour; float rough; float metal; float height; vec3 nts; vec3 normal; bool ownNormal;\n  float ao; float aoDirect; float alpha; vec3 glow;\n  float clearcoat; float clearcoatRough; vec3 sheen; float sheenRough; float ior;\n};\nLook lookStart() {\n  Look k;\n  k.colour = vec3(0.5); k.rough = 0.8; k.metal = 0.0; k.height = 0.0; k.nts = vec3(0.0, 0.0, 1.0);\n  k.normal = vec3(0.0, 0.0, 1.0); k.ownNormal = false; k.ao = 1.0; k.aoDirect = 0.0; k.alpha = 1.0; k.glow = vec3(0.0);\n  k.clearcoat = 0.0; k.clearcoatRough = 0.1; k.sheen = vec3(0.0); k.sheenRough = 0.5;\n  k.ior = 1.5;\n  return k;\n}\n\n\nvec3 p_plColour;\nfloat p_plStipple;\nfloat p_plRelief;\nfloat p_plRough;\nfloat p_plRoughVar;\nfloat p_plTone;\nfloat p_plThrough;\nvec3 p_rbColour;\nvec3 p_rbBloom;\nfloat p_rbBloomAmount;\nfloat p_rbGrit;\nfloat p_rbRelief;\nfloat p_rbRough;\nvec3 p_rbSheen;\nfloat p_rbSheenRough;\nvec3 p_bmColour;\nfloat p_bmLines;\nfloat p_bmStreak;\nfloat p_bmLong;\nfloat p_bmRough;\nfloat p_bmMetal;\nfloat p_bmRelief;\nfloat p_bmMirror;\nvec3 p_bmSky;\nvec3 p_bmWall;\nvec3 p_bmFloor;\nvec3 p_chColour;\nfloat p_chRough;\nfloat p_chSwirl;\nvec3 p_pmColour;\nfloat p_pmPeel;\nfloat p_pmRelief;\nfloat p_pmRough;\nfloat p_pmCoat;\nfloat p_pmCoatRough;\nfloat p_pmOil;\nvec3 p_pmOilColour;\nfloat p_pmOilStreaks;\nfloat p_pmOilRough;\nvec3 p_bnPaper;\nvec3 p_bnInk;\nfloat p_bnSheet;\nfloat p_bnInkShare;\nfloat p_bnRough;\nfloat p_dcMode;\nvec3 p_dcPaper;\nvec3 p_dcInk;\nvec3 p_dcAccent;\nvec3 p_dcAccent2;\nfloat p_dcCell;\nfloat p_dcRough;\n\n\n\n\n\nvec3 rmRoom(vec3 r, float blur, vec3 sky, vec3 wall, vec3 floorC) {\n  float y = clamp(r.y, -1.0, 1.0);\n  // floor to wall at the horizon, wall to ceiling above; softer the rougher the face\n  float soft = mix(0.015, 0.35, blur);\n  vec3 c = mix(floorC, wall, smoothstep(-soft, soft, y));\n  c = mix(c, sky, smoothstep(0.45 - soft, 0.45 + soft, y));\n  // two tall windows in the walls, a quarter of the way round from each other, from just over the floor to the ceiling\n  float az = atan(r.z, r.x);\n  float win = 0.0;\n  for (int i = 0; i < 2; i++) {\n    float centre = float(i) * 1.5707963 + 0.6;\n    float d = abs(mod(az - centre + 3.1415926, 6.2831853) - 3.1415926);\n    float across = 1.0 - smoothstep(0.22 - soft * 0.5, 0.22 + soft, d);\n    float up = smoothstep(0.02 - soft, 0.02 + soft, y) * (1.0 - smoothstep(0.42 - soft, 0.42 + soft, y));\n    win = max(win, across * up);\n  }\n  return mix(c, sky * 2.2, win * (1.0 - 0.45 * blur));\n}\n\n\n\n\n\n\n\n\n\n\nfloat dcBox(vec2 p, vec2 c, vec2 h, float e) {\n  vec2 d = abs(p - c) - h;\n  return 1.0 - smoothstep(-e, e, max(d.x, d.y));\n}\n// words along a line: x in letters from the line's start, row the line's number, len its length in letters\nfloat dcWords(float x, float row, float len, float sd) {\n  float w = floor(x / 6.0);\n  float n = 2.0 + floor(kh(vec2(w, row) + sd) * 4.0);\n  return step(fract(x / 6.0) * 6.0, n) * step(x, len) * step(0.0, x);\n}\n// a marker's line of writing: x along it and y across it, both in the line's heights; 1 on the stroke\nfloat dcHand(float x, float y, float row, float len, float sd) {\n  float a = x * 5.0 + row * 2.1 + sd, b = x * 11.0 + row + sd * 2.0, c = x * 19.0;\n  float wob = 0.22 * sin(a) + 0.1 * sin(b) + 0.05 * sin(c);\n  // the stroke's width measured square to it, so it is as heavy where it climbs as where it runs level\n  float slope = 0.22 * 5.0 * cos(a) + 0.1 * 11.0 * cos(b) + 0.05 * 19.0 * cos(c);\n  float word = step(fract(x / 1.9 + kh1(row + sd)), 0.8);\n  float stroke = 1.0 - smoothstep(0.05, 0.085, abs(y - wob) / sqrt(1.0 + slope * slope));\n  return stroke * word * step(0.0, x) * step(x, len);\n}\n\nvoid look_0(inout Look k, int lookRow) {\n\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    float tarnish = smoothstep(0.5, 0.85, kfbm(uv * 2.5 + seed));\n    vec3 c = mix(vec3(0.82, 0.62, 0.25), vec3(0.4, 0.3, 0.14), tarnish);\n    k.colour = c;\n    k.metal = mix(0.55, 0.35, tarnish);\n    k.rough = mix(0.18, 0.5, tarnish);\n\n}\n\nvoid look_1(inout Look k, int lookRow) {\n\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    float fuzz = kfbm(uv * 120.0 + seed);\n    k.colour = vec3(0.16, 0.2, 0.12) * (0.88 + 0.25 * fuzz);\n    k.rough = 1.0;\n    k.height = 0.0003 * fuzz;\n    k.sheen = vec3(0.06418, 0.09358, 0.04102);\n    k.sheenRough = 0.95;\n\n}\n\nvoid look_2(inout Look k, int lookRow) {\n  p_plColour = texelFetch(lookSettings, ivec2(0, lookRow), 0).rgb;\n  p_plStipple = texelFetch(lookSettings, ivec2(1, lookRow), 0).r;\n  p_plRelief = texelFetch(lookSettings, ivec2(2, lookRow), 0).r;\n  p_plRough = texelFetch(lookSettings, ivec2(3, lookRow), 0).r;\n  p_plRoughVar = texelFetch(lookSettings, ivec2(4, lookRow), 0).r;\n  p_plTone = texelFetch(lookSettings, ivec2(5, lookRow), 0).r;\n  p_plThrough = texelFetch(lookSettings, ivec2(6, lookRow), 0).r;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    float plS = kn(uv * p_plStipple + seed) * kfade(2.0 / p_plStipple);\n    float plS2 = kn(uv * p_plStipple * 0.37 + seed + 9.0) * kfade(5.0 / p_plStipple);\n    float plW = kfbm4(uv * 3.0 + seed);\n    k.colour = p_plColour * (1.0 + p_plTone * (plW - 0.5) * 2.0);\n    k.rough = clamp(p_plRough + p_plRoughVar * (plW - 0.5) * 2.0 + 0.05 * plS, 0.0, 1.0);\n    k.height = p_plRelief * (0.6 * plS + 0.4 * plS2);\n    if (p_plThrough > 0.0) {\n      float plFace = clamp(abs(dot(normalize(cameraPosition - wp), normalize(wn))), 0.0, 1.0);\n      k.glow = p_plThrough * k.colour * (0.45 + 0.55 * plFace) * (0.9 + 0.2 * plW);\n    }\n\n}\n\nvoid look_3(inout Look k, int lookRow) {\n  p_rbColour = texelFetch(lookSettings, ivec2(0, lookRow), 0).rgb;\n  p_rbBloom = texelFetch(lookSettings, ivec2(1, lookRow), 0).rgb;\n  p_rbBloomAmount = texelFetch(lookSettings, ivec2(2, lookRow), 0).r;\n  p_rbGrit = texelFetch(lookSettings, ivec2(3, lookRow), 0).r;\n  p_rbRelief = texelFetch(lookSettings, ivec2(4, lookRow), 0).r;\n  p_rbRough = texelFetch(lookSettings, ivec2(5, lookRow), 0).r;\n  p_rbSheen = texelFetch(lookSettings, ivec2(6, lookRow), 0).rgb;\n  p_rbSheenRough = texelFetch(lookSettings, ivec2(7, lookRow), 0).r;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    float rbG = kn(uv * p_rbGrit + seed) * kfade(2.0 / p_rbGrit);\n    float rbP = 1.0 - smoothstep(0.0, 0.25, kcell(uv * p_rbGrit * 0.25 + seed)) ;\n    rbP *= kfade(6.0 / p_rbGrit);\n    float rbB = smoothstep(0.35, 0.8, kfbm4(uv * 4.0 + seed)) * p_rbBloomAmount;\n    k.colour = mix(p_rbColour, p_rbBloom, rbB) * (0.95 + 0.1 * rbG) * (1.0 - 0.3 * rbP);\n    k.rough = clamp(p_rbRough + 0.08 * rbB + 0.05 * rbG, 0.0, 1.0);\n    k.height = p_rbRelief * (rbG - 0.6 * rbP);\n    k.sheen = p_rbSheen;\n    k.sheenRough = p_rbSheenRough;\n\n}\n\nvoid look_4(inout Look k, int lookRow) {\n  p_bmColour = texelFetch(lookSettings, ivec2(0, lookRow), 0).rgb;\n  p_bmLines = texelFetch(lookSettings, ivec2(1, lookRow), 0).r;\n  p_bmStreak = texelFetch(lookSettings, ivec2(2, lookRow), 0).r;\n  p_bmLong = texelFetch(lookSettings, ivec2(3, lookRow), 0).r;\n  p_bmRough = texelFetch(lookSettings, ivec2(4, lookRow), 0).r;\n  p_bmMetal = texelFetch(lookSettings, ivec2(5, lookRow), 0).r;\n  p_bmRelief = texelFetch(lookSettings, ivec2(6, lookRow), 0).r;\n  p_bmMirror = texelFetch(lookSettings, ivec2(7, lookRow), 0).r;\n  p_bmSky = texelFetch(lookSettings, ivec2(8, lookRow), 0).rgb;\n  p_bmWall = texelFetch(lookSettings, ivec2(9, lookRow), 0).rgb;\n  p_bmFloor = texelFetch(lookSettings, ivec2(10, lookRow), 0).rgb;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    vec2 bmG = dot(s3, s3) > 0.25 ? normalize(s3) : vec2(1.0, 0.0);\n    // along the brushing, across it\n    vec2 bmQ = vec2(dot(uv, bmG), dot(uv, vec2(-bmG.y, bmG.x)));\n    // the scratches: noise stretched far along the brushing, one row a scratch, faded to its mean where a scratch is\n    // under a pixel; a few deeper, longer ones over them\n    float bmFine = mix(0.5, kn(vec2(bmQ.x * p_bmLong * 4.0, bmQ.y * p_bmLines) + seed), kfade(2.0 / p_bmLines));\n    float bmDeep = mix(0.5, kn(vec2(bmQ.x * p_bmLong, bmQ.y * p_bmLines * 0.18) + seed + 17.0), kfade(8.0 / p_bmLines));\n    float bmS = 0.75 * bmFine + 0.25 * smoothstep(0.35, 0.8, bmDeep);\n    // a slow cloud of the belt's passes, so a big sheet isn't one flat grey\n    float bmPass = kfbm4(vec2(bmQ.x * 0.6, bmQ.y * 7.0) + seed * 1.3);\n    vec3 bmC = p_bmColour * (1.0 + p_bmStreak * (bmS - 0.5) * 0.9) * (0.94 + 0.12 * bmPass);\n    k.colour = bmC;\n    k.metal = p_bmMetal;\n    k.rough = clamp(p_bmRough + 0.12 * (bmS - 0.5) + 0.05 * (bmPass - 0.5), 0.03, 1.0);\n    k.height = p_bmRelief * (bmS - 0.5);\n    // the room mirrored, smeared along the brushing: its ray tipped across the scratches by each one's slope\n    vec3 bmV = normalize(wp - cameraPosition);\n    vec3 bmN = normalize(wn);\n    vec3 bmR = reflect(bmV, bmN);\n    float bmCos = clamp(dot(-bmV, bmN), 0.0, 1.0);\n    float bmFres = 0.7 + 0.3 * pow(1.0 - bmCos, 3.0);\n    vec3 bmRoom = rmRoom(normalize(bmR + 0.08 * (bmS - 0.5) * vec3(1.0, 0.0, 1.0)), clamp(p_bmRough * 2.2, 0.0, 1.0), p_bmSky, p_bmWall, p_bmFloor);\n    k.glow = p_bmMirror * bmRoom * bmC * bmFres * (0.85 + 0.3 * bmS);\n    if (lookView > 0.5 && lookView < 1.5) k.colour = vec3(0.5 + 0.5 * bmG.x, 0.5 + 0.5 * bmG.y, 0.5);\n\n}\n\nvoid look_5(inout Look k, int lookRow) {\n  p_chColour = texelFetch(lookSettings, ivec2(0, lookRow), 0).rgb;\n  p_chRough = texelFetch(lookSettings, ivec2(1, lookRow), 0).r;\n  p_chSwirl = texelFetch(lookSettings, ivec2(2, lookRow), 0).r;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    // polishing swirls: faint arcs a few millimetres across, gone to their mean where a pixel is as wide\n    float chSw = mix(0.5, kn(uv * 900.0 + seed), kfade(0.002));\n    float chT = kfbm4(uv * 6.0 + seed);\n    k.colour = p_chColour * (0.97 + 0.06 * chT);\n    k.metal = 1.0;\n    k.rough = clamp(p_chRough + p_chSwirl * 0.06 * (chSw - 0.5), 0.02, 1.0);\n    k.height = 0.000004 * p_chSwirl * (chSw - 0.5);\n\n}\n\nvoid look_6(inout Look k, int lookRow) {\n  p_pmColour = texelFetch(lookSettings, ivec2(0, lookRow), 0).rgb;\n  p_pmPeel = texelFetch(lookSettings, ivec2(1, lookRow), 0).r;\n  p_pmRelief = texelFetch(lookSettings, ivec2(2, lookRow), 0).r;\n  p_pmRough = texelFetch(lookSettings, ivec2(3, lookRow), 0).r;\n  p_pmCoat = texelFetch(lookSettings, ivec2(4, lookRow), 0).r;\n  p_pmCoatRough = texelFetch(lookSettings, ivec2(5, lookRow), 0).r;\n  p_pmOil = texelFetch(lookSettings, ivec2(6, lookRow), 0).r;\n  p_pmOilColour = texelFetch(lookSettings, ivec2(7, lookRow), 0).rgb;\n  p_pmOilStreaks = texelFetch(lookSettings, ivec2(8, lookRow), 0).r;\n  p_pmOilRough = texelFetch(lookSettings, ivec2(9, lookRow), 0).r;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    float pmF = kfade(2.0 / p_pmPeel);\n    float pmPeel = (1.0 - kcell(uv * p_pmPeel + seed)) * pmF;\n    float pmFine = kn(uv * p_pmPeel * 2.7 + seed + 3.0) * kfade(1.0 / p_pmPeel);\n    k.colour = p_pmColour * (0.985 + 0.03 * kfbm4(uv * 2.0 + seed));\n    k.rough = clamp(p_pmRough + 0.04 * pmFine, 0.0, 1.0);\n    k.height = p_pmRelief * (0.75 * pmPeel + 0.25 * pmFine);\n    k.clearcoat = p_pmCoat;\n    k.clearcoatRough = p_pmCoatRough;\n    if (p_pmOil > 0.0) {\n      // runs: noise drawn out along u, fine across v; blotches: a slow fbm; thick where both lie\n      float pmRun = kn(vec2(uv.x * p_pmOilStreaks * 0.12, uv.y * p_pmOilStreaks) + seed + 5.0);\n      float pmBlot = kfbm(uv * 2.5 + seed + 9.0);\n      float pmThick = smoothstep(0.4, 0.8, 0.55 * pmRun + 0.45 * pmBlot);\n      float pmO = clamp(p_pmOil * (0.15 + 0.85 * pmThick), 0.0, 1.0);\n      vec3 pmOilC = p_pmOilColour * (0.7 + 0.6 * kn(vec2(uv.x * 3.0, uv.y * 40.0) + seed));\n      k.colour = mix(k.colour, pmOilC, pmO);\n      k.rough = mix(k.rough, p_pmOilRough + 0.5 * (1.0 - pmThick), pmO);\n      k.clearcoat = mix(k.clearcoat, 0.0, pmO);\n      k.height += p_pmOil * 0.00006 * pmThick;\n    }\n\n}\n\n\nvoid look_8(inout Look k, int lookRow) {\n  p_bnPaper = texelFetch(lookSettings, ivec2(0, lookRow), 0).rgb;\n  p_bnInk = texelFetch(lookSettings, ivec2(1, lookRow), 0).rgb;\n  p_bnSheet = texelFetch(lookSettings, ivec2(2, lookRow), 0).r;\n  p_bnInkShare = texelFetch(lookSettings, ivec2(3, lookRow), 0).r;\n  p_bnRough = texelFetch(lookSettings, ivec2(4, lookRow), 0).r;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    float bnL = 0.5 + 0.5 * cos(uv.y / p_bnSheet * 6.28318);\n    float bnLv = kfade(p_bnSheet);\n    float bnM = kfbm(uv * 40.0 + seed);\n    float bnW = kfbm4(uv * 3.0 + seed * 1.3);\n    vec3 c = mix(p_bnPaper, p_bnInk, clamp((bnM - 0.35) * p_bnInkShare * 1.6, 0.0, 1.0));\n    c *= 0.92 + 0.16 * bnW;\n    c *= 1.0 - 0.12 * (1.0 - bnL) * bnLv;\n    k.colour = c;\n    k.rough = p_bnRough;\n    k.height = 0.00004 * bnL * bnLv + 0.00002 * bnM;\n\n}\n\nvoid look_9(inout Look k, int lookRow) {\n  p_dcMode = texelFetch(lookSettings, ivec2(0, lookRow), 0).r;\n  p_dcPaper = texelFetch(lookSettings, ivec2(1, lookRow), 0).rgb;\n  p_dcInk = texelFetch(lookSettings, ivec2(2, lookRow), 0).rgb;\n  p_dcAccent = texelFetch(lookSettings, ivec2(3, lookRow), 0).rgb;\n  p_dcAccent2 = texelFetch(lookSettings, ivec2(4, lookRow), 0).rgb;\n  p_dcCell = texelFetch(lookSettings, ivec2(5, lookRow), 0).r;\n  p_dcRough = texelFetch(lookSettings, ivec2(6, lookRow), 0).r;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    vec2 dcQ;\n    float dcA;\n    float dcSd = seed;\n    if (s2.x > 0.01 && s2.y > 0.01) {\n      dcQ = s3 / s2.xy + 0.5;\n      dcA = s2.x / s2.y;\n      dcSd += s2.z * 7.3;\n    } else {\n      vec2 dcG = uv / vec2(p_dcCell * 0.707, p_dcCell);\n      dcSd += kh(floor(dcG)) * 5.0;\n      dcQ = fract(dcG);\n      dcA = 0.707;\n    }\n    float dcE = max(fwidth(dcQ.x), fwidth(dcQ.y)) * 0.75 + 0.0003;\n    // a line's own detail (its words) faded to an even grey where a line is finer than a pixel\n    float dcF = 1.0 - smoothstep(0.004, 0.012, fwidth(dcQ.y));\n    vec3 dcC = p_dcPaper;\n    float inX = step(0.12, dcQ.x) * step(dcQ.x, 0.88);\n    if (p_dcMode < 0.5) {\n      float rows = 46.0;\n      float ry = (0.9 - dcQ.y) * rows;\n      float ri = floor(ry), rf = fract(ry);\n      float letters = rows * dcA * 2.1;\n      float x = (dcQ.x - 0.12) * letters;\n      float full = 0.76 * letters;\n      // a paragraph every six to nine lines: a blank line, then the next; its last line short\n      float para = floor(ri / 8.0);\n      float inPara = mod(ri, 8.0);\n      float last = 6.0 + floor(kh1(para + dcSd) * 2.0);\n      float len = inPara < last ? full : inPara == last ? full * (0.25 + 0.5 * kh1(para * 3.0 + dcSd)) : 0.0;\n      float body_ = dcWords(x, ri, len, dcSd) * step(0.22, rf) * step(rf, 0.7) * step(3.0, ri) * step(ri, 37.0);\n      // the heading, twice the size\n      float head = dcWords(x * 0.5, 0.0, 14.0, dcSd) * step(0.3, ry) * step(ry, 1.6);\n      // too far to read: each written line an even grey\n      float grey = 0.17 * inX * step(0.9 - 38.0 / rows, dcQ.y) * step(dcQ.y, 0.9 - 3.0 / rows);\n      float ink = mix(grey, body_, dcF);\n      dcC = mix(dcC, p_dcInk, max(ink * 0.85, head));\n    } else if (p_dcMode < 1.5) {\n      float letters = 46.0 * dcA * 2.1;\n      dcC = mix(dcC, p_dcInk, dcWords((dcQ.x - 0.12) * letters * 0.5, 0.0, 12.0, dcSd) * step(0.865, dcQ.y) * step(dcQ.y, 0.9));\n      // the table: five columns, fourteen rows, its heading row shaded\n      vec2 t = vec2((dcQ.x - 0.12) / 0.76 * 5.0, (0.8 - dcQ.y) / 0.56 * 14.0);\n      if (t.x >= 0.0 && t.x < 5.0 && t.y >= 0.0 && t.y < 14.0) {\n        vec2 ti = floor(t), tf = fract(t);\n        if (ti.y < 0.5) dcC = mix(dcC, p_dcAccent2, 0.25);\n        float has = step(0.3, kh(ti + dcSd));\n        float fill = 0.3 + 0.5 * kh(ti + dcSd + 3.0);\n        dcC = mix(dcC, p_dcInk, 0.8 * dcF * has * step(0.3, tf.y) * step(tf.y, 0.68) * step(0.1, tf.x) * step(tf.x, 0.1 + fill));\n        float ln = max(1.0 - smoothstep(0.0, dcE * 5.0 / 0.76, min(tf.x, 1.0 - tf.x)), 1.0 - smoothstep(0.0, dcE * 14.0 / 0.56, min(tf.y, 1.0 - tf.y)));\n        dcC = mix(dcC, p_dcInk, 0.6 * ln);\n      }\n      // the line to sign on, a scrawl over it\n      dcC = mix(dcC, p_dcInk, dcBox(dcQ, vec2(0.68, 0.12), vec2(0.2, 0.0012), dcE));\n      dcC = mix(dcC, p_dcAccent2, dcHand((dcQ.x - 0.52) / 0.03, (dcQ.y - 0.135) / 0.03, 5.0, 9.0, dcSd));\n    } else if (p_dcMode < 2.5) {\n      if (dcQ.y > 0.8) {\n        dcC = p_dcAccent;\n        dcC = mix(dcC, vec3(0.95), dcWords((dcQ.x - 0.08) * 26.0, 0.0, 9.0, dcSd) * step(0.85, dcQ.y) * step(dcQ.y, 0.93));\n      } else {\n        vec2 g = vec2((dcQ.x - 0.04) / 0.92 * 7.0, (0.76 - dcQ.y) / 0.72 * 5.0);\n        if (g.x >= 0.0 && g.x < 7.0 && g.y >= 0.0 && g.y < 5.0) {\n          vec2 gi = floor(g), gf = fract(g);\n          // a weekend's days shaded\n          if (gi.x > 4.5) dcC *= 0.93;\n          // the day's number, top left; some days a coloured bar\n          dcC = mix(dcC, p_dcInk, dcBox(gf, vec2(0.17, 0.16), vec2(0.07, 0.07), 0.02));\n          float ev = kh(gi + dcSd);\n          vec3 ec = ev < 0.14 ? p_dcAccent : p_dcAccent2;\n          dcC = mix(dcC, ec, step(ev, 0.28) * dcBox(gf, vec2(0.5, 0.6), vec2(0.38, 0.09), 0.02));\n          float ln = max(1.0 - smoothstep(0.0, dcE * 7.0, min(gf.x, 1.0 - gf.x)), 1.0 - smoothstep(0.0, dcE * 5.0, min(gf.y, 1.0 - gf.y)));\n          dcC = mix(dcC, p_dcInk, 0.5 * ln);\n        }\n        // the days' names over the grid\n        dcC = mix(dcC, p_dcInk, 0.7 * step(0.765, dcQ.y) * step(dcQ.y, 0.79) * step(0.25, fract((dcQ.x - 0.04) / 0.92 * 7.0)) * step(fract((dcQ.x - 0.04) / 0.92 * 7.0), 0.75) * inX);\n      }\n    } else if (p_dcMode < 3.5) {\n      float lh = 0.16;\n      float ry = (0.86 - dcQ.y) / lh;\n      float ri = floor(ry);\n      float y = fract(ry) - 0.5;\n      float x = (dcQ.x - 0.1) * dcA / lh;\n      float on = dcHand(x, y, ri, (0.8 * dcA / lh) * (0.55 + 0.45 * kh1(ri + dcSd)), dcSd) * step(0.0, ry) * step(ri, 3.0);\n      dcC = mix(dcC, p_dcAccent2, on);\n      dcC = mix(dcC, p_dcAccent, dcBox(dcQ, vec2(0.36, 0.2), vec2(0.26, 0.006), dcE));\n    } else if (p_dcMode < 4.5) {\n      float letters = 46.0 * dcA * 2.1;\n      dcC = mix(dcC, p_dcInk, dcWords((dcQ.x - 0.12) * letters * 0.5, 0.0, 16.0, dcSd) * step(0.865, dcQ.y) * step(dcQ.y, 0.9));\n      // six bars on an axis, two colours turn about\n      float bx = (dcQ.x - 0.16) / 0.115;\n      float bi = floor(bx), bf = fract(bx);\n      float bh = 0.08 + 0.36 * kh1(bi + dcSd * 3.0);\n      float on = step(0.0, bx) * step(bi, 5.0) * step(0.15, bf) * step(bf, 0.85) * step(0.36, dcQ.y) * step(dcQ.y, 0.36 + bh);\n      dcC = mix(dcC, mod(bi, 2.0) < 0.5 ? p_dcAccent2 : p_dcAccent, on);\n      dcC = mix(dcC, p_dcInk, dcBox(dcQ, vec2(0.5, 0.358), vec2(0.37, 0.0015), dcE));\n      dcC = mix(dcC, p_dcInk, dcBox(dcQ, vec2(0.14, 0.58), vec2(0.0015, 0.224), dcE));\n      // the key, and two lines under the chart\n      dcC = mix(dcC, p_dcAccent2, dcBox(dcQ, vec2(0.2, 0.29), vec2(0.02, 0.01), dcE));\n      dcC = mix(dcC, p_dcAccent, dcBox(dcQ, vec2(0.48, 0.29), vec2(0.02, 0.01), dcE));\n      float ry = (0.24 - dcQ.y) * 46.0;\n      dcC = mix(dcC, p_dcInk, 0.8 * dcF * dcWords((dcQ.x - 0.12) * letters, floor(ry), 0.7 * letters, dcSd) * step(0.0, ry) * step(ry, 4.0) * step(0.22, fract(ry)) * step(fract(ry), 0.7));\n    } else if (p_dcMode > 6.5) {\n      // a diner's menu page: the house's name in the accent colour over a rule, then three sections, each a heading\n      // in the accent colour and its dishes under it, a dish's name at the left, a dotted leader and its price at the\n      // right, a line of smaller words under some\n      float letters = 34.0 * dcA * 2.1;\n      dcC = mix(dcC, p_dcAccent, dcWords((dcQ.x - 0.2) * letters * 0.4, 0.0, 12.0, dcSd) * step(0.88, dcQ.y) * step(dcQ.y, 0.93));\n      dcC = mix(dcC, p_dcAccent, dcBox(dcQ, vec2(0.5, 0.86), vec2(0.38, 0.003), dcE));\n      float rows = 34.0;\n      float ry = (0.82 - dcQ.y) * rows;\n      float ri = floor(ry), rf = fract(ry);\n      float sec = floor(ri / 11.0), inSec = mod(ri, 11.0);\n      float x = (dcQ.x - 0.12) * letters;\n      float line = step(0.36, rf) * step(rf, 0.66) * step(0.0, ry) * step(ri, 32.0);\n      if (inSec < 0.5) {\n        dcC = mix(dcC, p_dcAccent, dcF * line * dcWords(x * 0.7, ri, 9.0 + 4.0 * kh1(sec + dcSd), dcSd));\n      } else if (inSec < 10.5 && inSec > 0.5) {\n        float dish = 8.0 + 10.0 * kh1(ri + dcSd);\n        float name_ = dcWords(x, ri, dish, dcSd);\n        float lead = step(dish + 1.0, x) * step(x, 0.66 * letters) * step(0.6, fract(x * 0.5)) * step(0.56, rf) * step(rf, 0.66);\n        float price = step(0.68 * letters, x) * step(x, 0.76 * letters);\n        float sub = step(0.75, kh1(ri * 1.7 + dcSd));\n        float on = sub > 0.5 ? 0.6 * dcWords(x * 1.3, ri + 50.0, dish * 1.6, dcSd) : max(name_, max(lead, price));\n        float grey = 0.18 * step(0.12, dcQ.x) * step(dcQ.x, 0.88);\n        dcC = mix(dcC, p_dcInk, 0.85 * line * mix(grey, on, dcF));\n      }\n    } else if (p_dcMode > 5.5) {\n      // a name card: a band of the accent colour down its left end, a name in heavy letters, a smaller line under it\n      dcC = mix(dcC, p_dcAccent2, step(dcQ.x, 0.05));\n      float big = dcWords((dcQ.x - 0.12) * dcA * 4.2, 0.0, 14.0, dcSd) * step(0.5, dcQ.y) * step(dcQ.y, 0.8);\n      float small_ = dcWords((dcQ.x - 0.12) * dcA * 9.0, 1.0, 26.0, dcSd) * step(0.22, dcQ.y) * step(dcQ.y, 0.34);\n      dcC = mix(dcC, p_dcInk, max(big, 0.7 * small_));\n    } else {\n      float rows = 30.0;\n      float ry = (0.9 - dcQ.y) * rows;\n      float ri = floor(ry), rf = fract(ry);\n      dcC = mix(dcC, vec3(0.35, 0.5, 0.8), mix(0.06, 0.6 * (1.0 - smoothstep(0.0, dcE * rows * 1.5, rf)), dcF) * step(0.0, ry));\n      dcC = mix(dcC, vec3(0.8, 0.15, 0.12), 0.7 * (1.0 - smoothstep(0.0, dcE * 1.5, abs(dcQ.x - 0.13))));\n      float x = (dcQ.x - 0.16) * dcA * rows;\n      float on = dcHand(x, rf - 0.45, ri, (0.78 * dcA * rows) * (0.4 + 0.6 * kh1(ri + dcSd)), dcSd) * step(0.0, ry) * step(ri, 2.0 + floor(kh1(dcSd) * 9.0));\n      dcC = mix(dcC, p_dcAccent2, on * dcF);\n    }\n    float dcTooth = kn(uv * 2500.0 + seed) * kfade(0.0008);\n    float dcGrain = kfbm4(uv * 300.0 + seed);\n    k.colour = dcC * (0.96 + 0.05 * dcGrain) * (0.97 + 0.05 * dcTooth);\n    k.rough = p_dcRough;\n    k.height = 0.00003 * dcTooth;\n\n}\n\n\n\n\n\n\n\n\n\n\n\nLook lookRun(int id) {\n  Look k = lookStart();\n  switch (id) {\n    case 0: look_0(k, 0); break;\n    case 1: look_1(k, 1); break;\n    case 2: look_2(k, 2); break;\n    case 3: look_3(k, 3); break;\n    case 4: look_4(k, 4); break;\n    case 5: look_5(k, 5); break;\n    case 6: look_6(k, 6); break;\n    case 7: look_6(k, 7); break;\n    case 8: look_8(k, 8); break;\n    case 9: look_9(k, 9); break;\n  }\n  if (lookDebug > 0.5) {\n    switch (id) {\n      case 0: k.colour = vec3(0.7912979403326302, 0.019382360956935723, 0.25015828472995344); break;\n      case 1: k.colour = vec3(0.7912979403326302, 0.0466650863368801, 0.019382360956935723); break;\n      case 2: k.colour = vec3(0.02315336617811041, 0.013702083047289686, 0.033104766570885055); break;\n      case 3: k.colour = vec3(0.033104766570885055, 0.033104766570885055, 0.026241221894849898); break;\n      case 4: k.colour = vec3(0.6444796819705821, 0.7156935005064807, 0.7912979403326302); break;\n      case 5: k.colour = vec3(0.7912979403326302, 0.8713671191987973, 1.0); break;\n      case 6: k.colour = vec3(0.04970656598412723, 0.0595112381629812, 0.06662593864377289); break;\n      case 7: k.colour = vec3(0.025186859627361627, 0.027320891639074897, 0.03189603307301153); break;\n      case 8: k.colour = vec3(0.341914424908661, 0.39157247774972326, 0.26225065752969623); break;\n      case 9: k.colour = vec3(0.8631572134541023, 0.7912979403326302, 0.6038273388553378); break;\n    }\n  }\n  return k;\n}\nfloat lookShadow(int id, vec3 Lview) {\n  \n  return 1.0;\n}\n",
+   "features": {
+    "clearcoat": true,
+    "sheen": true,
+    "cutOut": false
+   }
+  },
+  "relief": null,
+  "seeThrough": null,
+  "all": {
+   "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "fragmentPars": "uniform highp sampler2D lookSettings;\n\nflat varying float vLookId;\nvarying vec3 vLookInfo;\nvarying vec2 vLookUv;\nvarying vec3 vLookWorld;\nvarying vec3 vLookWN;\nvarying vec3 vS0;\nvarying vec3 vS1;\nvarying vec4 vS2;\nvarying vec2 vS3;\n#define s0 vS0\n#define s1 vS1\n#define s2 vS2\n#define s3 vS3\nuniform float lookView;\nuniform float lookDebug;\n// the looks' clock: seconds, one for every look of the scene, set each frame by the page (install.js's `time`) or the\n// game (core's supershader3d). It grows without end, and a hash of a large number is no longer random, so a look never\n// feeds it to its noise as it is: it takes it through kcycle or kloop, whose numbers stay inside one period.\nuniform float lookTime;\n// the uv's change across the pixel, worked out once where every pixel of the quad runs it, so a picture read inside a\n// look's branch still knows its sharpness\nvec2 lookGx, lookGy;\n// the slot s3's change across the pixel, worked out beside them, for a picture laid by a place the geometry gives in s3\nvec2 lookS3x, lookS3y;\n\nfloat kh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }\nfloat kh1(float x) { return fract(sin(x * 91.7) * 43758.5453); }\nfloat kn(vec2 p) {\n  vec2 i = floor(p), f = fract(p);\n  vec2 u = f * f * (3.0 - 2.0 * f);\n  return mix(mix(kh(i), kh(i + vec2(1, 0)), u.x), mix(kh(i + vec2(0, 1)), kh(i + vec2(1, 1)), u.x), u.y);\n}\nfloat kfbm(vec2 p) {\n  float a = 0.5, s = 0.0;\n  for (int i = 0; i < 5; i++) { s += a * kn(p); p = p * 2.03 + 17.1; a *= 0.5; }\n  return s / 0.97;\n}\nfloat kfbm4(vec2 p) {\n  float a = 0.5, s = 0.0;\n  for (int i = 0; i < 4; i++) { s += a * kn(p); p = p * 2.03 + 17.1; a *= 0.5; }\n  return s;\n}\n// a feature f metres across fades to its mean where it is finer than a pixel\nfloat kfade(float f) { vec2 fw = abs(lookGx) + abs(lookGy); return clamp(1.5 - (fw.x + fw.y) / f, 0.0, 1.0); }\n// a see-through body's alpha: the share 'through' of what is behind shows, less as the body darkens it, 'att' the\n// colour left after 'attDist' metres of it and 'thick' metres the depth looked through (vec3(1.0) for a body that\n// tints nothing)\nfloat kthrough(float through, vec3 att, float thick, float attDist) {\n  return clamp(1.0 - through * dot(pow(att, vec3(thick / attDist)), vec3(1.0 / 3.0)), 0.0, 1.0);\n}\n// cells of jittered seeds: the distance to the nearest, its number (0 to 1), and how far the second is past it\nfloat kvor(vec2 p, out float id, out float edge) {\n  vec2 i = floor(p), f = fract(p);\n  float d1 = 8.0, d2 = 8.0;\n  vec2 best = vec2(0.0);\n  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {\n    vec2 o = vec2(x, y);\n    vec2 c = i + o;\n    vec2 r = o + vec2(kh(c), kh(c + 7.3)) - f;\n    float d = dot(r, r);\n    if (d < d1) { d2 = d1; d1 = d; best = c; } else if (d < d2) { d2 = d; }\n  }\n  id = kh(best + 3.7);\n  edge = sqrt(d2) - sqrt(d1);\n  return sqrt(d1);\n}\n// a dimple field: the distance to the nearest of jittered cells' seeds\nfloat kcell(vec2 p) {\n  vec2 i = floor(p), f = fract(p);\n  float d = 8.0;\n  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {\n    vec2 o = vec2(x, y);\n    vec2 r = o + vec2(kh(i + o), kh(i + o + 7.3)) - f;\n    d = min(d, dot(r, r));\n  }\n  return sqrt(d);\n}\n// courses: the row along v, the piece in it along u (each row offset), where in the piece (0 to 1 each way)\nvec4 kcourse(vec2 uv, float row, float wide, float jitter, float seed, out vec2 id) {\n  float r = floor(uv.y / row);\n  float shift = kh1(r + seed) * wide;\n  float w = wide * (1.0 - jitter * 0.5 + jitter * kh(vec2(r, floor((uv.x + shift) / wide) + seed)));\n  float x = (uv.x + shift) / w;\n  id = vec2(r, floor(x));\n  return vec4(fract(x), fract(uv.y / row), r, w);\n}\n// marble's veins: thin lines wandering through a warped field, the main ones and finer ones across them\nfloat kveins(vec2 p, float seed) {\n  float w = kfbm(p * 1.3 + seed) * 4.0;\n  float a = pow(1.0 - abs(sin((p.x * 1.6 + p.y * 0.6 + w) * 3.14159)), 22.0);\n  float b = pow(1.0 - abs(sin((p.y * 2.7 - p.x * 1.1 + kfbm(p * 2.6 + seed + 7.0) * 3.0) * 3.14159)), 50.0);\n  return clamp(a + 0.6 * b, 0.0, 1.0);\n}\n// wood's grain along u: its rings' lines (late wood 1, early 0) wandering across v, and its fibres\nfloat kring(vec2 uv, float seed, float rings) {\n  float w = kfbm(vec2(uv.x * 0.35, uv.y * 2.0) + seed) * 1.6;\n  return smoothstep(0.5, 0.95, fract(uv.y * rings + w + uv.x * 0.04));\n}\nfloat kfibre(vec2 uv, float seed) { return kn(vec2(uv.x * 3.0, uv.y * 420.0) + seed) * kfade(0.003); }\n// how strongly a cloth's weave shows: a plain weave of threads t metres across, over and under\nfloat kweave(vec2 uv, float t) {\n  vec2 q = uv / t;\n  float warp = sin(q.x * 3.14159), weft = sin(q.y * 3.14159);\n  float over = step(0.0, warp * weft);\n  return mix(0.5, mix(0.8, 1.08, over) * (0.85 + 0.15 * abs(over > 0.5 ? weft : warp)), kfade(t * 2.0));\n}\n// a cycle of `period` seconds: how far through it the clock is, 0 to 1, for a look that pulses or goes round (anything\n// of 6.28318 times it, a sin or a turn, comes back to where it began with no seam)\nfloat kcycle(float period) { return fract(lookTime / period); }\n// a drift that never repeats, for a look that flows, boils or creeps: two phases of one cycle of `period` seconds, half\n// a cycle apart, each 0 to 1 (x and y), and the share of the first (z). A look moves its pattern on by each phase, reads\n// it at both and mixes them by z; each phase jumps back to 0 only where its share is 0, so the drift shows no seam\nvec3 kloop(float period) { float a = fract(lookTime / period); return vec3(a, fract(a + 0.5), 1.0 - abs(2.0 * a - 1.0)); }\n// value noise in three numbers whose third repeats every `n` cells (a whole number): a pattern that churns in place,\n// for what boils, breathes or glows and fades, never sliding as a drift does. Given p.z = kcycle(period) * n it changes\n// n cells' worth over the period and comes back to where it began at its end with no seam, so nothing is mixed and\n// nothing shows twice\nfloat kh3(vec3 c) { return fract(sin(dot(c, vec3(127.1, 311.7, 74.7))) * 43758.5453123); }\nfloat kn3(vec3 p, float n) {\n  vec3 i = floor(p), f = fract(p);\n  vec3 u = f * f * (3.0 - 2.0 * f);\n  float z0 = mod(i.z, n), z1 = mod(i.z + 1.0, n);\n  float a0 = mix(mix(kh3(vec3(i.xy, z0)), kh3(vec3(i.xy + vec2(1, 0), z0)), u.x),\n                 mix(kh3(vec3(i.xy + vec2(0, 1), z0)), kh3(vec3(i.xy + vec2(1, 1), z0)), u.x), u.y);\n  float a1 = mix(mix(kh3(vec3(i.xy, z1)), kh3(vec3(i.xy + vec2(1, 0), z1)), u.x),\n                 mix(kh3(vec3(i.xy + vec2(0, 1), z1)), kh3(vec3(i.xy + vec2(1, 1), z1)), u.x), u.y);\n  return mix(a0, a1, u.z);\n}\n// four sizes of it, each finer one churning twice as fast and still repeating on the same cycle\nfloat kfbm3(vec3 p, float n) {\n  float a = 0.5, s = 0.0;\n  for (int i = 0; i < 4; i++) { s += a * kn3(p, n); p = vec3(p.xy * 2.03 + 17.1, p.z * 2.0); n *= 2.0; a *= 0.5; }\n  return s / 0.9375;\n}\n// the normal bent by a height field, as three's bump map bends it (perturbNormalArb)\nvec3 kitBump(vec3 pos, vec3 n, float h, float faceDirection) {\n  vec3 sx = dFdx(pos), sy = dFdy(pos);\n  vec3 r1 = cross(sy, n), r2 = cross(n, sx);\n  float det = dot(sx, r1) * faceDirection;\n  vec2 dh = vec2(dFdx(h), dFdy(h));\n  vec3 grad = sign(det) * (dh.x * r1 + dh.y * r2);\n  return normalize(abs(det) * n - grad);\n}\n// a normal in the surface's own ways (u, v, out) turned into the view's, the ways found from the uv's change across\n// the pixel, as three's normal map without tangents finds them (getTangentFrame)\nvec3 lookPerturb(vec3 n, vec3 nts, float faceDirection) {\n  vec3 q0 = dFdx(-vViewPosition), q1 = dFdy(-vViewPosition);\n  vec3 q1perp = cross(q1, n), q0perp = cross(n, q0);\n  vec3 T = q1perp * lookGx.x + q0perp * lookGy.x;\n  vec3 B = q1perp * lookGx.y + q0perp * lookGy.y;\n  float det = max(dot(T, T), dot(B, B));\n  float scale = det == 0.0 ? 0.0 : faceDirection * inversesqrt(det);\n  return normalize(T * (nts.x * scale) + B * (nts.y * scale) + n * nts.z);\n}\n\nstruct Look {\n  vec3 colour; float rough; float metal; float height; vec3 nts; vec3 normal; bool ownNormal;\n  float ao; float aoDirect; float alpha; vec3 glow;\n  float clearcoat; float clearcoatRough; vec3 sheen; float sheenRough; float ior;\n};\nLook lookStart() {\n  Look k;\n  k.colour = vec3(0.5); k.rough = 0.8; k.metal = 0.0; k.height = 0.0; k.nts = vec3(0.0, 0.0, 1.0);\n  k.normal = vec3(0.0, 0.0, 1.0); k.ownNormal = false; k.ao = 1.0; k.aoDirect = 0.0; k.alpha = 1.0; k.glow = vec3(0.0);\n  k.clearcoat = 0.0; k.clearcoatRough = 0.1; k.sheen = vec3(0.0); k.sheenRough = 0.5;\n  k.ior = 1.5;\n  return k;\n}\n\n\nvec3 p_plColour;\nfloat p_plStipple;\nfloat p_plRelief;\nfloat p_plRough;\nfloat p_plRoughVar;\nfloat p_plTone;\nfloat p_plThrough;\nvec3 p_rbColour;\nvec3 p_rbBloom;\nfloat p_rbBloomAmount;\nfloat p_rbGrit;\nfloat p_rbRelief;\nfloat p_rbRough;\nvec3 p_rbSheen;\nfloat p_rbSheenRough;\nvec3 p_bmColour;\nfloat p_bmLines;\nfloat p_bmStreak;\nfloat p_bmLong;\nfloat p_bmRough;\nfloat p_bmMetal;\nfloat p_bmRelief;\nfloat p_bmMirror;\nvec3 p_bmSky;\nvec3 p_bmWall;\nvec3 p_bmFloor;\nvec3 p_chColour;\nfloat p_chRough;\nfloat p_chSwirl;\nvec3 p_pmColour;\nfloat p_pmPeel;\nfloat p_pmRelief;\nfloat p_pmRough;\nfloat p_pmCoat;\nfloat p_pmCoatRough;\nfloat p_pmOil;\nvec3 p_pmOilColour;\nfloat p_pmOilStreaks;\nfloat p_pmOilRough;\nvec3 p_bnPaper;\nvec3 p_bnInk;\nfloat p_bnSheet;\nfloat p_bnInkShare;\nfloat p_bnRough;\nfloat p_dcMode;\nvec3 p_dcPaper;\nvec3 p_dcInk;\nvec3 p_dcAccent;\nvec3 p_dcAccent2;\nfloat p_dcCell;\nfloat p_dcRough;\n\n\n\n\n\nvec3 rmRoom(vec3 r, float blur, vec3 sky, vec3 wall, vec3 floorC) {\n  float y = clamp(r.y, -1.0, 1.0);\n  // floor to wall at the horizon, wall to ceiling above; softer the rougher the face\n  float soft = mix(0.015, 0.35, blur);\n  vec3 c = mix(floorC, wall, smoothstep(-soft, soft, y));\n  c = mix(c, sky, smoothstep(0.45 - soft, 0.45 + soft, y));\n  // two tall windows in the walls, a quarter of the way round from each other, from just over the floor to the ceiling\n  float az = atan(r.z, r.x);\n  float win = 0.0;\n  for (int i = 0; i < 2; i++) {\n    float centre = float(i) * 1.5707963 + 0.6;\n    float d = abs(mod(az - centre + 3.1415926, 6.2831853) - 3.1415926);\n    float across = 1.0 - smoothstep(0.22 - soft * 0.5, 0.22 + soft, d);\n    float up = smoothstep(0.02 - soft, 0.02 + soft, y) * (1.0 - smoothstep(0.42 - soft, 0.42 + soft, y));\n    win = max(win, across * up);\n  }\n  return mix(c, sky * 2.2, win * (1.0 - 0.45 * blur));\n}\n\n\n\n\n\n\n\n\n\n\nfloat dcBox(vec2 p, vec2 c, vec2 h, float e) {\n  vec2 d = abs(p - c) - h;\n  return 1.0 - smoothstep(-e, e, max(d.x, d.y));\n}\n// words along a line: x in letters from the line's start, row the line's number, len its length in letters\nfloat dcWords(float x, float row, float len, float sd) {\n  float w = floor(x / 6.0);\n  float n = 2.0 + floor(kh(vec2(w, row) + sd) * 4.0);\n  return step(fract(x / 6.0) * 6.0, n) * step(x, len) * step(0.0, x);\n}\n// a marker's line of writing: x along it and y across it, both in the line's heights; 1 on the stroke\nfloat dcHand(float x, float y, float row, float len, float sd) {\n  float a = x * 5.0 + row * 2.1 + sd, b = x * 11.0 + row + sd * 2.0, c = x * 19.0;\n  float wob = 0.22 * sin(a) + 0.1 * sin(b) + 0.05 * sin(c);\n  // the stroke's width measured square to it, so it is as heavy where it climbs as where it runs level\n  float slope = 0.22 * 5.0 * cos(a) + 0.1 * 11.0 * cos(b) + 0.05 * 19.0 * cos(c);\n  float word = step(fract(x / 1.9 + kh1(row + sd)), 0.8);\n  float stroke = 1.0 - smoothstep(0.05, 0.085, abs(y - wob) / sqrt(1.0 + slope * slope));\n  return stroke * word * step(0.0, x) * step(x, len);\n}\n\nvoid look_0(inout Look k, int lookRow) {\n\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    float tarnish = smoothstep(0.5, 0.85, kfbm(uv * 2.5 + seed));\n    vec3 c = mix(vec3(0.82, 0.62, 0.25), vec3(0.4, 0.3, 0.14), tarnish);\n    k.colour = c;\n    k.metal = mix(0.55, 0.35, tarnish);\n    k.rough = mix(0.18, 0.5, tarnish);\n\n}\n\nvoid look_1(inout Look k, int lookRow) {\n\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    float fuzz = kfbm(uv * 120.0 + seed);\n    k.colour = vec3(0.16, 0.2, 0.12) * (0.88 + 0.25 * fuzz);\n    k.rough = 1.0;\n    k.height = 0.0003 * fuzz;\n    k.sheen = vec3(0.06418, 0.09358, 0.04102);\n    k.sheenRough = 0.95;\n\n}\n\nvoid look_2(inout Look k, int lookRow) {\n  p_plColour = texelFetch(lookSettings, ivec2(0, lookRow), 0).rgb;\n  p_plStipple = texelFetch(lookSettings, ivec2(1, lookRow), 0).r;\n  p_plRelief = texelFetch(lookSettings, ivec2(2, lookRow), 0).r;\n  p_plRough = texelFetch(lookSettings, ivec2(3, lookRow), 0).r;\n  p_plRoughVar = texelFetch(lookSettings, ivec2(4, lookRow), 0).r;\n  p_plTone = texelFetch(lookSettings, ivec2(5, lookRow), 0).r;\n  p_plThrough = texelFetch(lookSettings, ivec2(6, lookRow), 0).r;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    float plS = kn(uv * p_plStipple + seed) * kfade(2.0 / p_plStipple);\n    float plS2 = kn(uv * p_plStipple * 0.37 + seed + 9.0) * kfade(5.0 / p_plStipple);\n    float plW = kfbm4(uv * 3.0 + seed);\n    k.colour = p_plColour * (1.0 + p_plTone * (plW - 0.5) * 2.0);\n    k.rough = clamp(p_plRough + p_plRoughVar * (plW - 0.5) * 2.0 + 0.05 * plS, 0.0, 1.0);\n    k.height = p_plRelief * (0.6 * plS + 0.4 * plS2);\n    if (p_plThrough > 0.0) {\n      float plFace = clamp(abs(dot(normalize(cameraPosition - wp), normalize(wn))), 0.0, 1.0);\n      k.glow = p_plThrough * k.colour * (0.45 + 0.55 * plFace) * (0.9 + 0.2 * plW);\n    }\n\n}\n\nvoid look_3(inout Look k, int lookRow) {\n  p_rbColour = texelFetch(lookSettings, ivec2(0, lookRow), 0).rgb;\n  p_rbBloom = texelFetch(lookSettings, ivec2(1, lookRow), 0).rgb;\n  p_rbBloomAmount = texelFetch(lookSettings, ivec2(2, lookRow), 0).r;\n  p_rbGrit = texelFetch(lookSettings, ivec2(3, lookRow), 0).r;\n  p_rbRelief = texelFetch(lookSettings, ivec2(4, lookRow), 0).r;\n  p_rbRough = texelFetch(lookSettings, ivec2(5, lookRow), 0).r;\n  p_rbSheen = texelFetch(lookSettings, ivec2(6, lookRow), 0).rgb;\n  p_rbSheenRough = texelFetch(lookSettings, ivec2(7, lookRow), 0).r;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    float rbG = kn(uv * p_rbGrit + seed) * kfade(2.0 / p_rbGrit);\n    float rbP = 1.0 - smoothstep(0.0, 0.25, kcell(uv * p_rbGrit * 0.25 + seed)) ;\n    rbP *= kfade(6.0 / p_rbGrit);\n    float rbB = smoothstep(0.35, 0.8, kfbm4(uv * 4.0 + seed)) * p_rbBloomAmount;\n    k.colour = mix(p_rbColour, p_rbBloom, rbB) * (0.95 + 0.1 * rbG) * (1.0 - 0.3 * rbP);\n    k.rough = clamp(p_rbRough + 0.08 * rbB + 0.05 * rbG, 0.0, 1.0);\n    k.height = p_rbRelief * (rbG - 0.6 * rbP);\n    k.sheen = p_rbSheen;\n    k.sheenRough = p_rbSheenRough;\n\n}\n\nvoid look_4(inout Look k, int lookRow) {\n  p_bmColour = texelFetch(lookSettings, ivec2(0, lookRow), 0).rgb;\n  p_bmLines = texelFetch(lookSettings, ivec2(1, lookRow), 0).r;\n  p_bmStreak = texelFetch(lookSettings, ivec2(2, lookRow), 0).r;\n  p_bmLong = texelFetch(lookSettings, ivec2(3, lookRow), 0).r;\n  p_bmRough = texelFetch(lookSettings, ivec2(4, lookRow), 0).r;\n  p_bmMetal = texelFetch(lookSettings, ivec2(5, lookRow), 0).r;\n  p_bmRelief = texelFetch(lookSettings, ivec2(6, lookRow), 0).r;\n  p_bmMirror = texelFetch(lookSettings, ivec2(7, lookRow), 0).r;\n  p_bmSky = texelFetch(lookSettings, ivec2(8, lookRow), 0).rgb;\n  p_bmWall = texelFetch(lookSettings, ivec2(9, lookRow), 0).rgb;\n  p_bmFloor = texelFetch(lookSettings, ivec2(10, lookRow), 0).rgb;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    vec2 bmG = dot(s3, s3) > 0.25 ? normalize(s3) : vec2(1.0, 0.0);\n    // along the brushing, across it\n    vec2 bmQ = vec2(dot(uv, bmG), dot(uv, vec2(-bmG.y, bmG.x)));\n    // the scratches: noise stretched far along the brushing, one row a scratch, faded to its mean where a scratch is\n    // under a pixel; a few deeper, longer ones over them\n    float bmFine = mix(0.5, kn(vec2(bmQ.x * p_bmLong * 4.0, bmQ.y * p_bmLines) + seed), kfade(2.0 / p_bmLines));\n    float bmDeep = mix(0.5, kn(vec2(bmQ.x * p_bmLong, bmQ.y * p_bmLines * 0.18) + seed + 17.0), kfade(8.0 / p_bmLines));\n    float bmS = 0.75 * bmFine + 0.25 * smoothstep(0.35, 0.8, bmDeep);\n    // a slow cloud of the belt's passes, so a big sheet isn't one flat grey\n    float bmPass = kfbm4(vec2(bmQ.x * 0.6, bmQ.y * 7.0) + seed * 1.3);\n    vec3 bmC = p_bmColour * (1.0 + p_bmStreak * (bmS - 0.5) * 0.9) * (0.94 + 0.12 * bmPass);\n    k.colour = bmC;\n    k.metal = p_bmMetal;\n    k.rough = clamp(p_bmRough + 0.12 * (bmS - 0.5) + 0.05 * (bmPass - 0.5), 0.03, 1.0);\n    k.height = p_bmRelief * (bmS - 0.5);\n    // the room mirrored, smeared along the brushing: its ray tipped across the scratches by each one's slope\n    vec3 bmV = normalize(wp - cameraPosition);\n    vec3 bmN = normalize(wn);\n    vec3 bmR = reflect(bmV, bmN);\n    float bmCos = clamp(dot(-bmV, bmN), 0.0, 1.0);\n    float bmFres = 0.7 + 0.3 * pow(1.0 - bmCos, 3.0);\n    vec3 bmRoom = rmRoom(normalize(bmR + 0.08 * (bmS - 0.5) * vec3(1.0, 0.0, 1.0)), clamp(p_bmRough * 2.2, 0.0, 1.0), p_bmSky, p_bmWall, p_bmFloor);\n    k.glow = p_bmMirror * bmRoom * bmC * bmFres * (0.85 + 0.3 * bmS);\n    if (lookView > 0.5 && lookView < 1.5) k.colour = vec3(0.5 + 0.5 * bmG.x, 0.5 + 0.5 * bmG.y, 0.5);\n\n}\n\nvoid look_5(inout Look k, int lookRow) {\n  p_chColour = texelFetch(lookSettings, ivec2(0, lookRow), 0).rgb;\n  p_chRough = texelFetch(lookSettings, ivec2(1, lookRow), 0).r;\n  p_chSwirl = texelFetch(lookSettings, ivec2(2, lookRow), 0).r;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    // polishing swirls: faint arcs a few millimetres across, gone to their mean where a pixel is as wide\n    float chSw = mix(0.5, kn(uv * 900.0 + seed), kfade(0.002));\n    float chT = kfbm4(uv * 6.0 + seed);\n    k.colour = p_chColour * (0.97 + 0.06 * chT);\n    k.metal = 1.0;\n    k.rough = clamp(p_chRough + p_chSwirl * 0.06 * (chSw - 0.5), 0.02, 1.0);\n    k.height = 0.000004 * p_chSwirl * (chSw - 0.5);\n\n}\n\nvoid look_6(inout Look k, int lookRow) {\n  p_pmColour = texelFetch(lookSettings, ivec2(0, lookRow), 0).rgb;\n  p_pmPeel = texelFetch(lookSettings, ivec2(1, lookRow), 0).r;\n  p_pmRelief = texelFetch(lookSettings, ivec2(2, lookRow), 0).r;\n  p_pmRough = texelFetch(lookSettings, ivec2(3, lookRow), 0).r;\n  p_pmCoat = texelFetch(lookSettings, ivec2(4, lookRow), 0).r;\n  p_pmCoatRough = texelFetch(lookSettings, ivec2(5, lookRow), 0).r;\n  p_pmOil = texelFetch(lookSettings, ivec2(6, lookRow), 0).r;\n  p_pmOilColour = texelFetch(lookSettings, ivec2(7, lookRow), 0).rgb;\n  p_pmOilStreaks = texelFetch(lookSettings, ivec2(8, lookRow), 0).r;\n  p_pmOilRough = texelFetch(lookSettings, ivec2(9, lookRow), 0).r;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    float pmF = kfade(2.0 / p_pmPeel);\n    float pmPeel = (1.0 - kcell(uv * p_pmPeel + seed)) * pmF;\n    float pmFine = kn(uv * p_pmPeel * 2.7 + seed + 3.0) * kfade(1.0 / p_pmPeel);\n    k.colour = p_pmColour * (0.985 + 0.03 * kfbm4(uv * 2.0 + seed));\n    k.rough = clamp(p_pmRough + 0.04 * pmFine, 0.0, 1.0);\n    k.height = p_pmRelief * (0.75 * pmPeel + 0.25 * pmFine);\n    k.clearcoat = p_pmCoat;\n    k.clearcoatRough = p_pmCoatRough;\n    if (p_pmOil > 0.0) {\n      // runs: noise drawn out along u, fine across v; blotches: a slow fbm; thick where both lie\n      float pmRun = kn(vec2(uv.x * p_pmOilStreaks * 0.12, uv.y * p_pmOilStreaks) + seed + 5.0);\n      float pmBlot = kfbm(uv * 2.5 + seed + 9.0);\n      float pmThick = smoothstep(0.4, 0.8, 0.55 * pmRun + 0.45 * pmBlot);\n      float pmO = clamp(p_pmOil * (0.15 + 0.85 * pmThick), 0.0, 1.0);\n      vec3 pmOilC = p_pmOilColour * (0.7 + 0.6 * kn(vec2(uv.x * 3.0, uv.y * 40.0) + seed));\n      k.colour = mix(k.colour, pmOilC, pmO);\n      k.rough = mix(k.rough, p_pmOilRough + 0.5 * (1.0 - pmThick), pmO);\n      k.clearcoat = mix(k.clearcoat, 0.0, pmO);\n      k.height += p_pmOil * 0.00006 * pmThick;\n    }\n\n}\n\n\nvoid look_8(inout Look k, int lookRow) {\n  p_bnPaper = texelFetch(lookSettings, ivec2(0, lookRow), 0).rgb;\n  p_bnInk = texelFetch(lookSettings, ivec2(1, lookRow), 0).rgb;\n  p_bnSheet = texelFetch(lookSettings, ivec2(2, lookRow), 0).r;\n  p_bnInkShare = texelFetch(lookSettings, ivec2(3, lookRow), 0).r;\n  p_bnRough = texelFetch(lookSettings, ivec2(4, lookRow), 0).r;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    float bnL = 0.5 + 0.5 * cos(uv.y / p_bnSheet * 6.28318);\n    float bnLv = kfade(p_bnSheet);\n    float bnM = kfbm(uv * 40.0 + seed);\n    float bnW = kfbm4(uv * 3.0 + seed * 1.3);\n    vec3 c = mix(p_bnPaper, p_bnInk, clamp((bnM - 0.35) * p_bnInkShare * 1.6, 0.0, 1.0));\n    c *= 0.92 + 0.16 * bnW;\n    c *= 1.0 - 0.12 * (1.0 - bnL) * bnLv;\n    k.colour = c;\n    k.rough = p_bnRough;\n    k.height = 0.00004 * bnL * bnLv + 0.00002 * bnM;\n\n}\n\nvoid look_9(inout Look k, int lookRow) {\n  p_dcMode = texelFetch(lookSettings, ivec2(0, lookRow), 0).r;\n  p_dcPaper = texelFetch(lookSettings, ivec2(1, lookRow), 0).rgb;\n  p_dcInk = texelFetch(lookSettings, ivec2(2, lookRow), 0).rgb;\n  p_dcAccent = texelFetch(lookSettings, ivec2(3, lookRow), 0).rgb;\n  p_dcAccent2 = texelFetch(lookSettings, ivec2(4, lookRow), 0).rgb;\n  p_dcCell = texelFetch(lookSettings, ivec2(5, lookRow), 0).r;\n  p_dcRough = texelFetch(lookSettings, ivec2(6, lookRow), 0).r;\n  vec2 uv = vLookUv;\n  float seed = vLookInfo.y * 7.13 + vLookInfo.z * 1.71;\n  vec3 wp = vLookWorld;\n  vec3 wn = normalize(vLookWN);\n\n    vec2 dcQ;\n    float dcA;\n    float dcSd = seed;\n    if (s2.x > 0.01 && s2.y > 0.01) {\n      dcQ = s3 / s2.xy + 0.5;\n      dcA = s2.x / s2.y;\n      dcSd += s2.z * 7.3;\n    } else {\n      vec2 dcG = uv / vec2(p_dcCell * 0.707, p_dcCell);\n      dcSd += kh(floor(dcG)) * 5.0;\n      dcQ = fract(dcG);\n      dcA = 0.707;\n    }\n    float dcE = max(fwidth(dcQ.x), fwidth(dcQ.y)) * 0.75 + 0.0003;\n    // a line's own detail (its words) faded to an even grey where a line is finer than a pixel\n    float dcF = 1.0 - smoothstep(0.004, 0.012, fwidth(dcQ.y));\n    vec3 dcC = p_dcPaper;\n    float inX = step(0.12, dcQ.x) * step(dcQ.x, 0.88);\n    if (p_dcMode < 0.5) {\n      float rows = 46.0;\n      float ry = (0.9 - dcQ.y) * rows;\n      float ri = floor(ry), rf = fract(ry);\n      float letters = rows * dcA * 2.1;\n      float x = (dcQ.x - 0.12) * letters;\n      float full = 0.76 * letters;\n      // a paragraph every six to nine lines: a blank line, then the next; its last line short\n      float para = floor(ri / 8.0);\n      float inPara = mod(ri, 8.0);\n      float last = 6.0 + floor(kh1(para + dcSd) * 2.0);\n      float len = inPara < last ? full : inPara == last ? full * (0.25 + 0.5 * kh1(para * 3.0 + dcSd)) : 0.0;\n      float body_ = dcWords(x, ri, len, dcSd) * step(0.22, rf) * step(rf, 0.7) * step(3.0, ri) * step(ri, 37.0);\n      // the heading, twice the size\n      float head = dcWords(x * 0.5, 0.0, 14.0, dcSd) * step(0.3, ry) * step(ry, 1.6);\n      // too far to read: each written line an even grey\n      float grey = 0.17 * inX * step(0.9 - 38.0 / rows, dcQ.y) * step(dcQ.y, 0.9 - 3.0 / rows);\n      float ink = mix(grey, body_, dcF);\n      dcC = mix(dcC, p_dcInk, max(ink * 0.85, head));\n    } else if (p_dcMode < 1.5) {\n      float letters = 46.0 * dcA * 2.1;\n      dcC = mix(dcC, p_dcInk, dcWords((dcQ.x - 0.12) * letters * 0.5, 0.0, 12.0, dcSd) * step(0.865, dcQ.y) * step(dcQ.y, 0.9));\n      // the table: five columns, fourteen rows, its heading row shaded\n      vec2 t = vec2((dcQ.x - 0.12) / 0.76 * 5.0, (0.8 - dcQ.y) / 0.56 * 14.0);\n      if (t.x >= 0.0 && t.x < 5.0 && t.y >= 0.0 && t.y < 14.0) {\n        vec2 ti = floor(t), tf = fract(t);\n        if (ti.y < 0.5) dcC = mix(dcC, p_dcAccent2, 0.25);\n        float has = step(0.3, kh(ti + dcSd));\n        float fill = 0.3 + 0.5 * kh(ti + dcSd + 3.0);\n        dcC = mix(dcC, p_dcInk, 0.8 * dcF * has * step(0.3, tf.y) * step(tf.y, 0.68) * step(0.1, tf.x) * step(tf.x, 0.1 + fill));\n        float ln = max(1.0 - smoothstep(0.0, dcE * 5.0 / 0.76, min(tf.x, 1.0 - tf.x)), 1.0 - smoothstep(0.0, dcE * 14.0 / 0.56, min(tf.y, 1.0 - tf.y)));\n        dcC = mix(dcC, p_dcInk, 0.6 * ln);\n      }\n      // the line to sign on, a scrawl over it\n      dcC = mix(dcC, p_dcInk, dcBox(dcQ, vec2(0.68, 0.12), vec2(0.2, 0.0012), dcE));\n      dcC = mix(dcC, p_dcAccent2, dcHand((dcQ.x - 0.52) / 0.03, (dcQ.y - 0.135) / 0.03, 5.0, 9.0, dcSd));\n    } else if (p_dcMode < 2.5) {\n      if (dcQ.y > 0.8) {\n        dcC = p_dcAccent;\n        dcC = mix(dcC, vec3(0.95), dcWords((dcQ.x - 0.08) * 26.0, 0.0, 9.0, dcSd) * step(0.85, dcQ.y) * step(dcQ.y, 0.93));\n      } else {\n        vec2 g = vec2((dcQ.x - 0.04) / 0.92 * 7.0, (0.76 - dcQ.y) / 0.72 * 5.0);\n        if (g.x >= 0.0 && g.x < 7.0 && g.y >= 0.0 && g.y < 5.0) {\n          vec2 gi = floor(g), gf = fract(g);\n          // a weekend's days shaded\n          if (gi.x > 4.5) dcC *= 0.93;\n          // the day's number, top left; some days a coloured bar\n          dcC = mix(dcC, p_dcInk, dcBox(gf, vec2(0.17, 0.16), vec2(0.07, 0.07), 0.02));\n          float ev = kh(gi + dcSd);\n          vec3 ec = ev < 0.14 ? p_dcAccent : p_dcAccent2;\n          dcC = mix(dcC, ec, step(ev, 0.28) * dcBox(gf, vec2(0.5, 0.6), vec2(0.38, 0.09), 0.02));\n          float ln = max(1.0 - smoothstep(0.0, dcE * 7.0, min(gf.x, 1.0 - gf.x)), 1.0 - smoothstep(0.0, dcE * 5.0, min(gf.y, 1.0 - gf.y)));\n          dcC = mix(dcC, p_dcInk, 0.5 * ln);\n        }\n        // the days' names over the grid\n        dcC = mix(dcC, p_dcInk, 0.7 * step(0.765, dcQ.y) * step(dcQ.y, 0.79) * step(0.25, fract((dcQ.x - 0.04) / 0.92 * 7.0)) * step(fract((dcQ.x - 0.04) / 0.92 * 7.0), 0.75) * inX);\n      }\n    } else if (p_dcMode < 3.5) {\n      float lh = 0.16;\n      float ry = (0.86 - dcQ.y) / lh;\n      float ri = floor(ry);\n      float y = fract(ry) - 0.5;\n      float x = (dcQ.x - 0.1) * dcA / lh;\n      float on = dcHand(x, y, ri, (0.8 * dcA / lh) * (0.55 + 0.45 * kh1(ri + dcSd)), dcSd) * step(0.0, ry) * step(ri, 3.0);\n      dcC = mix(dcC, p_dcAccent2, on);\n      dcC = mix(dcC, p_dcAccent, dcBox(dcQ, vec2(0.36, 0.2), vec2(0.26, 0.006), dcE));\n    } else if (p_dcMode < 4.5) {\n      float letters = 46.0 * dcA * 2.1;\n      dcC = mix(dcC, p_dcInk, dcWords((dcQ.x - 0.12) * letters * 0.5, 0.0, 16.0, dcSd) * step(0.865, dcQ.y) * step(dcQ.y, 0.9));\n      // six bars on an axis, two colours turn about\n      float bx = (dcQ.x - 0.16) / 0.115;\n      float bi = floor(bx), bf = fract(bx);\n      float bh = 0.08 + 0.36 * kh1(bi + dcSd * 3.0);\n      float on = step(0.0, bx) * step(bi, 5.0) * step(0.15, bf) * step(bf, 0.85) * step(0.36, dcQ.y) * step(dcQ.y, 0.36 + bh);\n      dcC = mix(dcC, mod(bi, 2.0) < 0.5 ? p_dcAccent2 : p_dcAccent, on);\n      dcC = mix(dcC, p_dcInk, dcBox(dcQ, vec2(0.5, 0.358), vec2(0.37, 0.0015), dcE));\n      dcC = mix(dcC, p_dcInk, dcBox(dcQ, vec2(0.14, 0.58), vec2(0.0015, 0.224), dcE));\n      // the key, and two lines under the chart\n      dcC = mix(dcC, p_dcAccent2, dcBox(dcQ, vec2(0.2, 0.29), vec2(0.02, 0.01), dcE));\n      dcC = mix(dcC, p_dcAccent, dcBox(dcQ, vec2(0.48, 0.29), vec2(0.02, 0.01), dcE));\n      float ry = (0.24 - dcQ.y) * 46.0;\n      dcC = mix(dcC, p_dcInk, 0.8 * dcF * dcWords((dcQ.x - 0.12) * letters, floor(ry), 0.7 * letters, dcSd) * step(0.0, ry) * step(ry, 4.0) * step(0.22, fract(ry)) * step(fract(ry), 0.7));\n    } else if (p_dcMode > 6.5) {\n      // a diner's menu page: the house's name in the accent colour over a rule, then three sections, each a heading\n      // in the accent colour and its dishes under it, a dish's name at the left, a dotted leader and its price at the\n      // right, a line of smaller words under some\n      float letters = 34.0 * dcA * 2.1;\n      dcC = mix(dcC, p_dcAccent, dcWords((dcQ.x - 0.2) * letters * 0.4, 0.0, 12.0, dcSd) * step(0.88, dcQ.y) * step(dcQ.y, 0.93));\n      dcC = mix(dcC, p_dcAccent, dcBox(dcQ, vec2(0.5, 0.86), vec2(0.38, 0.003), dcE));\n      float rows = 34.0;\n      float ry = (0.82 - dcQ.y) * rows;\n      float ri = floor(ry), rf = fract(ry);\n      float sec = floor(ri / 11.0), inSec = mod(ri, 11.0);\n      float x = (dcQ.x - 0.12) * letters;\n      float line = step(0.36, rf) * step(rf, 0.66) * step(0.0, ry) * step(ri, 32.0);\n      if (inSec < 0.5) {\n        dcC = mix(dcC, p_dcAccent, dcF * line * dcWords(x * 0.7, ri, 9.0 + 4.0 * kh1(sec + dcSd), dcSd));\n      } else if (inSec < 10.5 && inSec > 0.5) {\n        float dish = 8.0 + 10.0 * kh1(ri + dcSd);\n        float name_ = dcWords(x, ri, dish, dcSd);\n        float lead = step(dish + 1.0, x) * step(x, 0.66 * letters) * step(0.6, fract(x * 0.5)) * step(0.56, rf) * step(rf, 0.66);\n        float price = step(0.68 * letters, x) * step(x, 0.76 * letters);\n        float sub = step(0.75, kh1(ri * 1.7 + dcSd));\n        float on = sub > 0.5 ? 0.6 * dcWords(x * 1.3, ri + 50.0, dish * 1.6, dcSd) : max(name_, max(lead, price));\n        float grey = 0.18 * step(0.12, dcQ.x) * step(dcQ.x, 0.88);\n        dcC = mix(dcC, p_dcInk, 0.85 * line * mix(grey, on, dcF));\n      }\n    } else if (p_dcMode > 5.5) {\n      // a name card: a band of the accent colour down its left end, a name in heavy letters, a smaller line under it\n      dcC = mix(dcC, p_dcAccent2, step(dcQ.x, 0.05));\n      float big = dcWords((dcQ.x - 0.12) * dcA * 4.2, 0.0, 14.0, dcSd) * step(0.5, dcQ.y) * step(dcQ.y, 0.8);\n      float small_ = dcWords((dcQ.x - 0.12) * dcA * 9.0, 1.0, 26.0, dcSd) * step(0.22, dcQ.y) * step(dcQ.y, 0.34);\n      dcC = mix(dcC, p_dcInk, max(big, 0.7 * small_));\n    } else {\n      float rows = 30.0;\n      float ry = (0.9 - dcQ.y) * rows;\n      float ri = floor(ry), rf = fract(ry);\n      dcC = mix(dcC, vec3(0.35, 0.5, 0.8), mix(0.06, 0.6 * (1.0 - smoothstep(0.0, dcE * rows * 1.5, rf)), dcF) * step(0.0, ry));\n      dcC = mix(dcC, vec3(0.8, 0.15, 0.12), 0.7 * (1.0 - smoothstep(0.0, dcE * 1.5, abs(dcQ.x - 0.13))));\n      float x = (dcQ.x - 0.16) * dcA * rows;\n      float on = dcHand(x, rf - 0.45, ri, (0.78 * dcA * rows) * (0.4 + 0.6 * kh1(ri + dcSd)), dcSd) * step(0.0, ry) * step(ri, 2.0 + floor(kh1(dcSd) * 9.0));\n      dcC = mix(dcC, p_dcAccent2, on * dcF);\n    }\n    float dcTooth = kn(uv * 2500.0 + seed) * kfade(0.0008);\n    float dcGrain = kfbm4(uv * 300.0 + seed);\n    k.colour = dcC * (0.96 + 0.05 * dcGrain) * (0.97 + 0.05 * dcTooth);\n    k.rough = p_dcRough;\n    k.height = 0.00003 * dcTooth;\n\n}\n\n\n\n\n\n\n\n\n\n\n\nLook lookRun(int id) {\n  Look k = lookStart();\n  switch (id) {\n    case 0: look_0(k, 0); break;\n    case 1: look_1(k, 1); break;\n    case 2: look_2(k, 2); break;\n    case 3: look_3(k, 3); break;\n    case 4: look_4(k, 4); break;\n    case 5: look_5(k, 5); break;\n    case 6: look_6(k, 6); break;\n    case 7: look_6(k, 7); break;\n    case 8: look_8(k, 8); break;\n    case 9: look_9(k, 9); break;\n  }\n  if (lookDebug > 0.5) {\n    switch (id) {\n      case 0: k.colour = vec3(0.7912979403326302, 0.019382360956935723, 0.25015828472995344); break;\n      case 1: k.colour = vec3(0.7912979403326302, 0.0466650863368801, 0.019382360956935723); break;\n      case 2: k.colour = vec3(0.02315336617811041, 0.013702083047289686, 0.033104766570885055); break;\n      case 3: k.colour = vec3(0.033104766570885055, 0.033104766570885055, 0.026241221894849898); break;\n      case 4: k.colour = vec3(0.6444796819705821, 0.7156935005064807, 0.7912979403326302); break;\n      case 5: k.colour = vec3(0.7912979403326302, 0.8713671191987973, 1.0); break;\n      case 6: k.colour = vec3(0.04970656598412723, 0.0595112381629812, 0.06662593864377289); break;\n      case 7: k.colour = vec3(0.025186859627361627, 0.027320891639074897, 0.03189603307301153); break;\n      case 8: k.colour = vec3(0.341914424908661, 0.39157247774972326, 0.26225065752969623); break;\n      case 9: k.colour = vec3(0.8631572134541023, 0.7912979403326302, 0.6038273388553378); break;\n    }\n  }\n  return k;\n}\nfloat lookShadow(int id, vec3 Lview) {\n  \n  return 1.0;\n}\n",
+   "features": {
+    "clearcoat": true,
+    "sheen": true,
+    "cutOut": false
+   }
+  }
+ },
+ "needs": [],
+ "pictures": [],
+ "settings": {
+  "width": 11,
+  "materials": [
+   [],
+   [],
+   [
+    {
+     "name": "plColour",
+     "type": "vec3",
+     "value": [
+      0.02,
+      0.02,
+      0.022
+     ]
+    },
+    {
+     "name": "plStipple",
+     "type": "float",
+     "value": 1400
+    },
+    {
+     "name": "plRelief",
+     "type": "float",
+     "value": 0.00004
+    },
+    {
+     "name": "plRough",
+     "type": "float",
+     "value": 0.58
+    },
+    {
+     "name": "plRoughVar",
+     "type": "float",
+     "value": 0.08
+    },
+    {
+     "name": "plTone",
+     "type": "float",
+     "value": 0.04
+    },
+    {
+     "name": "plThrough",
+     "type": "float",
+     "value": 0
+    }
+   ],
+   [
+    {
+     "name": "rbColour",
+     "type": "vec3",
+     "value": [
+      0.018,
+      0.018,
+      0.018
+     ]
+    },
+    {
+     "name": "rbBloom",
+     "type": "vec3",
+     "value": [
+      0.12,
+      0.12,
+      0.115
+     ]
+    },
+    {
+     "name": "rbBloomAmount",
+     "type": "float",
+     "value": 0.12
+    },
+    {
+     "name": "rbGrit",
+     "type": "float",
+     "value": 2000
+    },
+    {
+     "name": "rbRelief",
+     "type": "float",
+     "value": 0.00006
+    },
+    {
+     "name": "rbRough",
+     "type": "float",
+     "value": 0.78
+    },
+    {
+     "name": "rbSheen",
+     "type": "vec3",
+     "value": [
+      0.06,
+      0.06,
+      0.06
+     ]
+    },
+    {
+     "name": "rbSheenRough",
+     "type": "float",
+     "value": 0.6
+    }
+   ],
+   [
+    {
+     "name": "bmColour",
+     "type": "vec3",
+     "value": [
+      0.7,
+      0.71,
+      0.72
+     ]
+    },
+    {
+     "name": "bmLines",
+     "type": "float",
+     "value": 4200
+    },
+    {
+     "name": "bmStreak",
+     "type": "float",
+     "value": 0.2
+    },
+    {
+     "name": "bmLong",
+     "type": "float",
+     "value": 6
+    },
+    {
+     "name": "bmRough",
+     "type": "float",
+     "value": 0.36
+    },
+    {
+     "name": "bmMetal",
+     "type": "float",
+     "value": 0.55
+    },
+    {
+     "name": "bmRelief",
+     "type": "float",
+     "value": 0.000015
+    },
+    {
+     "name": "bmMirror",
+     "type": "float",
+     "value": 0.8
+    },
+    {
+     "name": "bmSky",
+     "type": "vec3",
+     "value": [
+      0.85,
+      0.88,
+      0.92
+     ]
+    },
+    {
+     "name": "bmWall",
+     "type": "vec3",
+     "value": [
+      0.5,
+      0.49,
+      0.48
+     ]
+    },
+    {
+     "name": "bmFloor",
+     "type": "vec3",
+     "value": [
+      0.24,
+      0.23,
+      0.22
+     ]
+    }
+   ],
+   [
+    {
+     "name": "chColour",
+     "type": "vec3",
+     "value": [
+      0.45,
+      0.46,
+      0.47
+     ]
+    },
+    {
+     "name": "chRough",
+     "type": "float",
+     "value": 0.05
+    },
+    {
+     "name": "chSwirl",
+     "type": "float",
+     "value": 0.2
+    }
+   ],
+   [
+    {
+     "name": "pmColour",
+     "type": "vec3",
+     "value": [
+      0.05,
+      0.058,
+      0.064
+     ]
+    },
+    {
+     "name": "pmPeel",
+     "type": "float",
+     "value": 260
+    },
+    {
+     "name": "pmRelief",
+     "type": "float",
+     "value": 0.00005
+    },
+    {
+     "name": "pmRough",
+     "type": "float",
+     "value": 0.45
+    },
+    {
+     "name": "pmCoat",
+     "type": "float",
+     "value": 0.25
+    },
+    {
+     "name": "pmCoatRough",
+     "type": "float",
+     "value": 0.3
+    },
+    {
+     "name": "pmOil",
+     "type": "float",
+     "value": 0
+    },
+    {
+     "name": "pmOilColour",
+     "type": "vec3",
+     "value": [
+      0.03,
+      0.019,
+      0.01
+     ]
+    },
+    {
+     "name": "pmOilStreaks",
+     "type": "float",
+     "value": 14
+    },
+    {
+     "name": "pmOilRough",
+     "type": "float",
+     "value": 0.2
+    }
+   ],
+   [
+    {
+     "name": "pmColour",
+     "type": "vec3",
+     "value": [
+      0.03,
+      0.031,
+      0.035
+     ]
+    },
+    {
+     "name": "pmPeel",
+     "type": "float",
+     "value": 260
+    },
+    {
+     "name": "pmRelief",
+     "type": "float",
+     "value": 0.00005
+    },
+    {
+     "name": "pmRough",
+     "type": "float",
+     "value": 0.38
+    },
+    {
+     "name": "pmCoat",
+     "type": "float",
+     "value": 0.35
+    },
+    {
+     "name": "pmCoatRough",
+     "type": "float",
+     "value": 0.3
+    },
+    {
+     "name": "pmOil",
+     "type": "float",
+     "value": 0
+    },
+    {
+     "name": "pmOilColour",
+     "type": "vec3",
+     "value": [
+      0.03,
+      0.019,
+      0.01
+     ]
+    },
+    {
+     "name": "pmOilStreaks",
+     "type": "float",
+     "value": 14
+    },
+    {
+     "name": "pmOilRough",
+     "type": "float",
+     "value": 0.2
+    }
+   ],
+   [
+    {
+     "name": "bnPaper",
+     "type": "vec3",
+     "value": [
+      0.55,
+      0.63,
+      0.5
+     ]
+    },
+    {
+     "name": "bnInk",
+     "type": "vec3",
+     "value": [
+      0.3,
+      0.38,
+      0.3
+     ]
+    },
+    {
+     "name": "bnSheet",
+     "type": "float",
+     "value": 0.0006
+    },
+    {
+     "name": "bnInkShare",
+     "type": "float",
+     "value": 0.35
+    },
+    {
+     "name": "bnRough",
+     "type": "float",
+     "value": 0.85
+    }
+   ],
+   [
+    {
+     "name": "dcMode",
+     "type": "float",
+     "value": 0
+    },
+    {
+     "name": "dcPaper",
+     "type": "vec3",
+     "value": [
+      0.86,
+      0.86,
+      0.84
+     ]
+    },
+    {
+     "name": "dcInk",
+     "type": "vec3",
+     "value": [
+      0.03,
+      0.03,
+      0.035
+     ]
+    },
+    {
+     "name": "dcAccent",
+     "type": "vec3",
+     "value": [
+      0.6,
+      0.06,
+      0.05
+     ]
+    },
+    {
+     "name": "dcAccent2",
+     "type": "vec3",
+     "value": [
+      0.05,
+      0.2,
+      0.55
+     ]
+    },
+    {
+     "name": "dcCell",
+     "type": "float",
+     "value": 0.297
+    },
+    {
+     "name": "dcRough",
+     "type": "float",
+     "value": 0.82
+    }
+   ]
+  ]
+ }
+}

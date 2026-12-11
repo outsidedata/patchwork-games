@@ -19,8 +19,10 @@
 //
 // It is closeup3d's seat (`plugins/closeup3d`): each step closeup3d's `step` runs on it, and while it is `busy`, from
 // using a person until the camera has eased back, it stands still and its camera does not turn or zoom. `use` uses
-// the person in reach first (closeup3d's `use`), and the door it is offered only when there is none. closeup3d's acts
-// `choose` and `back` are its own. Its `purse` is `{ coins, items }`, which the tavern's `buy` spends.
+// the person in reach first (closeup3d's `use`), and the door it is offered only when there is none. The tavern's talk
+// acts `choose` and `back` (`plugins/tavern/tavern.closeup3d.ts`) are its own, and the vault's keypad's `key` and `back`
+// (`plugins/keypad/keypad.closeup3d.ts`): `back` runs the tavern's, then the keypad's, each doing nothing outside its own
+// use. `use` uses world3d's thing only in a scene with a world3d place. Its `purse` is `{ coins, items }`, which the tavern's `buy` spends.
 // The acts are the page's keys: `stick(x, y)` (y down, as a stick reads), `look(dyaw, dpitch)` within
 // the camera's `minPitch` and `maxPitch`, `zoom(d)` the wheel, the camera's distance times e to the
 // d·`zoom`, within `minDist` and `maxDist`, `slow(held)`, 1 held and 0 let go, `jump`, `use`, which uses the thing of
@@ -39,6 +41,8 @@ import { animate } from '#plugins/anim/anim.sim.ts'
 import { graph } from '#plugins/nav3d/nav3d.sim.ts'
 import { interact, playerStart } from '#plugins/world3d/world3d.sim.ts'
 import * as closeup3d from '#plugins/closeup3d/closeup3d.sim.ts'
+import { acts as talk } from './plugins/tavern/tavern.closeup3d.ts'
+import { acts as pad } from './plugins/keypad/keypad.closeup3d.ts'
 
 const wrap = (a: number) => math.atan2(math.sin(a), math.cos(a))
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
@@ -104,8 +108,13 @@ export const player: Kind = {
       me.data.rig = me.data.rig === c.out ? c.away : c.out
     },
     use(me, w) {
-      if (!closeup3d.use(me, w)) interact(w, me)
+      if (!closeup3d.use(me, w) && w.world.world3d) interact(w, me)
     },
-    ...closeup3d.acts,
+    ...talk,
+    key: pad.key,
+    back(me, w) {
+      talk.back(me, w)
+      pad.back(me, w)
+    },
   },
 }

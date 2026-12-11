@@ -41,12 +41,13 @@ test('walk up to the barmaid, use her, dive the menu, buy an ale, back out and l
 
   act('use')
   const open = me().data.closeup3d.open
-  expect(open).toMatchObject({ offer: 0, thing: barmaid.id, phase: 'in', path: ['barmaid'] })
+  expect(open).toMatchObject({ offer: 0, thing: barmaid.id, phase: 'in' })
+  expect(me().data.dialogue).toEqual({ path: ['barmaid'] })
   expect(barmaid.data.doing).toBe('listen')
   expect(barmaid.data.clip).toBe('talking')
   // a choice before the camera is there does nothing
   act('choose', 0)
-  expect(me().data.closeup3d.open.path).toEqual(['barmaid'])
+  expect(me().data.dialogue.path).toEqual(['barmaid'])
   // in after `ease` seconds, to the step
   const left = Math.round((1 - me().data.closeup3d.open.t) * offer.ease / DT)
   for (let i = 0; i < left - 1; i++) act('stick', 0, -1)
@@ -58,13 +59,13 @@ test('walk up to the barmaid, use her, dive the menu, buy an ale, back out and l
   act('stick', 0, 0)
 
   act('choose', 0)
-  expect(me().data.closeup3d.open.path).toEqual(['barmaid', 'bar'])
+  expect(me().data.dialogue.path).toEqual(['barmaid', 'bar'])
   act('choose', 0)
   expect(me().data.purse).toEqual({ coins: 10, items: { ale: 1 } })
-  expect(me().data.closeup3d.open.path).toEqual(['barmaid', 'bar', 'served'])
+  expect(me().data.dialogue.path).toEqual(['barmaid', 'bar', 'served'])
   act('back')
   act('back')
-  expect(me().data.closeup3d.open.path).toEqual(['barmaid'])
+  expect(me().data.dialogue.path).toEqual(['barmaid'])
   steps(3)
   expect(barmaid.data.doing).toBe('listen')
   act('back')
@@ -93,4 +94,53 @@ test('a seated drinker stays seated, and one nobody offers is never near', async
   me().data.pos = [other.data.pos[0] + 1, other.data.pos[1], other.data.pos[2]]
   steps(0.2)
   expect(me().data.closeup3d.near).toBe(null)
+})
+
+async function vault() {
+  const truth = boot({ ...file, prefabs: { ...file.prefabs, scenemanager: { ...file.prefabs.scenemanager, entry: 'vault' } } } as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get('vault')!
+  connection(manager(truth), () => {})
+  truth.step(DT)
+  const me = () => room.rows.find(r => r.kind === 'player')! as Row
+  let seq = 0
+  const act = (action: string, ...args: number[]) => {
+    room.inbox(0, { seq: ++seq, n: room.n, id: me().id, action, args })
+    truth.step(DT)
+  }
+  const steps = (s: number) => { for (let i = 0; i < Math.round(s / DT); i++) truth.step(DT) }
+  return { room, me, act, steps }
+}
+
+test('the vault: walk to the safe, open the close-up, a wrong code is cleared, 1234 opens it', async () => {
+  const { room, me, act, steps } = await vault()
+  const safe = room.rows.find(r => r.kind === 'safe')!
+  const offer = room.world.closeup3d.offers[0]
+  steps(0.5)
+  expect(me().data.closeup3d.near).toBe(null)
+  // walked forward to the safe
+  act('stick', 0, -1)
+  for (let i = 0; i < 300 && !me().data.closeup3d.near; i++) steps(DT)
+  act('stick', 0, 0)
+  expect(me().data.closeup3d.near).toMatchObject({ offer: 0, thing: safe.id })
+
+  act('use')
+  expect(me().data.keypad).toEqual({ entered: '' })
+  steps(offer.ease + DT)
+  expect(me().data.closeup3d.open.phase).toBe('open')
+
+  for (const d of [1, 1, 1]) act('key', d)
+  expect(me().data.keypad).toEqual({ entered: '111' })
+  act('key', 1)
+  expect(me().data.keypad).toEqual({ entered: '' })
+  expect(safe.data.open).toBe(false)
+
+  for (const d of [1, 2, 3]) act('key', d)
+  expect(me().data.keypad).toEqual({ entered: '123' })
+  act('key', 4)
+  expect(safe.data.open).toBe(true)
+
+  act('back')
+  steps(offer.ease + DT)
+  expect(me().data.closeup3d.open).toBe(null)
+  expect(me().data.keypad).toBe(null)
 })

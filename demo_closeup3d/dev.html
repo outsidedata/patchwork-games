@@ -23,6 +23,8 @@
       import { sim } from './demo_closeup3d.sim.ts'
       import file from './demo_closeup3d.scene.json'
 
+      // ?scene=<name> enters that scene of the manager's
+      file.prefabs.scenemanager.entry = new URLSearchParams(location.search).get('scene') ?? file.prefabs.scenemanager.entry
       const dt = file.prefabs.engine.dt
       const truth = boot(file, sim)
       const rooms = await load(truth, import.meta.url)

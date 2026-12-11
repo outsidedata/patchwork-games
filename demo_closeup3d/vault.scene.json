@@ -1,0 +1,471 @@
+{
+  "world": {
+    "seed": 11,
+    "defs": "demo_closeup3d",
+    "loader": {
+      "assets": {
+        "heroRig": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/player.rig.json",
+          "preload": true
+        },
+        "castle_walker": {
+          "type": "model",
+          "url": "/games/demo_closeup3d/assets/castle_walker.glb",
+          "preload": true
+        },
+        "torch": {
+          "type": "model",
+          "url": "/games/demo_closeup3d/assets/torch.glb",
+          "preload": true
+        },
+        "demo_closeup3d": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/demo_closeup3d.json",
+          "preload": true
+        },
+        "checker": {
+          "type": "texture",
+          "url": "/games/demo_closeup3d/assets/ground/checker-1024.webp",
+          "preload": true,
+          "wrap": "repeat",
+          "anisotropy": 8
+        },
+        "looks": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/vault.looks.json",
+          "preload": true
+        },
+        "safe-glb": {
+          "type": "binary",
+          "url": "/games/demo_closeup3d/assets/items/safe.glb",
+          "preload": true
+        },
+        "safe-item": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/items/safe.item.json",
+          "preload": true
+        },
+        "safe-shapes": {
+          "type": "json",
+          "url": "/games/demo_closeup3d/assets/items/safe.shapes3d.json",
+          "preload": true
+        }
+      }
+    },
+    "supershader3d": {
+      "looks": "looks"
+    },
+    "item3d": {
+      "items": {
+        "safe": {
+          "glb": "safe-glb",
+          "file": "safe-item"
+        }
+      }
+    },
+    "shapes3d": {
+      "kinds": {
+        "floor": {
+          "shape": {
+            "plane": {
+              "size": [
+                40,
+                40
+              ]
+            }
+          },
+          "look": {
+            "colour": "#ffffff",
+            "thick": 0.1,
+            "map": "checker",
+            "scale": 2
+          }
+        }
+      },
+      "shapes": [
+        "safe-shapes"
+      ]
+    },
+    "solids": {
+      "mods": {
+        "models": "shapes3d"
+      }
+    },
+    "walker": {
+      "kinds": {
+        "player": {
+          "radius": 0.3,
+          "height": 1.75,
+          "accel": 12,
+          "airAccel": 2,
+          "turnRate": 14,
+          "gravity": 20,
+          "jumpH": 1.1,
+          "step": 0.45,
+          "maxSlope": 0.9,
+          "slopeBand": 0.2,
+          "slide": 4,
+          "wade": 0.8,
+          "span": 0.3,
+          "probe": 0.5,
+          "seekSpeed": 3
+        }
+      },
+      "mods": {
+        "behaviors": "shapes3d"
+      }
+    },
+    "anim": {
+      "still": 0.05,
+      "shift": 0.75,
+      "leap": 0.5,
+      "landFall": 7.5,
+      "moves": 0.05,
+      "turns": 30,
+      "kinds": {
+        "player": {
+          "rig": "heroRig",
+          "model": "castle_walker",
+          "fade": 0.15,
+          "props": [
+            {
+              "model": "torch",
+              "bone": "LeftHand",
+              "at": [
+                0.175,
+                0.065,
+                0.015
+              ],
+              "turn": [
+                0,
+                0,
+                84
+              ]
+            }
+          ],
+          "reads": {
+            "pos": "pos",
+            "yaw": "yaw",
+            "vel": "vel",
+            "grounded": "grounded",
+            "limp": "limp"
+          }
+        }
+      }
+    },
+    "ui": {
+      "panels": {
+        "closeup3d": {
+          "anchor": "bottom",
+          "at": [
+            0,
+            -24
+          ],
+          "size": [
+            720,
+            300
+          ],
+          "modal": true,
+          "layer": 2
+        },
+        "closeup3dPrompt": {
+          "anchor": "top-left"
+        }
+      },
+      "styles": {
+        "closeTitle": {
+          "fontFamily": "Georgia, serif",
+          "fontSize": 26,
+          "fontWeight": "bold",
+          "fill": 15980960
+        },
+        "closeText": {
+          "fontFamily": "Georgia, serif",
+          "fontSize": 20,
+          "fill": 15854816,
+          "lineHeight": 28
+        },
+        "closeButton": {
+          "size": [
+            400,
+            40
+          ],
+          "radius": 6,
+          "fill": 2826520,
+          "focus": 9067044,
+          "text": {
+            "fontFamily": "Georgia, serif",
+            "fontSize": 20,
+            "fill": 15854816
+          }
+        },
+        "keypadButton": {
+          "size": [
+            80,
+            56
+          ],
+          "radius": 6,
+          "fill": 2826520,
+          "focus": 9067044,
+          "text": {
+            "fontFamily": "Georgia, serif",
+            "fontSize": 26,
+            "fill": 15854816
+          }
+        }
+      },
+      "keys": {
+        "up": [
+          "ArrowUp",
+          "w"
+        ],
+        "down": [
+          "ArrowDown",
+          "s"
+        ],
+        "left": [
+          "ArrowLeft",
+          "a"
+        ],
+        "right": [
+          "ArrowRight",
+          "d"
+        ],
+        "press": [
+          "Enter",
+          " ",
+          "e"
+        ],
+        "back": [
+          "Escape",
+          "q"
+        ]
+      }
+    },
+    "shipped": {
+      "plugins": [
+        "keypad"
+      ]
+    },
+    "closeup3d": {
+      "offers": [
+        {
+          "keypad": "safe",
+          "reach": 1.6,
+          "prompt": "Open",
+          "lift": 0.9,
+          "view": {
+            "pos": [
+              0,
+              0.5,
+              1.3
+            ],
+            "look": [
+              0,
+              0.35,
+              0
+            ],
+            "fov": 45
+          },
+          "ease": 0.8,
+          "curve": "smooth"
+        }
+      ],
+      "look": {
+        "panel": "closeup3d",
+        "promptPanel": "closeup3dPrompt",
+        "key": "E",
+        "prompt": "closeTitle",
+        "box": {
+          "fill": 1182985,
+          "alpha": 0.86,
+          "radius": 10,
+          "pad": 20,
+          "gap": 12
+        }
+      },
+      "mods": {
+        "behaviors": [
+          "keypad"
+        ]
+      }
+    }
+  },
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "render3d": {
+      "camera": {
+        "fov": 60,
+        "near": 0.1,
+        "far": 2000,
+        "at": [
+          0,
+          2,
+          6
+        ],
+        "look": [
+          0,
+          1,
+          0
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "shadows": "soft",
+      "background": "#a9c3dc"
+    },
+    "environment3d": {
+      "sun": {
+        "color": "#fff3e0",
+        "power": 2.6,
+        "at": [
+          -30,
+          60,
+          -40
+        ],
+        "shadow": {
+          "map": 4096,
+          "half": 16,
+          "near": 1,
+          "far": 200,
+          "distance": 100,
+          "bias": -0.0002,
+          "normalBias": 0.02
+        }
+      },
+      "sky": {
+        "color": "#dbe8f5",
+        "ground": "#6b6252",
+        "power": 1.1
+      }
+    },
+    "start": {
+      "slot": 0,
+      "graph": "",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": false,
+      "sliding": false,
+      "speed": 0,
+      "side": 0,
+      "turned": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "stick": [
+        0,
+        0
+      ],
+      "slow": false,
+      "look": {
+        "yaw": 0,
+        "pitch": 0.25,
+        "dist": 6
+      },
+      "lift": 1.5,
+      "limp": false,
+      "rig": "torch",
+      "closeup3d": {
+        "near": null,
+        "open": null
+      },
+      "keypad": null
+    },
+    "floor": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "safe": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "open": false,
+      "since": 0
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "graph": "",
+      "yaw": 3.141592653589793,
+      "pos": [
+        0,
+        0,
+        4
+      ]
+    },
+    {
+      "is": "floor"
+    },
+    {
+      "is": "safe"
+    }
+  ],
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "supershader3d",
+    "item3d",
+    "anim",
+    "solids",
+    "environment3d",
+    "render3d",
+    "chasecamera3d",
+    "ui",
+    "closeup3d",
+    "shipped"
+  ],
+  "seats": 1
+}
