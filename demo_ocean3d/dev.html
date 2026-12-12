@@ -36,24 +36,38 @@
       // mapping; the AO's and the bloom's numbers, on their passes as they draw. The AO and the bloom
       // on or off load the page again with `?ao=` and `?bloom=`, since the renderer's reversed depth and
       // its composer are fixed when it is made.
+      //
+      // The machine's address, for looking at one moment again and again (ocean3d's `probe`):
+      //   ?t=<s>           the sea held at t seconds, drawn and floated: the truth's ocean3d row is pinned
+      //                    there every step and the page's sea drawn there, its foam warmed up to it.
+      //   ?view=<name>     shore, depth or surf: ocean3d's debug views in place of the sea's colour.
+      //   ?at=x,z&up=&yaw=&pitch=   the eye's start: written into the scene's start actor before the boot.
+      // `window.__ocean` is the page's ocean3d probe; the beach folder holds the time and the surf.
       import { boot } from '#engine/engine.ts'
       import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
       import { loopback } from '#addons/loopback/loopback.addon.ts'
+      import { panel as oceanPanel } from '#plugins/ocean3d/ocean3d.panel.ts'
       import GUI from 'lil-gui'
       import { sim } from './demo_ocean3d.sim.ts'
       import { scene as open } from './open.sim.ts'
+      import { scene as pier } from './pier.sim.ts'
+      import { scene as beach } from './beach.sim.ts'
       import file from './demo_ocean3d.scene.json'
 
       const clone = v => JSON.parse(JSON.stringify(v))
       const params = new URLSearchParams(location.search)
       file.prefabs.scenemanager.entry = params.get('scene') ?? file.prefabs.scenemanager.entry
+      const entered = { open, pier, beach }[file.prefabs.scenemanager.entry] ?? open
+      // The eye's start from the address.
+      const startOf = entered.actors.find(a => a.is === 'start' && a.slot === 0)
+      if (params.has('at')) startOf.at = params.get('at').split(',').map(Number)
+      for (const k of ['up', 'yaw', 'pitch']) if (params.has(k)) startOf[k] = Number(params.get(k))
+      const heldAt = params.has('t') ? Number(params.get('t')) : undefined
       // The AO and the bloom, on or off from the address, before the renderer is made.
-      const r3 = open.prefabs.render3d
+      const r3 = entered.prefabs.render3d
       const fileBloom = clone(r3.bloom)
       if (params.has('ao')) r3.ao.on = params.get('ao') === '1'
       if (params.get('bloom') === '0') delete r3.bloom
-      // The file's sea, as it was, for `reset to the file`.
-      const fileSea = clone(open.world.ocean3d)
 
       const dt = file.prefabs.engine.dt
       const truth = boot(file, sim)
@@ -89,6 +103,10 @@
           surface.mount(canvas)
         }
         me.plugins.stats?.mount(document.body)
+        const probe = me.plugins.ocean3d?.probe
+        window.__ocean = probe
+        if (probe && heldAt !== undefined) probe.hold(heldAt)
+        if (probe && params.has('view')) probe.view(params.get('view'))
       })
       window.__page = page
       // The truth of the scene the seat is on.
@@ -107,96 +125,9 @@
       }
       gui.add(chosen, 'scene', Object.keys(file.prefabs.scenemanager.scenes)).onChange(s => reload('scene', s))
 
-      // ---------- the sea ----------
+      // ---------- the sea: ocean3d's own panel ----------
 
-      // The panel's copy of world.ocean3d.
-      const sea = clone(fileSea)
-      // The disc's and the tile's numbers, read on the sea's first frame.
-      const DISC = ['rings', 'segs', 'far', 'depthHalf', 'depthMax', 'depthRes', 'depthRows']
-      let built = JSON.stringify(DISC.map(k => sea[k]))
-      // The panel's copy laid into the truth's world and the page's a quarter second after the last
-      // change, and the page's sea closed when the disc or the tile changed, so it is built again.
-      let timer
-      const apply = () => {
-        clearTimeout(timer)
-        timer = setTimeout(() => {
-          for (const world of [room()?.world, client?.plugins.wire.scene.world]) if (world) Object.assign(world.ocean3d, clone(sea))
-          const disc = JSON.stringify(DISC.map(k => sea[k]))
-          if (disc !== built) {
-            built = disc
-            client?.plugins.ocean3d.close()
-          }
-        }, 250)
-      }
-      const num = (folder, o, key, lo, hi, step, name) => folder.add(o, key, lo, hi, step).name(name ?? key).onChange(apply)
-      const colour = (folder, o, key, name) => folder.addColor(o, key).name(name ?? key).onChange(apply)
-
-      const sf = gui.addFolder('sea')
-      num(sf, sea, 'windSpeed', 0.5, 40, 0.1, 'wind speed m/s')
-      num(sf, sea, 'windDeg', 0, 360, 1, 'wind toward °')
-      num(sf, sea, 'fetchKm', 1, 1000, 1, 'fetch km')
-      num(sf, sea, 'swellScale', 0, 2, 0.01, 'swell share')
-      num(sf, sea, 'swellDeg', 0, 360, 1, 'swell toward °')
-      num(sf, sea, 'amp', 0, 4, 0.01, 'amp (height ×)')
-      num(sf, sea, 'chop', 0, 2, 0.01, 'chop (sideways ×)')
-      num(sf, sea, 'foamRecovery', 0, 4, 0.01, 'foam recovery')
-      num(sf, sea, 'seed', 0, 9999, 1)
-      num(sf, sea.patches, 0, 50, 2000, 1, 'patch 0 m')
-      num(sf, sea.patches, 1, 5, 400, 1, 'patch 1 m')
-      num(sf, sea.patches, 2, 1, 100, 0.5, 'patch 2 m')
-      num(sf, sea, 'shoalDepth', 0.1, 50, 0.1, 'shoal depth m')
-      num(sf, sea, 'shoalFloor', 0, 1, 0.01, 'shoal floor')
-      num(sf, sea, 'repeat', 20, 1000, 1, 'repeat s')
-      const wf = sf.addFolder('weather')
-      num(wf, sea.weather, 'windRef', 1, 40, 0.1, 'wind for full sea m/s')
-      num(wf, sea.weather, 'floor', 0, 1, 0.01, 'sea in no wind')
-
-      const lf = gui.addFolder('look')
-      colour(lf, sea, 'deep')
-      colour(lf, sea, 'scatter')
-      num(lf, sea, 'glow', 0, 3, 0.01)
-      num(lf, sea, 'glowPower', 0.5, 32, 0.1, 'glow power')
-      num(lf, sea, 'glint', 0, 10, 0.05)
-      num(lf, sea, 'glintPower', 1, 2000, 1, 'glint power')
-      colour(lf, sea, 'foamColour', 'foam colour')
-      num(lf, sea.foamJ, 0, -1, 2, 0.01, 'foam full at J')
-      num(lf, sea.foamJ, 1, -1, 2, 0.01, 'foam none at J')
-      num(lf, sea, 'bubbles', 0, 10, 0.05, 'bubbles /m')
-      num(lf, sea, 'bubbleEdge', 0, 1, 0.01, 'bubble edge')
-      num(lf, sea, 'alpha', 0, 1, 0.01)
-      num(lf, sea, 'clearDepth', 0.1, 50, 0.1, 'clear depth m')
-
-      const ff = gui.addFolder('fixed light')
-      num(ff, sea.light.sun, 0, -1, 1, 0.01, 'sun x')
-      num(ff, sea.light.sun, 1, -1, 1, 0.01, 'sun y')
-      num(ff, sea.light.sun, 2, -1, 1, 0.01, 'sun z')
-      colour(ff, sea.light, 'sunColor', 'sun colour')
-      colour(ff, sea.light, 'zenith')
-      colour(ff, sea.light, 'horizon')
-
-      const df = gui.addFolder('disc and seabed tile')
-      num(df, sea, 'rings', 8, 400, 1)
-      num(df, sea, 'segs', 16, 512, 1)
-      num(df, sea, 'far', 200, 20000, 10, 'far m')
-      num(df, sea, 'depthHalf', 100, 5000, 10, 'tile half m')
-      num(df, sea, 'depthMax', 1, 200, 1, 'tile depth max m')
-      num(df, sea, 'depthRes', 16, 1024, 1, 'tile texels')
-      num(df, sea, 'depthRows', 1, 256, 1, 'tile rows a frame')
-      df.close()
-
-      gui.add({ copy: () => navigator.clipboard?.writeText(JSON.stringify(sea, null, 2)) }, 'copy').name('copy ocean3d JSON')
-      // The file's numbers written into the panel's copy, key by key, so every slider keeps its object.
-      const into = (to, from) => {
-        for (const [k, v] of Object.entries(from)) {
-          if (v && typeof v === 'object') into(to[k], v)
-          else to[k] = v
-        }
-      }
-      gui.add({ reset: () => {
-        into(sea, fileSea)
-        for (const c of gui.controllersRecursive()) c.updateDisplay()
-        apply()
-      } }, 'reset').name('reset to the file')
+      const ocean = oceanPanel(gui, { worlds: () => [room()?.world], held: heldAt, view: params.get('view') ?? 'sea' })
 
       // ---------- render3d ----------
 
@@ -255,8 +186,15 @@
         // A frame that throws is logged, and the next frame goes on.
         try {
           page.input()
-          while (owed >= dt) { truth.step(dt); owed -= dt }
+          while (owed >= dt) {
+            truth.step(dt)
+            owed -= dt
+            // The held time pinned on the truth's row, so what floats floats on the wave drawn.
+            const held = ocean.held()
+            if (held !== undefined) for (const r of room()?.rows ?? []) if (r.kind === 'ocean3d') r.data.t = held
+          }
           await page.frame(owed / dt)
+          ocean(page.client?.plugins)
         } catch (e) { console.error(e) }
         requestAnimationFrame(loop)
       }

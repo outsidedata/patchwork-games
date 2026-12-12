@@ -19,6 +19,8 @@
       import { loopback } from '#addons/loopback/loopback.addon.ts'
       import { sim } from './demo_ocean3d.sim.ts'
       import file from './demo_ocean3d.scene.json'
+      // The scene the address names, index.html?scene=beach; open when it names none.
+      file.prefabs.scenemanager.entry = new URLSearchParams(location.search).get('scene') ?? file.prefabs.scenemanager.entry
 
       const dt = file.prefabs.engine.dt
       const truth = boot(file, sim)

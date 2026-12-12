@@ -1,0 +1,80 @@
+{
+  "program": {
+    "world": 4000,
+    "hscale": 20,
+    "sea": 0.5,
+    "flood": true,
+    "out": "seabed",
+    "nodes": [
+      {
+        "id": "ripple",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 200,
+        "seed": 11
+      },
+      {
+        "id": "seabed",
+        "op": "remap",
+        "input": "ripple",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -0.33,
+        "outHi": -0.27
+      }
+    ]
+  },
+  "analysis": {
+    "slopeStep": 1,
+    "curveStep": 4,
+    "positionRadius": 20,
+    "occlusionRadius": 40,
+    "occlusionSteps": 4,
+    "cliffProbe": 10,
+    "cliffSlope": 0.6,
+    "cliffDrop": 10,
+    "flatAngle": 0.03,
+    "records": 10000
+  },
+  "ground": {
+    "compose": "stack",
+    "roughness": 0.9,
+    "layers": [
+      {
+        "name": "checker",
+        "map": "checker",
+        "scale": 16
+      }
+    ]
+  },
+  "surfaces": {},
+  "heightmaps": [
+    {
+      "map": "island",
+      "at": [
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "size": 1200,
+      "scale": 60
+    },
+    {
+      "map": "shelf",
+      "at": [
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "size": 2000,
+      "scale": 12.0
+    }
+  ],
+  "layers": []
+}

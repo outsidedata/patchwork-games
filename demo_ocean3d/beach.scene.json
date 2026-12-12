@@ -1,0 +1,297 @@
+{
+  "world": {
+    "defs": "demo_ocean3d",
+    "depth": 10000,
+    "loader": {
+      "assets": {
+        "demo_ocean3d": {
+          "type": "json",
+          "url": "/games/demo_ocean3d/assets/demo_ocean3d.json",
+          "preload": true
+        },
+        "beach": {
+          "type": "json",
+          "url": "/games/demo_ocean3d/assets/beach.field.json",
+          "preload": true
+        },
+        "island": {
+          "type": "pixels",
+          "url": "/games/demo_ocean3d/assets/beach/island.png",
+          "preload": true
+        },
+        "sand": {
+          "type": "texture",
+          "url": "/games/demo_ocean3d/assets/ground/dry-ground-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "sandNormal": {
+          "type": "texture",
+          "url": "/games/demo_ocean3d/assets/ground/dry-ground-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "gravel": {
+          "type": "texture",
+          "url": "/games/demo_ocean3d/assets/ground/gravel-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "gravelNormal": {
+          "type": "texture",
+          "url": "/games/demo_ocean3d/assets/ground/gravel-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "meadow": {
+          "type": "texture",
+          "url": "/games/demo_ocean3d/assets/ground/meadow-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "meadowNormal": {
+          "type": "texture",
+          "url": "/games/demo_ocean3d/assets/ground/meadow-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "rock": {
+          "type": "texture",
+          "url": "/games/demo_ocean3d/assets/ground/rock-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "rockNormal": {
+          "type": "texture",
+          "url": "/games/demo_ocean3d/assets/ground/rock-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "shelf": {
+          "type": "pixels",
+          "url": "/games/demo_ocean3d/assets/beach/shelf.png",
+          "preload": true
+        },
+        "checker": {
+          "type": "texture",
+          "url": "/games/demo_ocean3d/assets/ground/checker-1024.webp",
+          "wrap": "repeat"
+        }
+      }
+    },
+    "ocean3d": {
+      "windSpeed": 7,
+      "windDeg": 30,
+      "fetchKm": 120,
+      "swellScale": 0.6,
+      "swellDeg": 180,
+      "amp": 1,
+      "chop": 0.9,
+      "foamRecovery": 0.35,
+      "seed": 731,
+      "patches": [
+        480,
+        64,
+        10
+      ],
+      "shoalDepth": 6,
+      "shoalFloor": 0,
+      "repeat": 200,
+      "weather": {
+        "windRef": 12,
+        "floor": 0.3
+      },
+      "light": {
+        "sun": [
+          0.45,
+          0.35,
+          0.82
+        ],
+        "sunColor": "#fff2db",
+        "zenith": "#2961b3",
+        "horizon": "#bdd1e0"
+      },
+      "deep": "#0b2a2f",
+      "scatter": "#1f6a66",
+      "glow": 0.3,
+      "glowPower": 4,
+      "glint": 1.4,
+      "glintPower": 480,
+      "foamColour": "#e8f0f0",
+      "foamJ": [
+        0.38,
+        0.72
+      ],
+      "bubbles": 4,
+      "bubbleEdge": 0.15,
+      "alpha": 0.55,
+      "clearDepth": 8,
+      "rings": 120,
+      "segs": 192,
+      "far": 6000,
+      "depthHalf": 900,
+      "depthMax": 32,
+      "depthRes": 512,
+      "depthRows": 32,
+      "mods": {
+        "land": "terrain3d",
+        "depth": "terrain3d"
+      },
+      "surf": {
+        "at": [0, 0],
+        "half": 900,
+        "res": 512,
+        "reach": 220,
+        "length": 22,
+        "period": 8,
+        "height": 0.9,
+        "run": 6,
+        "foam": 1,
+        "warm": 4,
+        "shallow": "#5fb8b0",
+        "clear": 0.25,
+        "keep": 0.2
+      }
+    },
+    "terrain3d": {
+      "field": "beach",
+      "rings": [
+        {
+          "reach": 128,
+          "seg": 256
+        },
+        {
+          "reach": 512,
+          "seg": 256
+        },
+        {
+          "reach": 2048,
+          "seg": 256
+        },
+        {
+          "reach": 9000,
+          "seg": 180
+        }
+      ],
+      "shadowReach": 512,
+      "budget": 8,
+      "seabed": true,
+      "preload": true
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "terrain3d",
+    "ocean3d",
+    "render3d",
+    "chasecamera3d",
+    "stats"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "ocean3d": {
+      "t": 0
+    },
+    "render3d": {
+      "camera": {
+        "fov": 62,
+        "near": 0.1,
+        "far": 12000,
+        "at": [
+          0,
+          60,
+          -900
+        ],
+        "look": [
+          0,
+          0,
+          0
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "background": "#bdd1e0",
+      "ao": {
+        "on": false,
+        "radius": 0.8,
+        "thickness": 0.3,
+        "falloff": 1,
+        "scale": 1.5,
+        "intensity": 0.8,
+        "samples": 16
+      },
+      "bloom": {
+        "strength": 0.2,
+        "radius": 0.4,
+        "threshold": 4
+      }
+    },
+    "sun": {},
+    "start": {
+      "slot": 0,
+      "at": [
+        0,
+        0
+      ],
+      "up": 6,
+      "yaw": 0,
+      "pitch": 0.1
+    },
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "look": {
+        "yaw": 0,
+        "pitch": 0.1,
+        "dist": 0.1
+      },
+      "lift": 0,
+      "stick": [
+        0,
+        0
+      ],
+      "up": false,
+      "down": false,
+      "fast": false,
+      "pace": 1
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "ocean3d"
+    },
+    {
+      "is": "sun"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "at": [
+        0,
+        -760
+      ],
+      "up": 60,
+      "yaw": 0,
+      "pitch": 0.12
+    }
+  ]
+}

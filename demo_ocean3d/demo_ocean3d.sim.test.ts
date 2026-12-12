@@ -4,7 +4,7 @@
 import { expect, test } from 'vitest'
 import { boot, type Scene, type W } from '#engine/engine.ts'
 import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
-import { floatAt, waveAt } from '#plugins/ocean3d/ocean3d.sim.ts'
+import { breakerAt, floatAt, shoreOf, waveAt } from '#plugins/ocean3d/ocean3d.sim.ts'
 import { sim } from './demo_ocean3d.sim.ts'
 import file from './demo_ocean3d.scene.json' with { type: 'json' }
 import defs from './assets/demo_ocean3d.json' with { type: 'json' }
@@ -47,4 +47,21 @@ test('pier loads beside open with its shapes standing in the sea, and steps', as
   room.step(DT)
   expect(room.rows.filter(r => ['pile', 'post', 'wall', 'ramp'].includes(r.kind)).map(r => r.kind)).toEqual(['pile', 'pile', 'pile', 'post', 'wall', 'ramp'])
   expect(room.world.ocean3d.mods).toEqual({ things: ['shapes3d'], behaviors: ['shapes3d'] })
+})
+
+test('beach loads beside open, its surf\'s shore map baked from terrain3d\'s land, and waveAt carries the breaker where the shore faces the swell', async () => {
+  const truth = boot(file as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get('beach')!
+  room.step(DT)
+  const w = { world: room.world, find: (kind: string) => room.rows.find(r => r.kind === kind)! } as unknown as W
+  const shore = shoreOf(w)!
+  expect(shore.res).toBe(room.world.ocean3d.surf.res)
+  // Along a line out from the island's middle in every direction, the first point where a breaker stands.
+  const t = w.find('ocean3d').data.t
+  let found = 0
+  for (let k = 0; k < 16 && !found; k++) for (let r = 300; r < 880; r += 4) {
+    const x = r * Math.cos(k * Math.PI / 8), z = r * Math.sin(k * Math.PI / 8)
+    if (breakerAt(room.world.ocean3d, room.world.ocean3d.surf, shore, x, z, t).a > 0.3) { found = waveAt(w, x, z, { depth: () => 0 }); break }
+  }
+  expect(found).not.toBe(0)
 })
