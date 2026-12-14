@@ -22,6 +22,7 @@ import type { Tools } from '#scripts/bake.ts'
 import * as THREE from 'three'
 import { measured, type Measure } from '#plugins/animal3d/animal3d.bake.ts'
 import { unpack } from '#plugins/supershader3d/supershader3d.glb.ts'
+import { bakePlaces, type Place } from '#plugins/world3d/world3d.bake.ts'
 
 const here = import.meta.dirname
 const root = path.join(here, '..', '..', '..')
@@ -78,7 +79,48 @@ export async function tables(clipsOf: Record<string, Record<string, { animation?
   }
 }
 
-export default async ({ items, looks }: Tools) => {
+// The places baked, each a stronghold solver of the library's (`stronghold/solvers/animals/<solver>`) made into a scene
+// of the game by world3d's `bakePlaces`, as demo_world3d's light lab is: its files written into `folder`, listed in the
+// catalogue of `scene`, its flatten laid into `field` (a copy of the floor's `flat.json`). Each place's animals are
+// drawn as the items of its own sheet (`<folder>/<folder>.items.json`, built into `items/`), named in its scene's
+// catalogue and `world.item3d.items`, their materials handed to the place so its one looks file holds them. Each
+// animal's body and its clips for each verb of the solver are `demo_animal3d.animals.json`.
+// `yarn bake demo_animal3d <scene>` bakes that scene's place alone (`deer`, `wolves`); `yarn bake demo_animal3d` bakes
+// the animals of main and movement, then every place.
+export const PLACES: Place[] = [
+  { stronghold: 'animals/deer', folder: 'deer', scene: 'deer.scene.json', field: 'deer/deer.field.json' },
+  { stronghold: 'animals/wolves', folder: 'wolves', scene: 'wolves.scene.json', field: 'wolves/wolves.field.json' },
+]
+export const GAME = { assets: here, url: URL, animals: path.join(here, 'demo_animal3d.animals.json') }
+
+// a place's items, built and named in its scene, and the place handed their materials
+async function placeItems(tools: Tools, place: Place) {
+  const built = await tools.items({ sheet: path.join(here, place.folder, `${place.folder}.items.json`), out: path.join(here, 'items') })
+  const sceneFile = path.join(here, '..', place.scene)
+  const scene = JSON.parse(fs.readFileSync(sceneFile, 'utf8'))
+  const assets: Record<string, { url: string }> = scene.world.loader.assets
+  for (const [asset, a] of Object.entries(assets)) if (a.url.startsWith(`${URL}items/`)) delete assets[asset]
+  scene.world.item3d = { ...scene.world.item3d, items: {} }
+  for (const item of Object.keys(built.items)) {
+    assets[`${item}-glb`] = { type: 'binary', url: `${URL}items/${item}.glb`, preload: true } as never
+    assets[`${item}-item`] = { type: 'json', url: `${URL}items/${item}.item.json`, preload: true } as never
+    assets[`${item}-table`] = { type: 'json', url: `${URL}items/${item}.table.json`, preload: true } as never
+    scene.world.item3d.items[item] = { glb: `${item}-glb`, file: `${item}-item` }
+  }
+  fs.writeFileSync(sceneFile, JSON.stringify(scene, null, 2) + '\n')
+  place.materials = built.materials
+}
+
+const chosen = process.argv[3]
+
+export default async (tools: Tools) => {
+  if (chosen === undefined) await animals(tools)
+  for (const place of PLACES) if (chosen === undefined || `${chosen}.scene.json` === place.scene) await placeItems(tools, place)
+  await bakePlaces(tools, GAME, PLACES, chosen)
+}
+
+// the animals of main and movement
+async function animals({ items, looks }: Tools) {
   execFileSync(process.execPath, [path.join(here, 'checker.mjs')], { stdio: 'inherit' })
 
   const built = await items({ sheet: path.join(here, 'demo_animal3d.items.json'), out: path.join(here, 'items') })

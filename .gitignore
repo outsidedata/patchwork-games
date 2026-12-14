@@ -86,3 +86,9 @@ __pycache__/
 /demo_animal3d/assets/*.rig.json
 /demo_animal3d/assets/*.verbs.json
 /demo_animal3d/assets/checker.png
+# demo_animal3d's stronghold places are baked again by `yarn bake demo_animal3d <scene>`; only their fields and item
+# sheets are committed
+/demo_animal3d/assets/deer/*
+/demo_animal3d/assets/wolves/*
+!/demo_animal3d/assets/*/*.field.json
+!/demo_animal3d/assets/*/*.items.json
