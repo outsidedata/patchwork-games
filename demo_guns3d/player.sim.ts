@@ -12,7 +12,8 @@
 // into anim's `rig` each step): the rifle pack's clips for the rifles and the RPG-7, the pistol pack's for the Glock.
 //
 // How it holds the gun is its definition's `carries`, each a carry move of the gun's (`{ stand, aim, run, low }`):
-// `run` while it runs and walks, `aim` while the aim key is held, `low` while it is lowered, else `stand`, set each
+// `run` while it runs and walks and is not firing (the trigger held, or a round gone within its definition's
+// `raise` seconds), `aim` while the aim key is held, `low` while it is lowered, else `stand`, set each
 // step with guns3d's `carry`. Its definition's `acts` are the moves its keys play (`{ inspect, charge, check }`).
 //
 // `before` stands it once on the land at its slot's `start`, facing the start's `yaw`, its look along it. Each step
@@ -82,7 +83,10 @@ export const player: Kind = {
     // the body stands in the stance its gun names, so it plays the clips made for that gun
     d.rig = guns3d.gunOf(w, d.gun.name).stance
     animate(me, w, dt)
-    const running = d.fast && (d.stick[0] !== 0 || d.stick[1] !== 0)
+    // a gun firing (trigger held, or a round gone within `raise` seconds) is held up, so its shot shows while it runs
+    guns3d.arm(me, w)
+    const firing = d.gun.held || d.gun.fired.some((f: { age: number }) => f.age < k.raise)
+    const running = d.fast && (d.stick[0] !== 0 || d.stick[1] !== 0) && !firing
     guns3d.carry(me, w, running ? k.carries.run : d.aiming ? k.carries.aim : d.lowered ? k.carries.low : k.carries.stand)
     guns3d.run(me, w, dt)
     // after the gun's kick has moved the look this step, the body aims where the camera looks

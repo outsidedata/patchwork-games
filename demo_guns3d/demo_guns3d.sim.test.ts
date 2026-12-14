@@ -76,6 +76,20 @@ test('a seat holds the G95, shoots a plate down and reloads', async () => {
   press('aim', 0)
   steps(1)
   expect(gun().carry).toBe(defs.player.carries.stand)
+
+  // running carries the gun in its sprint; the trigger held raises it, and it stays up `raise` seconds after
+  press('fast', 1)
+  press('stick', 0, 1)
+  steps(1)
+  expect(gun().carry).toBe(defs.player.carries.run)
+  press('fire', 1)
+  steps(1)
+  expect(gun().carry).toBe(defs.player.carries.stand)
+  press('fire', 0)
+  steps(1)
+  expect(gun().carry).toBe(defs.player.carries.stand)
+  steps(Math.ceil(defs.player.raise / DT) + 1)
+  expect(gun().carry).toBe(defs.player.carries.run)
 }, 10000)
 
 test('a seat swaps to the RPG-7, launches a rocket that flies to a plate and knocks it down, reloads the tube, and swaps back', async () => {
