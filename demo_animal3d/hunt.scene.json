@@ -210,7 +210,10 @@
         "bodies": [
           "animal3d"
         ],
-        "shot": "hitscan3d"
+        "shot": "hitscan3d",
+        "behaviors": [
+          "hunger"
+        ]
       }
     },
     "item3d": {
@@ -234,6 +237,11 @@
       "mods": {
         "bodies": "npc3d"
       }
+    },
+    "shipped": {
+      "plugins": [
+        "hunger"
+      ]
     }
   },
   "plugins": [
@@ -403,7 +411,8 @@
       "hurt": 0,
       "target": 0,
       "next": 0,
-      "shot": null
+      "shot": null,
+      "fed": []
     },
     "deer": {
       "pos": [
