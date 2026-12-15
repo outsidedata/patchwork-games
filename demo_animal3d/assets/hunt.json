@@ -1,0 +1,183 @@
+{
+ "wolf": {
+  "body": "animal_item",
+  "item": "wolf",
+  "measure": "wolf-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 24,
+   "kinds": [
+    "deer"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 22,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle"
+   },
+   "attack": {
+    "weight": 40,
+    "at": "prey",
+    "range": 1.6,
+    "stand": "attack_low",
+    "clip": "attack_low",
+    "for": [
+     0.8,
+     1.2
+    ],
+    "rate": 1,
+    "aim": 0.5,
+    "spread": 0,
+    "damage": 100,
+    "loud": 15,
+    "last": 1
+   }
+  },
+  "prey": [
+   "deer"
+  ]
+ },
+ "deer": {
+  "body": "animal_item",
+  "item": "deer",
+  "measure": "deer-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "wolf"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 0.5,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "flee": {
+    "weight": 8,
+    "from": "threats",
+    "range": 18,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "speed": 0,
+    "clip": "run_fast",
+    "clips": [
+     "graze"
+    ],
+    "for": [
+     2,
+     4
+    ]
+   },
+   "die": {
+    "clip": "dead",
+    "for": 600,
+    "commit": true
+   }
+  },
+  "threats": [
+   "wolf"
+  ],
+  "dies": "die"
+ }
+}

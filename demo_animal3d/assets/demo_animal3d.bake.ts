@@ -85,11 +85,12 @@ export async function tables(clipsOf: Record<string, Record<string, { animation?
 // drawn as the items of its own sheet (`<folder>/<folder>.items.json`, built into `items/`), named in its scene's
 // catalogue and `world.item3d.items`, their materials handed to the place so its one looks file holds them. Each
 // animal's body and its clips for each verb of the solver are `demo_animal3d.animals.json`.
-// `yarn bake demo_animal3d <scene>` bakes that scene's place alone (`deer`, `wolves`); `yarn bake demo_animal3d` bakes
+// `yarn bake demo_animal3d <scene>` bakes that scene's place alone (`deer`, `wolves`, `hunt`); `yarn bake demo_animal3d` bakes
 // the animals of main and movement, then every place.
 export const PLACES: Place[] = [
   { stronghold: 'animals/deer', folder: 'deer', scene: 'deer.scene.json', field: 'deer/deer.field.json' },
   { stronghold: 'animals/wolves', folder: 'wolves', scene: 'wolves.scene.json', field: 'wolves/wolves.field.json' },
+  { stronghold: 'animals/hunt', folder: 'hunt', scene: 'hunt.scene.json', field: 'hunt/hunt.field.json' },
 ]
 export const GAME = { assets: here, url: URL, animals: path.join(here, 'demo_animal3d.animals.json') }
 
