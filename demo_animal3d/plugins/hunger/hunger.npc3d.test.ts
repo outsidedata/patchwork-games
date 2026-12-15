@@ -37,7 +37,7 @@ test('a wolf that kills a deer eats the body and then hunts a living deer', asyn
   let next: Row | undefined
   for (let i = 0; i < 1800 / DT && !next; i++) {
     step()
-    next = of('wolf').find(w => w.data.fed.includes(fell) && (w.data.doing === 'chase' || w.data.doing === 'attack'))
+    next = of('wolf').find(w => w.data.fed.includes(fell) && (w.data.doing === 'chase' || w.data.doing === 'strike'))
   }
   console.log(`killed ${killed.toFixed(1)}s, wolf${fed!.id} ate from ${ate.toFixed(1)}s, after: ${next ? `wolf${next.id} ${next.data.doing} at ${t.toFixed(1)}s` : 'no hunt'}\n` + lines.join('\n'))
   expect(next, 'after eating, a wolf hunts a living deer').toBeDefined()

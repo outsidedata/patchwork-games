@@ -1,0 +1,152 @@
+{
+ "polar_bear_stylized": {
+  "body": "animal_item",
+  "item": "polar_bear_stylized",
+  "measure": "polar_bear_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 24,
+   "kinds": []
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "follow": {
+    "weight": 6,
+    "to": "young",
+    "far": 12,
+    "near": 2,
+    "clip": "run",
+    "stand": "idle"
+   }
+  },
+  "young": [
+   "polar_bear_cub_stylized"
+  ]
+ },
+ "polar_bear_cub_stylized": {
+  "body": "animal_item",
+  "item": "polar_bear_cub_stylized",
+  "measure": "polar_bear_cub_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 360,
+   "range": 10,
+   "kinds": [
+    "polar_bear_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "hide": {
+    "weight": 10,
+    "from": "kin",
+    "range": 3,
+    "in": "fall",
+    "hold": "play",
+    "out": "get_up",
+    "for": [
+     6,
+     10
+    ],
+    "again": 15,
+    "commit": true
+   }
+  },
+  "kin": [
+   "polar_bear_stylized"
+  ]
+ }
+}

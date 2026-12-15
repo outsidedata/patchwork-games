@@ -1,0 +1,541 @@
+{
+ "lynx": {
+  "body": "animal_item",
+  "item": "lynx",
+  "measure": "lynx-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 26,
+   "kinds": [
+    "rabbit",
+    "deer_1",
+    "doe_1"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 24,
+    "near": 1,
+    "speed": 0,
+    "clip": "sprint",
+    "stand": "hunt",
+    "tire": {
+     "after": [
+      8,
+      14
+     ],
+     "rest": 40
+    }
+   }
+  },
+  "prey": [
+   "rabbit",
+   "deer_1",
+   "doe_1"
+  ]
+ },
+ "lynx_stylized": {
+  "body": "animal_item",
+  "item": "lynx_stylized",
+  "measure": "lynx_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 26,
+   "kinds": [
+    "rabbit",
+    "deer_1",
+    "doe_1"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 24,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle",
+    "tire": {
+     "after": [
+      10,
+      18
+     ],
+     "rest": 30
+    }
+   },
+   "display": {
+    "weight": 9,
+    "at": "prey",
+    "range": 6,
+    "clips": [
+     "attack",
+     "jump"
+    ],
+    "type": "snarl",
+    "loud": 20,
+    "last": 3
+   }
+  },
+  "prey": [
+   "rabbit",
+   "deer_1",
+   "doe_1"
+  ]
+ },
+ "coyote_stylized": {
+  "body": "animal_item",
+  "item": "coyote_stylized",
+  "measure": "coyote_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 26,
+   "kinds": [
+    "rabbit",
+    "deer_1",
+    "doe_1"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "call": {
+    "weight": 12,
+    "at": "prey",
+    "range": 26,
+    "clip": "howl",
+    "type": "howl",
+    "loud": 80,
+    "last": 4
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 24,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle",
+    "tire": {
+     "after": [
+      10,
+      18
+     ],
+     "rest": 30
+    }
+   }
+  },
+  "prey": [
+   "rabbit",
+   "deer_1",
+   "doe_1"
+  ]
+ },
+ "rabbit": {
+  "body": "animal_item",
+  "item": "rabbit",
+  "measure": "rabbit-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 14,
+   "kinds": [
+    "lynx",
+    "lynx_stylized",
+    "coyote_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "hearing": 1,
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 16,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "hop_fast",
+    "heard": "alarms"
+   }
+  },
+  "threats": [
+   "lynx",
+   "lynx_stylized",
+   "coyote_stylized"
+  ],
+  "alarms": [
+   "howl"
+  ]
+ },
+ "deer_1": {
+  "body": "animal_item",
+  "item": "deer_1",
+  "measure": "deer_1-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "lynx",
+    "lynx_stylized",
+    "coyote_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "call": {
+    "weight": 12,
+    "at": "threats",
+    "range": 20,
+    "clip": "alert",
+    "type": "alarm",
+    "loud": 40,
+    "last": 4
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 16,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "run"
+   }
+  },
+  "threats": [
+   "lynx",
+   "lynx_stylized",
+   "coyote_stylized"
+  ]
+ },
+ "doe_1": {
+  "body": "animal_item",
+  "item": "doe_1",
+  "measure": "doe_1-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "lynx",
+    "lynx_stylized",
+    "coyote_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "call": {
+    "weight": 12,
+    "at": "threats",
+    "range": 20,
+    "clip": "alert",
+    "type": "alarm",
+    "loud": 40,
+    "last": 4
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 16,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "run"
+   }
+  },
+  "threats": [
+   "lynx",
+   "lynx_stylized",
+   "coyote_stylized"
+  ]
+ }
+}

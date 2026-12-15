@@ -1,0 +1,798 @@
+{
+ "crocodile_stylized": {
+  "body": "animal_item",
+  "item": "crocodile_stylized",
+  "measure": "crocodile_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 26,
+   "kinds": [
+    "kangaroo",
+    "gazelle_stylized",
+    "ostrich_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 2.5,
+    "slack": 0.8,
+    "clips": [
+     "attack_bite",
+     "attack_tail"
+    ],
+    "land": 1.0,
+    "damage": 20,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 40,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle"
+   }
+  },
+  "prey": [
+   "kangaroo",
+   "gazelle_stylized",
+   "ostrich_stylized"
+  ]
+ },
+ "alligator": {
+  "body": "swim_item",
+  "item": "alligator",
+  "measure": "alligator-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 24,
+   "kinds": [
+    "kangaroo",
+    "gazelle_stylized",
+    "ostrich_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "water": {
+   "wade": 0.4,
+   "float": 0.3
+  },
+  "turn": 3,
+  "shore": true,
+  "wet": {
+   "walk": "swim_surface",
+   "sprint": "swim_underwater",
+   "idle": "swim_surface_idle",
+   "rest_stretch": "swim_surface_idle",
+   "attack": "swim_attack"
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 22,
+    "near": 1,
+    "speed": 0,
+    "clip": "sprint",
+    "stand": "idle",
+    "tire": {
+     "after": [
+      10,
+      16
+     ],
+     "rest": 30
+    }
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 2.2,
+    "slack": 0.8,
+    "clips": [
+     "attack"
+    ],
+    "land": 0.6,
+    "damage": 20,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   }
+  },
+  "prey": [
+   "kangaroo",
+   "gazelle_stylized",
+   "ostrich_stylized"
+  ]
+ },
+ "lion_stylized": {
+  "body": "animal_item",
+  "item": "lion_stylized",
+  "measure": "lion_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 300,
+   "range": 45,
+   "kinds": [
+    "kangaroo",
+    "gazelle_stylized",
+    "ostrich_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 70,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle",
+    "tire": {
+     "after": [
+      10,
+      16
+     ],
+     "rest": 30
+    }
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 1.8,
+    "slack": 0.8,
+    "clips": [
+     "attack_bite_leap",
+     "attack"
+    ],
+    "land": 0.7,
+    "damage": 20,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   }
+  },
+  "prey": [
+   "kangaroo",
+   "gazelle_stylized",
+   "ostrich_stylized"
+  ]
+ },
+ "kangaroo": {
+  "body": "animal_item",
+  "item": "kangaroo",
+  "measure": "kangaroo-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 28,
+   "kinds": [
+    "crocodile_stylized",
+    "alligator",
+    "lion_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "call": {
+    "weight": 12,
+    "at": "threats",
+    "range": 18,
+    "clip": "bark_alert",
+    "type": "bark",
+    "loud": 40,
+    "last": 4
+   },
+   "strike": {
+    "weight": 40,
+    "at": "threats",
+    "reach": 1.8,
+    "slack": 0.8,
+    "clips": [
+     "attack_kick"
+    ],
+    "land": 0.8,
+    "damage": 0,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "shy": {
+    "weight": 14,
+    "from": "threats",
+    "range": 18,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "sprint"
+   },
+   "reel": {
+    "weight": 30,
+    "for": 2,
+    "clips": [
+     "hit_chest_back"
+    ]
+   },
+   "fall": {
+    "clip": "run_die",
+    "rest": "run_die",
+    "for": 600,
+    "commit": true
+   }
+  },
+  "threats": [
+   "crocodile_stylized",
+   "alligator",
+   "lion_stylized"
+  ],
+  "dies": "fall"
+ },
+ "gazelle_stylized": {
+  "body": "animal_item",
+  "item": "gazelle_stylized",
+  "measure": "gazelle_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 28,
+   "kinds": [
+    "crocodile_stylized",
+    "alligator",
+    "lion_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "strike": {
+    "weight": 40,
+    "at": "threats",
+    "reach": 1.8,
+    "slack": 0.8,
+    "clips": [
+     "attack_head"
+    ],
+    "land": 0.5,
+    "damage": 0,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "shy": {
+    "weight": 60,
+    "from": "threats",
+    "range": 18,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "run"
+   },
+   "fall": {
+    "clip": "fall",
+    "rest": "fall",
+    "for": 600,
+    "commit": true
+   }
+  },
+  "threats": [
+   "crocodile_stylized",
+   "alligator",
+   "lion_stylized"
+  ],
+  "dies": "fall"
+ },
+ "ostrich_stylized": {
+  "body": "animal_item",
+  "item": "ostrich_stylized",
+  "measure": "ostrich_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 28,
+   "kinds": [
+    "crocodile_stylized",
+    "alligator",
+    "lion_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "strike": {
+    "weight": 40,
+    "at": "threats",
+    "reach": 1.8,
+    "slack": 0.8,
+    "clips": [
+     "attack"
+    ],
+    "land": 1.0,
+    "damage": 0,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "shy": {
+    "weight": 14,
+    "from": "threats",
+    "range": 18,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "run"
+   },
+   "fall": {
+    "clip": "die",
+    "rest": "die",
+    "for": 600,
+    "commit": true
+   }
+  },
+  "threats": [
+   "crocodile_stylized",
+   "alligator",
+   "lion_stylized"
+  ],
+  "dies": "fall"
+ },
+ "warthog": {
+  "body": "animal_item",
+  "item": "warthog",
+  "measure": "warthog-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 28,
+   "kinds": [
+    "crocodile_stylized",
+    "alligator",
+    "lion_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 14,
+    "from": "threats",
+    "range": 18,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "walk_fast"
+   }
+  },
+  "threats": [
+   "crocodile_stylized",
+   "alligator",
+   "lion_stylized"
+  ]
+ },
+ "flamingo_stylized": {
+  "body": "animal_item",
+  "item": "flamingo_stylized",
+  "measure": "flamingo_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 28,
+   "kinds": [
+    "crocodile_stylized",
+    "alligator",
+    "lion_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 14,
+    "from": "threats",
+    "range": 18,
+    "away": 12,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "walk"
+   }
+  },
+  "threats": [
+   "crocodile_stylized",
+   "alligator",
+   "lion_stylized"
+  ]
+ }
+}

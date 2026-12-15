@@ -1,0 +1,1168 @@
+{
+ "hunt": {
+  "scene": "hunt",
+  "within": 900,
+  "cast": {
+   "wolf": {
+    "does": [
+     "chase",
+     "strike",
+     "feed"
+    ],
+    "verbs": [
+     "run",
+     "eat"
+    ]
+   },
+   "deer": {
+    "does": [
+     "shy",
+     "reel",
+     "fall"
+    ],
+    "verbs": [
+     "run_fast",
+     "run_fast_wounded",
+     "dead"
+    ]
+   }
+  },
+  "dies": [
+   "deer"
+  ],
+  "returns": [
+   "wolf"
+  ]
+ },
+ "tigers": {
+  "scene": "tigers",
+  "within": 900,
+  "cast": {
+   "tiger_m": {
+    "does": [
+     "chase",
+     "strike"
+    ],
+    "verbs": [
+     "sprint"
+    ]
+   },
+   "tiger": {
+    "does": [
+     "chase"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "buck": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "sprint"
+    ]
+   },
+   "doe": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "sprint"
+    ]
+   },
+   "elk": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "sprint"
+    ]
+   },
+   "red_deer_male": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "sprint"
+    ]
+   },
+   "female_deer": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "sprint"
+    ]
+   },
+   "pronghorn": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "sprint"
+    ]
+   }
+  },
+  "dies": [
+   "buck",
+   "doe",
+   "elk",
+   "red_deer_male",
+   "female_deer",
+   "pronghorn"
+  ],
+  "returns": [
+   "tiger_m"
+  ]
+ },
+ "pride": {
+  "scene": "pride",
+  "within": 1200,
+  "cast": {
+   "lion": {
+    "does": [
+     "call",
+     "chase"
+    ],
+    "verbs": [
+     "roar"
+    ]
+   },
+   "lion_stylized_2": {
+    "does": [
+     "chase",
+     "strike"
+    ],
+    "verbs": [
+     "sprint",
+     "attack"
+    ]
+   },
+   "lioness_stylized_2": {
+    "does": [
+     "chase"
+    ],
+    "verbs": [
+     "sprint"
+    ]
+   },
+   "lioness": {
+    "does": [
+     "chase"
+    ],
+    "verbs": [
+     "run_fast"
+    ]
+   },
+   "wildebeest": {
+    "does": [
+     "shy",
+     "reel"
+    ],
+    "verbs": [
+     "hit_run_backside",
+     "run_fast_wounded"
+    ]
+   },
+   "buffalo": {
+    "does": [
+     "shy",
+     "reel"
+    ],
+    "verbs": [
+     "hit_run_legs",
+     "run_slow_wounded"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": [
+   "lion_stylized_2"
+  ]
+ },
+ "chase": {
+  "scene": "chase",
+  "within": 900,
+  "cast": {
+   "lynx": {
+    "does": [
+     "chase"
+    ],
+    "verbs": [
+     "sprint"
+    ]
+   },
+   "lynx_stylized": {
+    "does": [
+     "chase"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "coyote_stylized": {
+    "does": [
+     "call",
+     "chase"
+    ],
+    "verbs": [
+     "howl",
+     "run"
+    ]
+   },
+   "rabbit": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "hop_fast"
+    ]
+   },
+   "deer_1": {
+    "does": [
+     "call",
+     "shy"
+    ],
+    "verbs": [
+     "alert",
+     "run"
+    ]
+   },
+   "doe_1": {
+    "does": [
+     "call",
+     "shy"
+    ],
+    "verbs": [
+     "alert",
+     "run"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": [
+   "lynx",
+   "lynx_stylized",
+   "coyote_stylized"
+  ]
+ },
+ "mountain": {
+  "scene": "mountain",
+  "within": 1200,
+  "cast": {
+   "wolf_1": {
+    "does": [
+     "chase",
+     "strike"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "wolf_2": {
+    "does": [
+     "call",
+     "chase"
+    ],
+    "verbs": [
+     "bark_alert",
+     "run_slow"
+    ]
+   },
+   "puma": {
+    "does": [
+     "chase",
+     "strike"
+    ],
+    "verbs": [
+     "sprint",
+     "attack"
+    ]
+   },
+   "bighorn_sheep": {
+    "does": [
+     "call"
+    ],
+    "verbs": [
+     "whistle"
+    ]
+   },
+   "mountain_goat": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "hop_fast"
+    ]
+   },
+   "bighorn_stylized": {
+    "does": [
+     "display"
+    ],
+    "verbs": [
+     "paw_ground"
+    ]
+   },
+   "goat": {
+    "does": [
+     "chase"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "reindeer": {
+    "does": [
+     "call"
+    ],
+    "verbs": [
+     "call"
+    ]
+   },
+   "moose": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "run_fast"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": []
+ },
+ "bears": {
+  "scene": "bears",
+  "within": 900,
+  "cast": {
+   "bear": {
+    "does": [
+     "display"
+    ],
+    "verbs": [
+     "roar_stand_hind"
+    ]
+   },
+   "brown_bear": {
+    "does": [
+     "display",
+     "shy"
+    ],
+    "verbs": [
+     "trot"
+    ]
+   },
+   "black_bear": {
+    "does": [
+     "display",
+     "shy"
+    ],
+    "verbs": [
+     "run_fast"
+    ]
+   },
+   "boar": {
+    "does": [
+     "call",
+     "shy"
+    ],
+    "verbs": [
+     "scream",
+     "run_fast"
+    ]
+   },
+   "wild_boar": {
+    "does": [
+     "call"
+    ],
+    "verbs": [
+     "bark_alert"
+    ]
+   },
+   "honey_badger": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "run_fast"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": []
+ },
+ "farmyard": {
+  "scene": "farmyard",
+  "within": 900,
+  "cast": {
+   "fox_1": {
+    "does": [
+     "chase",
+     "shy"
+    ],
+    "verbs": [
+     "run",
+     "sprint"
+    ]
+   },
+   "rooster": {
+    "does": [
+     "call"
+    ],
+    "verbs": [
+     "alert"
+    ]
+   },
+   "chicken": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "chicken_stylized": {
+    "does": [
+     "lay",
+     "shy"
+    ],
+    "verbs": [
+     "lay_egg",
+     "walk"
+    ]
+   },
+   "doberman_stylized": {
+    "does": [
+     "call",
+     "chase"
+    ],
+    "verbs": [
+     "bark",
+     "run"
+    ]
+   },
+   "cow": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "trot"
+    ]
+   },
+   "calf": {
+    "does": [
+     "follow"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "pig": {
+    "does": [
+     "chase"
+    ],
+    "verbs": [
+     "sprint"
+    ]
+   },
+   "piglet": {
+    "does": [
+     "follow"
+    ],
+    "verbs": [
+     "sprint"
+    ]
+   },
+   "cat": {
+    "does": [
+     "chase"
+    ],
+    "verbs": [
+     "sprint"
+    ]
+   },
+   "cat_stylized": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "walk"
+    ]
+   },
+   "rat": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "trot"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": [
+   "fox_1"
+  ]
+ },
+ "mounts": {
+  "scene": "mounts",
+  "within": 900,
+  "cast": {
+   "anaconda_stylized": {
+    "does": [
+     "display"
+    ],
+    "verbs": [
+     "rattle"
+    ]
+   },
+   "horse": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "gallop"
+    ]
+   },
+   "horse_stylized": {
+    "does": [
+     "display"
+    ],
+    "verbs": [
+     "rear"
+    ]
+   },
+   "donkey": {
+    "does": [
+     "call"
+    ],
+    "verbs": [
+     "call"
+    ]
+   },
+   "donkey_1": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "gallop"
+    ]
+   },
+   "camel": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "camel_stylized": {
+    "does": [
+     "display"
+    ],
+    "verbs": [
+     "rear"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": []
+ },
+ "cub": {
+  "scene": "cub",
+  "within": 600,
+  "cast": {
+   "polar_bear_stylized": {
+    "does": [
+     "follow"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "polar_bear_cub_stylized": {
+    "does": [
+     "hide"
+    ],
+    "verbs": [
+     "fall",
+     "play",
+     "get_up"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": []
+ },
+ "scavengers": {
+  "scene": "scavengers",
+  "within": 1200,
+  "cast": {
+   "leopard": {
+    "does": [
+     "chase",
+     "strike",
+     "feed"
+    ],
+    "verbs": [
+     "run_fast",
+     "attack_paw",
+     "eat"
+    ]
+   },
+   "chamois": {
+    "does": [
+     "shy",
+     "fall"
+    ],
+    "verbs": [
+     "die"
+    ]
+   },
+   "hyena": {
+    "does": [
+     "call",
+     "feed"
+    ],
+    "verbs": [
+     "laugh",
+     "trot_fast",
+     "graze"
+    ]
+   },
+   "buzzard_stylized": {
+    "does": [
+     "feed"
+    ],
+    "verbs": [
+     "fly_slow",
+     "land",
+     "attack"
+    ]
+   },
+   "crow": {
+    "does": [
+     "feed"
+    ],
+    "verbs": [
+     "jump_fly",
+     "fly",
+     "look"
+    ]
+   }
+  },
+  "dies": [
+   "chamois"
+  ],
+  "returns": [
+   "leopard"
+  ]
+ },
+ "small": {
+  "scene": "small",
+  "within": 900,
+  "cast": {
+   "king_cobra_stylized": {
+    "does": [
+     "strike"
+    ],
+    "verbs": [
+     "idle"
+    ]
+   },
+   "sand_mouse_stylized": {
+    "does": [
+     "hide"
+    ],
+    "verbs": [
+     "dig",
+     "unburrow"
+    ]
+   },
+   "hamster_stylized": {
+    "does": [
+     "chase",
+     "strike"
+    ],
+    "verbs": [
+     "run",
+     "attack_roll"
+    ]
+   },
+   "tortoise_stylized": {
+    "does": [
+     "hide"
+    ],
+    "verbs": [
+     "hide"
+    ]
+   },
+   "hermit_crab_stylized": {
+    "does": [
+     "display"
+    ],
+    "verbs": [
+     "fight"
+    ]
+   },
+   "crab_stylized": {
+    "does": [
+     "chase",
+     "strike"
+    ],
+    "verbs": [
+     "walk_side",
+     "attack"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": []
+ },
+ "giants": {
+  "scene": "giants",
+  "within": 900,
+  "cast": {
+   "elephant": {
+    "does": [
+     "chase",
+     "strike"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "elephant_stylized": {
+    "does": [
+     "call"
+    ],
+    "verbs": [
+     "trumpet"
+    ]
+   },
+   "mammoth": {
+    "does": [
+     "chase",
+     "strike"
+    ],
+    "verbs": [
+     "charge",
+     "attack_tusk_sweep"
+    ]
+   },
+   "rhinoceros": {
+    "does": [
+     "strike"
+    ],
+    "verbs": [
+     "attack_horn_left"
+    ]
+   },
+   "rhino_stylized": {
+    "does": [
+     "chase"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "buffalo_stylized": {
+    "does": [
+     "display",
+     "reel"
+    ],
+    "verbs": [
+     "paw_ground",
+     "fall",
+     "get_up"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": []
+ },
+ "reeds": {
+  "scene": "reeds",
+  "within": 900,
+  "cast": {
+   "fox": {
+    "does": [
+     "chase",
+     "call"
+    ],
+    "verbs": [
+     "run_slow",
+     "bark"
+    ]
+   },
+   "beaver": {
+    "does": [
+     "chase",
+     "display"
+    ],
+    "verbs": [
+     "run_attack",
+     "attack"
+    ]
+   },
+   "duck": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "take_off_run",
+     "fly",
+     "land"
+    ]
+   },
+   "goose": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "take_off",
+     "fly",
+     "land"
+    ]
+   },
+   "guineafowl": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "run_fast",
+     "take_off",
+     "fly",
+     "land"
+    ]
+   },
+   "pheasant": {
+    "does": [
+     "shy",
+     "call"
+    ],
+    "verbs": [
+     "take_off",
+     "fly",
+     "land",
+     "call_territorial"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": [
+   "fox"
+  ]
+ },
+ "canopy": {
+  "scene": "canopy",
+  "within": 900,
+  "cast": {
+   "jaguar_stylized": {
+    "does": [
+     "chase",
+     "strike"
+    ],
+    "verbs": [
+     "run",
+     "attack"
+    ]
+   },
+   "leopard_stylized": {
+    "does": [
+     "display",
+     "chase"
+    ],
+    "verbs": [
+     "growl",
+     "run"
+    ]
+   },
+   "monkey_stylized": {
+    "does": [
+     "display",
+     "shy"
+    ],
+    "verbs": [
+     "attack",
+     "run"
+    ]
+   },
+   "toucan": {
+    "does": [
+     "call",
+     "shy"
+    ],
+    "verbs": [
+     "squawk",
+     "fly"
+    ]
+   },
+   "parrot_stylized": {
+    "does": [
+     "follow"
+    ],
+    "verbs": [
+     "rise",
+     "fly",
+     "land",
+     "groom"
+    ]
+   },
+   "parrot_2_stylized": {
+    "does": [
+     "display"
+    ],
+    "verbs": [
+     "groom"
+    ]
+   }
+  },
+  "dies": [
+   "monkey_stylized"
+  ],
+  "returns": [
+   "jaguar_stylized"
+  ]
+ },
+ "nest": {
+  "scene": "nest",
+  "within": 900,
+  "cast": {
+   "eagle_stylized": {
+    "does": [
+     "carry",
+     "reel"
+    ],
+    "verbs": [
+     "take_off",
+     "fly",
+     "land",
+     "steal_egg",
+     "hit"
+    ]
+   },
+   "raven": {
+    "does": [
+     "lay",
+     "chase",
+     "strike"
+    ],
+    "verbs": [
+     "sit_nest",
+     "fly",
+     "attack_squabble"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": [
+   "eagle_stylized"
+  ]
+ },
+ "trail": {
+  "scene": "trail",
+  "within": 1200,
+  "cast": {
+   "bloodhound": {
+    "does": [
+     "track"
+    ],
+    "verbs": [
+     "walk_sniff",
+     "sniff_pointing"
+    ]
+   },
+   "labrador": {
+    "does": [
+     "track",
+     "call"
+    ],
+    "verbs": [
+     "trot_sniff",
+     "track_bark",
+     "bark_alert"
+    ]
+   },
+   "puppy_stylized": {
+    "does": [
+     "follow"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "raccoon": {
+    "does": [
+     "display",
+     "shy"
+    ],
+    "verbs": [
+     "stand_hind",
+     "sprint"
+    ]
+   },
+   "raccoon_2": {
+    "does": [
+     "call",
+     "shy"
+    ],
+    "verbs": [
+     "bark_alert",
+     "sprint"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": [
+   "bloodhound"
+  ]
+ },
+ "waterhole": {
+  "scene": "waterhole",
+  "within": 1200,
+  "cast": {
+   "crocodile_stylized": {
+    "does": [
+     "chase",
+     "strike"
+    ],
+    "verbs": [
+     "run",
+     "attack_bite"
+    ]
+   },
+   "alligator": {
+    "does": [
+     "chase",
+     "strike"
+    ],
+    "verbs": [
+     "swim_underwater",
+     "attack"
+    ]
+   },
+   "lion_stylized": {
+    "does": [
+     "chase"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "kangaroo": {
+    "does": [
+     "call",
+     "shy"
+    ],
+    "verbs": [
+     "bark_alert",
+     "sprint"
+    ]
+   },
+   "gazelle_stylized": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "ostrich_stylized": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "run"
+    ]
+   },
+   "warthog": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "walk_fast"
+    ]
+   },
+   "flamingo_stylized": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "walk"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": [
+   "alligator"
+  ]
+ },
+ "underwater": {
+  "scene": "underwater",
+  "within": 1200,
+  "cast": {
+   "shark_stylized": {
+    "does": [
+     "chase",
+     "display"
+    ],
+    "verbs": [
+     "swim",
+     "swim_attack"
+    ]
+   },
+   "tuna": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "swim",
+     "swim_fast"
+    ]
+   },
+   "trout": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "swim",
+     "swim_fast"
+    ]
+   },
+   "bluegill": {
+    "does": [
+     "shy"
+    ],
+    "verbs": [
+     "swim",
+     "swim_fast"
+    ]
+   },
+   "american_mink": {
+    "does": [
+     "chase",
+     "display"
+    ],
+    "verbs": [
+     "swim_surface_fast",
+     "swim_dive"
+    ]
+   },
+   "bald_eagle": {
+    "does": [
+     "chase",
+     "strike"
+    ],
+    "verbs": [
+     "fly",
+     "attack_squabble"
+    ]
+   }
+  },
+  "dies": [],
+  "returns": [
+   "shark_stylized"
+  ]
+ }
+}

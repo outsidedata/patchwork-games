@@ -1,0 +1,545 @@
+{
+ "jaguar_stylized": {
+  "body": "animal_item",
+  "item": "jaguar_stylized",
+  "measure": "jaguar_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 50,
+   "kinds": [
+    "monkey_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 50,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle"
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 1.8,
+    "slack": 0.8,
+    "clips": [
+     "attack"
+    ],
+    "land": 0.8,
+    "damage": 4,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   }
+  },
+  "prey": [
+   "monkey_stylized"
+  ]
+ },
+ "leopard_stylized": {
+  "body": "animal_item",
+  "item": "leopard_stylized",
+  "measure": "leopard_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 360,
+   "range": 60,
+   "kinds": [
+    "monkey_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "display": {
+    "weight": 9,
+    "at": "prey",
+    "range": 60,
+    "clips": [
+     "growl"
+    ],
+    "type": "growl",
+    "loud": 20,
+    "last": 3
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 90,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle"
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 1.8,
+    "slack": 0.8,
+    "clips": [
+     "attack_pounce"
+    ],
+    "land": 0.8,
+    "damage": 4,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   }
+  },
+  "prey": [
+   "monkey_stylized"
+  ]
+ },
+ "monkey_stylized": {
+  "body": "animal_item",
+  "item": "monkey_stylized",
+  "measure": "monkey_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 24,
+   "kinds": [
+    "jaguar_stylized",
+    "leopard_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "display": {
+    "weight": 20,
+    "at": "threats",
+    "range": 3,
+    "clips": [
+     "attack"
+    ],
+    "type": "screech",
+    "loud": 20,
+    "last": 3
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 18,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "run"
+   },
+   "fall": {
+    "clip": "die",
+    "rest": "die",
+    "for": 600,
+    "commit": true
+   }
+  },
+  "threats": [
+   "jaguar_stylized",
+   "leopard_stylized"
+  ],
+  "dies": "fall"
+ },
+ "toucan": {
+  "body": "flock_item",
+  "item": "toucan",
+  "measure": "toucan-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 22,
+   "kinds": [
+    "jaguar_stylized",
+    "leopard_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "ground": [],
+  "takeoff": [],
+  "landing": [],
+  "turn": 3,
+  "air": {
+   "climb": 2.5,
+   "floor": 6
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "call": {
+    "weight": 12,
+    "at": "threats",
+    "range": 20,
+    "clip": "squawk",
+    "type": "squawk",
+    "loud": 40,
+    "last": 4
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 12,
+    "away": 30,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "fly"
+   }
+  },
+  "threats": [
+   "jaguar_stylized",
+   "leopard_stylized"
+  ]
+ },
+ "parrot_stylized": {
+  "body": "flock_item",
+  "item": "parrot_stylized",
+  "measure": "parrot_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 24,
+   "kinds": [
+    "parrot_2_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "ground": [],
+  "takeoff": [
+   "rise"
+  ],
+  "landing": [
+   "land"
+  ],
+  "turn": 3,
+  "air": {
+   "climb": 2.5,
+   "floor": 6
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "follow": {
+    "weight": 6,
+    "to": "friends",
+    "far": 6,
+    "near": 2,
+    "clip": "fly",
+    "stand": "groom"
+   }
+  },
+  "friends": [
+   "parrot_2_stylized"
+  ]
+ },
+ "parrot_2_stylized": {
+  "body": "animal_item",
+  "item": "parrot_2_stylized",
+  "measure": "parrot_2_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 10,
+   "kinds": [
+    "parrot_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "display": {
+    "weight": 9,
+    "at": "friends",
+    "range": 5,
+    "clips": [
+     "groom"
+    ],
+    "type": "preen",
+    "loud": 20,
+    "last": 3
+   }
+  },
+  "friends": [
+   "parrot_stylized"
+  ]
+ }
+}

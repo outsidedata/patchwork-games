@@ -210,9 +210,9 @@
         "bodies": [
           "animal3d"
         ],
-        "shot": "hitscan3d",
         "behaviors": [
-          "hunger"
+          "hunger",
+          "instinct"
         ]
       }
     },
@@ -228,19 +228,10 @@
         }
       }
     },
-    "hitscan3d": {
-      "kinds": {
-        "deer": {
-          "off": "dead"
-        }
-      },
-      "mods": {
-        "bodies": "npc3d"
-      }
-    },
     "shipped": {
       "plugins": [
-        "hunger"
+        "hunger",
+        "instinct"
       ]
     }
   },
@@ -253,7 +244,6 @@
     "terrain3d",
     "animal3d",
     "npc3d",
-    "hitscan3d",
     "world3d",
     "environment3d",
     "render3d",
@@ -412,7 +402,12 @@
       "target": 0,
       "next": 0,
       "shot": null,
-      "fed": []
+      "fed": [],
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0
     },
     "deer": {
       "pos": [
@@ -471,7 +466,12 @@
       "hurt": 0,
       "target": 0,
       "next": 0,
-      "shot": null
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0
     }
   },
   "actors": [

@@ -1,0 +1,1157 @@
+{
+  "world": {
+    "seed": 1,
+    "defs": [
+      "tigers",
+      "demo_animal3d"
+    ],
+    "loader": {
+      "assets": {
+        "demo_animal3d": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/demo_animal3d.json",
+          "preload": true
+        },
+        "field": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.field.json",
+          "preload": true
+        },
+        "checker": {
+          "type": "texture",
+          "url": "/games/demo_animal3d/assets/checker.png",
+          "wrap": "repeat"
+        },
+        "tigers": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers.json",
+          "preload": true
+        },
+        "tiger_m-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/tiger_m.glb",
+          "preload": true
+        },
+        "tiger_m-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/tiger_m.item.json",
+          "preload": true
+        },
+        "tiger_m-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/tiger_m.table.json",
+          "preload": true
+        },
+        "tiger-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/tiger.glb",
+          "preload": true
+        },
+        "tiger-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/tiger.item.json",
+          "preload": true
+        },
+        "tiger-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/tiger.table.json",
+          "preload": true
+        },
+        "buck-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/buck.glb",
+          "preload": true
+        },
+        "buck-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/buck.item.json",
+          "preload": true
+        },
+        "buck-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/buck.table.json",
+          "preload": true
+        },
+        "doe-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/doe.glb",
+          "preload": true
+        },
+        "doe-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/doe.item.json",
+          "preload": true
+        },
+        "doe-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/doe.table.json",
+          "preload": true
+        },
+        "elk-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/elk.glb",
+          "preload": true
+        },
+        "elk-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/elk.item.json",
+          "preload": true
+        },
+        "elk-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/elk.table.json",
+          "preload": true
+        },
+        "red_deer_male-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/red_deer_male.glb",
+          "preload": true
+        },
+        "red_deer_male-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/red_deer_male.item.json",
+          "preload": true
+        },
+        "red_deer_male-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/red_deer_male.table.json",
+          "preload": true
+        },
+        "female_deer-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/female_deer.glb",
+          "preload": true
+        },
+        "female_deer-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/female_deer.item.json",
+          "preload": true
+        },
+        "female_deer-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/female_deer.table.json",
+          "preload": true
+        },
+        "pronghorn-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/pronghorn.glb",
+          "preload": true
+        },
+        "pronghorn-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/pronghorn.item.json",
+          "preload": true
+        },
+        "pronghorn-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/pronghorn.table.json",
+          "preload": true
+        },
+        "tigers.art.glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.glb",
+          "preload": true
+        },
+        "tigers.art.looks": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.looks.json",
+          "preload": true
+        },
+        "tigers.art.clips": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.clips.json",
+          "preload": true
+        },
+        "tigers.art.shapes3d": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.shapes3d.json",
+          "preload": true
+        },
+        "tigers.art.nav": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.nav.json",
+          "preload": true
+        },
+        "tigers.art.hollows": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.hollows.json",
+          "preload": true
+        },
+        "tigers.art.effects": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.effects.json",
+          "preload": true
+        },
+        "tigers.art.crowd": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.crowd.json",
+          "preload": true
+        },
+        "tigers.art.hairs": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.hairs.json",
+          "preload": true
+        },
+        "tigers.art.interactions": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.interactions.json",
+          "preload": true
+        },
+        "tigers.art.rooms": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.rooms.json",
+          "preload": true
+        },
+        "tigers.art.world": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.world.json",
+          "preload": true
+        },
+        "tigers.art.areas": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.areas.json",
+          "preload": true
+        },
+        "tigers.art_pictures": {
+          "type": "texture",
+          "url": "/games/demo_animal3d/assets/tigers/looks/tigers.art.pictures.ktx2",
+          "preload": true
+        },
+        "tigers.art.animals": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/tigers/tigers.art.animals.json",
+          "preload": true
+        }
+      }
+    },
+    "world3d": {
+      "place": "tigers.art",
+      "animals": {
+        "tiger_m": "tiger_m",
+        "tiger": "tiger",
+        "buck": "buck",
+        "doe": "doe",
+        "elk": "elk",
+        "red_deer_male": "red_deer_male",
+        "female_deer": "female_deer",
+        "pronghorn": "pronghorn"
+      }
+    },
+    "terrain3d": {
+      "field": "field",
+      "rings": [
+        {
+          "reach": 64,
+          "seg": 64
+        },
+        {
+          "reach": 256,
+          "seg": 64
+        }
+      ],
+      "shadowReach": 64,
+      "budget": 8,
+      "seabed": false
+    },
+    "walker": {
+      "kinds": {
+        "tiger_m": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "tiger": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "buck": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "doe": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "elk": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "red_deer_male": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "female_deer": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "pronghorn": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        }
+      },
+      "mods": {
+        "height": "terrain3d",
+        "depth": "terrain3d",
+        "cell": "terrain3d"
+      }
+    },
+    "npc3d": {
+      "mods": {
+        "bodies": [
+          "animal3d"
+        ],
+        "behaviors": [
+          "hunger",
+          "instinct"
+        ]
+      }
+    },
+    "item3d": {
+      "items": {
+        "tiger_m": {
+          "glb": "tiger_m-glb",
+          "file": "tiger_m-item"
+        },
+        "tiger": {
+          "glb": "tiger-glb",
+          "file": "tiger-item"
+        },
+        "buck": {
+          "glb": "buck-glb",
+          "file": "buck-item"
+        },
+        "doe": {
+          "glb": "doe-glb",
+          "file": "doe-item"
+        },
+        "elk": {
+          "glb": "elk-glb",
+          "file": "elk-item"
+        },
+        "red_deer_male": {
+          "glb": "red_deer_male-glb",
+          "file": "red_deer_male-item"
+        },
+        "female_deer": {
+          "glb": "female_deer-glb",
+          "file": "female_deer-item"
+        },
+        "pronghorn": {
+          "glb": "pronghorn-glb",
+          "file": "pronghorn-item"
+        }
+      }
+    },
+    "shipped": {
+      "plugins": [
+        "hunger",
+        "instinct"
+      ]
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "supershader3d",
+    "item3d",
+    "terrain3d",
+    "animal3d",
+    "npc3d",
+    "world3d",
+    "environment3d",
+    "render3d",
+    "stats"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 960,
+      "height": 540
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "render3d": {
+      "camera": {
+        "fov": 60,
+        "near": 0.1,
+        "far": 400,
+        "at": [
+          40,
+          20,
+          -10
+        ],
+        "look": [
+          40,
+          0,
+          40
+        ]
+      },
+      "pixelRatio": 2,
+      "tone": "neutral",
+      "exposure": 1.2,
+      "shadows": "soft",
+      "background": "#9fb4cc"
+    },
+    "environment3d": {
+      "sun": {
+        "at": [
+          12,
+          30,
+          -10
+        ],
+        "color": "#ffe9d6",
+        "power": 2.2,
+        "shadow": {
+          "map": 2048,
+          "half": 60,
+          "near": 1,
+          "far": 200,
+          "distance": 100,
+          "bias": -0.0004,
+          "normalBias": 0.03
+        }
+      },
+      "sky": {
+        "color": "#b8c8e0",
+        "ground": "#404040",
+        "power": 1
+      }
+    },
+    "player": {
+      "seat": 0,
+      "pos": [
+        40,
+        20,
+        -10
+      ],
+      "view": [
+        0,
+        0
+      ],
+      "stick": [
+        0,
+        0
+      ],
+      "up": false,
+      "down": false,
+      "pace": 0,
+      "placed": false
+    },
+    "start": {
+      "slot": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "view": [
+        0,
+        0
+      ]
+    },
+    "npc3d": {
+      "time": 0,
+      "sounds": [],
+      "next": 1
+    },
+    "tiger_m": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "tiger_m",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "tiger": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "tiger",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "buck": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "buck",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "doe": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "doe",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "elk": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "elk",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "red_deer_male": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "red_deer_male",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "female_deer": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "female_deer",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "pronghorn": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "pronghorn",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "npc3d"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "pos": [
+        40,
+        15,
+        -5
+      ],
+      "view": [
+        0,
+        -0.35
+      ]
+    }
+  ]
+}

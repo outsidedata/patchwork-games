@@ -1,0 +1,572 @@
+{
+ "fox": {
+  "body": "animal_item",
+  "item": "fox",
+  "measure": "fox-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 26,
+   "kinds": [
+    "duck",
+    "goose",
+    "guineafowl",
+    "pheasant",
+    "beaver"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 24,
+    "near": 1,
+    "speed": 0,
+    "clip": "run_slow",
+    "stand": "idle",
+    "tire": {
+     "after": [
+      10,
+      16
+     ],
+     "rest": 30
+    }
+   },
+   "call": {
+    "weight": 12,
+    "at": "foes",
+    "range": 12,
+    "clip": "bark",
+    "type": "bark",
+    "loud": 40,
+    "last": 4
+   }
+  },
+  "prey": [
+   "duck",
+   "goose",
+   "guineafowl",
+   "pheasant"
+  ],
+  "foes": [
+   "beaver"
+  ]
+ },
+ "beaver": {
+  "body": "animal_item",
+  "item": "beaver",
+  "measure": "beaver-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 16,
+   "kinds": [
+    "fox"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "foes",
+    "range": 14,
+    "near": 1,
+    "speed": 0,
+    "clip": "run_attack",
+    "stand": "idle",
+    "tire": {
+     "after": [
+      10,
+      16
+     ],
+     "rest": 30
+    }
+   },
+   "display": {
+    "weight": 9,
+    "at": "foes",
+    "range": 3,
+    "clips": [
+     "attack"
+    ],
+    "type": "slap",
+    "loud": 20,
+    "last": 3
+   }
+  },
+  "foes": [
+   "fox"
+  ]
+ },
+ "duck": {
+  "body": "flock_item",
+  "item": "duck",
+  "measure": "duck-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 16,
+   "kinds": [
+    "fox"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "ground": [
+   "walk",
+   "walk_fast",
+   "run_fast"
+  ],
+  "takeoff": [
+   "take_off_run"
+  ],
+  "landing": [
+   "land"
+  ],
+  "turn": 3,
+  "air": {
+   "climb": 2.5,
+   "floor": 6
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 14,
+    "away": 30,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "fly"
+   }
+  },
+  "threats": [
+   "fox"
+  ]
+ },
+ "goose": {
+  "body": "flock_item",
+  "item": "goose",
+  "measure": "goose-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 16,
+   "kinds": [
+    "fox"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "ground": [
+   "walk",
+   "walk_fast",
+   "run_fast"
+  ],
+  "takeoff": [
+   "take_off"
+  ],
+  "landing": [
+   "land"
+  ],
+  "turn": 3,
+  "air": {
+   "climb": 2.5,
+   "floor": 6
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 14,
+    "away": 30,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "fly"
+   }
+  },
+  "threats": [
+   "fox"
+  ]
+ },
+ "guineafowl": {
+  "body": "flock_item",
+  "item": "guineafowl",
+  "measure": "guineafowl-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 16,
+   "kinds": [
+    "fox"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "ground": [
+   "walk",
+   "walk_fast",
+   "run_fast"
+  ],
+  "takeoff": [
+   "run_fast",
+   "take_off"
+  ],
+  "landing": [
+   "land"
+  ],
+  "turn": 3,
+  "air": {
+   "climb": 2.5,
+   "floor": 6
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 14,
+    "away": 30,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "fly"
+   }
+  },
+  "threats": [
+   "fox"
+  ]
+ },
+ "pheasant": {
+  "body": "flock_item",
+  "item": "pheasant",
+  "measure": "pheasant-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 16,
+   "kinds": [
+    "fox"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "ground": [
+   "walk",
+   "walk_fast",
+   "run_fast"
+  ],
+  "takeoff": [
+   "take_off"
+  ],
+  "landing": [
+   "land"
+  ],
+  "turn": 3,
+  "air": {
+   "climb": 2.5,
+   "floor": 6
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 14,
+    "away": 30,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "fly"
+   },
+   "call": {
+    "weight": 12,
+    "at": "threats",
+    "range": 16,
+    "clip": "call_territorial",
+    "type": "crow",
+    "loud": 40,
+    "last": 4
+   }
+  },
+  "threats": [
+   "fox"
+  ]
+ }
+}

@@ -1,0 +1,782 @@
+{
+ "tiger_m": {
+  "body": "animal_item",
+  "item": "tiger_m",
+  "measure": "tiger_m-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 26,
+   "kinds": [
+    "buck",
+    "doe",
+    "elk",
+    "red_deer_male",
+    "female_deer",
+    "pronghorn"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 24,
+    "near": 1,
+    "speed": 0,
+    "clip": "sprint",
+    "stand": "idle"
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 1.8,
+    "slack": 0.8,
+    "clips": [
+     "attack_bite",
+     "attack_bite_2"
+    ],
+    "land": 0.4,
+    "damage": 50,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "feed": {
+    "weight": 10,
+    "at": "prey",
+    "range": 24,
+    "near": 1.2,
+    "speed": 0,
+    "clip": "trot",
+    "stand": "eat",
+    "for": [
+     10,
+     20
+    ]
+   }
+  },
+  "prey": [
+   "buck",
+   "doe",
+   "elk",
+   "red_deer_male",
+   "female_deer",
+   "pronghorn"
+  ]
+ },
+ "tiger": {
+  "body": "animal_item",
+  "item": "tiger",
+  "measure": "tiger-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 26,
+   "kinds": [
+    "buck",
+    "doe",
+    "elk",
+    "red_deer_male",
+    "female_deer",
+    "pronghorn"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 24,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle"
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 1.8,
+    "slack": 0.8,
+    "clips": [
+     "attack_paw",
+     "attack_paw_2"
+    ],
+    "land": 0.6,
+    "damage": 50,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "feed": {
+    "weight": 10,
+    "at": "prey",
+    "range": 24,
+    "near": 1.2,
+    "speed": 0,
+    "clip": "trot",
+    "stand": "eat",
+    "for": [
+     10,
+     20
+    ]
+   }
+  },
+  "prey": [
+   "buck",
+   "doe",
+   "elk",
+   "red_deer_male",
+   "female_deer",
+   "pronghorn"
+  ]
+ },
+ "buck": {
+  "body": "animal_item",
+  "item": "buck",
+  "measure": "buck-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "tiger_m",
+    "tiger"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1.5,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 16,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "sprint"
+   },
+   "fall": {
+    "clip": "die_right",
+    "rest": "dead_right",
+    "for": 600,
+    "commit": true
+   },
+   "reel": {
+    "weight": 30,
+    "for": 2,
+    "clips": [
+     "hit_left"
+    ]
+   }
+  },
+  "threats": [
+   "tiger_m",
+   "tiger"
+  ],
+  "dies": "fall"
+ },
+ "doe": {
+  "body": "animal_item",
+  "item": "doe",
+  "measure": "doe-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "tiger_m",
+    "tiger"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1.5,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 16,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "sprint"
+   },
+   "fall": {
+    "clip": "die_right",
+    "rest": "dead_right",
+    "for": 600,
+    "commit": true
+   },
+   "reel": {
+    "weight": 30,
+    "for": 2,
+    "clips": [
+     "hit_left"
+    ]
+   }
+  },
+  "threats": [
+   "tiger_m",
+   "tiger"
+  ],
+  "dies": "fall"
+ },
+ "elk": {
+  "body": "animal_item",
+  "item": "elk",
+  "measure": "elk-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "tiger_m",
+    "tiger"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1.5,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 16,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "sprint"
+   },
+   "fall": {
+    "clip": "die_right",
+    "rest": "dead_right",
+    "for": 600,
+    "commit": true
+   },
+   "reel": {
+    "weight": 30,
+    "for": 2,
+    "clips": [
+     "hit_left"
+    ]
+   }
+  },
+  "threats": [
+   "tiger_m",
+   "tiger"
+  ],
+  "dies": "fall"
+ },
+ "red_deer_male": {
+  "body": "animal_item",
+  "item": "red_deer_male",
+  "measure": "red_deer_male-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "tiger_m",
+    "tiger"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1.5,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 16,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "sprint"
+   },
+   "fall": {
+    "clip": "die_right",
+    "rest": "dead_right",
+    "for": 600,
+    "commit": true
+   },
+   "reel": {
+    "weight": 30,
+    "for": 2,
+    "clips": [
+     "hit_left"
+    ]
+   }
+  },
+  "threats": [
+   "tiger_m",
+   "tiger"
+  ],
+  "dies": "fall"
+ },
+ "female_deer": {
+  "body": "animal_item",
+  "item": "female_deer",
+  "measure": "female_deer-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "tiger_m",
+    "tiger"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1.5,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 16,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "sprint"
+   },
+   "fall": {
+    "clip": "die_right",
+    "rest": "die_right",
+    "for": 600,
+    "commit": true
+   },
+   "reel": {
+    "weight": 30,
+    "for": 2,
+    "clips": [
+     "hit_left"
+    ]
+   }
+  },
+  "threats": [
+   "tiger_m",
+   "tiger"
+  ],
+  "dies": "fall"
+ },
+ "pronghorn": {
+  "body": "animal_item",
+  "item": "pronghorn",
+  "measure": "pronghorn-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "tiger_m",
+    "tiger"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1.5,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 16,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "sprint"
+   },
+   "fall": {
+    "clip": "die_right",
+    "rest": "dead_right",
+    "for": 600,
+    "commit": true
+   },
+   "reel": {
+    "weight": 30,
+    "for": 2,
+    "clips": [
+     "hit_left"
+    ]
+   }
+  },
+  "threats": [
+   "tiger_m",
+   "tiger"
+  ],
+  "dies": "fall"
+ }
+}

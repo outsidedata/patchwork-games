@@ -91,6 +91,23 @@ export const PLACES: Place[] = [
   { stronghold: 'animals/deer', folder: 'deer', scene: 'deer.scene.json', field: 'deer/deer.field.json' },
   { stronghold: 'animals/wolves', folder: 'wolves', scene: 'wolves.scene.json', field: 'wolves/wolves.field.json' },
   { stronghold: 'animals/hunt', folder: 'hunt', scene: 'hunt.scene.json', field: 'hunt/hunt.field.json' },
+  { stronghold: 'animals/tigers', folder: 'tigers', scene: 'tigers.scene.json', field: 'tigers/tigers.field.json' },
+  { stronghold: 'animals/pride', folder: 'pride', scene: 'pride.scene.json', field: 'pride/pride.field.json' },
+  { stronghold: 'animals/chase', folder: 'chase', scene: 'chase.scene.json', field: 'chase/chase.field.json' },
+  { stronghold: 'animals/mountain', folder: 'mountain', scene: 'mountain.scene.json', field: 'mountain/mountain.field.json' },
+  { stronghold: 'animals/bears', folder: 'bears', scene: 'bears.scene.json', field: 'bears/bears.field.json' },
+  { stronghold: 'animals/farmyard', folder: 'farmyard', scene: 'farmyard.scene.json', field: 'farmyard/farmyard.field.json' },
+  { stronghold: 'animals/mounts', folder: 'mounts', scene: 'mounts.scene.json', field: 'mounts/mounts.field.json' },
+  { stronghold: 'animals/cub', folder: 'cub', scene: 'cub.scene.json', field: 'cub/cub.field.json' },
+  { stronghold: 'animals/scavengers', folder: 'scavengers', scene: 'scavengers.scene.json', field: 'scavengers/scavengers.field.json' },
+  { stronghold: 'animals/small', folder: 'small', scene: 'small.scene.json', field: 'small/small.field.json' },
+  { stronghold: 'animals/giants', folder: 'giants', scene: 'giants.scene.json', field: 'giants/giants.field.json' },
+  { stronghold: 'animals/reeds', folder: 'reeds', scene: 'reeds.scene.json', field: 'reeds/reeds.field.json' },
+  { stronghold: 'animals/canopy', folder: 'canopy', scene: 'canopy.scene.json', field: 'canopy/canopy.field.json' },
+  { stronghold: 'animals/nest', folder: 'nest', scene: 'nest.scene.json', field: 'nest/nest.field.json' },
+  { stronghold: 'animals/trail', folder: 'trail', scene: 'trail.scene.json', field: 'trail/trail.field.json' },
+  { stronghold: 'animals/waterhole', folder: 'waterhole', scene: 'waterhole.scene.json', field: 'waterhole/waterhole.field.json' },
+  { stronghold: 'animals/underwater', folder: 'underwater', scene: 'underwater.scene.json', field: 'underwater/underwater.field.json' },
 ]
 export const GAME = { assets: here, url: URL, animals: path.join(here, 'demo_animal3d.animals.json') }
 

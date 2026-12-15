@@ -151,7 +151,7 @@ test('[ and ] change the seat to the previous and next animal, in place, standin
   expect(me().data.as).toBe(list[0])
 })
 
-// The pond: `assets/pond.json`'s heightmap, its middle 45 m ahead of the start, its water deeper than any animal's wade
+// The pond: `assets/pond.json`'s heightmap, its middle 45 m ahead of the start, its floor 0.2 m over the waterline, its water deeper than any animal's wade
 // from z = 30 to z = 60 along x = 0. An animal is put at the shore at z = 20, facing the water.
 type Water = { wade: number; float: number; climb: number }
 const waterOf = (animal: string) => (defs as unknown as Record<string, { water: Water }>)[animal].water
@@ -168,6 +168,7 @@ async function atShore(animal: string) {
 
 test('the duck held forward walks into the pond, paddles across on its surface verb, and walks out the far side', async () => {
   const { truth, me, press } = await atShore('duck')
+  const shore = me().data.pos[1]
   press('stick', 0, -1)
   const modes: string[] = []
   let paddled = false
@@ -184,7 +185,7 @@ test('the duck held forward walks into the pond, paddles across on its surface v
   expect(paddled).toBe(true)
   expect(modes).toEqual(['walk', 'paddle', 'walk'])
   expect(me().data.pos[2]).toBeGreaterThan(60)
-  expect(me().data.pos[1]).toBe(0)
+  expect(me().data.pos[1]).toBe(shore)
 })
 
 test('the rat held forward goes no further into the pond than it wades', async () => {

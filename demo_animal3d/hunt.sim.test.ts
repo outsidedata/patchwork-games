@@ -1,6 +1,6 @@
 // demo_animal3d's hunt, stepped on the server alone. The library's `animals/hunt` places two wolves and three deer on
-// their own landmarks with nothing for a hunt; left alone, a wolf meets a deer, chases it, bites it dead, and the deer
-// lies where it fell. A timeline of what each animal is doing, how far it is from the nearest of the other kind, and
+// their own landmarks with nothing for a hunt; left alone, a wolf meets a deer, chases it, bites it, the deer
+// reels and runs on wounded, the wolf bites it dead, and the deer lies where it fell. A timeline of what each animal is doing, how far it is from the nearest of the other kind, and
 // its hp is printed.
 import { expect, test } from 'vitest'
 import { boot, type Row, type Scene } from '#engine/engine.ts'
@@ -31,8 +31,8 @@ test('left alone, the animals walk their chains until a wolf meets a deer, chase
   const fell = dead && [...dead.data.pos]
   for (let i = 0; i < 20 / DT; i++) step()
   console.log([...seen].sort().join(', ') + '\n' + lines.join('\n'))
-  for (const s of ['wolf den', 'wolf prowl', 'deer den', 'deer prowl', 'wolf chase', 'deer flee', 'wolf attack', 'deer die']) expect(seen.has(s), s).toBe(true)
+  for (const s of ['wolf den', 'wolf prowl', 'deer den', 'deer prowl', 'wolf chase', 'deer shy', 'wolf strike', 'deer reel', 'deer fall']) expect(seen.has(s), s).toBe(true)
   expect(dead).toBeDefined()
-  expect(dead!.data.doing).toBe('die')
+  expect(dead!.data.doing).toBe('fall')
   expect(Math.hypot(dead!.data.pos[0] - fell![0], dead!.data.pos[2] - fell![2])).toBeLessThan(0.05)
 }, 600000)

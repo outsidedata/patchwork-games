@@ -1,0 +1,633 @@
+{
+ "lion": {
+  "body": "animal_item",
+  "item": "lion",
+  "measure": "lion-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 26,
+   "kinds": [
+    "wildebeest",
+    "buffalo"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "call": {
+    "weight": 12,
+    "at": "prey",
+    "range": 26,
+    "clip": "roar",
+    "type": "roar",
+    "loud": 60,
+    "last": 4
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 24,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle"
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 1.8,
+    "slack": 0.8,
+    "clips": [
+     "attack_bite_left",
+     "attack_paw_left"
+    ],
+    "land": 0.6,
+    "damage": 34,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "feed": {
+    "weight": 10,
+    "at": "prey",
+    "range": 30,
+    "near": 1.2,
+    "speed": 0,
+    "clip": "trot",
+    "stand": "eat",
+    "for": [
+     10,
+     20
+    ]
+   }
+  },
+  "prey": [
+   "wildebeest",
+   "buffalo"
+  ]
+ },
+ "lion_stylized_2": {
+  "body": "animal_item",
+  "item": "lion_stylized_2",
+  "measure": "lion_stylized_2-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 26,
+   "kinds": [
+    "wildebeest",
+    "buffalo"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 24,
+    "near": 1,
+    "speed": 0,
+    "clip": "sprint",
+    "stand": "idle"
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 1.8,
+    "slack": 0.8,
+    "clips": [
+     "attack"
+    ],
+    "land": 0.6,
+    "damage": 34,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "feed": {
+    "weight": 10,
+    "at": "prey",
+    "range": 30,
+    "near": 1.2,
+    "speed": 0,
+    "clip": "trot",
+    "stand": "eat",
+    "for": [
+     10,
+     20
+    ]
+   }
+  },
+  "prey": [
+   "wildebeest",
+   "buffalo"
+  ]
+ },
+ "lioness_stylized_2": {
+  "body": "animal_item",
+  "item": "lioness_stylized_2",
+  "measure": "lioness_stylized_2-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 26,
+   "kinds": [
+    "wildebeest",
+    "buffalo"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 24,
+    "near": 1,
+    "speed": 0,
+    "clip": "sprint",
+    "stand": "idle"
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 1.8,
+    "slack": 0.8,
+    "clips": [
+     "attack"
+    ],
+    "land": 0.6,
+    "damage": 34,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "feed": {
+    "weight": 10,
+    "at": "prey",
+    "range": 30,
+    "near": 1.2,
+    "speed": 0,
+    "clip": "trot",
+    "stand": "eat",
+    "for": [
+     10,
+     20
+    ]
+   }
+  },
+  "prey": [
+   "wildebeest",
+   "buffalo"
+  ]
+ },
+ "lioness": {
+  "body": "animal_item",
+  "item": "lioness",
+  "measure": "lioness-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 26,
+   "kinds": [
+    "wildebeest",
+    "buffalo"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 24,
+    "near": 1,
+    "speed": 0,
+    "clip": "run_fast",
+    "stand": "idle"
+   }
+  },
+  "prey": [
+   "wildebeest",
+   "buffalo"
+  ]
+ },
+ "wildebeest": {
+  "body": "animal_item",
+  "item": "wildebeest",
+  "measure": "wildebeest-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "lion",
+    "lion_stylized_2",
+    "lioness_stylized_2",
+    "lioness"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "hearing": 1,
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 16,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "run_fast",
+    "wounded": {
+     "under": 100,
+     "clip": "run_fast_wounded"
+    },
+    "heard": "alarms"
+   },
+   "reel": {
+    "weight": 30,
+    "for": 2,
+    "clips": [
+     "hit_run_backside"
+    ]
+   },
+   "fall": {
+    "clip": "lie",
+    "rest": "lie",
+    "for": 600,
+    "commit": true
+   },
+   "call": {
+    "weight": 12,
+    "at": "threats",
+    "range": 18,
+    "clip": "snort",
+    "type": "snort",
+    "loud": 40,
+    "last": 4
+   }
+  },
+  "threats": [
+   "lion",
+   "lion_stylized_2",
+   "lioness_stylized_2",
+   "lioness"
+  ],
+  "alarms": [
+   "roar",
+   "snort"
+  ],
+  "dies": "fall"
+ },
+ "buffalo": {
+  "body": "animal_item",
+  "item": "buffalo",
+  "measure": "buffalo-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "lion",
+    "lion_stylized_2",
+    "lioness_stylized_2",
+    "lioness"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "hearing": 1,
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 16,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "run_slow",
+    "wounded": {
+     "under": 100,
+     "clip": "run_slow_wounded"
+    },
+    "heard": "alarms"
+   },
+   "reel": {
+    "weight": 30,
+    "for": 2,
+    "clips": [
+     "hit_run_legs"
+    ]
+   },
+   "fall": {
+    "clip": "lie",
+    "rest": "lie",
+    "for": 600,
+    "commit": true
+   },
+   "call": {
+    "weight": 12,
+    "at": "threats",
+    "range": 18,
+    "clip": "moo",
+    "type": "snort",
+    "loud": 40,
+    "last": 4
+   }
+  },
+  "threats": [
+   "lion",
+   "lion_stylized_2",
+   "lioness_stylized_2",
+   "lioness"
+  ],
+  "alarms": [
+   "roar",
+   "snort"
+  ],
+  "dies": "fall"
+ }
+}

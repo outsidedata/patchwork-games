@@ -68,23 +68,6 @@
     "clip": "run",
     "stand": "idle"
    },
-   "attack": {
-    "weight": 40,
-    "at": "prey",
-    "range": 1.6,
-    "stand": "attack_low",
-    "clip": "attack_low",
-    "for": [
-     0.8,
-     1.2
-    ],
-    "rate": 1,
-    "aim": 0.5,
-    "spread": 0,
-    "damage": 100,
-    "loud": 15,
-    "last": 1
-   },
    "feed": {
     "weight": 10,
     "at": "prey",
@@ -97,6 +80,23 @@
      20,
      30
     ]
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 1.6,
+    "slack": 0.8,
+    "clips": [
+     "attack_low",
+     "attack_high"
+    ],
+    "land": 0.6,
+    "damage": 50,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
    }
   },
   "prey": [
@@ -163,7 +163,7 @@
      14
     ]
    },
-   "flee": {
+   "shy": {
     "weight": 8,
     "from": "threats",
     "range": 18,
@@ -172,18 +172,23 @@
      200,
      200
     ],
-    "speed": 0,
     "clip": "run_fast",
+    "wounded": {
+     "under": 100,
+     "clip": "run_fast_wounded"
+    }
+   },
+   "reel": {
+    "weight": 30,
+    "for": 2,
     "clips": [
-     "graze"
-    ],
-    "for": [
-     2,
-     4
+     "hit_run_legs",
+     "hit_run_backside"
     ]
    },
-   "die": {
-    "clip": "dead",
+   "fall": {
+    "clip": "walk_slow_wounded_to_lie",
+    "rest": "dead",
     "for": 600,
     "commit": true
    }
@@ -191,6 +196,6 @@
   "threats": [
    "wolf"
   ],
-  "dies": "die"
+  "dies": "fall"
  }
 }
