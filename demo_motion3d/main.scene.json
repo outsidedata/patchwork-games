@@ -57,7 +57,7 @@
           "shape": { "box": { "size": [2, 0.04, 2.5] } },
           "look": { "colour": "#40e070", "roughness": 0.8 },
           "activities": ["jumppad"],
-          "data": { "motion3d": { "autoChange": true } }
+          "data": { "motion3d": { "autoChange": true }, "launch": { "velocity": [0, 9, 8] } }
         },
         "lift": { "shape": { "hyperplane": { "size": [3, 3] } }, "look": { "colour": "#e07850", "roughness": 0.7, "thick": 0.2 } },
         "liftblock": { "shape": { "box": { "size": [3, 2.5, 3] } }, "look": { "colour": "#d0b070", "roughness": 0.8 } },
@@ -223,8 +223,7 @@
       "ease": 0.15,
       "mods": { "spaces": "shapes3d", "faces": "shapes3d", "object": "yard" }
     },
-    "jumppad": { "pads": [{ "pos": [0, 1.18, 88.75], "yaw": 0, "velocity": [0, 9, 8] }] },
-    "shipped": { "plugins": ["yard", "jumppad"] },
+    "shipped": { "plugins": ["yard"] },
     "kinematics3d": {
       "kinds": {
         "xbot": {
@@ -235,7 +234,7 @@
         }
       },
       "mods": {
-        "behaviors": ["shapes3d", "terrain3d", "motion3d", "jumppad"],
+        "behaviors": ["shapes3d", "terrain3d", "motion3d"],
         "solids": ["shapes3d"],
         "footprints": ["shapes3d"],
         "states": ["motion3d", "yard"]
@@ -296,8 +295,7 @@
     "chairzone": { "pos": [0, 0, 0], "yaw": 0 },
     "padramp": { "pos": [0, 0, 0], "yaw": 0 },
     "padblock": { "pos": [0, 0, 0], "yaw": 0 },
-    "pad": { "pos": [0, 0, 0], "yaw": 0, "velocity": [0, 0, 0] },
-    "jumppad": { "made": false },
+    "pad": { "pos": [0, 0, 0], "yaw": 0 },
     "lift": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "was": null, "low": 0, "high": 0, "going": 1, "held": 0 },
     "liftblock": { "pos": [0, 0, 0], "yaw": 0 },
     "coldroom": { "pos": [0, 0, 0], "yaw": 0 },
@@ -384,7 +382,7 @@
     { "is": "chairzone", "pos": [6, 0, 9] },
     { "is": "padramp", "pos": [0, 0.6, 78.581] },
     { "is": "padblock", "pos": [0, 0, 85] },
-    { "is": "jumppad" },
+    { "is": "pad", "pos": [0, 1.18, 88.75] },
     { "is": "liftblock", "pos": [14, 0, 82.5] },
     { "is": "lift", "pos": [14, 0, 79.5], "low": 0, "high": 2.5 },
     { "is": "coldroom", "pos": [-14, -0.02, 18] },

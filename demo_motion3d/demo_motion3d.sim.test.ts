@@ -29,9 +29,9 @@ type Point = { at?: number[]; from?: number[]; to?: number[]; size?: number[] }
 const MOTION = motions as unknown as File
 const clipsOf = (word: string, motion: string) => MOTION.activities[word].motions[motion].clips
 
-async function joined() {
-  const truth = boot(file as Scene, sim)
-  const room = (await load(truth, import.meta.url)).get('main')!
+async function joined(entry = 'main') {
+  const truth = boot(entry === 'main' ? file as Scene : { ...file, prefabs: { ...file.prefabs, scenemanager: { ...file.prefabs.scenemanager, entry } } } as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get(entry)!
   const heard: Down[] = []
   const seat = connection(manager(truth), d => heard.push(d))
   truth.step(DT)
@@ -1550,8 +1550,8 @@ test('solved offers motion3d at every station of main exactly what main offers',
   const reader = (t: Truth) => ({ world: t.world, scene: { world: t.world }, all: (kind: string) => t.rows.filter(r => r.kind === kind) }) as unknown as W
   const [hand, baked] = [reader(rooms.get('main')!), reader(rooms.get('solved')!)]
   const kinds = hand.world.shapes3d.kinds as Record<string, { shape: Record<string, { size?: number[]; height?: number }> }>
-  const stations = rooms.get('main')!.rows.filter(r => kinds[r.kind] && !['lift', 'pad'].includes(r.kind) && !r.kind.startsWith('car'))
-  expect(stations).toHaveLength(78)
+  const stations = rooms.get('main')!.rows.filter(r => kinds[r.kind] && r.kind !== 'lift' && !r.kind.startsWith('car'))
+  expect(stations).toHaveLength(79)
   for (const r of stations) {
     const s = Object.values(kinds[r.kind].shape)[0]
     const tall = s.size ? s.size[1] : s.height ?? 0
@@ -1560,4 +1560,35 @@ test('solved offers motion3d at every station of main exactly what main offers',
       expect(offered(baked, at), `${r.kind} at ${at}`).toEqual(offered(hand, at))
     }
   }
+})
+
+// The jump pad, a space whose motion `arrive`s with motion3d's `launch` (its velocity in the pad's own data): run onto
+// it, the body is thrown once, by nothing but the place, and lands where it lands in main to the centimetre in solved,
+// whose pad is the baked place's.
+test('run onto the jump pad, the body is thrown once by the pad alone, landing in solved where it lands in main', async () => {
+  const landing = async (entry: string) => {
+    const { truth, me, walkTo, route } = await joined(entry)
+    let thrown = 0, was = me().data.motion, up = false, landed: number[] | null = null
+    route([[LANE, ROW1], [LANE, 74], [0, 74], [0, 76]], 0.5)
+    walkTo(0, 84, 0.5)
+    // every step from here watched, the walk onto the pad's included
+    const step = truth.step.bind(truth)
+    truth.step = (dt: number) => {
+      step(dt)
+      const d = me().data
+      if (d.motion === 'launch' && was !== 'launch') thrown++
+      was = d.motion
+      if (thrown && d.grounded === false) up = true
+      else if (up && !landed) landed = [...d.pos]
+    }
+    walkTo(0, 89, 0.3)
+    for (let i = 0; i < 60 * 6 && !landed; i++) truth.step(DT)
+    for (let i = 0; i < 60; i++) truth.step(DT)
+    expect(thrown, entry).toBe(1)
+    expect(landed, entry).not.toBeNull()
+    return landed!
+  }
+  const [hand, baked] = [await landing('main'), await landing('solved')]
+  expect(hand[2]).toBeGreaterThan(92)
+  for (const i of [0, 1, 2]) expect(baked[i]).toBeCloseTo(hand[i], 2)
 })

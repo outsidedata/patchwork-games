@@ -466,7 +466,7 @@
   "jumppad": {
    "normal": [0, 1, 0],
    "motions": {
-    "launch": { "target": "triangles", "behavior": "launch", "clips": ["jump"], "press": "jumppad", "then": "fall" },
+    "launch": { "target": "triangles", "behavior": "launch", "clips": ["jump"], "arrive": true, "then": "fall" },
     "fall": { "target": "triangles", "clips": ["fall"], "when": ["falling"] }
    }
   },

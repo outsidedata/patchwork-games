@@ -8,7 +8,7 @@
 // point; and the stations past them (`assets/yard.mjs` writes them): the cold room, the bar, the rope,
 // the rope swing, the climbing wall, the run wall, the vault, the edge, the stairs and the pool, the
 // desk, the ceiling, the bed and the car; and the jump pad, a block up a ramp with a pad at its end,
-// which the game's `jumppad` plugin makes from `world.jumppad` and which throws the body; and the lift, a
+// a shapes3d `pad` whose space's motion `arrive`s with motion3d's `launch` and throws the body; and the lift, a
 // hyperplane riding from the ground up to the top of the `liftblock` beside it and back (`lift.sim.ts`);
 // and the training `dummy` beside the start, an X Bot that takes the blows the seat's body lands on it
 // (`dummy.sim.ts`).
@@ -26,12 +26,11 @@ import { dummy } from './dummy.sim.ts'
 import { lift } from './lift.sim.ts'
 import { player } from './player.sim.ts'
 import { start } from './start.sim.ts'
-import { jumppad } from './plugins/jumppad/jumppad.sim.ts'
 import file from './main.scene.json' with { type: 'json' }
 
 // Every shapes3d kind of the scene, none with a rule but the lift's.
 const shapes = Object.fromEntries(Object.keys(file.world.shapes3d.kinds).map(kind => [kind, {}]))
 
-export const sim: Sim = { ...shapes, scenemanager, loader, player, start, car, jumppad, lift, dummy }
+export const sim: Sim = { ...shapes, scenemanager, loader, player, start, car, lift, dummy }
 
 export const scene = file as Scene
