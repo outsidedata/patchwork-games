@@ -1,0 +1,628 @@
+{
+ "lion_stylized": {
+  "body": "animal_item",
+  "item": "lion_stylized",
+  "measure": "lion_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 300,
+   "range": 30,
+   "kinds": [
+    "elephant_stylized",
+    "rhinoceros",
+    "rhino_stylized",
+    "buffalo_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "dies": "fall",
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 30,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "growl",
+    "tire": {
+     "after": [
+      10,
+      16
+     ],
+     "rest": 40
+    }
+   },
+   "fall": {
+    "clip": "die_2",
+    "rest": "die_2",
+    "for": 600,
+    "commit": true
+   }
+  },
+  "prey": [
+   "elephant_stylized",
+   "rhinoceros",
+   "rhino_stylized",
+   "buffalo_stylized"
+  ]
+ },
+ "lion_stylized_2": {
+  "body": "animal_item",
+  "item": "lion_stylized_2",
+  "measure": "lion_stylized_2-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 30,
+   "kinds": [
+    "elephant_stylized",
+    "rhinoceros",
+    "rhino_stylized",
+    "buffalo_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "dies": "fall",
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 30,
+    "near": 1,
+    "speed": 0,
+    "clip": "sprint",
+    "stand": "idle_aggressive",
+    "tire": {
+     "after": [
+      10,
+      16
+     ],
+     "rest": 40
+    }
+   },
+   "reel": {
+    "weight": 60,
+    "for": 2,
+    "clips": [
+     "hit_hip_left"
+    ]
+   },
+   "shy": {
+    "weight": 70,
+    "from": "prey",
+    "range": 6,
+    "away": 20,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "sprint"
+   },
+   "fall": {
+    "clip": "trot_die",
+    "rest": "trot_die",
+    "for": 600,
+    "commit": true
+   }
+  },
+  "prey": [
+   "elephant_stylized",
+   "rhinoceros",
+   "rhino_stylized",
+   "buffalo_stylized"
+  ]
+ },
+ "elephant_stylized": {
+  "body": "animal_item",
+  "item": "elephant_stylized",
+  "measure": "elephant_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 30,
+   "kinds": [
+    "lion_stylized",
+    "lion_stylized_2"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "dies": "fall",
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "call": {
+    "weight": 12,
+    "at": "foes",
+    "range": 20,
+    "clip": "trumpet",
+    "type": "trumpet",
+    "loud": 80,
+    "last": 4
+   },
+   "chase": {
+    "weight": 5,
+    "at": "foes",
+    "range": 20,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle",
+    "tire": {
+     "after": [
+      8,
+      12
+     ],
+     "rest": 40
+    }
+   },
+   "strike": {
+    "weight": 40,
+    "at": "foes",
+    "reach": 3,
+    "slack": 0.8,
+    "clips": [
+     "attack"
+    ],
+    "land": 0.6,
+    "damage": 2,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "fall": {
+    "clip": "faint",
+    "rest": "faint",
+    "for": 600,
+    "commit": true
+   }
+  },
+  "foes": [
+   "lion_stylized",
+   "lion_stylized_2"
+  ]
+ },
+ "rhinoceros": {
+  "body": "animal_item",
+  "item": "rhinoceros",
+  "measure": "rhinoceros-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 30,
+   "kinds": [
+    "lion_stylized",
+    "lion_stylized_2"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "dies": "fall",
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "strike": {
+    "weight": 40,
+    "at": "foes",
+    "reach": 3,
+    "slack": 0.8,
+    "clips": [
+     "attack_horn_left"
+    ],
+    "land": 0.9,
+    "damage": 2,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "fall": {
+    "clip": "die",
+    "rest": "die",
+    "for": 600,
+    "commit": true
+   }
+  },
+  "foes": [
+   "lion_stylized",
+   "lion_stylized_2"
+  ]
+ },
+ "rhino_stylized": {
+  "body": "animal_item",
+  "item": "rhino_stylized",
+  "measure": "rhino_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 30,
+   "kinds": [
+    "lion_stylized",
+    "lion_stylized_2"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "dies": "fall",
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "foes",
+    "range": 16,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle",
+    "tire": {
+     "after": [
+      8,
+      12
+     ],
+     "rest": 40
+    }
+   },
+   "strike": {
+    "weight": 40,
+    "at": "foes",
+    "reach": 3,
+    "slack": 0.8,
+    "clips": [
+     "attack"
+    ],
+    "land": 0.6,
+    "damage": 2,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "fall": {
+    "clip": "die",
+    "rest": "die",
+    "for": 600,
+    "commit": true
+   }
+  },
+  "foes": [
+   "lion_stylized",
+   "lion_stylized_2"
+  ]
+ },
+ "buffalo_stylized": {
+  "body": "animal_item",
+  "item": "buffalo_stylized",
+  "measure": "buffalo_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 30,
+   "kinds": [
+    "lion_stylized",
+    "lion_stylized_2"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "dies": "fall",
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "display": {
+    "weight": 12,
+    "at": "foes",
+    "range": 24,
+    "clips": [
+     "paw_ground"
+    ],
+    "type": "snort",
+    "loud": 20,
+    "last": 3
+   },
+   "strike": {
+    "weight": 40,
+    "at": "foes",
+    "reach": 3,
+    "slack": 0.8,
+    "clips": [
+     "attack"
+    ],
+    "land": 0.7,
+    "damage": 2,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "reel": {
+    "weight": 60,
+    "for": 2,
+    "clips": [
+     "fall"
+    ],
+    "up": "get_up"
+   },
+   "fall": {
+    "clip": "die",
+    "rest": "die",
+    "for": 600,
+    "commit": true
+   }
+  },
+  "foes": [
+   "lion_stylized",
+   "lion_stylized_2"
+  ]
+ }
+}

@@ -1,0 +1,575 @@
+{
+ "bear": {
+  "body": "animal_item",
+  "item": "bear",
+  "measure": "bear-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 300,
+   "range": 18,
+   "kinds": [
+    "trout",
+    "tuna"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "prey": [
+   "trout",
+   "tuna"
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 16,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle",
+    "tire": {
+     "after": [
+      10,
+      16
+     ],
+     "rest": 20
+    }
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 2.2,
+    "slack": 0.8,
+    "clips": [
+     "attack_paw"
+    ],
+    "land": 0.4,
+    "damage": 50,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   }
+  }
+ },
+ "brown_bear": {
+  "body": "animal_item",
+  "item": "brown_bear",
+  "measure": "brown_bear-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 300,
+   "range": 18,
+   "kinds": [
+    "trout",
+    "tuna"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "prey": [
+   "trout",
+   "tuna"
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 16,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle",
+    "tire": {
+     "after": [
+      10,
+      16
+     ],
+     "rest": 20
+    }
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 2.2,
+    "slack": 0.8,
+    "clips": [
+     "run_attack"
+    ],
+    "land": 0.6,
+    "damage": 50,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   }
+  }
+ },
+ "trout": {
+  "body": "swim_item",
+  "item": "trout",
+  "measure": "trout-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 12,
+   "kinds": [
+    "bear",
+    "brown_bear",
+    "bald_eagle"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "turn": 3,
+  "water": {
+   "wade": 0.4,
+   "float": 0.3
+  },
+  "shore": false,
+  "wet": {},
+  "threats": [
+   "bear",
+   "brown_bear",
+   "bald_eagle"
+  ],
+  "dies": "fall",
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 8,
+    "away": 10,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "swim_fast"
+   },
+   "fall": {
+    "clip": "swim",
+    "rest": "swim",
+    "for": 600,
+    "commit": true
+   }
+  }
+ },
+ "tuna": {
+  "body": "swim_item",
+  "item": "tuna",
+  "measure": "tuna-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 12,
+   "kinds": [
+    "bear",
+    "brown_bear",
+    "bald_eagle"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "turn": 3,
+  "water": {
+   "wade": 0.4,
+   "float": 0.3
+  },
+  "shore": false,
+  "wet": {},
+  "threats": [
+   "bear",
+   "brown_bear",
+   "bald_eagle"
+  ],
+  "dies": "fall",
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 8,
+    "away": 10,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "swim_fast"
+   },
+   "fall": {
+    "clip": "swim",
+    "rest": "swim",
+    "for": 600,
+    "commit": true
+   }
+  }
+ },
+ "bald_eagle": {
+  "body": "flock_item",
+  "item": "bald_eagle",
+  "measure": "bald_eagle-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 30,
+   "kinds": [
+    "trout",
+    "tuna"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "ground": [
+   "walk"
+  ],
+  "takeoff": [],
+  "landing": [],
+  "turn": 3,
+  "air": {
+   "climb": 2.5,
+   "floor": 6
+  },
+  "prey": [
+   "trout",
+   "tuna"
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 30,
+    "near": 1,
+    "speed": 0,
+    "clip": "fly",
+    "stand": "idle",
+    "tire": {
+     "after": [
+      10,
+      16
+     ],
+     "rest": 30
+    }
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 2.5,
+    "slack": 0.8,
+    "clips": [
+     "dive_pick_up_3"
+    ],
+    "land": 0.6,
+    "damage": 50,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   }
+  }
+ },
+ "beaver": {
+  "body": "animal_item",
+  "item": "beaver",
+  "measure": "beaver-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 16,
+   "kinds": [
+    "bear",
+    "brown_bear"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "foes": [
+   "bear",
+   "brown_bear"
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "display": {
+    "weight": 9,
+    "at": "foes",
+    "range": 8,
+    "clips": [
+     "attack"
+    ],
+    "type": "slap",
+    "loud": 20,
+    "last": 3
+   }
+  }
+ }
+}

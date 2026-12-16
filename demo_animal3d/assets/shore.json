@@ -1,0 +1,647 @@
+{
+ "shark_stylized": {
+  "body": "swim_item",
+  "item": "shark_stylized",
+  "measure": "shark_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 300,
+   "range": 20,
+   "kinds": [
+    "bluegill"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "turn": 3,
+  "water": {
+   "wade": 0.4,
+   "float": 0.3
+  },
+  "wet": {},
+  "shore": false,
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 18,
+    "near": 1,
+    "speed": 0,
+    "clip": "swim_attack",
+    "stand": "swim",
+    "tire": {
+     "after": [
+      10,
+      16
+     ],
+     "rest": 30
+    }
+   }
+  },
+  "prey": [
+   "bluegill"
+  ]
+ },
+ "bluegill": {
+  "body": "swim_item",
+  "item": "bluegill",
+  "measure": "bluegill-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 12,
+   "kinds": [
+    "shark_stylized",
+    "american_mink"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "turn": 3,
+  "water": {
+   "wade": 0.4,
+   "float": 0.3
+  },
+  "wet": {},
+  "shore": false,
+  "dies": "fall",
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 10,
+    "away": 15,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "swim_fast"
+   },
+   "fall": {
+    "clip": "swim",
+    "rest": "swim",
+    "for": 600,
+    "commit": true
+   }
+  },
+  "threats": [
+   "shark_stylized",
+   "american_mink"
+  ]
+ },
+ "american_mink": {
+  "body": "swim_item",
+  "item": "american_mink",
+  "measure": "american_mink-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.02,
+   "time": 3
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 30,
+   "kinds": [
+    "bluegill"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "turn": 3,
+  "water": {
+   "wade": 0.4,
+   "float": 0.3
+  },
+  "wet": {
+   "jump": "swim_surface_fast",
+   "listen": "swim_surface_idle",
+   "alert": "swim_surface_idle",
+   "bark": "swim_hit_left",
+   "eat": "swim_surface_idle"
+  },
+  "shore": true,
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 28,
+    "near": 1,
+    "speed": 0,
+    "clip": "jump",
+    "stand": "alert",
+    "tire": {
+     "after": [
+      60,
+      80
+     ],
+     "rest": 30
+    }
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 1.8,
+    "slack": 0.8,
+    "clips": [
+     "bark"
+    ],
+    "land": 0.5,
+    "damage": 50,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "feed": {
+    "weight": 10,
+    "at": "prey",
+    "range": 30,
+    "near": 1.2,
+    "speed": 0,
+    "clip": "jump",
+    "stand": "eat",
+    "for": [
+     10,
+     20
+    ]
+   }
+  },
+  "prey": [
+   "bluegill"
+  ]
+ },
+ "alligator": {
+  "body": "swim_item",
+  "item": "alligator",
+  "measure": "alligator-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 30,
+   "kinds": [
+    "egg",
+    "duck"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "turn": 3,
+  "water": {
+   "wade": 0.4,
+   "float": 0.3
+  },
+  "wet": {
+   "walk": "swim_surface",
+   "sprint": "swim_underwater",
+   "idle": "swim_surface_idle",
+   "rest_stretch": "swim_surface_idle",
+   "attack": "swim_attack"
+  },
+  "shore": true,
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "carry": {
+    "weight": 14,
+    "at": "eggs",
+    "range": 30,
+    "reach": 1.5,
+    "clip": "walk",
+    "to": "alligator home",
+    "drop": "idle",
+    "commit": true
+   }
+  },
+  "eggs": [
+   "egg"
+  ]
+ },
+ "duck": {
+  "body": "flock_item",
+  "item": "duck",
+  "measure": "duck-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 16,
+   "kinds": [
+    "alligator"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "ground": [
+   "walk",
+   "walk_fast",
+   "run_fast"
+  ],
+  "takeoff": [
+   "take_off_run"
+  ],
+  "landing": [
+   "land"
+  ],
+  "turn": 3,
+  "air": {
+   "climb": 2.5,
+   "floor": 6
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "lay": {
+    "weight": 50,
+    "clip": "idle_to_graze",
+    "kind": "egg",
+    "every": 200
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 8,
+    "away": 20,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "fly"
+   }
+  },
+  "threats": [
+   "alligator"
+  ]
+ },
+ "crab_stylized": {
+  "body": "animal_item",
+  "item": "crab_stylized",
+  "measure": "crab_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 10,
+   "kinds": [
+    "hermit_crab_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 10,
+    "near": 1,
+    "speed": 0,
+    "clip": "walk_side",
+    "stand": "idle"
+   }
+  },
+  "prey": [
+   "hermit_crab_stylized"
+  ]
+ },
+ "hermit_crab_stylized": {
+  "body": "animal_item",
+  "item": "hermit_crab_stylized",
+  "measure": "hermit_crab_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 6,
+   "kinds": [
+    "crab_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "hide": {
+    "weight": 10,
+    "from": "threats",
+    "range": 4,
+    "in": "burrow",
+    "out": "unburrow",
+    "for": [
+     8,
+     14
+    ],
+    "again": 20,
+    "commit": true
+   }
+  },
+  "threats": [
+   "crab_stylized"
+  ]
+ },
+ "egg": {
+  "body": "laid"
+ }
+}

@@ -1,0 +1,429 @@
+{
+ "eagle_stylized": {
+  "body": "flock_item",
+  "item": "eagle_stylized",
+  "measure": "eagle_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 40,
+   "kinds": [
+    "goat",
+    "mountain_goat"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "ground": [],
+  "takeoff": [
+   "take_off"
+  ],
+  "landing": [
+   "land"
+  ],
+  "turn": 3,
+  "air": {
+   "climb": 2.5,
+   "floor": 6
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 40,
+    "near": 1,
+    "speed": 0,
+    "clip": "fly",
+    "stand": "idle",
+    "tire": {
+     "after": [
+      20,
+      30
+     ],
+     "rest": 30
+    }
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 2.5,
+    "slack": 0.8,
+    "clips": [
+     "attack_strike"
+    ],
+    "land": 1.2,
+    "damage": 34,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "feed": {
+    "weight": 10,
+    "at": "prey",
+    "range": 40,
+    "near": 1.2,
+    "speed": 0,
+    "clip": "fly",
+    "stand": "steal_egg",
+    "for": [
+     15,
+     25
+    ]
+   }
+  },
+  "prey": [
+   "goat"
+  ]
+ },
+ "goat": {
+  "body": "animal_item",
+  "item": "goat",
+  "measure": "goat-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "eagle_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "dies": "fall",
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "reel": {
+    "weight": 30,
+    "for": 2,
+    "clips": [
+     "hit"
+    ]
+   },
+   "fall": {
+    "clip": "idle_to_lie",
+    "rest": "sleep",
+    "for": 600,
+    "commit": true
+   }
+  },
+  "threats": [
+   "eagle_stylized"
+  ]
+ },
+ "mountain_goat": {
+  "body": "animal_item",
+  "item": "mountain_goat",
+  "measure": "mountain_goat-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 24,
+   "kinds": [
+    "eagle_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 16,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "hop_fast"
+   }
+  },
+  "threats": [
+   "eagle_stylized"
+  ]
+ },
+ "red_deer_male": {
+  "body": "animal_item",
+  "item": "red_deer_male",
+  "measure": "red_deer_male-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "eagle_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1.5,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 10,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "sprint"
+   }
+  },
+  "threats": [
+   "eagle_stylized"
+  ]
+ },
+ "female_deer": {
+  "body": "animal_item",
+  "item": "female_deer",
+  "measure": "female_deer-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "eagle_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1.5,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "follow": {
+    "weight": 6,
+    "to": "stags",
+    "far": 6,
+    "near": 2,
+    "clip": "trot",
+    "stand": "idle"
+   }
+  },
+  "stags": [
+   "red_deer_male"
+  ]
+ }
+}

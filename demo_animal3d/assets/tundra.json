@@ -1,0 +1,532 @@
+{
+ "wolf": {
+  "body": "animal_item",
+  "item": "wolf",
+  "measure": "wolf-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 26,
+   "kinds": [
+    "reindeer"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "prey": [
+   "reindeer"
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 24,
+    "near": 1,
+    "speed": 0,
+    "clip": "run",
+    "stand": "idle"
+   },
+   "strike": {
+    "weight": 40,
+    "at": "prey",
+    "reach": 1.6,
+    "slack": 0.8,
+    "clips": [
+     "attack_low",
+     "attack_high"
+    ],
+    "land": 0.6,
+    "damage": 50,
+    "wait": [
+     0.2,
+     0.6
+    ],
+    "commit": true
+   },
+   "feed": {
+    "weight": 10,
+    "at": "prey",
+    "range": 26,
+    "near": 1.2,
+    "speed": 0,
+    "clip": "trot",
+    "stand": "eat",
+    "for": [
+     20,
+     30
+    ]
+   }
+  }
+ },
+ "reindeer": {
+  "body": "animal_item",
+  "item": "reindeer",
+  "measure": "reindeer-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 20,
+   "kinds": [
+    "wolf"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "threats": [
+   "wolf"
+  ],
+  "dies": "fall",
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 18,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "run"
+   },
+   "reel": {
+    "weight": 30,
+    "for": 2,
+    "clips": [
+     "idle_2"
+    ]
+   },
+   "fall": {
+    "clip": "die",
+    "rest": "die",
+    "for": 600,
+    "commit": true
+   }
+  }
+ },
+ "polar_bear_stylized": {
+  "body": "animal_item",
+  "item": "polar_bear_stylized",
+  "measure": "polar_bear_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 24,
+   "kinds": [
+    "wolf"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "threats": [
+   "wolf"
+  ],
+  "young": [
+   "polar_bear_cub_stylized"
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "display": {
+    "weight": 9,
+    "at": "threats",
+    "range": 16,
+    "clips": [
+     "attack_2"
+    ],
+    "type": "growl",
+    "loud": 20,
+    "last": 3
+   },
+   "follow": {
+    "weight": 6,
+    "to": "young",
+    "far": 12,
+    "near": 2,
+    "clip": "run",
+    "stand": "idle"
+   }
+  }
+ },
+ "polar_bear_cub_stylized": {
+  "body": "animal_item",
+  "item": "polar_bear_cub_stylized",
+  "measure": "polar_bear_cub_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 360,
+   "range": 10,
+   "kinds": [
+    "polar_bear_stylized"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "kin": [
+   "polar_bear_stylized"
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "hide": {
+    "weight": 10,
+    "from": "kin",
+    "range": 3,
+    "in": "fall",
+    "hold": "play",
+    "out": "get_up",
+    "for": [
+     6,
+     10
+    ],
+    "again": 15,
+    "commit": true
+   }
+  }
+ },
+ "mammoth": {
+  "body": "animal_item",
+  "item": "mammoth",
+  "measure": "mammoth-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 26,
+   "kinds": [
+    "wolf"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "threats": [
+   "wolf"
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "call": {
+    "weight": 12,
+    "at": "threats",
+    "range": 24,
+    "clip": "call",
+    "type": "trumpet",
+    "loud": 80,
+    "last": 4
+   }
+  }
+ },
+ "raven": {
+  "body": "flock_item",
+  "item": "raven",
+  "measure": "raven-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 360,
+   "range": 60,
+   "kinds": [
+    "reindeer"
+   ]
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "ground": [
+   "hop",
+   "walk"
+  ],
+  "takeoff": [],
+  "landing": [],
+  "turn": 3,
+  "air": {
+   "climb": 2.5,
+   "floor": 6
+  },
+  "rivals": [
+   "wolf"
+  ],
+  "prey": [
+   "reindeer"
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "feed": {
+    "weight": 10,
+    "at": "prey",
+    "range": 60,
+    "near": 1.2,
+    "speed": 0,
+    "clip": "fly",
+    "stand": "eat",
+    "for": [
+     10,
+     20
+    ],
+    "clear": {
+     "of": "rivals",
+     "within": 4
+    }
+   }
+  }
+ }
+}

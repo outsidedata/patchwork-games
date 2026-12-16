@@ -1,0 +1,815 @@
+{
+  "world": {
+    "seed": 1,
+    "defs": [
+      "henhouse",
+      "demo_animal3d"
+    ],
+    "loader": {
+      "assets": {
+        "demo_animal3d": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/demo_animal3d.json",
+          "preload": true
+        },
+        "checker": {
+          "type": "texture",
+          "url": "/games/demo_animal3d/assets/checker.png",
+          "wrap": "repeat"
+        },
+        "field": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/henhouse/henhouse.field.json",
+          "preload": true
+        },
+        "henhouse": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/henhouse.json",
+          "preload": true
+        }
+      }
+    },
+    "world3d": {
+      "place": "henhouse.art",
+      "animals": {
+        "fox": "fox",
+        "chicken": "chicken",
+        "chicken_stylized": "chicken_stylized",
+        "rooster": "rooster",
+        "bloodhound": "bloodhound",
+        "goose": "goose"
+      }
+    },
+    "terrain3d": {
+      "field": "field",
+      "rings": [
+        {
+          "reach": 64,
+          "seg": 64
+        },
+        {
+          "reach": 256,
+          "seg": 64
+        }
+      ],
+      "shadowReach": 64,
+      "budget": 8,
+      "seabed": false
+    },
+    "walker": {
+      "kinds": {
+        "fox": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "chicken": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "chicken_stylized": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "rooster": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "bloodhound": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "goose": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        }
+      },
+      "mods": {
+        "height": "terrain3d",
+        "depth": "terrain3d",
+        "cell": "terrain3d"
+      }
+    },
+    "npc3d": {
+      "mods": {
+        "bodies": [
+          "animal3d",
+          "instinct"
+        ],
+        "behaviors": [
+          "hunger",
+          "instinct"
+        ]
+      }
+    },
+    "item3d": {
+      "items": {}
+    },
+    "shipped": {
+      "plugins": [
+        "hunger",
+        "instinct"
+      ]
+    },
+    "kinematics3d": {
+      "mods": {
+        "behaviors": [
+          "animal3d"
+        ]
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "supershader3d",
+    "item3d",
+    "terrain3d",
+    "animal3d",
+    "npc3d",
+    "world3d",
+    "environment3d",
+    "render3d",
+    "stats"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 960,
+      "height": 540
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "render3d": {
+      "camera": {
+        "fov": 60,
+        "near": 0.1,
+        "far": 400,
+        "at": [
+          40,
+          20,
+          -10
+        ],
+        "look": [
+          40,
+          0,
+          40
+        ]
+      },
+      "pixelRatio": 2,
+      "tone": "neutral",
+      "exposure": 1.2,
+      "shadows": "soft",
+      "background": "#9fb4cc"
+    },
+    "environment3d": {
+      "sun": {
+        "at": [
+          12,
+          30,
+          -10
+        ],
+        "color": "#ffe9d6",
+        "power": 2.2,
+        "shadow": {
+          "map": 2048,
+          "half": 60,
+          "near": 1,
+          "far": 200,
+          "distance": 100,
+          "bias": -0.0004,
+          "normalBias": 0.03
+        }
+      },
+      "sky": {
+        "color": "#b8c8e0",
+        "ground": "#404040",
+        "power": 1
+      }
+    },
+    "player": {
+      "seat": 0,
+      "pos": [
+        40,
+        20,
+        -10
+      ],
+      "view": [
+        0,
+        0
+      ],
+      "stick": [
+        0,
+        0
+      ],
+      "up": false,
+      "down": false,
+      "pace": 0,
+      "placed": false
+    },
+    "start": {
+      "slot": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "view": [
+        0,
+        0
+      ]
+    },
+    "npc3d": {
+      "time": 0,
+      "sounds": [],
+      "next": 1
+    },
+    "fox": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "fox",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "chicken": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "chicken",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "chicken_stylized": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "chicken_stylized",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "rooster": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "rooster",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "bloodhound": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "bloodhound",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "goose": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "goose",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "egg": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "held": 0
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "npc3d"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "pos": [
+        40,
+        15,
+        -5
+      ],
+      "view": [
+        0,
+        -0.35
+      ]
+    }
+  ]
+}

@@ -1,0 +1,982 @@
+{
+  "world": {
+    "seed": 1,
+    "defs": [
+      "stampede",
+      "demo_animal3d"
+    ],
+    "loader": {
+      "assets": {
+        "demo_animal3d": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/demo_animal3d.json",
+          "preload": true
+        },
+        "field": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.field.json",
+          "preload": true
+        },
+        "checker": {
+          "type": "texture",
+          "url": "/games/demo_animal3d/assets/checker.png",
+          "wrap": "repeat"
+        },
+        "stampede": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede.json",
+          "preload": true
+        },
+        "lion_stylized-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/lion_stylized.glb",
+          "preload": true
+        },
+        "lion_stylized-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/lion_stylized.item.json",
+          "preload": true
+        },
+        "lion_stylized-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/lion_stylized.table.json",
+          "preload": true
+        },
+        "lion_stylized_2-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/lion_stylized_2.glb",
+          "preload": true
+        },
+        "lion_stylized_2-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/lion_stylized_2.item.json",
+          "preload": true
+        },
+        "lion_stylized_2-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/lion_stylized_2.table.json",
+          "preload": true
+        },
+        "elephant_stylized-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/elephant_stylized.glb",
+          "preload": true
+        },
+        "elephant_stylized-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/elephant_stylized.item.json",
+          "preload": true
+        },
+        "elephant_stylized-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/elephant_stylized.table.json",
+          "preload": true
+        },
+        "rhinoceros-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/rhinoceros.glb",
+          "preload": true
+        },
+        "rhinoceros-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/rhinoceros.item.json",
+          "preload": true
+        },
+        "rhinoceros-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/rhinoceros.table.json",
+          "preload": true
+        },
+        "rhino_stylized-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/rhino_stylized.glb",
+          "preload": true
+        },
+        "rhino_stylized-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/rhino_stylized.item.json",
+          "preload": true
+        },
+        "rhino_stylized-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/rhino_stylized.table.json",
+          "preload": true
+        },
+        "buffalo_stylized-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/buffalo_stylized.glb",
+          "preload": true
+        },
+        "buffalo_stylized-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/buffalo_stylized.item.json",
+          "preload": true
+        },
+        "buffalo_stylized-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/buffalo_stylized.table.json",
+          "preload": true
+        },
+        "stampede.art.glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.glb",
+          "preload": true
+        },
+        "stampede.art.looks": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.looks.json",
+          "preload": true
+        },
+        "stampede.art.clips": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.clips.json",
+          "preload": true
+        },
+        "stampede.art.shapes3d": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.shapes3d.json",
+          "preload": true
+        },
+        "stampede.art.nav": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.nav.json",
+          "preload": true
+        },
+        "stampede.art.hollows": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.hollows.json",
+          "preload": true
+        },
+        "stampede.art.effects": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.effects.json",
+          "preload": true
+        },
+        "stampede.art.crowd": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.crowd.json",
+          "preload": true
+        },
+        "stampede.art.hairs": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.hairs.json",
+          "preload": true
+        },
+        "stampede.art.interactions": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.interactions.json",
+          "preload": true
+        },
+        "stampede.art.rooms": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.rooms.json",
+          "preload": true
+        },
+        "stampede.art.world": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.world.json",
+          "preload": true
+        },
+        "stampede.art.areas": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.areas.json",
+          "preload": true
+        },
+        "stampede.art_pictures": {
+          "type": "texture",
+          "url": "/games/demo_animal3d/assets/stampede/looks/stampede.art.pictures.ktx2",
+          "preload": true
+        },
+        "stampede.art.animals": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/stampede/stampede.art.animals.json",
+          "preload": true
+        }
+      }
+    },
+    "world3d": {
+      "place": "stampede.art",
+      "animals": {
+        "lion_stylized": "lion_stylized",
+        "lion_stylized_2": "lion_stylized_2",
+        "elephant_stylized": "elephant_stylized",
+        "rhinoceros": "rhinoceros",
+        "rhino_stylized": "rhino_stylized",
+        "buffalo_stylized": "buffalo_stylized"
+      }
+    },
+    "terrain3d": {
+      "field": "field",
+      "rings": [
+        {
+          "reach": 64,
+          "seg": 64
+        },
+        {
+          "reach": 256,
+          "seg": 64
+        }
+      ],
+      "shadowReach": 64,
+      "budget": 8,
+      "seabed": false
+    },
+    "walker": {
+      "kinds": {
+        "lion_stylized": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "lion_stylized_2": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "elephant_stylized": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "rhinoceros": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "rhino_stylized": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "buffalo_stylized": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        }
+      },
+      "mods": {
+        "height": "terrain3d",
+        "depth": "terrain3d",
+        "cell": "terrain3d"
+      }
+    },
+    "npc3d": {
+      "mods": {
+        "bodies": [
+          "animal3d"
+        ],
+        "behaviors": [
+          "hunger",
+          "instinct"
+        ]
+      }
+    },
+    "item3d": {
+      "items": {
+        "lion_stylized": {
+          "glb": "lion_stylized-glb",
+          "file": "lion_stylized-item"
+        },
+        "lion_stylized_2": {
+          "glb": "lion_stylized_2-glb",
+          "file": "lion_stylized_2-item"
+        },
+        "elephant_stylized": {
+          "glb": "elephant_stylized-glb",
+          "file": "elephant_stylized-item"
+        },
+        "rhinoceros": {
+          "glb": "rhinoceros-glb",
+          "file": "rhinoceros-item"
+        },
+        "rhino_stylized": {
+          "glb": "rhino_stylized-glb",
+          "file": "rhino_stylized-item"
+        },
+        "buffalo_stylized": {
+          "glb": "buffalo_stylized-glb",
+          "file": "buffalo_stylized-item"
+        }
+      }
+    },
+    "shipped": {
+      "plugins": [
+        "hunger",
+        "instinct"
+      ]
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "supershader3d",
+    "item3d",
+    "terrain3d",
+    "animal3d",
+    "npc3d",
+    "world3d",
+    "environment3d",
+    "render3d",
+    "stats"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 960,
+      "height": 540
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "render3d": {
+      "camera": {
+        "fov": 60,
+        "near": 0.1,
+        "far": 400,
+        "at": [
+          40,
+          20,
+          -10
+        ],
+        "look": [
+          40,
+          0,
+          40
+        ]
+      },
+      "pixelRatio": 2,
+      "tone": "neutral",
+      "exposure": 1.2,
+      "shadows": "soft",
+      "background": "#9fb4cc"
+    },
+    "environment3d": {
+      "sun": {
+        "at": [
+          12,
+          30,
+          -10
+        ],
+        "color": "#ffe9d6",
+        "power": 2.2,
+        "shadow": {
+          "map": 2048,
+          "half": 60,
+          "near": 1,
+          "far": 200,
+          "distance": 100,
+          "bias": -0.0004,
+          "normalBias": 0.03
+        }
+      },
+      "sky": {
+        "color": "#b8c8e0",
+        "ground": "#404040",
+        "power": 1
+      }
+    },
+    "player": {
+      "seat": 0,
+      "pos": [
+        40,
+        20,
+        -10
+      ],
+      "view": [
+        0,
+        0
+      ],
+      "stick": [
+        0,
+        0
+      ],
+      "up": false,
+      "down": false,
+      "pace": 0,
+      "placed": false
+    },
+    "start": {
+      "slot": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "view": [
+        0,
+        0
+      ]
+    },
+    "npc3d": {
+      "time": 0,
+      "sounds": [],
+      "next": 1
+    },
+    "lion_stylized": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "lion_stylized",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 300,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "lion_stylized_2": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "lion_stylized_2",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 300,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "elephant_stylized": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "elephant_stylized",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 240,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "rhinoceros": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "rhinoceros",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 240,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "rhino_stylized": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "rhino_stylized",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 240,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "buffalo_stylized": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "buffalo_stylized",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 240,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "npc3d"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "pos": [
+        40,
+        15,
+        -5
+      ],
+      "view": [
+        0,
+        -0.35
+      ]
+    }
+  ]
+}

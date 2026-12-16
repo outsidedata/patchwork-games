@@ -108,6 +108,19 @@ export const PLACES: Place[] = [
   { stronghold: 'animals/trail', folder: 'trail', scene: 'trail.scene.json', field: 'trail/trail.field.json' },
   { stronghold: 'animals/waterhole', folder: 'waterhole', scene: 'waterhole.scene.json', field: 'waterhole/waterhole.field.json' },
   { stronghold: 'animals/underwater', folder: 'underwater', scene: 'underwater.scene.json', field: 'underwater/underwater.field.json' },
+  { stronghold: 'animals/stampede', folder: 'stampede', scene: 'stampede.scene.json', field: 'stampede/stampede.field.json' },
+  { stronghold: 'animals/barn', folder: 'barn', scene: 'barn.scene.json', field: 'barn/barn.field.json' },
+  { stronghold: 'animals/shore', folder: 'shore', scene: 'shore.scene.json', field: 'shore/shore.field.json' },
+  { stronghold: 'animals/treetops', folder: 'treetops', scene: 'treetops.scene.json', field: 'treetops/treetops.field.json' },
+  { stronghold: 'animals/oasis', folder: 'oasis', scene: 'oasis.scene.json', field: 'oasis/oasis.field.json' },
+  { stronghold: 'animals/ledge', folder: 'ledge', scene: 'ledge.scene.json', field: 'ledge/ledge.field.json' },
+  { stronghold: 'animals/burrow', folder: 'burrow', scene: 'burrow.scene.json', field: 'burrow/burrow.field.json' },
+  { stronghold: 'animals/tundra', folder: 'tundra', scene: 'tundra.scene.json', field: 'tundra/tundra.field.json' },
+  { stronghold: 'animals/henhouse', folder: 'henhouse', scene: 'henhouse.scene.json', field: 'henhouse/henhouse.field.json' },
+  { stronghold: 'animals/carcass', folder: 'carcass', scene: 'carcass.scene.json', field: 'carcass/carcass.field.json' },
+  { stronghold: 'animals/river', folder: 'river', scene: 'river.scene.json', field: 'river/river.field.json' },
+  { stronghold: 'animals/savanna', folder: 'savanna', scene: 'savanna.scene.json', field: 'savanna/savanna.field.json' },
+  { stronghold: 'animals/ford', folder: 'ford', scene: 'ford.scene.json', field: 'ford/ford.field.json' },
 ]
 export const GAME = { assets: here, url: URL, animals: path.join(here, 'demo_animal3d.animals.json') }
 

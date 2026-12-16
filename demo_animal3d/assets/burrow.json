@@ -1,0 +1,482 @@
+{
+ "lynx": {
+  "body": "animal_item",
+  "item": "lynx",
+  "measure": "lynx-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 270,
+   "range": 26,
+   "kinds": [
+    "rabbit",
+    "sand_mouse_stylized",
+    "hamster_stylized",
+    "tortoise_stylized"
+   ]
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "chase": {
+    "weight": 5,
+    "at": "prey",
+    "range": 24,
+    "near": 1,
+    "speed": 0,
+    "clip": "sprint",
+    "stand": "hunt",
+    "tire": {
+     "after": [
+      8,
+      14
+     ],
+     "rest": 40
+    }
+   }
+  },
+  "prey": [
+   "rabbit",
+   "sand_mouse_stylized",
+   "hamster_stylized"
+  ]
+ },
+ "coyote_stylized": {
+  "body": "animal_item",
+  "item": "coyote_stylized",
+  "measure": "coyote_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 200,
+   "range": 10,
+   "kinds": [
+    "rabbit"
+   ]
+  },
+  "quarry": [
+   "rabbit"
+  ],
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "track": {
+    "weight": 7,
+    "of": "quarry",
+    "nose": 4,
+    "clip": "walk",
+    "point": "howl"
+   }
+  }
+ },
+ "rabbit": {
+  "body": "animal_item",
+  "item": "rabbit",
+  "measure": "rabbit-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 14,
+   "kinds": [
+    "lynx",
+    "coyote_stylized"
+   ]
+  },
+  "trail": {
+   "every": 2,
+   "keep": 60
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "shy": {
+    "weight": 8,
+    "from": "threats",
+    "range": 12,
+    "away": 25,
+    "bounds": [
+     200,
+     200
+    ],
+    "clip": "hop_fast"
+   }
+  },
+  "threats": [
+   "lynx",
+   "coyote_stylized"
+  ]
+ },
+ "sand_mouse_stylized": {
+  "body": "animal_item",
+  "item": "sand_mouse_stylized",
+  "measure": "sand_mouse_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 12,
+   "kinds": [
+    "lynx",
+    "coyote_stylized"
+   ]
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "hide": {
+    "weight": 10,
+    "from": "threats",
+    "range": 10,
+    "in": "dig",
+    "out": "unburrow",
+    "for": [
+     8,
+     14
+    ],
+    "again": 20,
+    "commit": true
+   }
+  },
+  "threats": [
+   "lynx",
+   "coyote_stylized"
+  ]
+ },
+ "hamster_stylized": {
+  "body": "animal_item",
+  "item": "hamster_stylized",
+  "measure": "hamster_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 12,
+   "kinds": [
+    "lynx",
+    "coyote_stylized"
+   ]
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "hide": {
+    "weight": 10,
+    "from": "threats",
+    "range": 10,
+    "in": "attack_roll",
+    "out": "idle",
+    "for": [
+     8,
+     14
+    ],
+    "again": 20,
+    "commit": true
+   }
+  },
+  "threats": [
+   "lynx",
+   "coyote_stylized"
+  ]
+ },
+ "tortoise_stylized": {
+  "body": "animal_item",
+  "item": "tortoise_stylized",
+  "measure": "tortoise_stylized-table",
+  "radius": 0.4,
+  "tall": 1,
+  "arrive": 0.5,
+  "stall": {
+   "speed": 0.2,
+   "time": 1.5
+  },
+  "tilt": {
+   "along": 0.5,
+   "across": 0.25,
+   "ease": 8
+  },
+  "lays": {
+   "pitch": 1,
+   "roll": 1
+  },
+  "look": {
+   "rate": 3,
+   "reach": 0
+  },
+  "notice": {
+   "time": 1,
+   "fall": 1
+  },
+  "memory": 3,
+  "think": 30,
+  "stay": 1.5,
+  "whim": 1,
+  "react": [
+   0.3,
+   1
+  ],
+  "sight": {
+   "eye": 0.8,
+   "at": 0.5,
+   "cone": 340,
+   "range": 12,
+   "kinds": [
+    "lynx",
+    "coyote_stylized"
+   ]
+  },
+  "behaviors": {
+   "den": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "prowl": {
+    "weight": 1,
+    "for": [
+     6,
+     14
+    ]
+   },
+   "hide": {
+    "weight": 10,
+    "from": "threats",
+    "range": 10,
+    "in": "hide",
+    "out": "idle",
+    "for": [
+     10,
+     16
+    ],
+    "again": 20,
+    "commit": true
+   }
+  },
+  "threats": [
+   "lynx",
+   "coyote_stylized"
+  ]
+ }
+}

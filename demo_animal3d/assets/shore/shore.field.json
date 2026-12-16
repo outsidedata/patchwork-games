@@ -1,0 +1,65 @@
+{
+  "program": {
+    "world": 1000,
+    "hscale": 1,
+    "sea": 0.5,
+    "flood": true,
+    "out": "flat",
+    "nodes": [
+      {
+        "id": "flat",
+        "op": "const",
+        "value": 0.2
+      }
+    ]
+  },
+  "analysis": {
+    "slopeStep": 1.5,
+    "curveStep": 4,
+    "positionRadius": 18,
+    "occlusionRadius": 30,
+    "occlusionSteps": 5,
+    "cliffProbe": 12,
+    "cliffSlope": 0.5,
+    "cliffDrop": 7,
+    "flatAngle": 0.03,
+    "records": 50000
+  },
+  "ground": {
+    "roughness": 0.9,
+    "layers": [
+      {
+        "name": "checker",
+        "map": "checker",
+        "scale": 2
+      }
+    ]
+  },
+  "surfaces": {},
+  "layers": [
+    {
+      "at": [
+        0,
+        0
+      ],
+      "size": 0,
+      "px": 0,
+      "strokes": []
+    }
+  ],
+  "heightmaps": [
+    {
+      "map": "pond",
+      "at": [
+        60,
+        -30
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "size": 36,
+      "scale": 3
+    }
+  ]
+}

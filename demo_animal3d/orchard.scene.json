@@ -1,0 +1,1105 @@
+{
+  "world": {
+    "seed": 1,
+    "defs": [
+      "orchard",
+      "demo_animal3d"
+    ],
+    "loader": {
+      "assets": {
+        "demo_animal3d": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/demo_animal3d.json",
+          "preload": true
+        },
+        "field": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.field.json",
+          "preload": true
+        },
+        "checker": {
+          "type": "texture",
+          "url": "/games/demo_animal3d/assets/checker.png",
+          "wrap": "repeat"
+        },
+        "orchard": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard.json",
+          "preload": true
+        },
+        "orchard.art.glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.glb",
+          "preload": true
+        },
+        "orchard.art.looks": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.looks.json",
+          "preload": true
+        },
+        "orchard.art.clips": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.clips.json",
+          "preload": true
+        },
+        "orchard.art.shapes3d": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.shapes3d.json",
+          "preload": true
+        },
+        "orchard.art.nav": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.nav.json",
+          "preload": true
+        },
+        "orchard.art.hollows": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.hollows.json",
+          "preload": true
+        },
+        "orchard.art.effects": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.effects.json",
+          "preload": true
+        },
+        "orchard.art.crowd": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.crowd.json",
+          "preload": true
+        },
+        "orchard.art.hairs": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.hairs.json",
+          "preload": true
+        },
+        "orchard.art.interactions": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.interactions.json",
+          "preload": true
+        },
+        "orchard.art.rooms": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.rooms.json",
+          "preload": true
+        },
+        "orchard.art.world": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.world.json",
+          "preload": true
+        },
+        "orchard.art.areas": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.areas.json",
+          "preload": true
+        },
+        "orchard.art_pictures": {
+          "type": "texture",
+          "url": "/games/demo_animal3d/assets/orchard/looks/orchard.art.pictures.ktx2",
+          "preload": true
+        },
+        "orchard.art.animals": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/orchard/orchard.art.animals.json",
+          "preload": true
+        },
+        "doberman_stylized-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/doberman_stylized.glb",
+          "preload": true
+        },
+        "doberman_stylized-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/doberman_stylized.item.json",
+          "preload": true
+        },
+        "doberman_stylized-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/doberman_stylized.table.json",
+          "preload": true
+        },
+        "cat-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/cat.glb",
+          "preload": true
+        },
+        "cat-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/cat.item.json",
+          "preload": true
+        },
+        "cat-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/cat.table.json",
+          "preload": true
+        },
+        "pig-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/pig.glb",
+          "preload": true
+        },
+        "pig-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/pig.item.json",
+          "preload": true
+        },
+        "pig-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/pig.table.json",
+          "preload": true
+        },
+        "piglet-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/piglet.glb",
+          "preload": true
+        },
+        "piglet-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/piglet.item.json",
+          "preload": true
+        },
+        "piglet-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/piglet.table.json",
+          "preload": true
+        },
+        "black_bear-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/black_bear.glb",
+          "preload": true
+        },
+        "black_bear-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/black_bear.item.json",
+          "preload": true
+        },
+        "black_bear-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/black_bear.table.json",
+          "preload": true
+        },
+        "boar-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/boar.glb",
+          "preload": true
+        },
+        "boar-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/boar.item.json",
+          "preload": true
+        },
+        "boar-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/boar.table.json",
+          "preload": true
+        },
+        "wild_boar-glb": {
+          "type": "binary",
+          "url": "/games/demo_animal3d/assets/items/wild_boar.glb",
+          "preload": true
+        },
+        "wild_boar-item": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/wild_boar.item.json",
+          "preload": true
+        },
+        "wild_boar-table": {
+          "type": "json",
+          "url": "/games/demo_animal3d/assets/items/wild_boar.table.json",
+          "preload": true
+        }
+      }
+    },
+    "world3d": {
+      "place": "orchard.art",
+      "animals": {
+        "doberman_stylized": "doberman_stylized",
+        "cat": "cat",
+        "pig": "pig",
+        "piglet": "piglet",
+        "black_bear": "black_bear",
+        "boar": "boar",
+        "wild_boar": "wild_boar"
+      }
+    },
+    "terrain3d": {
+      "field": "field",
+      "rings": [
+        {
+          "reach": 64,
+          "seg": 64
+        },
+        {
+          "reach": 256,
+          "seg": 64
+        }
+      ],
+      "shadowReach": 64,
+      "budget": 8,
+      "seabed": false
+    },
+    "walker": {
+      "kinds": {
+        "doberman_stylized": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "cat": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "pig": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "piglet": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "black_bear": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "boar": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        },
+        "wild_boar": {
+          "radius": 0.4,
+          "height": 1,
+          "accel": 6,
+          "turnRate": 5,
+          "turnMax": 5,
+          "gravity": 9.8,
+          "jumpH": 0,
+          "step": 0.5,
+          "maxSlope": 0.8,
+          "slopeBand": 0.1,
+          "slide": 2,
+          "wade": 0,
+          "span": 0.3,
+          "probe": 0.6,
+          "seekSpeed": 1
+        }
+      },
+      "mods": {
+        "height": "terrain3d",
+        "depth": "terrain3d",
+        "cell": "terrain3d"
+      }
+    },
+    "npc3d": {
+      "mods": {
+        "bodies": [
+          "animal3d"
+        ],
+        "behaviors": [
+          "hunger",
+          "instinct"
+        ]
+      }
+    },
+    "item3d": {
+      "items": {
+        "doberman_stylized": {
+          "glb": "doberman_stylized-glb",
+          "file": "doberman_stylized-item"
+        },
+        "cat": {
+          "glb": "cat-glb",
+          "file": "cat-item"
+        },
+        "pig": {
+          "glb": "pig-glb",
+          "file": "pig-item"
+        },
+        "piglet": {
+          "glb": "piglet-glb",
+          "file": "piglet-item"
+        },
+        "black_bear": {
+          "glb": "black_bear-glb",
+          "file": "black_bear-item"
+        },
+        "boar": {
+          "glb": "boar-glb",
+          "file": "boar-item"
+        },
+        "wild_boar": {
+          "glb": "wild_boar-glb",
+          "file": "wild_boar-item"
+        }
+      }
+    },
+    "shipped": {
+      "plugins": [
+        "hunger",
+        "instinct"
+      ]
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "supershader3d",
+    "item3d",
+    "terrain3d",
+    "animal3d",
+    "npc3d",
+    "world3d",
+    "environment3d",
+    "render3d",
+    "stats"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 960,
+      "height": 540
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "render3d": {
+      "camera": {
+        "fov": 60,
+        "near": 0.1,
+        "far": 400,
+        "at": [
+          40,
+          20,
+          -10
+        ],
+        "look": [
+          40,
+          0,
+          40
+        ]
+      },
+      "pixelRatio": 2,
+      "tone": "neutral",
+      "exposure": 1.2,
+      "shadows": "soft",
+      "background": "#9fb4cc"
+    },
+    "environment3d": {
+      "sun": {
+        "at": [
+          12,
+          30,
+          -10
+        ],
+        "color": "#ffe9d6",
+        "power": 2.2,
+        "shadow": {
+          "map": 2048,
+          "half": 60,
+          "near": 1,
+          "far": 200,
+          "distance": 100,
+          "bias": -0.0004,
+          "normalBias": 0.03
+        }
+      },
+      "sky": {
+        "color": "#b8c8e0",
+        "ground": "#404040",
+        "power": 1
+      }
+    },
+    "player": {
+      "seat": 0,
+      "pos": [
+        40,
+        20,
+        -10
+      ],
+      "view": [
+        0,
+        0
+      ],
+      "stick": [
+        0,
+        0
+      ],
+      "up": false,
+      "down": false,
+      "pace": 0,
+      "placed": false
+    },
+    "start": {
+      "slot": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "view": [
+        0,
+        0
+      ]
+    },
+    "npc3d": {
+      "time": 0,
+      "sounds": [],
+      "next": 1
+    },
+    "doberman_stylized": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "doberman_stylized",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "cat": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "cat",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "pig": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "pig",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "piglet": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "piglet",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "black_bear": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "black_bear",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "boar": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "boar",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    },
+    "wild_boar": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": true,
+      "sliding": false,
+      "speed": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "side": 0,
+      "turned": 0,
+      "limp": false,
+      "rest": null,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "pitch": 0,
+      "roll": 0,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "since": 0,
+      "walking": false,
+      "pace": 0,
+      "body": "wild_boar",
+      "verb": "idle",
+      "clipT": 0,
+      "hp": 100,
+      "dead": false,
+      "hurt": 0,
+      "target": 0,
+      "next": 0,
+      "shot": null,
+      "toward": null,
+      "stage": 0,
+      "began": 0,
+      "by": 0,
+      "reeled": 0,
+      "swimming": false,
+      "spent": 0,
+      "tired": 0,
+      "mode": "ground",
+      "step": 0,
+      "flight": "",
+      "dry": "",
+      "hid": 0,
+      "fed": [],
+      "called": [],
+      "carried": [],
+      "laid": 0,
+      "pointed": [],
+      "trail": [],
+      "held": 0
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "npc3d"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "pos": [
+        40,
+        15,
+        -5
+      ],
+      "view": [
+        0,
+        -0.35
+      ]
+    }
+  ]
+}
