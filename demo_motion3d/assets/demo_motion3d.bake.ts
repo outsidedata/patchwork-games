@@ -15,6 +15,9 @@
 //   the stances' props   greatsword.glb, sword.glb, shield.glb, axe.glb, pistol.glb, bow.glb,
 //                        torch.glb and wand.glb, the stand-ins each stance carries, with their `grip`
 //                        and, held in two hands, `second` (`props.mjs`)
+//   the solved place     the library's `demo_motion3d` solver baked into the world3d place `solved.scene.json`
+//                        names (`PLACES`, world3d's `bakePlaces`): main's stations standing where main stands
+//                        them; `yarn bake demo_motion3d solved` bakes it alone, after the rest
 //   checker-1024.webp    the ground's checkerboard, drawn here from nothing: `squares`
 //                        squares a side in two greys, `light` and `dark`, each with a `line` pixel rim
 //                        of `rim` grey, so a repeat of the map is `squares` squares across
@@ -23,6 +26,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import type { Tools } from '#scripts/bake.ts'
+import { bakePlaces, type Place } from '#plugins/world3d/world3d.bake.ts'
 
 const here = import.meta.dirname
 const root = path.join(here, '..', '..', '..')
@@ -69,7 +73,18 @@ function png(size: number, grey: (x: number, y: number) => number): Buffer {
   ])
 }
 
-export default async ({ blender, webp, scratch }: Tools) => {
+// The places world3d bakes (`plugins/world3d/world3d.bake.ts`): `solved`, main's stations from the library's
+// `demo_motion3d` solver, on no land of its own (the scene's terrain3d is main's).
+export const PLACES: Place[] = [{ stronghold: 'demo_motion3d', folder: 'solved', scene: 'solved.scene.json' }]
+export const GAME = { assets: here, url: '/games/demo_motion3d/assets/' }
+const chosen = process.argv[3]
+
+export default async (tools: Tools) => {
+  if (chosen === undefined) await bakeYard(tools)
+  await bakePlaces(tools, GAME, PLACES, chosen)
+}
+
+async function bakeYard({ blender, webp, scratch }: Tools) {
   // the checkerboard
   const cell = SIZE / CHECKER.squares
   const raw = scratch('checker.png')

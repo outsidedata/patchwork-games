@@ -46,6 +46,13 @@ panel tunes motion3d's settings and whose readout shows what the body is doing. 
   L1/LB guard, R1/RB light, R2/RT heavy, ○/B special, L2/LT skill, d-pad left hit, right taunt, up and
   down zoom, Options die, Share the cup.
 
+## The solved yard
+
+`dev.html?scene=solved` is main's yard baked into a world3d place from the library's `demo_motion3d` solver, every
+station a kit item of pro-ng's standing where main stands it, its spaces handed to motion3d by world3d
+(`solved.sim.ts`; `yarn bake demo_motion3d solved`). The lift, the jump pad, the car and the dummy are the game's
+own rows, as in main. A test boots both and checks motion3d is offered the same at every station.
+
 ## How it is made
 
 - The seat's `player` row is the X Bot. Its rule (`player.sim.ts`) picks what the body does each step:

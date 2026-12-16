@@ -6,12 +6,12 @@
 // drops back to the ground. In front of the chair it sits, its hips on the seat, and stands again.
 import { expect, test } from 'vitest'
 import { boot, type Arg, type Row, type Scene, type Truth, type W } from '#engine/engine.ts'
-import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
+import { connection, load, manager, modsOf, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
 import { possessed } from '#addons/player/player.addon.ts'
 import * as THREE from 'three'
 import { motion3d } from '#plugins/motion3d/motion3d.plugin.ts'
 import { downOf, posed, secondsIn } from '#plugins/motion3d/motion3d.play.ts'
-import { carrying, reachesOf, type File } from '#plugins/motion3d/motion3d.sim.ts'
+import { carrying, reachesOf, type Faces, type File, type Spaces } from '#plugins/motion3d/motion3d.sim.ts'
 import { sim } from './demo_motion3d.sim.ts'
 import { blowAt } from './dummy.sim.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
@@ -1528,4 +1528,36 @@ test('jumped into the cave the arms draw the torch while it falls, and hold it a
   until(() => me().data.grounded, 60 * 3)
   until(() => me().data.upperMotion === 'hold', 60 * 4)
   expect(me().data.upperSpace).toBe(cave.id)
+})
+
+// solved, main's yard baked into a world3d place from the library's demo_motion3d solver (`solved.sim.ts`): motion3d
+// is offered the same at every station as in main. At the middle of each of main's station spaces, a metre and its top
+// over its foot, and at every station's box side, the spaces both scenes hand motion3d (their activities, priority,
+// data, whether each holds the point, how far it is, every point placed in the world) and the box sides it may
+// traverse are the same, but for their ids (and a side's number, which only numbers it: the place's box may name its
+// sides from another corner).
+test('solved offers motion3d at every station of main exactly what main offers', async () => {
+  const truth = boot(file as Scene, sim)
+  const rooms = await load(truth, import.meta.url)
+  truth.step(DT)
+  const offered = (w: W, at: number[]) => {
+    const spaces = modsOf<Spaces>(w.world, 'motion3d', 'spaces').flatMap(f => f(w, at)).map(({ id: _, ...s }) => s)
+    const faces = modsOf<Faces>(w.world, 'motion3d', 'faces').flatMap(f => f(w, at, 3)).map(({ id: _, side: __, ...f }) => f)
+    const key = (v: unknown) => JSON.stringify(v, (_k, x) => typeof x === 'number' ? Math.round(x * 1e4) / 1e4 : x)
+    return { spaces: spaces.map(key).sort(), faces: faces.map(key).sort() }
+  }
+  // each scene read as its rules read it: its world, its rows by kind, its loader's catalogue
+  const reader = (t: Truth) => ({ world: t.world, scene: { world: t.world }, all: (kind: string) => t.rows.filter(r => r.kind === kind) }) as unknown as W
+  const [hand, baked] = [reader(rooms.get('main')!), reader(rooms.get('solved')!)]
+  const kinds = hand.world.shapes3d.kinds as Record<string, { shape: Record<string, { size?: number[]; height?: number }> }>
+  const stations = rooms.get('main')!.rows.filter(r => kinds[r.kind] && !['lift', 'pad'].includes(r.kind) && !r.kind.startsWith('car'))
+  expect(stations).toHaveLength(78)
+  for (const r of stations) {
+    const s = Object.values(kinds[r.kind].shape)[0]
+    const tall = s.size ? s.size[1] : s.height ?? 0
+    for (const up of [0.01, 1, tall]) {
+      const at = [r.data.pos[0], r.data.pos[1] + up, r.data.pos[2]]
+      expect(offered(baked, at), `${r.kind} at ${at}`).toEqual(offered(hand, at))
+    }
+  }
 })
