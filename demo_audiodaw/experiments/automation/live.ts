@@ -1,5 +1,5 @@
 // A live, real-time Tone context to no device with lookAhead 0.5 (main.scene.json) and a latencyHint
-// of 3 s (Bill's number), and its output captured as it plays: a ScriptProcessorNode on
+// of 3 s (the user's number), and its output captured as it plays: a ScriptProcessorNode on
 // Tone's destination copies every block, stamped with the audio time it plays at. `run` builds the
 // graph in `setup`, starts the transport at audio time `start`, waits `seconds`, and hands back
 // channel 0 from the transport's start, so sample i is transport time i / rate.

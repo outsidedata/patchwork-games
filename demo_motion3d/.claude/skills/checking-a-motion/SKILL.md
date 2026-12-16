@@ -1,12 +1,12 @@
 ---
 name: checking-a-motion
-description: Use in demo_motion3d whenever Bill says one of the yard's interactions (an activity, a station, a motion - the bar, the wall run, the climbing wall, the drop, the landing) looks wrong, pops, floats, sinks, hangs in the air, has its feet through the floor, or snaps; when he adds a new interaction; or when he asks to check one. It is the loop that finds what is wrong with a number, shows it in a close-up screenshot, fixes it, and proves it fixed.
+description: Use in demo_motion3d whenever the user says one of the yard's interactions (an activity, a station, a motion - the bar, the wall run, the climbing wall, the drop, the landing) looks wrong, pops, floats, sinks, hangs in the air, has its feet through the floor, or snaps; when they add a new interaction; or when they ask to check one. It is the loop that finds what is wrong with a number, shows it in a close-up screenshot, fixes it, and proves it fixed.
 ---
 
 # Checking a motion
 
-Bill names an interaction. That one is the job: its station, its rows of the checklist, nothing else.
-What he says is wrong is wrong; the numbers say where and when.
+The user names an interaction. That one is the job: its station, its rows of the checklist, nothing else.
+What they say is wrong is wrong; the numbers say where and when.
 
 The checklist is `motion3d confirmations and safety checks.md` in the game: for each activity, what it
 must do (confirmations) and the safety checks every activity is held to. The dev page (`dev.html`) runs
@@ -63,7 +63,7 @@ Every command below is one plain command. The scripts are beside this file.
    `~/troupe-collection`) or the point in `yard.mjs`, then run `node games/demo_motion3d/assets/yard.mjs` and
    `node --experimental-strip-types plugins/motion3d/motion3d.offsets.ts games/demo_motion3d/assets/xbot.rig.json games/demo_motion3d/assets/xbot.motion3d.json`,
    and `git -C games diff demo_motion3d` must show only the change meant. Never in core's plugins
-   without asking Bill first (prime-directive).
+   without asking the user first (prime-directive).
 6. **Run step 2 and step 3 again** until the station has no faults and every confirmation's shot shows it.
 7. **Pin it.** Add the confirmation to that station's test in `demo_motion3d.sim.test.ts` and run that
    one test: `yarn vitest run games/demo_motion3d/demo_motion3d.sim.test.ts -t "<words of its name>"`.
