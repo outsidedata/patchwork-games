@@ -19,9 +19,9 @@
           "url": "/games/demo_nav3d/assets/ribbons.json",
           "preload": true
         },
-        "farmer_man": {
-          "type": "model",
-          "url": "/games/demo_nav3d/assets/farmer_man.glb",
+        "crowd": {
+          "type": "rig",
+          "url": "/games/demo_nav3d/assets/crowd.rig.json",
           "preload": true
         }
       }
@@ -34,9 +34,7 @@
       }
     },
     "crowd3d": {
-      "bodies": {
-        "farmer_man": "farmer_man"
-      },
+      "rig": "crowd",
       "clips": ["idle", "walk", "run"],
       "rate": 30,
       "kinds": ["wanderer"]

@@ -61,18 +61,8 @@
           "preload": true
         },
         "heroRig": {
-          "type": "json",
+          "type": "rig",
           "url": "/games/demo_lighting/assets/player.rig.json",
-          "preload": true
-        },
-        "castle_walker": {
-          "type": "model",
-          "url": "/games/demo_lighting/assets/castle_walker.glb",
-          "preload": true
-        },
-        "castle_woman": {
-          "type": "model",
-          "url": "/games/demo_lighting/assets/castle_woman.glb",
           "preload": true
         },
         "torch": {
@@ -569,10 +559,7 @@
       }
     },
     "crowd3d": {
-      "bodies": {
-        "castle_walker": "castle_walker",
-        "castle_woman": "castle_woman"
-      },
+      "rig": "heroRig",
       "clips": [
         "idle",
         "walk",

@@ -44,24 +44,14 @@
           "url": "/games/demo_item3d/assets/sword.glb",
           "preload": true
         },
-        "soldier": {
-          "type": "model",
-          "url": "/games/demo_item3d/assets/soldier.glb",
-          "preload": true
-        },
-        "worker": {
-          "type": "model",
-          "url": "/games/demo_item3d/assets/worker.glb",
+        "crowd": {
+          "type": "rig",
+          "url": "/games/demo_item3d/assets/crowd.rig.json",
           "preload": true
         },
         "worker-rig": {
-          "type": "json",
+          "type": "rig",
           "url": "/games/demo_item3d/assets/worker.rig.json",
-          "preload": true
-        },
-        "xbot": {
-          "type": "model",
-          "url": "/games/demo_item3d/assets/xbot.glb",
           "preload": true
         },
         "xbot-glb": {
@@ -70,7 +60,7 @@
           "preload": true
         },
         "xbot-rig": {
-          "type": "json",
+          "type": "rig",
           "url": "/games/demo_item3d/assets/xbot.rig.json",
           "preload": true
         },
@@ -89,13 +79,8 @@
           "url": "/games/demo_item3d/assets/xbot.motion3d.baked.json",
           "preload": true
         },
-        "guard": {
-          "type": "model",
-          "url": "/games/demo_item3d/assets/guard.glb",
-          "preload": true
-        },
         "guard-rig": {
-          "type": "json",
+          "type": "rig",
           "url": "/games/demo_item3d/assets/guard.rig.json",
           "preload": true
         },
@@ -1015,9 +1000,7 @@
       }
     },
     "crowd3d": {
-      "bodies": {
-        "soldier": "soldier"
-      },
+      "rig": "crowd",
       "clips": [
         "idle",
         "look"

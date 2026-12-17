@@ -27,18 +27,13 @@
           "preload": true
         },
         "xbot-rig": {
-          "type": "json",
+          "type": "rig",
           "url": "/games/demo_rpg3d/assets/xbot.rig.json",
           "preload": true
         },
         "xbot-rig-baked": {
           "type": "json",
           "url": "/games/demo_rpg3d/assets/xbot.rig.baked.json",
-          "preload": true
-        },
-        "xbot": {
-          "type": "model",
-          "url": "/games/demo_rpg3d/assets/xbot.glb",
           "preload": true
         },
         "xbot-glb": {
@@ -64,11 +59,6 @@
         "xbot-motion3d": {
           "type": "json",
           "url": "/games/demo_rpg3d/assets/xbot.motion3d.json",
-          "preload": true
-        },
-        "zombie": {
-          "type": "model",
-          "url": "/games/demo_rpg3d/assets/zombie.glb",
           "preload": true
         },
         "gas3d": {
@@ -131,18 +121,8 @@
           "url": "/games/demo_rpg3d/assets/gym/volleys.json",
           "preload": true
         },
-        "zombie_man": {
-          "type": "model",
-          "url": "/games/demo_rpg3d/assets/zombie_man.glb",
-          "preload": true
-        },
-        "barrow_king": {
-          "type": "model",
-          "url": "/games/demo_rpg3d/assets/barrow_king.glb",
-          "preload": true
-        },
         "zombieRig": {
-          "type": "json",
+          "type": "rig",
           "url": "/games/demo_rpg3d/assets/zombie.rig.json",
           "preload": true
         },
@@ -167,34 +147,9 @@
           "space": "linear",
           "wrap": "repeat"
         },
-        "castle_walker": {
-          "type": "model",
-          "url": "/games/demo_rpg3d/assets/castle_walker.glb",
-          "preload": true
-        },
-        "castle_woman": {
-          "type": "model",
-          "url": "/games/demo_rpg3d/assets/castle_woman.glb",
-          "preload": true
-        },
-        "smith": {
-          "type": "model",
-          "url": "/games/demo_rpg3d/assets/smith.glb",
-          "preload": true
-        },
-        "priest": {
-          "type": "model",
-          "url": "/games/demo_rpg3d/assets/priest.glb",
-          "preload": true
-        },
-        "old_woman": {
-          "type": "model",
-          "url": "/games/demo_rpg3d/assets/old_woman.glb",
-          "preload": true
-        },
-        "old_woman_limp": {
-          "type": "model",
-          "url": "/games/demo_rpg3d/assets/old_woman_limp.glb",
+        "player": {
+          "type": "rig",
+          "url": "/games/demo_rpg3d/assets/player.rig.json",
           "preload": true
         },
         "torch": {
@@ -1491,14 +1446,7 @@
       }
     },
     "crowd3d": {
-      "bodies": {
-        "castle_walker": "castle_walker",
-        "castle_woman": "castle_woman",
-        "smith": "smith",
-        "priest": "priest",
-        "old_woman": "old_woman",
-        "old_woman_limp": "old_woman_limp"
-      },
+      "rig": "player",
       "clips": [
         "idle",
         "walk",

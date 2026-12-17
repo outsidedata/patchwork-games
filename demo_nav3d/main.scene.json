@@ -6,14 +6,14 @@
       "assets": {
         "demo_nav3d": { "type": "json", "url": "/games/demo_nav3d/assets/demo_nav3d.json", "preload": true },
         "cubeNav": { "type": "json", "url": "/games/demo_nav3d/assets/cube.nav.json", "preload": true },
-        "farmer_man": { "type": "model", "url": "/games/demo_nav3d/assets/farmer_man.glb", "preload": true }
+        "crowd": { "type": "rig", "url": "/games/demo_nav3d/assets/crowd.rig.json", "preload": true }
       }
     },
     "nav3d": {
       "graphs": { "cube": { "asset": "cubeNav" } }
     },
     "crowd3d": {
-      "bodies": { "farmer_man": "farmer_man" },
+      "rig": "crowd",
       "clips": ["idle", "walk", "run"],
       "rate": 30,
       "kinds": ["wanderer"]

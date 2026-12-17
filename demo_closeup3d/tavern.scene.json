@@ -56,33 +56,8 @@
           "preload": true
         },
         "heroRig": {
-          "type": "json",
+          "type": "rig",
           "url": "/games/demo_closeup3d/assets/player.rig.json",
-          "preload": true
-        },
-        "castle_walker": {
-          "type": "model",
-          "url": "/games/demo_closeup3d/assets/castle_walker.glb",
-          "preload": true
-        },
-        "castle_woman": {
-          "type": "model",
-          "url": "/games/demo_closeup3d/assets/castle_woman.glb",
-          "preload": true
-        },
-        "farmer_man": {
-          "type": "model",
-          "url": "/games/demo_closeup3d/assets/farmer_man.glb",
-          "preload": true
-        },
-        "farmer_woman": {
-          "type": "model",
-          "url": "/games/demo_closeup3d/assets/farmer_woman.glb",
-          "preload": true
-        },
-        "farmhand": {
-          "type": "model",
-          "url": "/games/demo_closeup3d/assets/farmhand.glb",
           "preload": true
         },
         "torch": {
@@ -321,13 +296,7 @@
       }
     },
     "crowd3d": {
-      "bodies": {
-        "castle_walker": "castle_walker",
-        "castle_woman": "castle_woman",
-        "farmer_man": "farmer_man",
-        "farmer_woman": "farmer_woman",
-        "farmhand": "farmhand"
-      },
+      "rig": "heroRig",
       "clips": [
         "idle",
         "walk",

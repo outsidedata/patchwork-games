@@ -6,7 +6,7 @@
       "assets": {
         "demo_pose": { "type": "json", "url": "/games/demo_pose/assets/demo_pose.json", "preload": true },
         "poses": { "type": "json", "url": "/games/demo_pose/assets/poses.json", "preload": true },
-        "soldier": { "type": "model", "url": "/games/demo_pose/assets/soldier.glb", "preload": true }
+        "pose": { "type": "rig", "url": "/games/demo_pose/assets/pose.rig.json", "preload": true }
       }
     },
     "shapes3d": {
@@ -44,7 +44,7 @@
       }
     },
     "crowd3d": {
-      "bodies": { "soldier": "soldier" },
+      "rig": "pose",
       "clips": ["idle", "wave", "walk", "fly", "float", "__POSES"],
       "rate": 30,
       "kinds": ["person"],

@@ -6,26 +6,14 @@
       "assets": {
         "demo_crowd3d": { "type": "json", "url": "/games/demo_crowd3d/assets/demo_crowd3d.json", "preload": true },
         "crowd": { "type": "json", "url": "/games/demo_crowd3d/assets/crowd.json", "preload": true },
-        "farmer_man": { "type": "model", "url": "/games/demo_crowd3d/assets/farmer_man.glb", "preload": true },
-        "farmer_woman": { "type": "model", "url": "/games/demo_crowd3d/assets/farmer_woman.glb", "preload": true },
-        "farmhand": { "type": "model", "url": "/games/demo_crowd3d/assets/farmhand.glb", "preload": true },
-        "mechworker": { "type": "model", "url": "/games/demo_crowd3d/assets/mechworker.glb", "preload": true },
-        "soldier": { "type": "model", "url": "/games/demo_crowd3d/assets/soldier.glb", "preload": true },
-        "soldier_woman": { "type": "model", "url": "/games/demo_crowd3d/assets/soldier_woman.glb", "preload": true },
+        "crowdRig": { "type": "rig", "url": "/games/demo_crowd3d/assets/crowd.rig.json", "preload": true },
         "sword": { "type": "model", "url": "/games/demo_crowd3d/assets/sword.glb", "preload": true },
         "shield": { "type": "model", "url": "/games/demo_crowd3d/assets/shield.glb", "preload": true },
         "helmet": { "type": "model", "url": "/games/demo_crowd3d/assets/helmet.glb", "preload": true }
       }
     },
     "crowd3d": {
-      "bodies": {
-        "farmer_man": "farmer_man",
-        "farmer_woman": "farmer_woman",
-        "farmhand": "farmhand",
-        "mechworker": "mechworker",
-        "soldier": "soldier",
-        "soldier_woman": "soldier_woman"
-      },
+      "rig": "crowdRig",
       "clips": ["idle", "bored", "look", "talk", "wave", "cheer", "clap", "walk", "die"],
       "rate": 30,
       "hold": ["die"],
