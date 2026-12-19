@@ -29,7 +29,7 @@
 // and writes nothing.
 import type { Kind, Row, W } from '#engine/engine.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
-import { castRayClosest } from '#plugins/box3d/box3d.sim.ts'
+import { castRayClosest, massOf } from '#plugins/box3d/box3d.sim.ts'
 import * as math from '#plugins/math/math.sim.ts'
 
 const wrap = (a: number) => a - 2 * Math.PI * Math.ceil((a - Math.PI) / (2 * Math.PI))
@@ -43,6 +43,77 @@ function forwardOf(d: any): [number, number, number] {
   const { yaw, pitch } = d.look
   const cp = math.cos(pitch)
   return [math.sin(yaw) * cp, -math.sin(pitch), math.cos(yaw) * cp]
+}
+
+// On foot, where the definition has `walk`: the stick moves the eye level along the way it faces at
+// `walk.speed` (`boost` times faster while `fast` is held), at `walk.eye` metres over the floor, kept
+// inside `walk.bounds` [minX, minZ, maxX, maxZ].
+function walk(me: Row, w: W, dt: number) {
+  const d = me.data
+  const k = def(w, me.kind)
+  const g = k.walk
+  const run = g.speed * (d.fast ? k.boost : 1)
+  const [sx, sz] = d.stick
+  const fx = math.sin(d.look.yaw), fz = math.cos(d.look.yaw)
+  const x = d.pos[0] + (fx * sz - fz * sx) * run * dt
+  const z = d.pos[2] + (fz * sz + fx * sx) * run * dt
+  d.pos = [clamp(x, g.bounds[0], g.bounds[2]), g.eye, clamp(z, g.bounds[1], g.bounds[3])]
+}
+
+// The gravity gun's ray: the first body of a kind the definition's `gun.kinds` names within `reach`
+// metres along the way the eye looks, with the row and the point it meets, or nothing.
+function aimed(me: Row, w: W, reach: number) {
+  const d = me.data
+  const g = def(w, me.kind).gun
+  const f = forwardOf(d)
+  const hit = castRayClosest(w, [d.pos[0], d.pos[1], d.pos[2]], [f[0] * reach, f[1] * reach, f[2] * reach])
+  if (!hit) return undefined
+  const row = rowOf(w, hit.id)
+  if (!row || !g.kinds.includes(row.kind)) return undefined
+  return { row, point: hit.point, f }
+}
+const rowOf = (w: W, id: number): Row | undefined => { try { return w.get(id) } catch { return undefined } }
+
+// The body the gun holds, while it is still a body.
+function holding(me: Row, w: W): Row | undefined {
+  const id = me.data.holding
+  if (id === undefined || id < 0) return undefined
+  const row = rowOf(w, id)
+  return row && def(w, me.kind).gun.kinds.includes(row.kind) ? row : undefined
+}
+
+// Lets go of the held body: it falls again, keeping the speed it has, plus `vel` when given.
+function release(me: Row, w: W, vel?: number[]) {
+  const row = holding(me, w)
+  me.data.holding = -1
+  if (!row) return
+  row.data.gravityScale = 1
+  if (vel) row.data.vel = vel
+}
+
+// What the gun shows, `gun.flash` seconds long: 'grab', 'drop', 'punt', 'launch', 'refused', 'dry'.
+function flash(me: Row, what: string) { me.data.flash = { what, age: 0 } }
+
+// Each step the gun holds a body: it is pulled to the hold point, `hold.dist` metres out along the
+// way the eye looks, at a speed `hold.pull` times the distance a second, no faster than
+// `hold.most`; its spin is let down by `hold.calm` of itself each step; it does not fall. A body
+// that is held further than `hold.drop` metres from the point (jammed behind a wall) is let go.
+function carry(me: Row, w: W, dt: number) {
+  const d = me.data
+  const g = def(w, me.kind).gun
+  if (d.flash) d.flash.age += dt
+  const row = holding(me, w)
+  if (!row) { d.holding = -1; d.aim = !!aimed(me, w, g.reach); return }
+  d.aim = false
+  const f = forwardOf(d), h = g.hold
+  const to = [d.pos[0] + f[0] * h.dist - row.data.pos[0], d.pos[1] + f[1] * h.dist - row.data.pos[1], d.pos[2] + f[2] * h.dist - row.data.pos[2]]
+  const far = Math.hypot(to[0], to[1], to[2])
+  if (far > h.drop) { release(me, w); flash(me, 'drop'); return }
+  const speed = Math.min(far * h.pull, h.most)
+  const k = far > 1e-6 ? speed / far : 0
+  row.data.vel = [to[0] * k, to[1] * k, to[2] * k]
+  row.data.spin = row.data.spin.map((s: number) => s * (1 - h.calm))
+  row.data.gravityScale = 0
 }
 
 function fly(me: Row, w: W, dt: number) {
@@ -69,7 +140,11 @@ export const player: Kind = {
     d.stood = true
   },
   tick(me, dt, w) {
-    if (me.data.stood) fly(me, w, dt)
+    if (!me.data.stood) return
+    const k = def(w, me.kind)
+    if (k.walk) walk(me, w, dt)
+    else fly(me, w, dt)
+    if (k.gun) carry(me, w, dt)
   },
   acts: {
     stick(me, _w, _seat, x: unknown, y: unknown) {
@@ -98,6 +173,41 @@ export const player: Kind = {
         pos: [d.pos[0] + f[0] * muzzle, d.pos[1] + f[1] * muzzle, d.pos[2] + f[2] * muzzle],
         vel: [f[0] * speed, f[1] * speed, f[2] * speed],
       })
+    },
+    // The gravity gun's grab: lets go of what it holds, or takes hold of the body it is aimed at
+    // within `gun.reach` metres, unless that body weighs more than `gun.lift` kilograms.
+    grab(me, w) {
+      const g = def(w, me.kind).gun
+      if (!me.data.stood || !g) return
+      if (holding(me, w)) { release(me, w); flash(me, 'drop'); return }
+      const at = aimed(me, w, g.reach)
+      if (!at) { flash(me, 'dry'); return }
+      if (massOf(w, at.row).mass > g.lift) { flash(me, 'refused'); return }
+      me.data.holding = at.row.id
+      flash(me, 'grab')
+    },
+    // The gravity gun's punt: throws what it holds at `gun.launch` m/s along the way the eye looks,
+    // or shoves the body it is aimed at within `punt.reach` metres with `punt.impulse` along it, at
+    // the point the aim meets it.
+    punt(me, w) {
+      const g = def(w, me.kind).gun
+      if (!me.data.stood || !g) return
+      const f = forwardOf(me.data)
+      if (holding(me, w)) {
+        release(me, w, [f[0] * g.launch, f[1] * g.launch, f[2] * g.launch])
+        flash(me, 'launch')
+        return
+      }
+      const at = aimed(me, w, g.punt.reach)
+      if (!at) { flash(me, 'dry'); return }
+      const i = g.punt.impulse
+      at.row.data.pushes = [...(at.row.data.pushes ?? []), { impulse: [f[0] * i, f[1] * i, f[2] * i], point: at.point }]
+      flash(me, 'punt')
+    },
+    // Takes the seat to the scene the definition's `go` names.
+    go(me, w, seat) {
+      const to = def(w, me.kind).go
+      if (typeof to === 'string') w.call(w.find('scenemanager'), 'go', seat, to)
     },
     blast(me, w, seat) {
       const d = me.data

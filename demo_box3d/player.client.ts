@@ -13,6 +13,9 @@ import { def } from '#plugins/loader/loader.sim.ts'
 
 // Whether the row is this seat's.
 let ours = false
+// The gravity gun's model in the overlay, the reticle over the world, and the overlay's lights.
+let gun: any, asked = false, reticle: any, lights: any
+const DEG = Math.PI / 180
 
 export function setup(row: Row, plugins: Plugins) {
   ours = row.data.mine === true
@@ -22,24 +25,121 @@ export function setup(row: Row, plugins: Plugins) {
   // chasecamera3d looks along (sin yaw, cos yaw), so a larger yaw turns the view left: right on the
   // mouse is less yaw. A larger pitch lifts the camera over the eye and looks down.
   const look = (dx: number, dy: number): Input => ['look', -dx * k.sens, dy * k.sens]
+  // Each act the definition's `keys` names a key for; a scene without a gun has no grab or punt.
+  const press: Record<string, Input> = {}
+  for (const act of ['fire', 'blast', 'go', 'grab', 'punt']) if (keys[act]) press[keys[act]] = [act]
+  if (keys.grab2) press[keys.grab2] = ['grab']
+  if (keys.punt2) press[keys.punt2] = ['punt']
+  const hold = (['up', 'down', 'fast'] as const).filter(a => keys[a]).map(a => ({ keys: keys[a], send: (v: number): Input => [a, v] }))
   plugins.player.bind({
     stick: [{ keys: keys.stick, send: (x, y) => ['stick', x, y] }],
-    hold: [
-      { keys: keys.up, send: v => ['up', v] },
-      { keys: keys.down, send: v => ['down', v] },
-      { keys: keys.fast, send: v => ['fast', v] },
-    ],
-    press: { [keys.fire]: ['fire'], [keys.blast]: ['blast'] },
+    hold,
+    press,
     pointer: look,
     drag: { key: keys.drag, send: look },
-    wheel: dy => ['pace', dy],
+    ...(k.pace ? { wheel: (dy: number): Input => ['pace', dy] } : {}),
   } satisfies Binds)
 }
 
 export function tick(row: Row, plugins: Plugins) {
-  if (ours) plugins.chasecamera3d.follow(row.id)
+  if (!ours) return
+  plugins.chasecamera3d.follow(row.id)
+  const k = def(plugins.wire, row.kind)
+  if (k.gun) aimGun(row, plugins, k.gun)
+}
+
+// The g95 in the overlay, once the loader has it.
+function model(plugins: Plugins, name: string) {
+  if (gun) return gun
+  const loader = plugins.loader
+  if (!loader.ready(name)) {
+    if (!asked) { asked = true; loader.load(name).catch(() => {}) }
+    return undefined
+  }
+  gun = loader.model(name).scene
+  gun.traverse((o: any) => {
+    if (!o.isMesh) return
+    for (const m of Array.isArray(o.material) ? o.material : [o.material]) plugins.render3d.dress(m)
+  })
+  plugins.render3d.overlay.scene.add(gun)
+  return gun
+}
+
+// The overlay lit as the world is: a sun and a sky of its own, set each frame from the world's.
+function light(plugins: Plugins) {
+  const T = plugins.render3d.THREE
+  const { overlay, scene } = plugins.render3d
+  if (!lights) {
+    lights = { sun: new T.DirectionalLight(), sky: new T.HemisphereLight() }
+    overlay.scene.add(lights.sun, lights.sun.target, lights.sky)
+  }
+  let sun: any, sky: any
+  scene.traverse((o: any) => {
+    if (!sun && o.isDirectionalLight) sun = o
+    if (!sky && o.isHemisphereLight) sky = o
+  })
+  if (sun) {
+    lights.sun.color.copy(sun.color)
+    lights.sun.intensity = sun.intensity
+    lights.sun.position.copy(sun.getWorldPosition(new T.Vector3()).sub(sun.target.getWorldPosition(new T.Vector3())))
+  }
+  if (sky) {
+    lights.sky.color.copy(sky.color)
+    lights.sky.groundColor.copy(sky.groundColor)
+    lights.sky.intensity = sky.intensity
+  }
+  overlay.scene.environment = scene.environment
+}
+
+// The gun's look: the reticle in the middle of the view, in the definition's `reticle.idle` colour,
+// `aim` while a body it can grab is under it, `hold` while it holds one, `refused` for `flash`
+// seconds after a body too heavy refused it; and the g95 at `view.at` from the camera, turned by
+// `view.turn` degrees, kicked back `view.kick` metres for `flash` seconds after a punt or a throw.
+function aimGun(row: Row, plugins: Plugins, g: any) {
+  const T = plugins.render3d.THREE
+  const camera = plugins.render3d.camera
+  if (!camera) return
+  const d = row.data
+  const r = g.reticle
+  if (!reticle) {
+    reticle = new T.Mesh(new T.RingGeometry(r.size * 0.6, r.size, 24), new T.MeshBasicMaterial({ color: r.idle, depthTest: false, transparent: true }))
+    reticle.renderOrder = 999
+    plugins.render3d.scene.add(reticle)
+  }
+  camera.updateMatrixWorld(true)
+  reticle.position.copy(new T.Vector3(0, 0, -1).applyMatrix4(camera.matrixWorld))
+  reticle.quaternion.copy(camera.quaternion)
+  const fresh = d.flash && d.flash.age < g.flash
+  const colour = d.holding >= 0 ? r.hold : fresh && d.flash.what === 'refused' ? r.refused : d.aim ? r.aim : r.idle
+  reticle.material.color.set(colour)
+
+  const m = model(plugins, g.model)
+  if (!m) return
+  light(plugins)
+  const v = g.view
+  const overlay = plugins.render3d.overlay.camera
+  if (overlay.near !== v.near || overlay.far !== v.far) {
+    overlay.near = v.near
+    overlay.far = v.far
+    overlay.updateProjectionMatrix()
+  }
+  const kicked = fresh && (d.flash.what === 'punt' || d.flash.what === 'launch') ? v.kick * (1 - d.flash.age / g.flash) : 0
+  m.position.copy(camera.localToWorld(new T.Vector3(v.at[0], v.at[1], v.at[2] + kicked)))
+  m.quaternion.copy(camera.quaternion).multiply(new T.Quaternion().setFromEuler(new T.Euler(v.turn[0] * DEG, v.turn[1] * DEG, v.turn[2] * DEG)))
+  m.scale.setScalar(v.scale)
 }
 
 export function remove(plugins: Plugins) {
+  if (reticle) {
+    plugins.render3d.scene.remove(reticle)
+    reticle.geometry.dispose()
+    reticle.material.dispose()
+  }
+  if (gun) plugins.render3d.overlay.scene.remove(gun)
+  if (lights) plugins.render3d.overlay.scene.remove(lights.sun, lights.sun.target, lights.sky)
   if (ours) plugins.player.unbind()
+  gun = undefined
+  asked = false
+  reticle = undefined
+  lights = undefined
 }

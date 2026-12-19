@@ -1,0 +1,113 @@
+{
+  "player": {
+    "speed": 8,
+    "boost": 1.8,
+    "camera": {
+      "minPitch": -1.4,
+      "maxPitch": 1.4
+    },
+    "sens": 0.0025,
+    "keys": {
+      "stick": [
+        "a",
+        "d",
+        "w",
+        "s"
+      ],
+      "fast": [
+        "Shift"
+      ],
+      "drag": "Mouse1",
+      "grab": "Mouse2",
+      "punt": "Mouse0",
+      "grab2": "e",
+      "punt2": "f",
+      "go": "g"
+    },
+    "go": "main",
+    "walk": {
+      "speed": 5,
+      "eye": 1.7,
+      "bounds": [
+        -13.4,
+        -13.4,
+        13.4,
+        13.4
+      ]
+    },
+    "gun": {
+      "kinds": [
+        "box",
+        "sphere",
+        "capsule",
+        "hull",
+        "cylinder",
+        "cone",
+        "rock",
+        "crate",
+        "barrel",
+        "ball",
+        "block",
+        "safe"
+      ],
+      "reach": 9,
+      "lift": 1500,
+      "launch": 22,
+      "punt": {
+        "reach": 12,
+        "impulse": 1500
+      },
+      "hold": {
+        "dist": 2.2,
+        "pull": 14,
+        "most": 30,
+        "calm": 0.2,
+        "drop": 2.5
+      },
+      "flash": 0.25,
+      "model": "g95",
+      "view": {
+        "at": [
+          0.17,
+          -0.3,
+          -0.1
+        ],
+        "turn": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "near": 0.01,
+        "far": 10,
+        "kick": 0.08
+      },
+      "reticle": {
+        "size": 0.01,
+        "idle": "#f2f2f2",
+        "aim": "#ffb347",
+        "hold": "#ff7a1a",
+        "refused": "#ff3b3b"
+      }
+    }
+  },
+  "arena": {
+    "paint": [
+      "#7d8790",
+      "#5d6670",
+      "#5d6670",
+      "#5d6670",
+      "#5d6670",
+      "#3e4650",
+      "#3e4650"
+    ],
+    "roughness": 0.85,
+    "metalness": 0,
+    "grid": {
+      "size": 28,
+      "cells": 28,
+      "colour": "#69737d",
+      "lift": 0.004
+    }
+  }
+}

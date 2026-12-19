@@ -1,0 +1,1614 @@
+{
+ "world": {
+  "defs": [
+   "grav",
+   "demo_box3d"
+  ],
+  "loader": {
+   "assets": {
+    "demo_box3d": {
+     "type": "json",
+     "url": "/games/demo_box3d/assets/demo_box3d.json",
+     "preload": true
+    },
+    "grav": {
+     "type": "json",
+     "url": "/games/demo_box3d/assets/grav.json",
+     "preload": true
+    },
+    "g95": {
+     "type": "model",
+     "url": "/games/demo_box3d/assets/g95.glb"
+    }
+   }
+  },
+  "shipped": {
+   "plugins": [
+    "bodies"
+   ]
+  },
+  "instances3d": {
+   "mods": {
+    "instances": [
+     "box3d"
+    ],
+    "behaviors": [
+     "box3d"
+    ]
+   },
+   "kinds": {
+    "box": {
+     "body": {},
+     "colour": "#e0533d",
+     "roughness": 0.55,
+     "metalness": 0,
+     "lods": [
+      0
+     ],
+     "shadow": 1,
+     "leaf": 0
+    },
+    "sphere": {
+     "body": {},
+     "colour": "#f0a530",
+     "roughness": 0.35,
+     "metalness": 0,
+     "lods": [
+      0
+     ],
+     "shadow": 1,
+     "leaf": 0
+    },
+    "capsule": {
+     "body": {},
+     "colour": "#e8d44d",
+     "roughness": 0.45,
+     "metalness": 0,
+     "lods": [
+      0
+     ],
+     "shadow": 1,
+     "leaf": 0
+    },
+    "hull": {
+     "body": {},
+     "colour": "#6cc070",
+     "roughness": 0.4,
+     "metalness": 0,
+     "lods": [
+      0
+     ],
+     "shadow": 1,
+     "leaf": 0
+    },
+    "cylinder": {
+     "body": {},
+     "colour": "#3fb6c6",
+     "roughness": 0.4,
+     "metalness": 0.2,
+     "lods": [
+      0
+     ],
+     "shadow": 1,
+     "leaf": 0
+    },
+    "cone": {
+     "body": {},
+     "colour": "#5a7be0",
+     "roughness": 0.45,
+     "metalness": 0,
+     "lods": [
+      0
+     ],
+     "shadow": 1,
+     "leaf": 0
+    },
+    "rock": {
+     "body": {},
+     "colour": "#8a8178",
+     "roughness": 0.95,
+     "metalness": 0,
+     "lods": [
+      0
+     ],
+     "shadow": 1,
+     "leaf": 0
+    },
+    "crate": {
+     "body": {},
+     "colour": "#b07a43",
+     "roughness": 0.8,
+     "metalness": 0,
+     "lods": [
+      0
+     ],
+     "shadow": 1,
+     "leaf": 0
+    },
+    "barrel": {
+     "body": {},
+     "colour": "#b8382f",
+     "roughness": 0.5,
+     "metalness": 0.35,
+     "lods": [
+      0
+     ],
+     "shadow": 1,
+     "leaf": 0
+    },
+    "ball": {
+     "body": {},
+     "colour": "#f2f2ea",
+     "roughness": 0.3,
+     "metalness": 0,
+     "lods": [
+      0
+     ],
+     "shadow": 1,
+     "leaf": 0
+    },
+    "block": {
+     "body": {},
+     "colour": "#d9c49a",
+     "roughness": 0.7,
+     "metalness": 0,
+     "lods": [
+      0
+     ],
+     "shadow": 1,
+     "leaf": 0
+    },
+    "safe": {
+     "body": {},
+     "colour": "#3b4a3f",
+     "roughness": 0.4,
+     "metalness": 0.6,
+     "lods": [
+      0
+     ],
+     "shadow": 1,
+     "leaf": 0
+    }
+   }
+  },
+  "ui": {
+   "panels": {
+    "readings": {
+     "anchor": "top-left",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      1280,
+      720
+     ],
+     "layer": 0
+    }
+   },
+   "keys": {
+    "up": "ArrowUp",
+    "down": "ArrowDown",
+    "left": "ArrowLeft",
+    "right": "ArrowRight",
+    "press": [
+     "Enter"
+    ],
+    "back": "Escape"
+   },
+   "styles": {
+    "reading": {
+     "fontFamily": "monospace",
+     "fontSize": 13,
+     "fill": 15658734,
+     "align": "center",
+     "stroke": {
+      "color": 0,
+      "width": 3,
+      "join": "round"
+     }
+    }
+   }
+  },
+  "box3d": {
+   "gravity": [
+    0,
+    -9.8,
+    0
+   ],
+   "subStepCount": 4,
+   "contactHertz": 30,
+   "contactDampingRatio": 10,
+   "contactSpeed": 3,
+   "restitutionThreshold": 1,
+   "hitEventThreshold": 1,
+   "maximumLinearSpeed": 400,
+   "enableSleep": true,
+   "enableContinuous": true,
+   "enableWarmStarting": true,
+   "enableSpeculative": true,
+   "contactRecycleDistance": 0.02,
+   "static": [
+    {
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "shapes": [
+      {
+       "box": [
+        14,
+        0.5,
+        14
+       ],
+       "baseMaterial": {
+        "friction": 0.7,
+        "restitution": 0
+       }
+      }
+     ]
+    },
+    {
+     "pos": [
+      0,
+      2,
+      14.25
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "shapes": [
+      {
+       "box": [
+        14.5,
+        2,
+        0.25
+       ],
+       "baseMaterial": {
+        "friction": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "pos": [
+      0,
+      2,
+      -14.25
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "shapes": [
+      {
+       "box": [
+        14.5,
+        2,
+        0.25
+       ],
+       "baseMaterial": {
+        "friction": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "pos": [
+      14.25,
+      2,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "shapes": [
+      {
+       "box": [
+        0.25,
+        2,
+        14
+       ],
+       "baseMaterial": {
+        "friction": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "pos": [
+      -14.25,
+      2,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "shapes": [
+      {
+       "box": [
+        0.25,
+        2,
+        14
+       ],
+       "baseMaterial": {
+        "friction": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "pos": [
+      0,
+      0.5,
+      8
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "shapes": [
+      {
+       "box": [
+        3,
+        0.5,
+        1.5
+       ],
+       "baseMaterial": {
+        "friction": 0.7
+       }
+      }
+     ]
+    },
+    {
+     "pos": [
+      -9,
+      1,
+      -4
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "shapes": [
+      {
+       "box": [
+        2,
+        1,
+        2
+       ],
+       "baseMaterial": {
+        "friction": 0.7
+       }
+      }
+     ]
+    }
+   ],
+   "kinds": {
+    "box": {
+     "type": "dynamic",
+     "linearDamping": 0,
+     "angularDamping": 0.05,
+     "shapes": [
+      {
+       "box": [
+        0.4,
+        0.4,
+        0.4
+       ],
+       "density": 500,
+       "baseMaterial": {
+        "friction": 0.6,
+        "restitution": 0.1
+       },
+       "enableSensorEvents": true
+      }
+     ]
+    },
+    "sphere": {
+     "type": "dynamic",
+     "linearDamping": 0,
+     "angularDamping": 0.05,
+     "shapes": [
+      {
+       "sphere": {
+        "center": [
+         0,
+         0,
+         0
+        ],
+        "radius": 0.45
+       },
+       "density": 500,
+       "baseMaterial": {
+        "friction": 0.6,
+        "restitution": 0.3,
+        "rollingResistance": 0.02
+       },
+       "enableSensorEvents": true
+      }
+     ]
+    },
+    "capsule": {
+     "type": "dynamic",
+     "linearDamping": 0,
+     "angularDamping": 0.05,
+     "shapes": [
+      {
+       "capsule": {
+        "center1": [
+         -0.4,
+         0,
+         0
+        ],
+        "center2": [
+         0.4,
+         0,
+         0
+        ],
+        "radius": 0.3
+       },
+       "density": 500,
+       "baseMaterial": {
+        "friction": 0.6,
+        "restitution": 0.2,
+        "rollingResistance": 0.02
+       },
+       "enableSensorEvents": true
+      }
+     ]
+    },
+    "hull": {
+     "type": "dynamic",
+     "linearDamping": 0,
+     "angularDamping": 0.05,
+     "shapes": [
+      {
+       "hull": {
+        "points": [
+         0.5,
+         0,
+         0,
+         0.25,
+         0,
+         0.433,
+         -0.25,
+         0,
+         0.433,
+         -0.5,
+         0,
+         0,
+         -0.25,
+         0,
+         -0.433,
+         0.25,
+         0,
+         -0.433,
+         0.26,
+         0.25,
+         0.15,
+         0,
+         0.25,
+         0.3,
+         -0.26,
+         0.25,
+         0.15,
+         -0.26,
+         0.25,
+         -0.15,
+         0,
+         0.25,
+         -0.3,
+         0.26,
+         0.25,
+         -0.15,
+         0.2,
+         -0.3,
+         0,
+         0.1,
+         -0.3,
+         0.173,
+         -0.1,
+         -0.3,
+         0.173,
+         -0.2,
+         -0.3,
+         0,
+         -0.1,
+         -0.3,
+         -0.173,
+         0.1,
+         -0.3,
+         -0.173
+        ]
+       },
+       "density": 500,
+       "baseMaterial": {
+        "friction": 0.6,
+        "restitution": 0.1
+       },
+       "enableSensorEvents": true
+      }
+     ]
+    },
+    "cylinder": {
+     "type": "dynamic",
+     "linearDamping": 0,
+     "angularDamping": 0.05,
+     "shapes": [
+      {
+       "cylinder": {
+        "height": 0.9,
+        "radius": 0.4,
+        "yOffset": -0.45,
+        "sides": 24
+       },
+       "density": 500,
+       "baseMaterial": {
+        "friction": 0.6,
+        "restitution": 0.1
+       },
+       "enableSensorEvents": true
+      }
+     ]
+    },
+    "cone": {
+     "type": "dynamic",
+     "linearDamping": 0,
+     "angularDamping": 0.05,
+     "shapes": [
+      {
+       "cone": {
+        "height": 1,
+        "radius1": 0.5,
+        "radius2": 0.05,
+        "slices": 24
+       },
+       "density": 500,
+       "baseMaterial": {
+        "friction": 0.6,
+        "restitution": 0.1
+       },
+       "enableSensorEvents": true
+      }
+     ]
+    },
+    "rock": {
+     "type": "dynamic",
+     "linearDamping": 0,
+     "angularDamping": 0.3,
+     "shapes": [
+      {
+       "rock": {
+        "radius": 0.5
+       },
+       "density": 2500,
+       "baseMaterial": {
+        "friction": 0.8,
+        "restitution": 0.05,
+        "rollingResistance": 0.1
+       },
+       "enableSensorEvents": true
+      }
+     ]
+    },
+    "crate": {
+     "type": "dynamic",
+     "linearDamping": 0,
+     "angularDamping": 0.05,
+     "shapes": [
+      {
+       "box": [
+        0.4,
+        0.4,
+        0.4
+       ],
+       "density": 300,
+       "baseMaterial": {
+        "friction": 0.6,
+        "restitution": 0.1
+       },
+       "enableSensorEvents": true
+      }
+     ]
+    },
+    "barrel": {
+     "type": "dynamic",
+     "linearDamping": 0,
+     "angularDamping": 0.05,
+     "shapes": [
+      {
+       "cylinder": {
+        "height": 1,
+        "radius": 0.35,
+        "yOffset": -0.5,
+        "sides": 24
+       },
+       "density": 400,
+       "baseMaterial": {
+        "friction": 0.5,
+        "restitution": 0.15,
+        "rollingResistance": 0.02
+       },
+       "enableSensorEvents": true
+      }
+     ]
+    },
+    "ball": {
+     "type": "dynamic",
+     "linearDamping": 0,
+     "angularDamping": 0.05,
+     "shapes": [
+      {
+       "sphere": {
+        "center": [
+         0,
+         0,
+         0
+        ],
+        "radius": 0.35
+       },
+       "density": 800,
+       "baseMaterial": {
+        "friction": 0.5,
+        "restitution": 0.6,
+        "rollingResistance": 0.01
+       },
+       "enableSensorEvents": true
+      }
+     ]
+    },
+    "block": {
+     "type": "dynamic",
+     "linearDamping": 0,
+     "angularDamping": 0.05,
+     "shapes": [
+      {
+       "box": [
+        0.9,
+        0.2,
+        0.3
+       ],
+       "density": 500,
+       "baseMaterial": {
+        "friction": 0.7,
+        "restitution": 0.05
+       },
+       "enableSensorEvents": true
+      }
+     ]
+    },
+    "safe": {
+     "type": "dynamic",
+     "linearDamping": 0,
+     "angularDamping": 0.1,
+     "shapes": [
+      {
+       "box": [
+        0.6,
+        0.7,
+        0.6
+       ],
+       "density": 3000,
+       "baseMaterial": {
+        "friction": 0.8,
+        "restitution": 0.02
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "plugins": [
+  "loader",
+  "scenemanager",
+  "player",
+  "box3d",
+  "shipped",
+  "instances3d",
+  "environment3d",
+  "render3d",
+  "chasecamera3d",
+  "ui",
+  "stats"
+ ],
+ "seats": 1,
+ "prefabs": {
+  "engine": {
+   "dt": 0.016666666666666666,
+   "width": 1280,
+   "height": 720
+  },
+  "scenemanager": {
+   "out": {}
+  },
+  "loader": {},
+  "render3d": {
+   "camera": {
+    "fov": 60,
+    "near": 0.1,
+    "far": 300,
+    "at": [
+     0,
+     1.7,
+     -11
+    ],
+    "look": [
+     0,
+     1,
+     0
+    ]
+   },
+   "pixelRatio": 1,
+   "tone": "neutral",
+   "exposure": 1,
+   "shadows": "soft",
+   "background": "#9fb8cf",
+   "ao": {
+    "on": false,
+    "radius": 0.6,
+    "thickness": 0.3,
+    "falloff": 1,
+    "scale": 1.2,
+    "intensity": 0.8,
+    "samples": 16
+   },
+   "bloom": {
+    "strength": 0.25,
+    "radius": 0.4,
+    "threshold": 2
+   }
+  },
+  "environment3d": {
+   "sun": {
+    "at": [
+     14,
+     24,
+     -10
+    ],
+    "color": "#fff3df",
+    "power": 2.6,
+    "shadow": {
+     "map": 2048,
+     "half": 28,
+     "near": 1,
+     "far": 140,
+     "distance": 60,
+     "bias": -0.0004,
+     "normalBias": 0.03
+    }
+   },
+   "sky": {
+    "color": "#cfe0f2",
+    "ground": "#5a5048",
+    "power": 0.9
+   },
+   "ambient": {
+    "color": "#ffffff",
+    "power": 0.15
+   }
+  },
+  "box3d": {},
+  "arena": {},
+  "start": {
+   "slot": 0,
+   "pos": [
+    0,
+    4,
+    -17
+   ],
+   "yaw": 0,
+   "pitch": 0.22
+  },
+  "player": {
+   "seat": 0,
+   "stood": false,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "look": {
+    "yaw": 0,
+    "pitch": 0,
+    "dist": 0.1
+   },
+   "lift": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "up": false,
+   "down": false,
+   "fast": false,
+   "pace": 1,
+   "holding": -1,
+   "aim": false,
+   "flash": null
+  },
+  "box": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "spin": [
+    0,
+    0,
+    0
+   ],
+   "awake": true
+  },
+  "sphere": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "spin": [
+    0,
+    0,
+    0
+   ],
+   "awake": true
+  },
+  "capsule": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "spin": [
+    0,
+    0,
+    0
+   ],
+   "awake": true
+  },
+  "hull": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "spin": [
+    0,
+    0,
+    0
+   ],
+   "awake": true
+  },
+  "cylinder": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "spin": [
+    0,
+    0,
+    0
+   ],
+   "awake": true
+  },
+  "cone": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "spin": [
+    0,
+    0,
+    0
+   ],
+   "awake": true
+  },
+  "rock": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "spin": [
+    0,
+    0,
+    0
+   ],
+   "awake": true
+  },
+  "crate": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "spin": [
+    0,
+    0,
+    0
+   ],
+   "awake": true
+  },
+  "barrel": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "spin": [
+    0,
+    0,
+    0
+   ],
+   "awake": true
+  },
+  "ball": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "spin": [
+    0,
+    0,
+    0
+   ],
+   "awake": true
+  },
+  "block": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "spin": [
+    0,
+    0,
+    0
+   ],
+   "awake": true
+  },
+  "safe": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "spin": [
+    0,
+    0,
+    0
+   ],
+   "awake": true
+  }
+ },
+ "actors": [
+  {
+   "is": "scenemanager"
+  },
+  {
+   "is": "loader"
+  },
+  {
+   "is": "box3d"
+  },
+  {
+   "is": "arena"
+  },
+  {
+   "is": "start",
+   "slot": 0,
+   "pos": [
+    0,
+    1.7,
+    -11
+   ],
+   "yaw": 0,
+   "pitch": 0.05
+  },
+  {
+   "is": "block",
+   "pos": [
+    0,
+    1.2,
+    7.4
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    0,
+    1.2,
+    8.6
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    -0.6,
+    1.6,
+    8
+   ],
+   "rot": [
+    0,
+    0.70710678,
+    0,
+    0.70710678
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    0.6,
+    1.6,
+    8
+   ],
+   "rot": [
+    0,
+    0.70710678,
+    0,
+    0.70710678
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    0,
+    2.0,
+    7.4
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    0,
+    2.0,
+    8.6
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    -0.6,
+    2.4000000000000004,
+    8
+   ],
+   "rot": [
+    0,
+    0.70710678,
+    0,
+    0.70710678
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    0.6,
+    2.4000000000000004,
+    8
+   ],
+   "rot": [
+    0,
+    0.70710678,
+    0,
+    0.70710678
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    0,
+    2.8,
+    7.4
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    0,
+    2.8,
+    8.6
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    -0.6,
+    3.2,
+    8
+   ],
+   "rot": [
+    0,
+    0.70710678,
+    0,
+    0.70710678
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    0.6,
+    3.2,
+    8
+   ],
+   "rot": [
+    0,
+    0.70710678,
+    0,
+    0.70710678
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    0,
+    3.6000000000000005,
+    7.4
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    0,
+    3.6000000000000005,
+    8.6
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    -0.6,
+    4.0,
+    8
+   ],
+   "rot": [
+    0,
+    0.70710678,
+    0,
+    0.70710678
+   ]
+  },
+  {
+   "is": "block",
+   "pos": [
+    0.6,
+    4.0,
+    8
+   ],
+   "rot": [
+    0,
+    0.70710678,
+    0,
+    0.70710678
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -6.0,
+    0.4,
+    -6.0
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -6.0,
+    0.4,
+    -5.18
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -5.18,
+    0.4,
+    -6.0
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -5.18,
+    0.4,
+    -5.18
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -4.36,
+    0.4,
+    -6.0
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -4.36,
+    0.4,
+    -5.18
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -5.59,
+    1.2000000000000002,
+    -6.0
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -5.59,
+    1.2000000000000002,
+    -5.18
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -4.77,
+    1.2000000000000002,
+    -6.0
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -4.77,
+    1.2000000000000002,
+    -5.18
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -5.18,
+    2.0,
+    -6.0
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -5.18,
+    2.0,
+    -5.18
+   ]
+  },
+  {
+   "is": "barrel",
+   "pos": [
+    5,
+    0.5,
+    -5
+   ]
+  },
+  {
+   "is": "barrel",
+   "pos": [
+    5.75,
+    0.5,
+    -5
+   ]
+  },
+  {
+   "is": "barrel",
+   "pos": [
+    6.5,
+    0.5,
+    -5
+   ]
+  },
+  {
+   "is": "barrel",
+   "pos": [
+    5.375,
+    1.5,
+    -5
+   ]
+  },
+  {
+   "is": "barrel",
+   "pos": [
+    6.125,
+    1.5,
+    -5
+   ]
+  },
+  {
+   "is": "barrel",
+   "pos": [
+    5.75,
+    2.5,
+    -5
+   ]
+  },
+  {
+   "is": "ball",
+   "pos": [
+    -2,
+    0.35,
+    -7
+   ]
+  },
+  {
+   "is": "ball",
+   "pos": [
+    -1,
+    0.35,
+    -7
+   ]
+  },
+  {
+   "is": "ball",
+   "pos": [
+    1,
+    0.35,
+    -7
+   ]
+  },
+  {
+   "is": "ball",
+   "pos": [
+    2,
+    0.35,
+    -7
+   ]
+  },
+  {
+   "is": "box",
+   "pos": [
+    -4.0,
+    0.7,
+    -3
+   ]
+  },
+  {
+   "is": "sphere",
+   "pos": [
+    -2.4,
+    0.7,
+    -3
+   ]
+  },
+  {
+   "is": "capsule",
+   "pos": [
+    -0.7999999999999998,
+    0.7,
+    -3
+   ]
+  },
+  {
+   "is": "hull",
+   "pos": [
+    0.8000000000000007,
+    0.7,
+    -3
+   ]
+  },
+  {
+   "is": "cylinder",
+   "pos": [
+    2.4000000000000004,
+    0.7,
+    -3
+   ]
+  },
+  {
+   "is": "cone",
+   "pos": [
+    4.0,
+    0.7,
+    -3
+   ]
+  },
+  {
+   "is": "rock",
+   "pos": [
+    3,
+    0.55,
+    -8
+   ]
+  },
+  {
+   "is": "safe",
+   "pos": [
+    8,
+    0.7,
+    6
+   ]
+  },
+  {
+   "is": "safe",
+   "pos": [
+    10,
+    0.7,
+    6
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -9.6,
+    2.4,
+    -4
+   ]
+  },
+  {
+   "is": "crate",
+   "pos": [
+    -8.4,
+    2.4,
+    -4
+   ]
+  },
+  {
+   "is": "barrel",
+   "pos": [
+    -9,
+    2.5,
+    -3
+   ]
+  }
+ ]
+}

@@ -24,7 +24,8 @@
       // clicked freely: W and S fly forward and back, A and D turn left and right, E and Q tilt up and
       // down, Shift climbs and Control sinks, the wheel, turned anywhere but over the panel, paces, and
       // the player's own `fire` and `blast` keys (`assets/demo_box3d.json`) fire a ball from the eye and
-      // set off an explosion where it looks.
+      // set off an explosion where it looks; its `go` key goes to the other scene, and in grav R grabs
+      // and drops with the gravity gun and T punts and throws.
       //
       // The panel tweaks a copy of the scene's `world.box3d`, laid into the truth's world and the page's
       // a quarter second after the last change, each part the way box3d takes it:
@@ -86,7 +87,7 @@
           { keys: ['Shift'], send: v => ['up', v] },
           { keys: ['Control'], send: v => ['down', v] },
         ],
-        press: { [defs.player.keys.fire]: ['fire'], [defs.player.keys.blast]: ['blast'] },
+        press: { [defs.player.keys.fire]: ['fire'], [defs.player.keys.blast]: ['blast'], [defs.player.keys.go]: ['go'], r: ['grab'], t: ['punt'] },
         every: held => {
           const now = performance.now(), dt = Math.min((now - turned) / 1000, 0.1)
           turned = now
