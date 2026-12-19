@@ -34,7 +34,7 @@ const here = import.meta.dirname
 const root = path.join(here, '..', '..', '..')
 const exporter = path.join(root, 'plugins', 'anim', 'anim.export.py')
 const merge = path.join(root, '.claude', 'skills', 'using-mixamo-assets', 'scripts', 'merge-table.mjs')
-const PLACES: Place[] = [
+export const PLACES: Place[] = [
   { stronghold: 'rpg3d', folder: 'gym', scene: 'gym.scene.json', field: 'gym/gym.field.json', at: [0, 0], overrides: 'gym/gym.overrides.json' },
 ]
 export default async (tools: Tools) => {
