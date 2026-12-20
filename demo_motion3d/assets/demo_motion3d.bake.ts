@@ -1,10 +1,10 @@
 // demo_motion3d's bake, `yarn bake demo_motion3d` (core's `scripts/bake.ts`): every built file the
 // scene's catalogue names, written where the catalogue reads it.
 //   xbot.glb             Mixamo's X Bot (the library's `characters/xbot/xbot.fbx`) with every clip of
-//                        `xbot.rig.json` baked onto it by anim's export (`plugins/anim/anim.export.py`),
+//                        `xbot.rig.json` baked onto it by anim's bake (`bakeRig`, `plugins/anim/anim.bake.ts`),
 //                        which packs it with gltfpack
-//   xbot.rig.baked.json  the rig's measured `table`, `ends`, `grips` and `touches`, gathered by the mixamo
-//                        skill's `merge-table.mjs`; `xbot.rig.json` is never written
+//   xbot.rig.baked.json  the rig's measured `table`, `ends`, `grips` and `touches`, gathered by
+//                        `bakeRig`; `xbot.rig.json` is never written
 //   the yard's stations  `main.scene.json`'s shapes3d kinds, prefabs and actors of the stations past the
 //                        wall and the chair, and `demo_motion3d.json`'s car, pool and rope swing, each
 //                        sized to the clips just measured (`yard.mjs`)
@@ -26,6 +26,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import type { Tools } from '#scripts/bake.ts'
+import { bakeRig } from '#plugins/anim/anim.bake.ts'
 import { bakePlaces, type Place } from '#plugins/world3d/world3d.bake.ts'
 
 const here = import.meta.dirname
@@ -84,7 +85,8 @@ export default async (tools: Tools) => {
   await bakePlaces(tools, GAME, PLACES, chosen)
 }
 
-async function bakeYard({ blender, webp, scratch }: Tools) {
+async function bakeYard(tools: Tools) {
+  const { webp, scratch } = tools
   // the checkerboard
   const cell = SIZE / CHECKER.squares
   const raw = scratch('checker.png')
@@ -100,16 +102,7 @@ async function bakeYard({ blender, webp, scratch }: Tools) {
 
   // the X Bot and its clips, and the rig's measures
   const rig = path.join(here, 'xbot.rig.json')
-  const table = scratch('xbot.table.json')
-  const glb = path.join(here, 'xbot.glb')
-  console.log(await blender(['--factory-startup', '--python-exit-code', '1', '--python', path.join(root, 'plugins', 'anim', 'anim.export.py'), '--', rig, table, `xbot=${glb}`]))
-  const merged = scratch('xbot.merged.json')
-  console.log(await node([path.join(root, '.claude', 'skills', 'using-mixamo-assets', 'scripts', 'merge-table.mjs'), rig, table, merged]))
-  const { table: measured, ends, grips, touches } = JSON.parse(fs.readFileSync(merged, 'utf8'))
-  const baked = path.join(here, 'xbot.rig.baked.json')
-  fs.writeFileSync(baked, JSON.stringify({ table: measured, ends, grips, touches }) + '\n')
-  console.log('wrote', path.relative(root, baked))
-  console.log('wrote', path.relative(root, glb))
+  await bakeRig(tools, { rig, into: here, merge: false, baked: path.join(here, 'xbot.rig.baked.json') })
   // the yard's stations, sized to the clips just measured
   console.log(await node([path.join(here, 'yard.mjs')]))
   // the cup the X Bot carries

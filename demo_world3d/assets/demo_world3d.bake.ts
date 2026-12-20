@@ -59,7 +59,7 @@
 //                 castle_woman, drawn by crowd3d, each with every clip of `player.rig.json` (idle, walk, run,
 //                 jump, the torch stance's tcidle, tcwalk, tcrun, tcjump, and every clip the crowd files' verbs play)
 //                 baked onto it by anim's bake (`bakeRig`, `plugins/anim/anim.bake.ts`, which runs
-//                 `plugins/anim/anim.export.py`). crowd3d plays idle, walk and run; anim plays by the table
+//                 `plugins/anim/anim.bake.ts`). crowd3d plays idle, walk and run; anim plays by the table
 //                 the export measures on castle_walker, the rig's first body, which `bakeRig` writes back into the rig.
 //                 The crowd files' verbs and people are checked against the rig by anim's `playable` and `drawable`.
 // The rig's clips are read from ~/troupe-collection, its bodies from the paths its `bodies` give.

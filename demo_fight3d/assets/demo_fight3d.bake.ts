@@ -1,10 +1,10 @@
 // demo_fight3d's bake, `yarn bake demo_fight3d` (core's `scripts/bake.ts`): every built file the scene's catalogue
 // names, written where the catalogue reads it.
 //   xbot.glb                   Mixamo's X Bot (the library's `characters/xbot/xbot.fbx`) with every clip of
-//                              `xbot.rig.json` baked onto it by anim's export (`plugins/anim/anim.export.py`), which
+//                              `xbot.rig.json` baked onto it by anim's bake (`bakeRig`, `plugins/anim/anim.bake.ts`), which
 //                              packs it with gltfpack
-//   xbot.rig.baked.json        the rig's measured `table`, `ends`, `grips` and `touches`, gathered by the mixamo
-//                              skill's `merge-table.mjs`; `xbot.rig.json` is never written
+//   xbot.rig.baked.json        the rig's measured `table`, `ends`, `grips` and `touches`, gathered by
+//                              `bakeRig`; `xbot.rig.json` is never written
 //   xbot.motion3d.baked.json   each clip's two offsets for each body, from the clips just measured, each clip's
 //                              sidecar and `xbot.motion3d.json`'s `moves` and `turns` (motion3d's `motion3d.offsets.ts`)
 //   checker-1024.webp          the ground's checkerboard, drawn here from nothing: `squares` squares a side in two
@@ -15,6 +15,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import type { Tools } from '#scripts/bake.ts'
+import { bakeRig } from '#plugins/anim/anim.bake.ts'
 
 const here = import.meta.dirname
 const root = path.join(here, '..', '..', '..')
@@ -61,7 +62,8 @@ function png(size: number, grey: (x: number, y: number) => number): Buffer {
   ])
 }
 
-export default async ({ blender, webp, scratch }: Tools) => {
+export default async (tools: Tools) => {
+  const { webp, scratch } = tools
   // the checkerboard
   const cell = SIZE / CHECKER.squares
   const raw = scratch('checker.png')
@@ -77,16 +79,7 @@ export default async ({ blender, webp, scratch }: Tools) => {
 
   // the X Bot and its clips, and the rig's measures
   const rig = path.join(here, 'xbot.rig.json')
-  const table = scratch('xbot.table.json')
-  const glb = path.join(here, 'xbot.glb')
-  console.log(await blender(['--factory-startup', '--python-exit-code', '1', '--python', path.join(root, 'plugins', 'anim', 'anim.export.py'), '--', rig, table, `xbot=${glb}`]))
-  const merged = scratch('xbot.merged.json')
-  console.log(await node([path.join(root, '.claude', 'skills', 'using-mixamo-assets', 'scripts', 'merge-table.mjs'), rig, table, merged]))
-  const { table: measured, ends, grips, touches } = JSON.parse(fs.readFileSync(merged, 'utf8'))
-  const baked = path.join(here, 'xbot.rig.baked.json')
-  fs.writeFileSync(baked, JSON.stringify({ table: measured, ends, grips, touches }) + '\n')
-  console.log('wrote', path.relative(root, baked))
-  console.log('wrote', path.relative(root, glb))
+  await bakeRig(tools, { rig, into: here, merge: false, baked: path.join(here, 'xbot.rig.baked.json') })
   // each held clip's offsets for each body, from the clips just measured, into xbot.motion3d.baked.json
   console.log(await node(['--experimental-strip-types', path.join(root, 'plugins', 'motion3d', 'motion3d.offsets.ts'), rig, path.join(here, 'xbot.motion3d.json')]))
 }

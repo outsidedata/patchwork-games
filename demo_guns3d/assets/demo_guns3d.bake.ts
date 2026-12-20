@@ -1,9 +1,9 @@
 // demo_guns3d's bake, `yarn bake demo_guns3d` (core's `scripts/bake.ts`): every built file the scene's catalogue
 // names, written where the catalogue reads it.
 //   xbot.glb             the player's body: Mixamo's X Bot with every clip of `xbot.rig.json` (the Rifle 8-Way
-//                        Locomotion Pack's) baked onto it by anim's export (`plugins/anim/anim.export.py`), which packs
+//                        Locomotion Pack's) baked onto it by anim's bake (`bakeRig`, `plugins/anim/anim.bake.ts`), which packs
 //                        it with gltfpack; the rig's measured `table` and `ends` are then written back into
-//                        `xbot.rig.json` by the mixamo skill's `merge-table.mjs`
+//                        `xbot.rig.json` by `bakeRig`
 //   items/<item>.glb, items/<item>.item.json
 //                        every item of `demo_guns3d.items.json`, kit items of the library's pro-ng, by the bake's
 //                        `items` tool (`scripts/items.ts`): the G95A1, its sidecar carrying its gun file, and the
@@ -16,10 +16,10 @@
 //                        the pictures decal3d presses where a round lands (`marks.decal3d.json`): `flipbooks`
 //                        renders each still `marks/marksConfig.json` lists from its node tree, in Blender
 // Change the sheet, a kind, a material or a look in the library and bake again.
-import { execFile } from 'node:child_process'
 import path from 'node:path'
 import fs from 'node:fs'
 import type { Material, Tools } from '#scripts/bake.ts'
+import { bakeRig } from '#plugins/anim/anim.bake.ts'
 
 const here = import.meta.dirname
 const root = path.join(here, '..', '..', '..')
@@ -27,19 +27,14 @@ const SCENE = 'main.scene.json'
 // the materials the scene draws that no item does: none, the ground is terrain3d's checker texture
 const GROUND: Record<string, Material> = {}
 
-const node = (args: string[]) =>
-  new Promise<string>((done, fail) => execFile(process.execPath, args, (e, stdout, stderr) =>
-    e ? fail(new Error(`node ${args.join(' ')} failed:\n${stdout}${stderr}`)) : done(`${stdout}${stderr}`)))
 
-export default async ({ blender, scratch, items, looks, flipbooks }: Tools) => {
+export default async (tools: Tools) => {
+  const { items, looks, flipbooks } = tools
   // the marks' pictures
   console.log(await flipbooks(path.join(here, 'marks', 'marksConfig.json')))
 
   // the player's body and its rig's measures
-  const rig = path.join(here, 'xbot.rig.json'), table = scratch('xbot.table.json')
-  console.log(await blender(['--factory-startup', '--python-exit-code', '1', '--python', path.join(root, 'plugins', 'anim', 'anim.export.py'), '--', rig, table, `xbot=${path.join(here, 'xbot.glb')}`]))
-  console.log(await node([path.join(root, '.claude', 'skills', 'using-mixamo-assets', 'scripts', 'merge-table.mjs'), rig, table, rig]))
-  console.log('wrote', path.relative(root, path.join(here, 'xbot.glb')))
+  await bakeRig(tools, { rig: path.join(here, 'xbot.rig.json'), into: here, merge: true })
 
   // the items, then the scene's one looks file: the ground's material first, then the items'
   const built = await items({ sheet: path.join(here, 'demo_guns3d.items.json'), out: path.join(here, 'items') })

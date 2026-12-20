@@ -4,20 +4,20 @@
 //                        greys, `light` and `dark`, each with a `line` pixel rim of `rim` grey, so a
 //                        repeat of the map is `squares` squares across
 //   xbot.glb             Mixamo's X Bot (the library's `characters/xbot/xbot.fbx`) with every clip of
-//                        `xbot.rig.json` baked onto it by anim's export (`plugins/anim/anim.export.py`),
+//                        `xbot.rig.json` baked onto it by anim's bake (`bakeRig`, `plugins/anim/anim.bake.ts`),
 //                        which packs it with gltfpack; the rig's measured `table` and `ends` are then
-//                        written back into `xbot.rig.json` by the mixamo skill's `merge-table.mjs`
+//                        written back into `xbot.rig.json` by `bakeRig`
 //   effects/<name>/      each flipbook effect's sheets: `flipbooks` renders every flipbook its
 //                        `<name>Config.json` lists, from the node tree the entry writes out, into the
 //                        pictures (`.png`) and sheets (`.json`) beside it (`tools/workshop/flipbooks.py`
 //                        says what an entry holds), in Blender, reading nothing from the library
 // The other effects are data files written by hand (`effects.json`, and the files under `effects/` it
 // lists), drawn with particle3d's own shapes, so nothing is baked for them.
-import { execFile } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import type { Tools } from '#scripts/bake.ts'
+import { bakeRig } from '#plugins/anim/anim.bake.ts'
 
 const here = import.meta.dirname
 const root = path.join(here, '..', '..', '..')
@@ -28,9 +28,6 @@ const FLIPBOOKS = ['smoke', 'embers', 'campfire', 'flame', 'column', 'fireball',
 const SIZE = 1024
 const CHECKER = { squares: 2, light: 0xd8, dark: 0x9c, rim: 0x80, line: 3 }
 
-const node = (args: string[]) =>
-  new Promise<string>((done, fail) => execFile(process.execPath, args, (e, stdout, stderr) =>
-    e ? fail(new Error(`node ${args.join(' ')} failed:\n${stdout}${stderr}`)) : done(`${stdout}${stderr}`)))
 
 // A PNG of grey pixels, `size` a side: its signature, IHDR, one IDAT of the filtered rows, IEND.
 function png(size: number, grey: (x: number, y: number) => number): Buffer {
@@ -67,7 +64,8 @@ function png(size: number, grey: (x: number, y: number) => number): Buffer {
   ])
 }
 
-export default async ({ blender, webp, flipbooks, scratch }: Tools) => {
+export default async (tools: Tools) => {
+  const { webp, flipbooks, scratch } = tools
   // the flipbooks
   for (const name of FLIPBOOKS) console.log(await flipbooks(path.join(here, 'effects', name, `${name}Config.json`)))
 
@@ -85,10 +83,5 @@ export default async ({ blender, webp, flipbooks, scratch }: Tools) => {
   console.log('wrote', path.relative(root, checker))
 
   // the X Bot and its clips, and the rig's measures
-  const rig = path.join(here, 'xbot.rig.json')
-  const table = scratch('xbot.table.json')
-  const glb = path.join(here, 'xbot.glb')
-  console.log(await blender(['--factory-startup', '--python-exit-code', '1', '--python', path.join(root, 'plugins', 'anim', 'anim.export.py'), '--', rig, table, `xbot=${glb}`]))
-  console.log(await node([path.join(root, '.claude', 'skills', 'using-mixamo-assets', 'scripts', 'merge-table.mjs'), rig, table, rig]))
-  console.log('wrote', path.relative(root, glb))
+  await bakeRig(tools, { rig: path.join(here, 'xbot.rig.json'), into: here, merge: true })
 }

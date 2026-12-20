@@ -2,10 +2,10 @@
 // catalogue names, written where the catalogue reads it.
 //   sword.glb            the plain glb the worker and the villager hold as a loader model (`sword.mjs`)
 //   soldier.glb          the villager's body: the library's soldier with every clip of `crowd.rig.json` baked
-//                        onto it by anim's export (`plugins/anim/anim.export.py`), which packs it with gltfpack
+//                        onto it by anim's bake (`bakeRig`, `plugins/anim/anim.bake.ts`), which packs it with gltfpack
 //   worker.glb           the worker's body: Mixamo's X Bot with every clip of `worker.rig.json`, by the same
 //                        export; the rig's measured `table` and `ends` are then written back into
-//                        `worker.rig.json` by the mixamo skill's `merge-table.mjs`
+//                        `worker.rig.json` by `bakeRig`
 //   xbot.glb             the runner's body: the X Bot with every clip of `xbot.rig.json`, by the same export
 //   xbot.rig.baked.json  that rig's measured `table`, `ends`, `grips` and `touches`; `xbot.rig.json` is never
 //                        written
@@ -39,6 +39,7 @@ import { execFile } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import type { Material, Tools } from '#scripts/bake.ts'
+import { bakeRig } from '#plugins/anim/anim.bake.ts'
 
 const here = import.meta.dirname
 const root = path.join(here, '..', '..', '..')
@@ -50,40 +51,26 @@ const node = (args: string[]) =>
   new Promise<string>((done, fail) => execFile(process.execPath, args, (e, stdout, stderr) =>
     e ? fail(new Error(`node ${args.join(' ')} failed:\n${stdout}${stderr}`)) : done(`${stdout}${stderr}`)))
 
-export default async ({ blender, scratch, items, looks, garment }: Tools) => {
-  const exported = (rig: string, table: string, outs: string[]) =>
-    blender(['--factory-startup', '--python-exit-code', '1', '--python', path.join(root, 'plugins', 'anim', 'anim.export.py'), '--', rig, table, ...outs])
-  const merge = path.join(root, '.claude', 'skills', 'using-mixamo-assets', 'scripts', 'merge-table.mjs')
+export default async (tools: Tools) => {
+  const { items, looks, garment } = tools
 
   // the plain glb
   console.log(await node([path.join(here, 'sword.mjs')]))
 
   // the villager's body; crowd3d reads none of the rig's measures, so they are dropped with the scratch
-  console.log(await exported(path.join(here, 'crowd.rig.json'), scratch('crowd.table.json'), [`soldier=${path.join(here, 'soldier.glb')}`]))
-  console.log('wrote', path.relative(root, path.join(here, 'soldier.glb')))
+  await bakeRig(tools, { rig: path.join(here, 'crowd.rig.json'), into: here, merge: false })
 
   // the worker's body, and its rig's measures
-  const workerRig = path.join(here, 'worker.rig.json'), workerTable = scratch('worker.table.json')
-  console.log(await exported(workerRig, workerTable, [`worker=${path.join(here, 'worker.glb')}`]))
-  console.log(await node([merge, workerRig, workerTable, workerRig]))
-  console.log('wrote', path.relative(root, path.join(here, 'worker.glb')))
+  await bakeRig(tools, { rig: path.join(here, 'worker.rig.json'), into: here, merge: true })
 
   // the guard's body and its rig's measures, then its tee, draped on that body as it stands at rest
-  const guardRig = path.join(here, 'guard.rig.json'), guardTable = scratch('guard.table.json')
-  console.log(await exported(guardRig, guardTable, [`guard=${path.join(here, 'guard.glb')}`]))
-  console.log(await node([merge, guardRig, guardTable, guardRig]))
-  console.log('wrote', path.relative(root, path.join(here, 'guard.glb')))
+  await bakeRig(tools, { rig: path.join(here, 'guard.rig.json'), into: here, merge: true })
   const tee = await garment({ body: path.join(here, 'guard.glb'), figure: 'demo_item3d_guard', kit: 'tee', config: 'default', garment: 'tee', out: path.join(here, 'tee.glb') })
   console.log('wrote', path.relative(root, path.join(here, 'tee.glb')), `${tee.pieces.length} pieces, ${tee.points} points, ${tee.triangles} triangles`)
 
   // the runner's body, its rig's measures, and each clip's offsets
-  const rig = path.join(here, 'xbot.rig.json'), table = scratch('xbot.table.json'), merged = scratch('xbot.merged.json')
-  console.log(await exported(rig, table, [`xbot=${path.join(here, 'xbot.glb')}`]))
-  console.log(await node([merge, rig, table, merged]))
-  const { table: measured, ends, grips, touches } = JSON.parse(fs.readFileSync(merged, 'utf8'))
-  fs.writeFileSync(path.join(here, 'xbot.rig.baked.json'), JSON.stringify({ table: measured, ends, grips, touches }) + '\n')
-  console.log('wrote', path.relative(root, path.join(here, 'xbot.rig.baked.json')))
-  console.log('wrote', path.relative(root, path.join(here, 'xbot.glb')))
+  const rig = path.join(here, 'xbot.rig.json')
+  await bakeRig(tools, { rig, into: here, merge: false, baked: path.join(here, 'xbot.rig.baked.json') })
   console.log(await node(['--experimental-strip-types', path.join(root, 'plugins', 'motion3d', 'motion3d.offsets.ts'), rig, path.join(here, 'xbot.motion3d.json')]))
 
   // the items, then the scene's one looks file: its own materials first, then the items'

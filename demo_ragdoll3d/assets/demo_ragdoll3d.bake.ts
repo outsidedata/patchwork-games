@@ -1,8 +1,8 @@
 // demo_ragdoll3d's bake, `yarn bake demo_ragdoll3d` (core's `scripts/bake.ts`): every clip of
 // `farmer.rig.json` baked onto the body its `bodies` names (characters/xbot) by anim's export
-// (`plugins/anim/anim.export.py`), which packs it with gltfpack into `farmer.glb` beside the rig, and
+// (`bakeRig`, `plugins/anim/anim.bake.ts`), which packs it with gltfpack into `farmer.glb` beside the rig, and
 // the rig's `table` measured on it and written back into the rig in its own layout
-// (`.claude/skills/using-mixamo-assets/scripts/merge-table.mjs`); and `shotgun.glb`, the shotgun built
+// (`bakeRig`); and `shotgun.glb`, the shotgun built
 // by its script (`shotgun.py`) in Blender from the maps of two cc0-textures sets (`GUN_SETS`, the
 // library's, fetched by `texture` and cut to `GUN_MAPS` pixels) and packed by gltfpack, its empties kept
 // by name; `tnt.glb` and `dynamite.glb`, the block of TNT and the stick of dynamite, each built by its
@@ -11,11 +11,11 @@
 // `checker-1024.webp`, the floor's checkerboard, drawn here from nothing: `squares` squares a side in two
 // greys, `light` and `dark`, each with a `line` pixel rim of `rim` grey, so a repeat of the map is
 // `squares` squares across.
-import { execFileSync } from 'node:child_process'
 import fs, { readFileSync } from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import type { Tools } from '#scripts/bake.ts'
+import { bakeRig } from '#plugins/anim/anim.bake.ts'
 
 const here = import.meta.dirname
 const repo = path.join(here, '..', '..', '..')
@@ -63,7 +63,8 @@ function png(size: number, grey: (x: number, y: number) => number): Buffer {
 const GUN_SETS = [['Wood066_4K-JPG', 'wood'], ['Metal010_4K-JPG', 'steel']] as const
 const GUN_MAPS = 1024
 
-export default async ({ blender, pack, webp, scratch, texture }: Tools) => {
+export default async (tools: Tools) => {
+  const { blender, pack, webp, scratch, texture } = tools
   // the checkerboard
   const cell = SIZE / CHECKER.squares
   const raw = scratch('checker.png')
@@ -111,9 +112,5 @@ export default async ({ blender, pack, webp, scratch, texture }: Tools) => {
     console.log('wrote', path.relative(repo, out))
   }
 
-  const rig = path.join(here, 'farmer.rig.json'), table = scratch('farmer.table.json')
-  const bodies = Object.keys(JSON.parse(readFileSync(rig, 'utf8')).bodies)
-  await blender(['--factory-startup', '--python-exit-code', '1', '--python', path.join(repo, 'plugins', 'anim', 'anim.export.py'), '--',
-    rig, table, ...bodies.map(b => `${b}=${path.join(here, `${b}.glb`)}`)])
-  execFileSync(process.execPath, [path.join(repo, '.claude', 'skills', 'using-mixamo-assets', 'scripts', 'merge-table.mjs'), rig, table, rig], { stdio: 'inherit' })
+  await bakeRig(tools, { rig: path.join(here, 'farmer.rig.json'), into: here, merge: true })
 }

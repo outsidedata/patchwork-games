@@ -10,9 +10,9 @@
 //                        clip of, and its thing, sized to the clip from `xbot.touches.json`, as shapes3d's
 //                        kinds and actors in `yard.scene.json`
 //   xbot.glb             Mixamo's X Bot (the library's `characters/xbot/xbot.fbx`) with every clip of
-//                        `xbot.rig.json` baked onto it by anim's export (`plugins/anim/anim.export.py`),
+//                        `xbot.rig.json` baked onto it by anim's bake (`bakeRig`, `plugins/anim/anim.bake.ts`),
 //                        which packs it with gltfpack; the rig's measured `table` and `ends` are then
-//                        written back into `xbot.rig.json` by the mixamo skill's `merge-table.mjs`
+//                        written back into `xbot.rig.json` by `bakeRig`
 //   checker-1024.webp    the ground's checkerboard, drawn here from nothing: `squares`
 //                        squares a side in two greys, `light` and `dark`, each with a `line` pixel rim
 //                        of `rim` grey, so a repeat of the map is `squares` squares across
@@ -21,6 +21,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import type { Tools } from '#scripts/bake.ts'
+import { bakeRig } from '#plugins/anim/anim.bake.ts'
 
 const here = import.meta.dirname
 const root = path.join(here, '..', '..', '..')
@@ -67,7 +68,8 @@ function png(size: number, grey: (x: number, y: number) => number): Buffer {
   ])
 }
 
-export default async ({ blender, webp, scratch }: Tools) => {
+export default async (tools: Tools) => {
+  const { blender, webp, scratch } = tools
   // the checkerboard
   const cell = SIZE / CHECKER.squares
   const raw = scratch('checker.png')
@@ -95,9 +97,5 @@ export default async ({ blender, webp, scratch }: Tools) => {
   console.log(await node([path.join(here, 'yard.mjs')]))
 
   // the X Bot and its clips, and the rig's measures
-  const table = scratch('xbot.table.json')
-  const glb = path.join(here, 'xbot.glb')
-  console.log(await blender(['--factory-startup', '--python-exit-code', '1', '--python', path.join(root, 'plugins', 'anim', 'anim.export.py'), '--', rig, table, `xbot=${glb}`]))
-  console.log(await node([path.join(root, '.claude', 'skills', 'using-mixamo-assets', 'scripts', 'merge-table.mjs'), rig, table, rig]))
-  console.log('wrote', path.relative(root, glb))
+  await bakeRig(tools, { rig, into: here, merge: true })
 }

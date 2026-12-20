@@ -3,9 +3,9 @@
 //   pole.glb, stick.glb  the pole a wanderer carries its flag on and the stick the seat's body trails its
 //                        ribbon from, each with its `grip` and its `tip` (`props.mjs`), packed by gltfpack
 //   xbot.glb             Mixamo's X Bot (the library's `characters/xbot/xbot.fbx`) with every clip of
-//                        `xbot.rig.json` baked onto it by anim's export (`plugins/anim/anim.export.py`),
+//                        `xbot.rig.json` baked onto it by anim's bake (`bakeRig`, `plugins/anim/anim.bake.ts`),
 //                        which packs it with gltfpack; the rig's measured `table` and `ends` are then
-//                        written back into `xbot.rig.json` by the mixamo skill's `merge-table.mjs`
+//                        written back into `xbot.rig.json` by `bakeRig`
 //   checker-1024.webp    the ground's checkerboard, drawn here from nothing: `squares`
 //                        squares a side in two greys, `light` and `dark`, each with a `line` pixel rim
 //                        of `rim` grey, so a repeat of the map is `squares` squares across
@@ -14,6 +14,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import type { Tools } from '#scripts/bake.ts'
+import { bakeRig } from '#plugins/anim/anim.bake.ts'
 
 const here = import.meta.dirname
 const root = path.join(here, '..', '..', '..')
@@ -60,7 +61,8 @@ function png(size: number, grey: (x: number, y: number) => number): Buffer {
   ])
 }
 
-export default async ({ blender, webp, scratch, pack }: Tools) => {
+export default async (tools: Tools) => {
+  const { webp, scratch, pack } = tools
   // the checkerboard
   const cell = SIZE / CHECKER.squares
   const raw = scratch('checker.png')
@@ -75,12 +77,7 @@ export default async ({ blender, webp, scratch, pack }: Tools) => {
   console.log('wrote', path.relative(root, checker))
 
   // the X Bot and its clips, and the rig's measures
-  const rig = path.join(here, 'xbot.rig.json')
-  const table = scratch('xbot.table.json')
-  const glb = path.join(here, 'xbot.glb')
-  console.log(await blender(['--factory-startup', '--python-exit-code', '1', '--python', path.join(root, 'plugins', 'anim', 'anim.export.py'), '--', rig, table, `xbot=${glb}`]))
-  console.log(await node([path.join(root, '.claude', 'skills', 'using-mixamo-assets', 'scripts', 'merge-table.mjs'), rig, table, rig]))
-  console.log('wrote', path.relative(root, glb))
+  await bakeRig(tools, { rig: path.join(here, 'xbot.rig.json'), into: here, merge: true })
   // the pole and the stick, built into the scratch and packed from there
   console.log(await node([path.join(here, 'props.mjs'), path.dirname(scratch('pole.glb'))]))
   for (const prop of ['pole', 'stick']) {
