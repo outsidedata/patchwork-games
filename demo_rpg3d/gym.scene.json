@@ -382,6 +382,11 @@
           "url": "/games/demo_rpg3d/assets/gym/rpg3d.art.areas.json",
           "preload": true
         },
+        "rpg3d.art.spaces": {
+          "type": "json",
+          "url": "/games/demo_rpg3d/assets/gym/rpg3d.art.spaces.json",
+          "preload": true
+        },
         "rpg3d.art_pictures": {
           "type": "texture",
           "url": "/games/demo_rpg3d/assets/gym/looks/rpg3d.art.pictures.ktx2",
@@ -681,6 +686,9 @@
             "color": 2621440,
             "alpha": 0.55
           }
+        },
+        "closeup3dPrompt": {
+          "anchor": "top-left"
         }
       },
       "keys": {
@@ -1637,7 +1645,48 @@
         "nearest": "kinematics3d",
         "relative": "kinematics3d",
         "graph": "nav3d",
-        "fire": "volley3d"
+        "fire": "volley3d",
+        "use": "closeup3d",
+        "leave": "closeup3d",
+        "busy": "closeup3d",
+        "using": "closeup3d",
+        "closeup": "closeup3d"
+      }
+    },
+    "closeup3d": {
+      "offers": [
+        {
+          "speaker": {},
+          "reach": 3,
+          "ground": true,
+          "prompt": "Talk",
+          "lift": 2.45,
+          "view": {
+            "pos": [
+              -0.9,
+              1.65,
+              2.3
+            ],
+            "look": [
+              0,
+              1.45,
+              0
+            ],
+            "fov": 40
+          },
+          "ease": 0.7,
+          "curve": "smooth"
+        }
+      ],
+      "look": {
+        "promptPanel": "closeup3dPrompt",
+        "key": "F",
+        "prompt": "plate"
+      },
+      "mods": {
+        "behaviors": [
+          "rpg3d"
+        ]
       }
     }
   },
@@ -1666,7 +1715,8 @@
     "ui",
     "rpg3d",
     "shipped",
-    "chasecamera3d"
+    "chasecamera3d",
+    "closeup3d"
   ],
   "seats": 1,
   "prefabs": {
@@ -1764,7 +1814,11 @@
         "pitch": 0.35,
         "dist": 5
       },
-      "lift": 1.4
+      "lift": 1.4,
+      "closeup3d": {
+        "near": null,
+        "open": null
+      }
     },
     "factsdb": {
       "factsdb": {}

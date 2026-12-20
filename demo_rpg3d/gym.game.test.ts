@@ -25,6 +25,7 @@ import { possessed } from '#addons/player/player.addon.ts'
 import { sim } from './demo_rpg3d.sim.ts'
 import file from './demo_rpg3d.scene.json' with { type: 'json' }
 import defs from './assets/gym/gym.json' with { type: 'json' }
+import gymScene from './gym.scene.json' with { type: 'json' }
 import place from './assets/gym/gym.rpg3d.json' with { type: 'json' }
 import crowd from './assets/gym/rpg3d.art.crowd.json' with { type: 'json' }
 import gasFile from './assets/gym/gym.gas3d.json' with { type: 'json' }
@@ -87,6 +88,7 @@ async function play(name: keyof typeof classesFile.classes) {
 
   // Walks to a point across the ground, steering every few steps; fails when it stops getting nearer.
   const walk = (what: string, x: number, z: number, within: number) => {
+    away()
     send('fast', 1)
     let best = gap(x, z), since = 0
     for (let i = 0; gap(x, z) > within; i++) {
@@ -105,6 +107,7 @@ async function play(name: keyof typeof classesFile.classes) {
   // place on it in turn, and the last stretch straight.
   const w = { world: room.world, find: (kind: string) => room.rows.find(r => r.kind === kind)!, all: (kind: string) => room.rows.filter(r => r.kind === kind) } as unknown as W
   const near = (what: string, x: number, z: number, within: number) => {
+    away()
     if (gap(x, z) <= within) return
     const steps = route(w, GRAPH, pos(), [x, pos()[1], z])
     if (!steps) throw new Error(`${what}: no route from ${where()} to ${x.toFixed(1)}, ${z.toFixed(1)}`)
@@ -157,13 +160,25 @@ async function play(name: keyof typeof classesFile.classes) {
     }
   }
 
+  // The speaker it uses left, and the steps until closeup3d's camera has eased back: it stands until then.
+  const away = () => {
+    for (let i = 0; i < 10 * SECOND && me().data.closeup3d.open; i++) {
+      if (me().data.closeup3d.open.phase !== 'out') send('talk')
+      step()
+    }
+    if (me().data.closeup3d.open) throw new Error(`the use of a speaker never ended, ${JSON.stringify(me().data.closeup3d)}`)
+  }
+
   // Talks to the row of the kind, choosing the choice of each concept in turn; a line that offers none of the
   // concept wanted is left and talked to again (the old woman sees to a hurt seat first).
   const talk = (kind: string, concepts: string[]) => {
     const [x, , z] = room.rows.find(r => r.kind === kind)!.data.pos
-    near(`to the ${kind}`, x, z, defs.player.talk.reach * 0.6)
+    near(`to the ${kind}`, x, z, gymScene.world.closeup3d.offers[0].reach * 0.6)
     for (let tries = 0; tries < 6; tries++) {
-      if (me().data.talking === null) send('talk')
+      if (me().data.talking === null) {
+        away()
+        send('talk')
+      }
       step()
       let ok = true
       for (const c of concepts) {

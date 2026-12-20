@@ -43,8 +43,10 @@ rpg3d keeps, your facts, quests, bag and quick bar.
 
 - **rpg3d** (`plugins/rpg3d`): the place's people and mobs (`gym.rpg3d.json`), gas3d (health, effects, tags,
   abilities), the classes, inventory, equipment and quick bar, loot, the vendor, crafting and enchanting, the quests,
-  talk, factsdb, SmartAI and the beats. What it takes from anim, hitscan3d, motion3d, kinematics3d, nav3d and volley3d
-  comes through `world.rpg3d.mods`, each delivered by that plugin's `<a>.rpg3d.ts`.
+  talk, factsdb, SmartAI and the beats. What it takes from anim, hitscan3d, motion3d, kinematics3d, nav3d, volley3d
+  and closeup3d comes through `world.rpg3d.mods`, each delivered by that plugin's `<a>.rpg3d.ts`.
+- **Talking** is a close-up (`plugins/closeup3d`): `world.closeup3d`'s one offer, of rpg3d's word `speaker`, gives the
+  reach, the "F Talk" prompt over the one in reach and the camera's view of them. You stand until the camera is back.
 - **You**: rpg3d's `hero`, demo_motion3d's X Bot moved by kinematics3d and drawn by motion3d.
 - **The mobs** (`zombie.sim.ts`, `zombie_man.sim.ts`, `barrow_king.sim.ts`): rpg3d's `mob` over npc3d's `npc`, each
   placed by `gym.rpg3d.json` at the person the solver placed in the graveyard or the barrow.
