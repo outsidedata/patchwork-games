@@ -39,6 +39,10 @@
 //                 `activities` (`{id, verbs}`), `landmarks` (`{<whole name>: {at, yaw, activities}}`) and `people`
 //                 (`{person, chains, activities?}`); the bake adds each verb's `clips` and each person's `model` from
 //                 demo_world3d.verbs.json, the names player.rig.json gives the clips and the bodies
+//   lightlab.art.pictures.json, lightlab.art.decals.json
+//                 the posters the sun room hangs on its back wall, each named by a word (`foo`, `bar`), as decal3d's
+//                 marks and looks; demo_world3d.decals.json maps each word to its picture in decals/, which the catalogue
+//                 names `picture-<word>`
 //   lightlab.art.terrain3d_layers.json
 //                 terrain3d's painted layer that flattens the ground under the whole town to 0, one flatten stroke,
 //                 which procedural.py writes beside the glb; for a place laid on the land (`at`, below), what its
@@ -107,6 +111,7 @@ export const PLACES: Place[] = [
 export const GAME = {
   assets: here, url: '/games/demo_world3d/assets/', verbs: path.join(here, 'demo_world3d.verbs.json'), rig,
   animals: path.join(here, 'demo_world3d.animals.json'), bugs: path.join(here, 'demo_world3d.bugs.json'),
+  decals: path.join(here, 'demo_world3d.decals.json'),
 }
 // the scene whose place draws the items, and the folder they are written into (under this one)
 const ITEMS = { scene: 'main.scene.json', folder: 'items', sheet: 'demo_world3d.items.json', measure: 'demo_world3d.measure.json' }
