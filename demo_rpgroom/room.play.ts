@@ -1,12 +1,15 @@
 // The seat the room's tests drive (`room.<system>.test.ts`): the game booted as its page boots it, a seat joined, and the
 // seat sent the messages a page's keys and buttons send. Nothing is faked and no row is written: what a test reads is what
-// the game did. `play(<class>)` hands back a seat that has picked that class:
+// the game did. `play(<class>)` hands back a seat that has picked that class in the room, `play(<class>, 'arena')` in the
+// arena:
 //   send, step, wait    a message sent; one step; `wait(what, seconds, until)` steps until `until` holds, and throws
 //                       naming `what` once that many seconds of the game are gone
 //   go(what, at, within)  runs to within `within` metres of [x, y, z] or of a row
+//   walk(what, to, within)  the same, walked and stood still at the end, so it faces what it walked to
 //   talk(kind, ...concepts)  walks up to that person, talks, and picks the choice of each concept in turn
 //   bye                 leaves whoever it talks to
-//   fight(what, foe, done)  closes on the row `foe()` hands and strikes it with the class's light blow until `done()`
+//   fight(what, foe, done)  closes on the row `foe()` hands and strikes it with the class's light blow until `done()`, from
+//                       the blow's reach, or for one that lands by touch from an arm's length (`ARM`, metres)
 import { boot, type Arg, type Row, type Scene } from '#engine/engine.ts'
 import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
 import { possessed } from '#addons/player/player.addon.ts'
@@ -16,15 +19,21 @@ import file from './demo_rpgroom.scene.json' with { type: 'json' }
 import room_ from './room.scene.json' with { type: 'json' }
 import gas from './assets/room/gas3d.json' with { type: 'json' }
 import classes from './assets/room/classes.json' with { type: 'json' }
+import arenaGas from './assets/arena/gas3d.json' with { type: 'json' }
+import arenaClasses from './assets/arena/classes.json' with { type: 'json' }
 
 const DT = file.prefabs.engine.dt
+const ARM = 1.1
+const FILES = { room: { gas, classes }, arena: { gas: arenaGas, classes: arenaClasses } }
 const REACH = room_.world.closeup3d.offers[0].reach
 
 type Entry = { instance: { id: number; definition: string; enchant: { name: string } | null }; count: number }
 
-export async function play(name: keyof typeof classes.classes) {
-  const truth = boot(structuredClone(file) as Scene, sim)
-  const room = (await load(truth, import.meta.url)).get('room')!
+export async function play(name: keyof typeof arenaClasses.classes, place_: keyof typeof FILES = 'room') {
+  const entered = structuredClone(file)
+  entered.prefabs.scenemanager.entry = place_
+  const truth = boot(entered as Scene, sim)
+  const room = (await load(truth, import.meta.url)).get(place_)!
   let last: Down | undefined
   const seat = connection(manager(truth), d => { last = d })
   const step = () => truth.step(DT)
@@ -81,6 +90,16 @@ export async function play(name: keyof typeof classes.classes) {
     send('fast', 0)
     step()
   }
+  const walk = (what: string, to: number[] | Row, within: number) => {
+    let i = 0
+    wait(what, 30, () => {
+      if (gap(place(to)) <= within) return true
+      if (i++ % 6 === 0) { face(place(to)); send('stick', 0, -1) }
+      return false
+    })
+    send('stick', 0, 0)
+    wait(`${what}, stood still`, 3, () => me().data.motion === 'stand')
+  }
   const talk = (kind: string, ...concepts: string[]) => {
     go(`to the ${kind}`, one(kind), REACH * 0.6)
     press('talk')
@@ -93,9 +112,10 @@ export async function play(name: keyof typeof classes.classes) {
     return me().data.talking as { rule: string; line: string; choices: { concept: string }[] }
   }
 
-  const klass = classes.classes[name]
-  const light = klass.abilities.map(a => (gas.abilities as Record<string, any>)[a]).find(a => a.press === 'light')
-  const far = light.delivery.reach ?? light.delivery.range * 0.4
+  const files = FILES[place_]
+  const klass = (files.classes.classes as unknown as typeof arenaClasses.classes)[name]
+  const light = klass.abilities.map(a => (files.gas.abilities as Record<string, any>)[a]).find(a => a.press === 'light')
+  const far = light.delivery.reach ?? (light.delivery.touch ? ARM : light.delivery.range * 0.4)
   const fight = (what: string, foe: () => Row | undefined, done: () => boolean, seconds = 60) => {
     let i = 0
     wait(what, seconds, () => {
@@ -114,8 +134,8 @@ export async function play(name: keyof typeof classes.classes) {
   }
 
   press('pickClass', name)
-  wait(`the ${name}'s weapon drawn`, 10, () => me().data.upperMotion === klass.weapons[0])
-  return { room, me, all, one, living, val, tagged, fact, entries, count, item, worn, gap, face, send, press, step, wait, pass, bye, go, talk, fight }
+  wait(`the ${name}'s weapon drawn`, 10, () => me().data.class === name && (!klass.weapons.length || me().data.upperMotion === klass.weapons[0]))
+  return { room, me, all, one, living, val, tagged, fact, entries, count, item, worn, gap, face, send, press, step, wait, pass, bye, go, walk, talk, fight }
 }
 
 export type Play = Awaited<ReturnType<typeof play>>

@@ -1,0 +1,64 @@
+{
+  "landmarks": "landmarks",
+  "facts": {
+    "world.barrow.woken": 0
+  },
+  "start": "room.start",
+  "placements": [
+    {
+      "kind": "old_woman",
+      "record": "room",
+      "at": "room.old_woman"
+    },
+    {
+      "kind": "smith",
+      "record": "room",
+      "at": "room.smith"
+    },
+    {
+      "kind": "priest",
+      "record": "room",
+      "at": "room.priest"
+    },
+    {
+      "kind": "dummy",
+      "at": "room.dummy",
+      "respawn": 4
+    },
+    {
+      "kind": "zombie",
+      "at": "room.zombie 1",
+      "respawn": 8,
+      "when": "!world.graves.cleared"
+    },
+    {
+      "kind": "zombie",
+      "at": "room.zombie 2",
+      "respawn": 8,
+      "when": "!world.graves.cleared"
+    },
+    {
+      "kind": "zombie",
+      "at": "room.zombie 3",
+      "respawn": 8,
+      "when": "!world.graves.cleared"
+    },
+    {
+      "kind": "barrow_king",
+      "record": "room",
+      "at": "room.barrow_king",
+      "when": "world.barrow.woken == 1"
+    }
+  ],
+  "zones": [
+    {
+      "name": "barrow",
+      "at": "room.barrow_king",
+      "radius": 14,
+      "set": {
+        "world.barrow.woken": 1
+      },
+      "when": "world.barrow.woken == 0"
+    }
+  ]
+}

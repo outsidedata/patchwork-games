@@ -1,0 +1,2397 @@
+{
+  "world": {
+    "seed": 12,
+    "defs": "defs",
+    "player": {
+      "deadzone": 0.2,
+      "resolution": 32
+    },
+    "loader": {
+      "mods": {
+        "shaders": "render3d"
+      },
+      "assets": {
+        "xbot-rig": {
+          "type": "rig",
+          "url": "/games/demo_rpgroom/assets/xbot.rig.json",
+          "preload": true
+        },
+        "xbot-rig-baked": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/xbot.rig.baked.json",
+          "preload": true
+        },
+        "xbot-glb": {
+          "type": "binary",
+          "url": "/games/demo_rpgroom/assets/xbot.glb",
+          "preload": true
+        },
+        "sword": {
+          "type": "model",
+          "url": "/games/demo_rpgroom/assets/sword.glb",
+          "preload": true
+        },
+        "wand": {
+          "type": "model",
+          "url": "/games/demo_rpgroom/assets/wand.glb",
+          "preload": true
+        },
+        "classes": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/classes.json",
+          "preload": true
+        },
+        "xbot-motion3d": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/xbot.motion3d.json",
+          "preload": true
+        },
+        "gas3d": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/gas3d.json",
+          "preload": true
+        },
+        "vendor": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/room/vendor.json",
+          "preload": true
+        },
+        "crafting": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/room/crafting.json",
+          "preload": true
+        },
+        "enchanting": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/room/enchanting.json",
+          "preload": true
+        },
+        "smartai": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/room/smartai.json",
+          "preload": true
+        },
+        "quests": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/room/quests.json",
+          "preload": true
+        },
+        "talk": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/room/talk.json",
+          "preload": true
+        },
+        "inventory": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/room/inventory.json",
+          "preload": true
+        },
+        "equipment": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/room/equipment.json",
+          "preload": true
+        },
+        "loot": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/room/loot.json",
+          "preload": true
+        },
+        "volleys": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/room/volleys.json",
+          "preload": true
+        },
+        "zombieRig": {
+          "type": "rig",
+          "url": "/games/demo_rpgroom/assets/arena/zombie.rig.json",
+          "preload": true
+        },
+        "xbot-motion3d-baked": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/xbot.motion3d.baked.json",
+          "preload": true
+        },
+        "player": {
+          "type": "rig",
+          "url": "/games/demo_rpgroom/assets/player.rig.json",
+          "preload": true
+        },
+        "effects": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/effects.json",
+          "preload": true
+        },
+        "particles": {
+          "type": "sheet",
+          "url": "/games/demo_rpgroom/assets/particles/particles.json",
+          "preload": true
+        },
+        "Hills": {
+          "type": "font",
+          "url": "/games/demo_rpgroom/assets/fonts/BarlowSemiCondensed-SemiBold.ttf"
+        },
+        "Hills Bold": {
+          "type": "font",
+          "url": "/games/demo_rpgroom/assets/fonts/BarlowSemiCondensed-Bold.ttf"
+        },
+        "icon.apprenticeWand": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/apprenticeWand.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.arcaneBolt": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/arcaneBolt.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.barrowBlade": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/barrowBlade.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.boneShard": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/boneShard.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.burning": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/burning.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.charge": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/charge.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.chilled": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/chilled.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.firebolt": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/firebolt.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.frostRing": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/frostRing.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.gold": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/gold.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.ironBar": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/ironBar.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.rallied": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/rallied.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.rally": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/rally.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.rottenCloth": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/rottenCloth.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.slash": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/slash.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.strike": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/strike.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.ward": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/ward.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.warded": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/warded.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.graveRing": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/graveRing.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.ironSword": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/ironSword.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.leatherJerkin": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/leatherJerkin.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.rustySword": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/rustySword.png",
+          "for": "ui",
+          "preload": true
+        },
+        "defs": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/defs.json",
+          "preload": true
+        },
+        "place": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/place.json",
+          "preload": true
+        },
+        "landmarks": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/landmarks.json",
+          "preload": true
+        },
+        "land": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/room/land.json",
+          "preload": true
+        },
+        "checker": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/checker-1024.webp",
+          "preload": true,
+          "wrap": "repeat",
+          "anisotropy": 8
+        },
+        "zombie-glb": {
+          "type": "binary",
+          "url": "/games/demo_rpgroom/assets/arena/zombie.glb",
+          "preload": true
+        },
+        "barrow_king-glb": {
+          "type": "binary",
+          "url": "/games/demo_rpgroom/assets/arena/barrow_king.glb",
+          "preload": true
+        },
+        "icon.fists": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/fists.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.kicks": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/kicks.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.mmaKick": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/mmaKick.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.taunt": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/taunt.png",
+          "for": "ui",
+          "preload": true
+        }
+      }
+    },
+    "particle3d": {
+      "effects": "effects",
+      "mods": {
+        "behaviors": [
+          "instances3d"
+        ]
+      }
+    },
+    "ui": {
+      "mods": {
+        "behaviors": [
+          "loader"
+        ]
+      },
+      "panels": {
+        "loading": {
+          "anchor": "center",
+          "size": [
+            1280,
+            720
+          ],
+          "layer": 100,
+          "modal": true,
+          "loading": {
+            "fill": {
+              "color": 723726
+            },
+            "pictures": [],
+            "bar": {
+              "at": [
+                340,
+                600
+              ],
+              "size": [
+                600,
+                14
+              ],
+              "edge": 2,
+              "frame": {
+                "color": 0
+              },
+              "track": {
+                "color": 1315860
+              },
+              "fill": {
+                "color": 16765184
+              }
+            },
+            "lines": {
+              "style": "loadingTip",
+              "at": [
+                640,
+                650
+              ],
+              "every": 4,
+              "text": [
+                "Press B to open your bag.",
+                "Press C to see your character.",
+                "Press L for your quest log.",
+                "Press G to work the forge."
+              ]
+            },
+            "shaders": {
+              "style": "loadingTip",
+              "at": [
+                640,
+                650
+              ],
+              "text": "Compiling shaders"
+            },
+            "fade": 0.8
+          }
+        },
+        "world": {
+          "anchor": "top-left",
+          "at": [
+            0,
+            0
+          ]
+        },
+        "you": {
+          "anchor": "bottom",
+          "at": [
+            -310,
+            -16
+          ],
+          "size": [
+            240,
+            54
+          ]
+        },
+        "target": {
+          "anchor": "bottom",
+          "at": [
+            310,
+            -16
+          ],
+          "size": [
+            240,
+            54
+          ]
+        },
+        "gold": {
+          "anchor": "bottom-right",
+          "at": [
+            -16,
+            -14
+          ],
+          "size": [
+            170,
+            24
+          ]
+        },
+        "tracker": {
+          "anchor": "top-right",
+          "at": [
+            -16,
+            16
+          ],
+          "size": [
+            260,
+            260
+          ]
+        },
+        "loot": {
+          "anchor": "bottom",
+          "at": [
+            0,
+            -82
+          ],
+          "size": [
+            420,
+            24
+          ]
+        },
+        "boss": {
+          "anchor": "top",
+          "at": [
+            0,
+            16
+          ],
+          "size": [
+            480,
+            48
+          ]
+        },
+        "bars": {
+          "anchor": "bottom",
+          "at": [
+            0,
+            -16
+          ],
+          "size": [
+            358,
+            54
+          ]
+        },
+        "talk": {
+          "anchor": "bottom",
+          "at": [
+            0,
+            -116
+          ],
+          "size": [
+            560,
+            210
+          ],
+          "layer": 1
+        },
+        "bag": {
+          "anchor": "center",
+          "size": [
+            560,
+            336
+          ],
+          "modal": true,
+          "key": "b",
+          "group": "windows",
+          "layer": 2
+        },
+        "character": {
+          "anchor": "center",
+          "size": [
+            560,
+            236
+          ],
+          "modal": true,
+          "key": "c",
+          "group": "windows",
+          "layer": 2
+        },
+        "quests": {
+          "anchor": "center",
+          "size": [
+            640,
+            360
+          ],
+          "modal": true,
+          "key": "l",
+          "group": "windows",
+          "layer": 2
+        },
+        "forge": {
+          "anchor": "center",
+          "size": [
+            460,
+            330
+          ],
+          "modal": true,
+          "key": "g",
+          "group": "windows",
+          "layer": 2
+        },
+        "shop": {
+          "anchor": "left",
+          "at": [
+            40,
+            0
+          ],
+          "size": [
+            660,
+            340
+          ],
+          "modal": true,
+          "layer": 3
+        },
+        "trainer": {
+          "anchor": "center",
+          "size": [
+            440,
+            300
+          ],
+          "modal": true,
+          "layer": 3
+        },
+        "enchanter": {
+          "anchor": "center",
+          "size": [
+            620,
+            360
+          ],
+          "modal": true,
+          "layer": 3
+        },
+        "classes": {
+          "anchor": "center",
+          "size": [
+            1280,
+            720
+          ],
+          "modal": true,
+          "layer": 5
+        },
+        "death": {
+          "anchor": "center",
+          "size": [
+            600,
+            300
+          ],
+          "modal": true,
+          "layer": 4,
+          "backdrop": {
+            "color": 2621440,
+            "alpha": 0.55
+          }
+        },
+        "closeup3dPrompt": {
+          "anchor": "top-left"
+        }
+      },
+      "keys": {
+        "up": "ArrowUp",
+        "down": "ArrowDown",
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "press": [
+          "Enter",
+          " "
+        ],
+        "back": "Escape"
+      },
+      "styles": {
+        "loadingTip": {
+          "fontFamily": "Hills",
+          "fontSize": 22,
+          "fill": 15132390,
+          "stroke": {
+            "color": "#000000",
+            "width": 3,
+            "join": "round"
+          }
+        },
+        "name": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 15,
+          "fill": "#ffffff",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          }
+        },
+        "title": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 15,
+          "fill": "#ffd100",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          }
+        },
+        "banner": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 28,
+          "fill": "#ffd100",
+          "stroke": {
+            "color": "#000000",
+            "width": 3,
+            "join": "round"
+          }
+        },
+        "line": {
+          "fontFamily": "Hills",
+          "fontSize": 15,
+          "fill": "#e6e6e6",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          },
+          "lineHeight": 21
+        },
+        "heading": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 11,
+          "fill": "#8a8f98",
+          "letterSpacing": 1.5
+        },
+        "body": {
+          "fontFamily": "Hills",
+          "fontSize": 14,
+          "fill": "#e6e6e6",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          }
+        },
+        "small": {
+          "fontFamily": "Hills",
+          "fontSize": 12,
+          "fill": "#a8adb5",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          }
+        },
+        "key": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 12,
+          "fill": "#ffffff",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          }
+        },
+        "count": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 13,
+          "fill": "#ffffff",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          }
+        },
+        "cost": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 11,
+          "fill": "#8fb8ff",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          }
+        },
+        "cooldown": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 17,
+          "fill": "#ffffff",
+          "stroke": {
+            "color": "#000000",
+            "width": 3,
+            "join": "round"
+          }
+        },
+        "barnumber": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 12,
+          "fill": "#ffffff",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          }
+        },
+        "barsmall": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 10,
+          "fill": "#ffffff",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          }
+        },
+        "tag": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 11,
+          "fill": "#ffffff",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          }
+        },
+        "gold": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 14,
+          "fill": "#ffd100",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          }
+        },
+        "trackTitle": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 14,
+          "fill": "#ffd100",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          }
+        },
+        "trackLine": {
+          "fontFamily": "Hills",
+          "fontSize": 13,
+          "fill": "#e6e6e6",
+          "stroke": {
+            "color": "#000000",
+            "width": 2,
+            "join": "round"
+          }
+        },
+        "loot": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 15,
+          "fill": "#ffd100",
+          "stroke": {
+            "color": "#000000",
+            "width": 3,
+            "join": "round"
+          }
+        },
+        "plate": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 14,
+          "fill": "#ffffff",
+          "stroke": {
+            "color": "#000000",
+            "width": 3,
+            "join": "round"
+          }
+        },
+        "plateTitle": {
+          "fontFamily": "Hills",
+          "fontSize": 12,
+          "fill": "#c8ccd2",
+          "stroke": {
+            "color": "#000000",
+            "width": 3,
+            "join": "round"
+          }
+        },
+        "mark": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 32,
+          "fill": "#ffd100",
+          "stroke": {
+            "color": "#000000",
+            "width": 4,
+            "join": "round"
+          }
+        },
+        "hurt": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 24,
+          "fill": "#ffffff",
+          "stroke": {
+            "color": "#000000",
+            "width": 3,
+            "join": "round"
+          }
+        },
+        "hurtSelf": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 21,
+          "fill": "#ff4a3a",
+          "stroke": {
+            "color": "#000000",
+            "width": 3,
+            "join": "round"
+          }
+        },
+        "heal": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 21,
+          "fill": "#5fe06a",
+          "stroke": {
+            "color": "#000000",
+            "width": 3,
+            "join": "round"
+          }
+        },
+        "death": {
+          "fontFamily": "Hills Bold",
+          "fontSize": 52,
+          "fill": "#e04a3a",
+          "stroke": {
+            "color": "#000000",
+            "width": 4,
+            "join": "round"
+          }
+        },
+        "say": {
+          "fontFamily": "Hills",
+          "fontSize": 16,
+          "fill": "#ffffff",
+          "stroke": {
+            "color": "#000000",
+            "width": 3,
+            "join": "round"
+          },
+          "fontStyle": "italic"
+        },
+        "button": {
+          "size": [
+            96,
+            24
+          ],
+          "radius": 0,
+          "fill": {
+            "color": "#1d2026"
+          },
+          "focus": {
+            "color": "#3a3f48"
+          },
+          "text": {
+            "fontFamily": "Hills Bold",
+            "fontSize": 13,
+            "fill": "#e6e6e6"
+          }
+        },
+        "wide": {
+          "size": [
+            180,
+            30
+          ],
+          "radius": 0,
+          "fill": {
+            "color": "#e3b400"
+          },
+          "focus": {
+            "color": "#ffd84a"
+          },
+          "text": {
+            "fontFamily": "Hills Bold",
+            "fontSize": 15,
+            "fill": "#111111"
+          }
+        },
+        "health": {
+          "size": [
+            228,
+            14
+          ],
+          "edge": 1,
+          "frame": {
+            "color": "#000000"
+          },
+          "track": {
+            "color": "#141414"
+          }
+        },
+        "mana": {
+          "size": [
+            228,
+            11
+          ],
+          "edge": 1,
+          "frame": {
+            "color": "#000000"
+          },
+          "track": {
+            "color": "#141414"
+          }
+        },
+        "plateHealth": {
+          "size": [
+            90,
+            6
+          ],
+          "edge": 1,
+          "frame": {
+            "color": "#000000"
+          },
+          "track": {
+            "color": "#141414"
+          }
+        },
+        "bossHealth": {
+          "size": [
+            470,
+            14
+          ],
+          "edge": 1,
+          "frame": {
+            "color": "#000000"
+          },
+          "track": {
+            "color": "#141414"
+          }
+        },
+        "progress": {
+          "size": [
+            160,
+            8
+          ],
+          "edge": 1,
+          "frame": {
+            "color": "#000000"
+          },
+          "track": {
+            "color": "#141414"
+          }
+        },
+        "smallButton": {
+          "size": [
+            64,
+            22
+          ],
+          "radius": 0,
+          "fill": {
+            "color": "#1d2026"
+          },
+          "focus": {
+            "color": "#3a3f48"
+          },
+          "text": {
+            "fontFamily": "Hills Bold",
+            "fontSize": 12,
+            "fill": "#e6e6e6"
+          }
+        }
+      }
+    },
+    "hitscan3d": {
+      "kinds": {
+        "zombie": {
+          "off": "dead"
+        },
+        "barrow_king": {
+          "off": "dead"
+        },
+        "dummy": {
+          "off": "dead"
+        }
+      },
+      "rewind": 30,
+      "mods": {
+        "ground": "terrain3d",
+        "bodies": "rpg3d"
+      }
+    },
+    "volley3d": {
+      "patterns": "volleys",
+      "hold": 0.5,
+      "mods": {
+        "shoot": "hitscan3d",
+        "bodies": "hitscan3d"
+      }
+    },
+    "terrain3d": {
+      "field": "land",
+      "rings": [
+        {
+          "reach": 64,
+          "seg": 256
+        },
+        {
+          "reach": 320,
+          "seg": 128
+        },
+        {
+          "reach": 2000,
+          "seg": 100
+        }
+      ],
+      "shadowReach": 64,
+      "budget": 8,
+      "preload": true
+    },
+    "walker": {
+      "kinds": {
+        "zombie": {
+          "radius": 0.3,
+          "height": 1.75,
+          "accel": 12,
+          "airAccel": 2,
+          "turnRate": 14,
+          "gravity": 20,
+          "jumpH": 1.1,
+          "step": 0.45,
+          "maxSlope": 0.9,
+          "slopeBand": 0.2,
+          "slide": 4,
+          "wade": 0.8,
+          "span": 0.3,
+          "probe": 0.5,
+          "seekSpeed": 3
+        },
+        "barrow_king": {
+          "radius": 0.4,
+          "height": 1.9,
+          "accel": 12,
+          "airAccel": 2,
+          "turnRate": 10,
+          "gravity": 20,
+          "jumpH": 1.1,
+          "step": 0.45,
+          "maxSlope": 0.9,
+          "slopeBand": 0.2,
+          "slide": 4,
+          "wade": 0.8,
+          "span": 0.3,
+          "probe": 0.5,
+          "seekSpeed": 3
+        },
+        "dummy": {
+          "radius": 0.3,
+          "height": 1.75,
+          "accel": 12,
+          "airAccel": 2,
+          "turnRate": 14,
+          "gravity": 20,
+          "jumpH": 1.1,
+          "step": 0.45,
+          "maxSlope": 0.9,
+          "slopeBand": 0.2,
+          "slide": 4,
+          "wade": 0.8,
+          "span": 0.3,
+          "probe": 0.5,
+          "seekSpeed": 3
+        }
+      },
+      "mods": {
+        "height": "terrain3d"
+      }
+    },
+    "anim": {
+      "still": 0.05,
+      "shift": 0.75,
+      "leap": 0.5,
+      "landFall": 7.5,
+      "moves": 0.05,
+      "turns": 30,
+      "kinds": {
+        "zombie": {
+          "rig": "zombieRig",
+          "model": "zombie",
+          "fade": 0.15,
+          "reads": {
+            "pos": "pos",
+            "yaw": "yaw",
+            "vel": "vel",
+            "grounded": "grounded",
+            "limp": "limp"
+          },
+          "glb": "zombie-glb"
+        },
+        "barrow_king": {
+          "rig": "zombieRig",
+          "model": "barrow_king",
+          "fade": 0.15,
+          "reads": {
+            "pos": "pos",
+            "yaw": "yaw",
+            "vel": "vel",
+            "grounded": "grounded",
+            "limp": "limp"
+          },
+          "glb": "barrow_king-glb"
+        },
+        "dummy": {
+          "rig": "zombieRig",
+          "model": "zombie",
+          "fade": 0.15,
+          "reads": {
+            "pos": "pos",
+            "yaw": "yaw",
+            "vel": "vel",
+            "grounded": "grounded",
+            "limp": "limp"
+          },
+          "glb": "zombie-glb"
+        }
+      },
+      "mods": {
+        "bends": [
+          "fight3d"
+        ]
+      }
+    },
+    "motion3d": {
+      "kinds": {
+        "xbot": {
+          "motion": "xbot-motion3d",
+          "baked": "xbot-motion3d-baked",
+          "rig": "xbot-rig",
+          "measured": "xbot-rig-baked",
+          "model": "xbot",
+          "glb": "xbot-glb",
+          "fade": 0.2,
+          "blend": "inertial",
+          "lean": {
+            "most": 0.25,
+            "ease": 0.12
+          },
+          "reads": {
+            "pos": "pos",
+            "yaw": "yaw",
+            "vel": "vel",
+            "grounded": "grounded",
+            "limp": "limp",
+            "target": "foe"
+          },
+          "props": [
+            {
+              "model": "sword",
+              "bone": "RightHand",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "turn": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "model": "wand",
+              "bone": "RightHand",
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "turn": [
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "pace": 0.05
+        }
+      },
+      "anywhere": {
+        "shape": {
+          "box": {
+            "size": [
+              1000000000,
+              1000000000,
+              1000000000
+            ]
+          }
+        },
+        "activities": [
+          "walk",
+          "roll",
+          "fight",
+          "hurt",
+          "swordshield",
+          "magic"
+        ],
+        "priority": 0,
+        "data": {
+          "motion3d": {
+            "autoChange": true
+          }
+        }
+      },
+      "ease": 0.15
+    },
+    "kinematics3d": {
+      "kinds": {
+        "xbot": {
+          "triangles": {
+            "radius": 0.3,
+            "height": 1.8,
+            "step": 0.45,
+            "maxSlope": 0.9,
+            "slopeBand": 0.2,
+            "slide": 4,
+            "wade": 0.8,
+            "span": 0.3,
+            "probe": 0.5
+          },
+          "move": {
+            "accel": 12,
+            "turnRate": 12,
+            "still": 0.05,
+            "reverse": 135
+          },
+          "fall": {
+            "gravity": 20,
+            "airAccel": 2
+          },
+          "jump": {
+            "jumpH": 2,
+            "jumpVelocityBoostMagnitude": 2,
+            "cut": 0.4
+          }
+        }
+      },
+      "mods": {
+        "behaviors": [
+          "terrain3d",
+          "motion3d"
+        ],
+        "states": [
+          "motion3d",
+          "rpg3d"
+        ]
+      }
+    },
+    "crowd3d": {
+      "rig": "player",
+      "clips": [
+        "idle",
+        "walk",
+        "run"
+      ],
+      "rate": 30,
+      "kinds": [
+        "old_woman",
+        "smith",
+        "priest"
+      ]
+    },
+    "npc3d": {
+      "mods": {
+        "behaviors": [
+          "rpg3d"
+        ]
+      }
+    },
+    "rpg3d": {
+      "place": "place",
+      "gas3d": "gas3d",
+      "inventory": "inventory",
+      "talk": "talk",
+      "quests": "quests",
+      "smartai": "smartai",
+      "classes": "classes",
+      "vendor": "vendor",
+      "crafting": "crafting",
+      "enchanting": "enchanting",
+      "equipment": "equipment",
+      "loot": "loot",
+      "cueUp": 0,
+      "mods": {
+        "play": "anim",
+        "rigBody": "anim",
+        "strike": "hitscan3d",
+        "hittable": "hitscan3d",
+        "press": "motion3d",
+        "drive": "motion3d",
+        "activityOf": "motion3d",
+        "motionOf": "motion3d",
+        "clipOf": "motion3d",
+        "playKind": "motion3d",
+        "rigOf": "motion3d",
+        "nearest": "kinematics3d",
+        "relative": "kinematics3d",
+        "fire": "volley3d",
+        "use": "closeup3d",
+        "leave": "closeup3d",
+        "busy": "closeup3d",
+        "using": "closeup3d",
+        "closeup": "closeup3d",
+        "swung": "fight3d",
+        "wound": "fight3d",
+        "freeze": "fight3d",
+        "shoved": "fight3d",
+        "settle": "fight3d"
+      }
+    },
+    "closeup3d": {
+      "offers": [
+        {
+          "speaker": {},
+          "reach": 3,
+          "ground": true,
+          "prompt": "Talk",
+          "lift": 2.45,
+          "view": {
+            "pos": [
+              -0.9,
+              1.65,
+              2.3
+            ],
+            "look": [
+              0,
+              1.45,
+              0
+            ],
+            "fov": 40
+          },
+          "ease": 0.7,
+          "curve": "smooth"
+        }
+      ],
+      "look": {
+        "promptPanel": "closeup3dPrompt",
+        "key": "F",
+        "prompt": "plate"
+      },
+      "mods": {
+        "behaviors": [
+          "rpg3d"
+        ]
+      }
+    },
+    "instances3d": {
+      "cutout": 0.45,
+      "coverage": 0.25
+    },
+    "fight3d": {
+      "kinds": {
+        "player": {
+          "stop": 0.1,
+          "strikes": {
+            "uajab": {
+              "knock": 3,
+              "stop": 0.07
+            },
+            "uacross": {
+              "knock": 4,
+              "stop": 0.09
+            },
+            "uahook": {
+              "knock": 4.5,
+              "stop": 0.1
+            },
+            "uauppercut": {
+              "knock": 5.5,
+              "stop": 0.13
+            },
+            "uahurricane": {
+              "knock": 6.5,
+              "stop": 0.14
+            },
+            "uakick": {
+              "knock": 6.5,
+              "stop": 0.14
+            },
+            "uammakick": {
+              "knock": 6,
+              "stop": 0.12
+            },
+            "uaflykick": {
+              "knock": 7,
+              "stop": 0.15
+            }
+          }
+        },
+        "zombie": {
+          "stop": 0.1,
+          "pace": 0.05,
+          "drag": 8,
+          "large": 7,
+          "low": [
+            "uplegL",
+            "legL",
+            "footL",
+            "uplegR",
+            "legR",
+            "footR"
+          ],
+          "blood": "blood",
+          "jolt": {
+            "stiffness": 120,
+            "damping": 12,
+            "gain": 0.4,
+            "most": 0.7,
+            "limbs": {
+              "head": {
+                "Spine1": 0.2,
+                "Spine2": 0.35,
+                "Neck": 0.6,
+                "Head": 1
+              },
+              "torso": {
+                "Hips": 0.3,
+                "Spine": 0.6,
+                "Spine1": 0.6,
+                "Spine2": 0.5,
+                "Neck": 0.3
+              },
+              "armL": {
+                "Spine2": 0.3,
+                "LeftShoulder": 0.6,
+                "LeftArm": 1
+              },
+              "forearmL": {
+                "LeftArm": 0.6,
+                "LeftForeArm": 1
+              },
+              "handL": {
+                "LeftForeArm": 0.6,
+                "LeftHand": 1
+              },
+              "armR": {
+                "Spine2": 0.3,
+                "RightShoulder": 0.6,
+                "RightArm": 1
+              },
+              "forearmR": {
+                "RightArm": 0.6,
+                "RightForeArm": 1
+              },
+              "handR": {
+                "RightForeArm": 0.6,
+                "RightHand": 1
+              },
+              "uplegL": {
+                "Hips": 0.4,
+                "LeftUpLeg": 0.8
+              },
+              "legL": {
+                "LeftUpLeg": 0.6,
+                "LeftLeg": 1
+              },
+              "footL": {
+                "LeftLeg": 0.6,
+                "LeftFoot": 1
+              },
+              "uplegR": {
+                "Hips": 0.4,
+                "RightUpLeg": 0.8
+              },
+              "legR": {
+                "RightUpLeg": 0.6,
+                "RightLeg": 1
+              },
+              "footR": {
+                "RightLeg": 0.6,
+                "RightFoot": 1
+              }
+            },
+            "body": {
+              "Hips": 0.12,
+              "Spine": 0.1,
+              "Spine1": 0.1,
+              "Spine2": 0.1,
+              "Neck": 0.15,
+              "Head": 0.2,
+              "LeftArm": 0.15,
+              "RightArm": 0.15,
+              "LeftForeArm": 0.1,
+              "RightForeArm": 0.1,
+              "LeftUpLeg": 0.1,
+              "RightUpLeg": 0.1,
+              "LeftLeg": -0.1,
+              "RightLeg": -0.1
+            }
+          },
+          "knockdown": {
+            "from": 7,
+            "knock": 9,
+            "drag": 3,
+            "lie": 2.2,
+            "stop": 0.16
+          },
+          "anim": {
+            "down": {
+              "front": "downback",
+              "back": "downfront",
+              "left": "downside",
+              "right": "downside"
+            },
+            "up": {
+              "front": "upfromback",
+              "back": "upfromfront",
+              "left": "upfromback",
+              "right": "upfromback"
+            }
+          },
+          "walker": {}
+        },
+        "dummy": {
+          "stop": 0.1,
+          "pace": 0.05,
+          "drag": 8,
+          "large": 7,
+          "low": [
+            "uplegL",
+            "legL",
+            "footL",
+            "uplegR",
+            "legR",
+            "footR"
+          ],
+          "blood": "blood",
+          "jolt": {
+            "stiffness": 120,
+            "damping": 12,
+            "gain": 0.4,
+            "most": 0.7,
+            "limbs": {
+              "head": {
+                "Spine1": 0.2,
+                "Spine2": 0.35,
+                "Neck": 0.6,
+                "Head": 1
+              },
+              "torso": {
+                "Hips": 0.3,
+                "Spine": 0.6,
+                "Spine1": 0.6,
+                "Spine2": 0.5,
+                "Neck": 0.3
+              },
+              "armL": {
+                "Spine2": 0.3,
+                "LeftShoulder": 0.6,
+                "LeftArm": 1
+              },
+              "forearmL": {
+                "LeftArm": 0.6,
+                "LeftForeArm": 1
+              },
+              "handL": {
+                "LeftForeArm": 0.6,
+                "LeftHand": 1
+              },
+              "armR": {
+                "Spine2": 0.3,
+                "RightShoulder": 0.6,
+                "RightArm": 1
+              },
+              "forearmR": {
+                "RightArm": 0.6,
+                "RightForeArm": 1
+              },
+              "handR": {
+                "RightForeArm": 0.6,
+                "RightHand": 1
+              },
+              "uplegL": {
+                "Hips": 0.4,
+                "LeftUpLeg": 0.8
+              },
+              "legL": {
+                "LeftUpLeg": 0.6,
+                "LeftLeg": 1
+              },
+              "footL": {
+                "LeftLeg": 0.6,
+                "LeftFoot": 1
+              },
+              "uplegR": {
+                "Hips": 0.4,
+                "RightUpLeg": 0.8
+              },
+              "legR": {
+                "RightUpLeg": 0.6,
+                "RightLeg": 1
+              },
+              "footR": {
+                "RightLeg": 0.6,
+                "RightFoot": 1
+              }
+            },
+            "body": {
+              "Hips": 0.12,
+              "Spine": 0.1,
+              "Spine1": 0.1,
+              "Spine2": 0.1,
+              "Neck": 0.15,
+              "Head": 0.2,
+              "LeftArm": 0.15,
+              "RightArm": 0.15,
+              "LeftForeArm": 0.1,
+              "RightForeArm": 0.1,
+              "LeftUpLeg": 0.1,
+              "RightUpLeg": 0.1,
+              "LeftLeg": -0.1,
+              "RightLeg": -0.1
+            }
+          },
+          "knockdown": {
+            "from": 7,
+            "knock": 9,
+            "drag": 3,
+            "lie": 2.2,
+            "stop": 0.16
+          },
+          "anim": {
+            "down": {
+              "front": "downback",
+              "back": "downfront",
+              "left": "downside",
+              "right": "downside"
+            },
+            "up": {
+              "front": "upfromback",
+              "back": "upfromfront",
+              "left": "upfromback",
+              "right": "upfromback"
+            }
+          },
+          "walker": {}
+        },
+        "barrow_king": {
+          "stop": 0.1,
+          "pace": 0.05,
+          "drag": 8,
+          "large": 9,
+          "low": [
+            "uplegL",
+            "legL",
+            "footL",
+            "uplegR",
+            "legR",
+            "footR"
+          ],
+          "blood": "blood",
+          "jolt": {
+            "stiffness": 120,
+            "damping": 12,
+            "gain": 0.4,
+            "most": 0.7,
+            "limbs": {
+              "head": {
+                "Spine1": 0.2,
+                "Spine2": 0.35,
+                "Neck": 0.6,
+                "Head": 1
+              },
+              "torso": {
+                "Hips": 0.3,
+                "Spine": 0.6,
+                "Spine1": 0.6,
+                "Spine2": 0.5,
+                "Neck": 0.3
+              },
+              "armL": {
+                "Spine2": 0.3,
+                "LeftShoulder": 0.6,
+                "LeftArm": 1
+              },
+              "forearmL": {
+                "LeftArm": 0.6,
+                "LeftForeArm": 1
+              },
+              "handL": {
+                "LeftForeArm": 0.6,
+                "LeftHand": 1
+              },
+              "armR": {
+                "Spine2": 0.3,
+                "RightShoulder": 0.6,
+                "RightArm": 1
+              },
+              "forearmR": {
+                "RightArm": 0.6,
+                "RightForeArm": 1
+              },
+              "handR": {
+                "RightForeArm": 0.6,
+                "RightHand": 1
+              },
+              "uplegL": {
+                "Hips": 0.4,
+                "LeftUpLeg": 0.8
+              },
+              "legL": {
+                "LeftUpLeg": 0.6,
+                "LeftLeg": 1
+              },
+              "footL": {
+                "LeftLeg": 0.6,
+                "LeftFoot": 1
+              },
+              "uplegR": {
+                "Hips": 0.4,
+                "RightUpLeg": 0.8
+              },
+              "legR": {
+                "RightUpLeg": 0.6,
+                "RightLeg": 1
+              },
+              "footR": {
+                "RightLeg": 0.6,
+                "RightFoot": 1
+              }
+            },
+            "body": {
+              "Hips": 0.12,
+              "Spine": 0.1,
+              "Spine1": 0.1,
+              "Spine2": 0.1,
+              "Neck": 0.15,
+              "Head": 0.2,
+              "LeftArm": 0.15,
+              "RightArm": 0.15,
+              "LeftForeArm": 0.1,
+              "RightForeArm": 0.1,
+              "LeftUpLeg": 0.1,
+              "RightUpLeg": 0.1,
+              "LeftLeg": -0.1,
+              "RightLeg": -0.1
+            }
+          },
+          "knockdown": {
+            "from": 9,
+            "knock": 6,
+            "drag": 4,
+            "lie": 1.6,
+            "stop": 0.16
+          },
+          "anim": {
+            "down": {
+              "front": "downback",
+              "back": "downfront",
+              "left": "downside",
+              "right": "downside"
+            },
+            "up": {
+              "front": "upfromback",
+              "back": "upfromfront",
+              "left": "upfromback",
+              "right": "upfromback"
+            }
+          },
+          "walker": {}
+        }
+      },
+      "mods": {
+        "swing": "melee3d",
+        "blood": "particle3d",
+        "behaviors": [
+          "anim",
+          "walker"
+        ]
+      }
+    },
+    "melee3d": {
+      "kinds": {
+        "player": {
+          "motion3d": {
+            "strikers": {
+              "fistL": {
+                "limb": "handL",
+                "from": "LeftForeArm",
+                "to": "LeftHandMiddle4"
+              },
+              "fistR": {
+                "limb": "handR",
+                "from": "RightForeArm",
+                "to": "RightHandMiddle4"
+              },
+              "shinL": {
+                "limb": "footL",
+                "from": "LeftLeg",
+                "to": "LeftToe_End"
+              },
+              "shinR": {
+                "limb": "footR",
+                "from": "RightLeg",
+                "to": "RightToe_End"
+              }
+            }
+          }
+        },
+        "zombie": {
+          "anim": {}
+        },
+        "dummy": {
+          "anim": {}
+        },
+        "barrow_king": {
+          "anim": {}
+        }
+      },
+      "limbs": {
+        "head": {
+          "from": "Neck",
+          "to": "HeadTop_End",
+          "radius": 0.1
+        },
+        "torso": {
+          "from": "Hips",
+          "to": "Neck",
+          "radius": 0.15
+        },
+        "armL": {
+          "from": "LeftArm",
+          "to": "LeftForeArm",
+          "radius": 0.06
+        },
+        "forearmL": {
+          "from": "LeftForeArm",
+          "to": "LeftHand",
+          "radius": 0.05
+        },
+        "handL": {
+          "from": "LeftHand",
+          "to": "LeftHandMiddle4",
+          "radius": 0.045
+        },
+        "armR": {
+          "from": "RightArm",
+          "to": "RightForeArm",
+          "radius": 0.06
+        },
+        "forearmR": {
+          "from": "RightForeArm",
+          "to": "RightHand",
+          "radius": 0.05
+        },
+        "handR": {
+          "from": "RightHand",
+          "to": "RightHandMiddle4",
+          "radius": 0.045
+        },
+        "uplegL": {
+          "from": "LeftUpLeg",
+          "to": "LeftLeg",
+          "radius": 0.08
+        },
+        "legL": {
+          "from": "LeftLeg",
+          "to": "LeftFoot",
+          "radius": 0.06
+        },
+        "footL": {
+          "from": "LeftFoot",
+          "to": "LeftToe_End",
+          "radius": 0.05
+        },
+        "uplegR": {
+          "from": "RightUpLeg",
+          "to": "RightLeg",
+          "radius": 0.08
+        },
+        "legR": {
+          "from": "RightLeg",
+          "to": "RightFoot",
+          "radius": 0.06
+        },
+        "footR": {
+          "from": "RightFoot",
+          "to": "RightToe_End",
+          "radius": 0.05
+        }
+      },
+      "spacing": 0.04,
+      "edge": 2.5,
+      "clash": 0.04,
+      "mods": {
+        "behaviors": [
+          "anim",
+          "motion3d"
+        ]
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "crowd3d",
+    "terrain3d",
+    "anim",
+    "motion3d",
+    "melee3d",
+    "npc3d",
+    "environment3d",
+    "solids",
+    "hitscan3d",
+    "volley3d",
+    "instances3d",
+    "particle3d",
+    "render3d",
+    "ui",
+    "rpg3d",
+    "shipped",
+    "chasecamera3d",
+    "closeup3d"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "particle3d": {
+      "next": 1,
+      "live": []
+    },
+    "render3d": {
+      "camera": {
+        "fov": 55,
+        "near": 0.1,
+        "far": 3000,
+        "at": [
+          0,
+          3,
+          -6
+        ],
+        "look": [
+          0,
+          1,
+          0
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "shadows": "soft",
+      "background": "#bcd4e8",
+      "ao": {
+        "on": false,
+        "radius": 0.6,
+        "thickness": 0.5,
+        "falloff": 1,
+        "scale": 1,
+        "intensity": 1,
+        "samples": 16
+      },
+      "bloom": {
+        "strength": 0.15,
+        "radius": 0.4,
+        "threshold": 1.5
+      }
+    },
+    "start": {
+      "slot": 0,
+      "graph": "",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "npc3d": {
+      "time": 0,
+      "sounds": [],
+      "next": 1
+    },
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "as": "xbot",
+      "stick": [
+        0,
+        0
+      ],
+      "turning": [
+        0,
+        0
+      ],
+      "fast": false,
+      "guard": false,
+      "weapon": "",
+      "waiting": null,
+      "casts": 0,
+      "gas": null,
+      "casting": null,
+      "target": null,
+      "dead": false,
+      "factsdb": {},
+      "inventory": {
+        "entries": [],
+        "next": 1
+      },
+      "equipment": [],
+      "quickbar": {
+        "slots": [
+          null,
+          null,
+          null
+        ],
+        "active": -1
+      },
+      "talking": null,
+      "class": null,
+      "serving": null,
+      "buyback": [],
+      "look": {
+        "yaw": 0,
+        "pitch": 0.35,
+        "dist": 5
+      },
+      "lift": 1.4,
+      "closeup3d": {
+        "near": null,
+        "open": null
+      },
+      "foe": null,
+      "stop": 0,
+      "edges": {},
+      "swing": null,
+      "struck": []
+    },
+    "factsdb": {
+      "factsdb": {}
+    },
+    "zombie": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": false,
+      "sliding": false,
+      "speed": 0,
+      "side": 0,
+      "turned": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "limp": false,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "rest": null,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "gas": null,
+      "dead": false,
+      "casting": null,
+      "blowClip": null,
+      "blowT": 0,
+      "struckBy": null,
+      "record": null,
+      "stop": 0,
+      "shove": [
+        0,
+        0
+      ],
+      "hits": 0,
+      "since": 0,
+      "down": 0,
+      "fell": "",
+      "jolt": {},
+      "edges": {},
+      "swing": null,
+      "struck": []
+    },
+    "barrow_king": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": false,
+      "sliding": false,
+      "speed": 0,
+      "side": 0,
+      "turned": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "limp": false,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "rest": null,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "gas": null,
+      "dead": false,
+      "casting": null,
+      "blowClip": null,
+      "blowT": 0,
+      "struckBy": null,
+      "script": {
+        "phase": 0,
+        "time": 0,
+        "fighting": false,
+        "timers": {},
+        "done": [],
+        "health": 100,
+        "died": false
+      },
+      "said": null,
+      "record": null,
+      "stop": 0,
+      "shove": [
+        0,
+        0
+      ],
+      "hits": 0,
+      "since": 0,
+      "down": 0,
+      "fell": "",
+      "jolt": {},
+      "edges": {},
+      "swing": null,
+      "struck": []
+    },
+    "volley3d": {
+      "next": 1,
+      "live": []
+    },
+    "old_woman": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "speed": 0,
+      "since": 0,
+      "body": "old_woman",
+      "clip": "idle",
+      "holding": {},
+      "record": null
+    },
+    "smith": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "speed": 0,
+      "since": 0,
+      "body": "smith",
+      "clip": "idle",
+      "holding": {},
+      "clock": 0,
+      "stock": {},
+      "record": null
+    },
+    "priest": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "speed": 0,
+      "since": 0,
+      "body": "priest",
+      "clip": "idle",
+      "holding": {},
+      "record": null
+    },
+    "rpg3d": {
+      "started": false,
+      "time": 0,
+      "present": {},
+      "due": {},
+      "inside": {}
+    },
+    "environment3d": {
+      "sun": {
+        "color": "#fff3e0",
+        "power": 2.6,
+        "at": [
+          -30,
+          60,
+          -40
+        ],
+        "shadow": {
+          "map": 4096,
+          "half": 40,
+          "near": 1,
+          "far": 200,
+          "distance": 100,
+          "bias": -0.0002,
+          "normalBias": 0.02
+        }
+      },
+      "sky": {
+        "color": "#dbe8f5",
+        "ground": "#6b6252",
+        "power": 1.1
+      }
+    },
+    "dummy": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "grounded": false,
+      "sliding": false,
+      "speed": 0,
+      "side": 0,
+      "turned": 0,
+      "want": [
+        0,
+        0
+      ],
+      "face": null,
+      "jump": false,
+      "limp": false,
+      "goal": null,
+      "stalled": 0,
+      "gap": null,
+      "rest": null,
+      "look": 0,
+      "gaze": null,
+      "seen": [],
+      "noticing": {},
+      "facts": [],
+      "doing": "",
+      "until": 0,
+      "wake": 0,
+      "arrived": false,
+      "told": null,
+      "route": null,
+      "gas": null,
+      "dead": false,
+      "casting": null,
+      "blowClip": null,
+      "blowT": 0,
+      "struckBy": null,
+      "record": null,
+      "stop": 0,
+      "shove": [
+        0,
+        0
+      ],
+      "hits": 0,
+      "since": 0,
+      "down": 0,
+      "fell": "",
+      "jolt": {},
+      "edges": {},
+      "swing": null,
+      "struck": [],
+      "post": null
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "npc3d"
+    },
+    {
+      "is": "particle3d"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "is": "volley3d"
+    },
+    {
+      "is": "rpg3d"
+    },
+    {
+      "is": "factsdb"
+    }
+  ]
+}

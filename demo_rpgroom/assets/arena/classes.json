@@ -1,0 +1,169 @@
+{
+  "classes": {
+    "fighter": {
+      "name": "Fighter",
+      "about": "Sword and shield. Slashes in chains, blocks with the shield held up, charges in and rallies.",
+      "attributes": {
+        "health": 22,
+        "maxHealth": 22,
+        "mana": 30,
+        "maxMana": 30,
+        "power": 3
+      },
+      "effects": [
+        "manaRegen"
+      ],
+      "abilities": [
+        "slash",
+        "strike",
+        "charge",
+        "rally"
+      ],
+      "items": [
+        {
+          "item": "rustySword",
+          "count": 1
+        },
+        {
+          "item": "leatherJerkin",
+          "count": 1
+        },
+        {
+          "item": "gold",
+          "count": 80
+        },
+        {
+          "item": "ironBar",
+          "count": 4
+        },
+        {
+          "item": "graveRing",
+          "count": 1
+        }
+      ],
+      "weapons": [
+        "swordshield"
+      ],
+      "look": {
+        "model": "xbot",
+        "clip": "ssidle",
+        "prop": {
+          "model": "sword",
+          "bone": "RightHand",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "turn": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "wizard": {
+      "name": "Wizard",
+      "about": "Staff in hand. Throws arcane bolts and firebolts, rings itself in frost and wards off a blow.",
+      "attributes": {
+        "health": 9,
+        "maxHealth": 9,
+        "mana": 80,
+        "maxMana": 80,
+        "power": 0
+      },
+      "effects": [
+        "manaRegen"
+      ],
+      "abilities": [
+        "arcaneBolt",
+        "frostRing",
+        "ward",
+        "firebolt"
+      ],
+      "items": [
+        {
+          "item": "apprenticeWand",
+          "count": 1
+        },
+        {
+          "item": "gold",
+          "count": 80
+        },
+        {
+          "item": "ironBar",
+          "count": 4
+        },
+        {
+          "item": "graveRing",
+          "count": 1
+        }
+      ],
+      "weapons": [
+        "magic"
+      ],
+      "look": {
+        "model": "xbot",
+        "clip": "mgidle",
+        "prop": {
+          "model": "wand",
+          "bone": "RightHand",
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "turn": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "brawler": {
+      "name": "Brawler",
+      "about": "Bare hands. Chains punches, kicks hard enough to knock the dead down, and taunts them for power.",
+      "attributes": {
+        "health": 18,
+        "maxHealth": 18,
+        "mana": 40,
+        "maxMana": 40,
+        "power": 2
+      },
+      "effects": [
+        "manaRegen"
+      ],
+      "abilities": [
+        "fists",
+        "kicks",
+        "mmaKick",
+        "taunt"
+      ],
+      "items": [
+        {
+          "item": "leatherJerkin",
+          "count": 1
+        },
+        {
+          "item": "gold",
+          "count": 80
+        },
+        {
+          "item": "ironBar",
+          "count": 4
+        },
+        {
+          "item": "graveRing",
+          "count": 1
+        }
+      ],
+      "weapons": [],
+      "look": {
+        "model": "xbot",
+        "clip": "uaguard"
+      }
+    }
+  }
+}
