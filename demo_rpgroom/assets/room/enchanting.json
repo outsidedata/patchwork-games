@@ -6,9 +6,16 @@
       "abilitySet": "blessedEdge",
       "reagents": [{ "item": "graveRing", "count": 1 }],
       "gold": 10
+    },
+    "blessedHide": {
+      "name": "Blessed hide",
+      "class": "chest",
+      "abilitySet": "blessedHide",
+      "reagents": [{ "item": "graveRing", "count": 1 }],
+      "gold": 10
     }
   },
   "enchanters": {
-    "priest": { "room": ["blessedEdge"] }
+    "priest": { "room": ["blessedEdge", "blessedHide"] }
   }
 }

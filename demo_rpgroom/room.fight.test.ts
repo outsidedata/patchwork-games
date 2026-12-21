@@ -144,8 +144,7 @@ test('killed, the player lies there, and gets up with some of their health', asy
   expect(health(p)).toBeCloseTo(p.val(p.me(), 'maxHealth') * E.risen.modifiers[0].plus.times, 5)
 })
 
-// A known fault of rpg3d: this fails until it is fixed (`rpg3d.hero.ts`, `stood`).
-test('KNOWN FAULT: killed, the player gets up at the start, not where they fell', async () => {
+test('killed, the player gets up at the start, not where they fell', async () => {
   const p = await play('wizard')
   close(p, 1)
   p.wait('killed', 60, () => p.me().data.dead)

@@ -31,7 +31,7 @@ Control blocks. B is the bag, C what you wear, G the forge, L the quests. All of
 | `room.boss.test.ts` | the Barrow King's phases, blows, servants and death |
 
 They send the messages the page's keys send to the real game (`room.play.ts`) and read every number from the files in
-`assets/room/`. A test named `KNOWN FAULT` fails because of a fault in rpg3d, and passes once that is fixed.
+`assets/room/`.
 
 ## Changing it
 

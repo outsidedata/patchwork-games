@@ -26,3 +26,15 @@ test('the held blade blessed, its power comes and goes with it', async () => {
   expect(p.val(p.me(), 'power')).toBe(was + power)
   expect(bare).toBeLessThan(was)
 })
+
+test('the priest\'s other blessing goes on what is worn, not on the blade', async () => {
+  const p = await play('fighter')
+  const hide = file.enchants.blessedHide
+  const most = p.val(p.me(), 'maxHealth'), gold = p.count('gold')
+  p.talk('priest', 'priestBless')
+  p.press('enchant', 'blessedHide', p.item('rustySword'))
+  expect(p.count('gold')).toBe(gold)
+  p.press('enchant', 'blessedHide', p.item('leatherJerkin'))
+  expect(p.count('gold')).toBe(gold - hide.gold)
+  expect(p.val(p.me(), 'maxHealth')).toBe(most + gas.effects.blessedHide.modifiers[0].add)
+})

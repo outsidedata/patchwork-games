@@ -39,8 +39,7 @@ test('a slot emptied, filled and held again, the sword is in hand again', async 
   expect(p.val(p.me(), 'power')).toBe(power)
 })
 
-// A known fault of rpg3d: this fails until it is fixed (`rpg3d.quickbar.ts`, `addToSlot`).
-test('KNOWN FAULT: a sword put in the empty slot in hand is in hand, and another slot can be picked after', async () => {
+test('a sword put in the empty slot in hand is in hand, and another slot can be picked after', async () => {
   const p = await play('fighter')
   const sword = p.item('rustySword')
   p.press('unslot', 0)
