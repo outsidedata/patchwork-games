@@ -479,6 +479,10 @@
             camera: { zone: 'climbzone', look: [0, 2.2, 0.3], yaw: Math.PI * 0.7, pitch: 0.1, dist: 9 },
           }
         },
+        'ladder': () => {
+          const [x, , z] = pos('ladderzone')
+          return { at: [x, 0, z - 3, 0], stages: [walk(x, z, 0.3), still, use, activity('ladder'), walking, grounded, wait(1.5)], camera: { zone: 'ladderzone', look: [0, 1.2, 0.8], yaw: Math.PI * 0.7, pitch: 0.12, dist: 7 } }
+        },
         'tilted climbing wall': () => {
           const [x, , z] = pos('tiltzone')
           return {
