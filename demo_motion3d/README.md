@@ -33,7 +33,8 @@ panel tunes motion3d's settings and whose readout shows what the body is doing. 
 - The first row past the wall: stand still in the pale blue cold room and the body rubs its shoulder
   and looks about; under the bar E jumps up and hangs, A and D move along it, E drops; at the rope E
   takes hold, W climbs and letting go of W holds on, E lets go; at the rope swing E swings onto the
-  platform; at the climbing wall E takes hold, W climbs up, S down, E lets go.
+  platform; at the climbing wall E takes hold, W climbs up, S down, E lets go. Past it, at the foot of the ladder up the green block, E climbs the ladder and stands on the
+  block's top.
 - The second row: at the run wall E runs along it, falls and lands; at the low wall E vaults it; up the step onto the
   block, at its front edge E teeters, E again steps down off it, S steps back; at the foot of the
   stairs E climbs them while W is held; along the landing to the pool's edge, E falls in, W swims to

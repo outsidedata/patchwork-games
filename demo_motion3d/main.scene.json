@@ -60,6 +60,10 @@
         },
         "lift": { "shape": { "hyperplane": { "size": [3, 3] } }, "look": { "colour": "#e07850", "roughness": 0.7, "thick": 0.2 } },
         "liftblock": { "shape": { "box": { "size": [3, 2.5, 3] } }, "look": { "colour": "#d0b070", "roughness": 0.8 } },
+        "ladderblock": { "shape": { "box": { "size": [3, 1.642, 2] } }, "look": { "colour": "#a8b890", "roughness": 0.8 } },
+        "ladderrail": { "shape": { "box": { "size": [0.05, 1.642, 0.05] } }, "look": { "colour": "#8a6a48", "roughness": 0.8 } },
+        "ladderrung": { "shape": { "box": { "size": [0.38, 0.03, 0.04] } }, "look": { "colour": "#8a6a48", "roughness": 0.8 } },
+        "ladderzone": { "shape": { "box": { "size": [1.6, 2.4, 1.6] } }, "points": { "Start": { "point": { "at": [0, 0, 0] } } }, "activities": ["ladder"] },
         "coldroom": {
           "shape": { "box": { "size": [5, 0.04, 5] } },
           "look": { "colour": "#a8d0f0", "roughness": 0.8 },
@@ -232,12 +236,7 @@
           "jump": { "jumpH": 2, "jumpVelocityBoostMagnitude": 2, "cut": 0.4 }
         }
       },
-      "mods": {
-        "behaviors": ["shapes3d", "terrain3d", "motion3d"],
-        "solids": ["shapes3d"],
-        "footprints": ["shapes3d"],
-        "states": ["motion3d", "yard"]
-      }
+      "mods": { "behaviors": ["shapes3d", "terrain3d", "motion3d"], "solids": ["shapes3d"], "footprints": ["shapes3d"], "states": ["motion3d", "yard"] }
     }
   },
   "plugins": ["loader", "scenemanager", "player", "terrain3d", "solids", "shipped", "motion3d", "environment3d", "render3d", "chasecamera3d", "stats"],
@@ -297,6 +296,10 @@
     "pad": { "pos": [0, 0, 0], "yaw": 0 },
     "lift": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1], "was": null, "low": 0, "high": 0, "going": 1, "held": 0 },
     "liftblock": { "pos": [0, 0, 0], "yaw": 0 },
+    "ladderblock": { "pos": [0, 0, 0], "yaw": 0 },
+    "ladderrail": { "pos": [0, 0, 0], "yaw": 0 },
+    "ladderrung": { "pos": [0, 0, 0], "yaw": 0 },
+    "ladderzone": { "pos": [0, 0, 0], "yaw": 0 },
     "coldroom": { "pos": [0, 0, 0], "yaw": 0 },
     "barpost": { "pos": [0, 0, 0], "yaw": 0 },
     "bar": { "pos": [0, 0, 0], "yaw": 0 },
@@ -384,6 +387,16 @@
     { "is": "pad", "pos": [0, 1.18, 88.75] },
     { "is": "liftblock", "pos": [14, 0, 82.5] },
     { "is": "lift", "pos": [14, 0, 79.5], "low": 0, "high": 2.5 },
+    { "is": "ladderblock", "pos": [20, 0, 19.05] },
+    { "is": "ladderrail", "pos": [19.81, 0, 18] },
+    { "is": "ladderrail", "pos": [20.19, 0, 18] },
+    { "is": "ladderrung", "pos": [20, 0.254, 18] },
+    { "is": "ladderrung", "pos": [20, 0.508, 18] },
+    { "is": "ladderrung", "pos": [20, 0.762, 18] },
+    { "is": "ladderrung", "pos": [20, 1.016, 18] },
+    { "is": "ladderrung", "pos": [20, 1.27, 18] },
+    { "is": "ladderrung", "pos": [20, 1.524, 18] },
+    { "is": "ladderzone", "pos": [20, 0, 17.456] },
     { "is": "coldroom", "pos": [-14, -0.02, 18] },
     { "is": "barpost", "pos": [-9.05, 0, 18] },
     { "is": "barpost", "pos": [-4.95, 0, 18] },

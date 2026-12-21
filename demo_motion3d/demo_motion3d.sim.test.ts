@@ -1260,6 +1260,20 @@ async function oneShot(kind: string, clip: string, lane: number, front: number) 
   return j
 }
 
+test('at the ladder it climbs the ladder to the block\'s top and stands there', async () => {
+  const { truth, me, until, row, route, kinds, pressUse } = await joined()
+  const zone = row('ladderzone').data.pos
+  route([[LANE, ROW1], [zone[0], ROW1], [zone[0], zone[2]]], 0.3)
+  pressUse()
+  expect(me().data.activity).toBe('ladder')
+  expect(me().data.clip).toBe('laddertop')
+  until(() => me().data.activity === 'walk' && me().data.eased === null && me().data.inert.length === 0 && me().data.grounded, 60 * 8)
+  for (let i = 0; i < 30; i++) truth.step(DT)
+  const block = row('ladderblock').data.pos
+  expect(me().data.pos[1]).toBeCloseTo(kinds.ladderblock.shape.box.size[1], 2)
+  expect(me().data.pos[2]).toBeGreaterThan(block[2] - kinds.ladderblock.shape.box.size[2] / 2)
+})
+
 test('at the run wall it runs along the wall, comes down onto the ground, and walks on there further along it', async () => {
   const { truth, send, me, until, row, route, pressUse } = await joined()
   const zone = row('runzone').data.pos
@@ -1540,17 +1554,18 @@ test('solved offers motion3d at every station of main exactly what main offers',
   const truth = boot(file as Scene, sim)
   const rooms = await load(truth, import.meta.url)
   truth.step(DT)
+  // the ladder is main's alone, placed by hand; the solver has none, so its space is left out of both
   const offered = (w: W, at: number[]) => {
     const spaces = modsOf<Spaces>(w.world, 'motion3d', 'spaces').flatMap(f => f(w, at)).map(({ id: _, ...s }) => s)
     const faces = modsOf<Faces>(w.world, 'motion3d', 'faces').flatMap(f => f(w, at, 3)).map(({ id: _, side: __, ...f }) => f)
     const key = (v: unknown) => JSON.stringify(v, (_k, x) => typeof x === 'number' ? Math.round(x * 1e4) / 1e4 : x)
-    return { spaces: spaces.map(key).sort(), faces: faces.map(key).sort() }
+    return { spaces: spaces.map(key).filter(k => !k.includes('"ladder"')).sort(), faces: faces.map(key).sort() }
   }
   // each scene read as its rules read it: its world, its rows by kind, its loader's catalogue
   const reader = (t: Truth) => ({ world: t.world, scene: { world: t.world }, all: (kind: string) => t.rows.filter(r => r.kind === kind) }) as unknown as W
   const [hand, baked] = [reader(rooms.get('main')!), reader(rooms.get('solved')!)]
   const kinds = hand.world.shapes3d.kinds as Record<string, { shape: Record<string, { size?: number[]; height?: number }> }>
-  const stations = rooms.get('main')!.rows.filter(r => kinds[r.kind] && r.kind !== 'lift' && !r.kind.startsWith('car'))
+  const stations = rooms.get('main')!.rows.filter(r => kinds[r.kind] && r.kind !== 'lift' && !r.kind.startsWith('car') && !r.kind.startsWith('ladder'))
   expect(stations).toHaveLength(79)
   for (const r of stations) {
     const s = Object.values(kinds[r.kind].shape)[0]
