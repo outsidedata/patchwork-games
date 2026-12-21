@@ -1,0 +1,69 @@
+{
+  "quests": {
+    "graves": {
+      "title": "Restless Graves",
+      "details": "The dead across the room won't lie still. Put some of them down.",
+      "objectives": "Put down 2 zombies.",
+      "starters": [
+        {
+          "class": "old_woman",
+          "record": "room"
+        }
+      ],
+      "enders": [
+        {
+          "class": "old_woman",
+          "record": "room"
+        }
+      ],
+      "prev": null,
+      "kills": [
+        {
+          "kind": "zombie",
+          "count": 2
+        }
+      ],
+      "items": [],
+      "gold": 15,
+      "rewards": [],
+      "endScript": {
+        "world.graves.cleared": 1
+      }
+    },
+    "bones": {
+      "title": "Bones for the Chapel",
+      "details": "The priest wants a bone from the dead, to bury it.",
+      "objectives": "Bring the priest a bone shard.",
+      "starters": [
+        {
+          "class": "priest",
+          "record": "room"
+        }
+      ],
+      "enders": [
+        {
+          "class": "priest",
+          "record": "room"
+        }
+      ],
+      "prev": "graves",
+      "kills": [],
+      "items": [
+        {
+          "item": "boneShard",
+          "count": 1
+        }
+      ],
+      "gold": 5,
+      "rewards": [
+        {
+          "item": "ironBar",
+          "count": 1
+        }
+      ],
+      "endScript": {
+        "bones.buried": 1
+      }
+    }
+  }
+}

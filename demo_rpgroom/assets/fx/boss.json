@@ -1,0 +1,354 @@
+{
+  "forceGenerators": {
+    "boss_gravity": [{"direction":[0,-9.8,0]}],
+    "boss_air": [{"drag":1,"dragBySpeed":0.12}],
+    "boss_heat": [{"direction":[0,1,0],"turbulence":1.2,"noiseFrequency":0.55,"noiseScroll":[0,0.4,0]}],
+    "boss_toheart": [{"pull":1,"anchor":"effect","at":[0,1.3,0]}],
+    "boss_turn": [{"swirl":1,"axis":[0,1,0],"anchor":"effect"}],
+    "boss_column": [{"pull":1,"anchor":"effect","toAxis":true,"axis":[0,1,0],"range":12}],
+    "boss_wander": [{"turbulence":4,"noiseFrequency":0.5,"noiseScroll":[0,0.5,0]}],
+    "boss_mist": [{"turbulence":0.7,"noiseFrequency":0.6,"noiseScroll":[0.25,0,0.12],"drag":0.9,"g":0.45}],
+    "boss_windup_orbit": [{"pull":1,"anchor":"effect","at":[0,1.45,0]}],
+    "boss_quarter": [{"swirl":1,"axis":[0,1,0],"overLife":[[0,1],[0.05,1],[0.0501,0]]}],
+    "boss_cleave_orbit": [{"pull":1,"anchor":"effect","toAxis":true,"axis":[0,1,0]}],
+    "boss_stop": [{"drag":1}],
+    "boss_crackwander": [{"turbulence":30,"noiseFrequency":6}],
+    "boss_rise": [{"direction":[0,1,0],"turbulence":0.5,"noiseFrequency":0.6,"noiseScroll":[0,0.5,0]}],
+    "boss_collapse": [{"pull":9,"anchor":"effect","at":[0,1.3,0]},{"swirl":2.2,"axis":[0,1,0],"anchor":"effect","at":[0,1.3,0]}],
+    "boss_halt_once": [{"drag":60,"overAge":[[0,0],[0.155,0],[0.16,1],[0.17,1],[0.175,0]]}],
+    "boss_halt_rise": [{"drag":60,"direction":[0,18,0],"overAge":[[0,0],[0.155,0],[0.16,1]]}]
+  },
+  "effects": {
+    "king_wake": [
+      {"n":[2,2],"life":[0.3,0.36],"shape":"glow","size":[0.2,0.26],"box":[0,1.86,0,0,1.86,0],"spread":0.32,"speed":[0.9,0.9],"pace":[[0.15,0]],"tint":12124136,"gain":2.5,"alphas":[[0,1],[0.5,0.8],[1,0]],"add":true},
+      {"n":[2,2],"life":[0.14,0.16],"shape":"star","size":[0.55,0.7],"grow":0.5,"box":[0,1.86,0,0,1.86,0],"spread":0.32,"speed":[0.9,0.9],"pace":[[0.15,0]],"tint":15269878,"gain":2.5,"a1":0,"add":true},
+      {"n":[1,1],"life":[0.25,0.25],"shape":"glow","size":[2.4,2.4],"grow":1.3,"box":[0,1.3,0,0,1.3,0],"tint":2085770,"alphas":[[0,0.55],[1,0]]},
+      {"n":[1,1],"life":[0.2,0.2],"shape":"glow","size":[2,2],"grows":[[0,0.6],[0.3,1],[1,1.3]],"box":[0,1.3,0,0,1.3,0],"spread":0,"speed":[1.5,1.5],"pace":[[0.1,0]],"tint":3997616,"tint1":2085770,"gain":1.2,"alphas":[[0,1],[1,0]],"add":true},
+      {"n":[1,1],"life":[0.12,0.12],"shape":"star","size":[3,3],"grow":1.3,"box":[0,1.3,0,0,1.3,0],"spread":0,"speed":[1.5,1.5],"pace":[[0.1,0]],"tint":12124136,"gain":1.6,"a1":0,"add":true},
+      {"n":[1,1],"life":[0.45,0.45],"shape":"halo","size":[0.6,0.6],"grow":9,"box":[0,1.3,0,0,1.3,0],"spread":0,"speed":[1.5,1.5],"pace":[[0.1,0]],"tint":3997616,"gain":1.4,"a0":0.7,"a1":0,"add":true},
+      {"n":[1,1],"life":[0.22,0.22],"size":[0,0],"box":[0,1.4,0,0,1.4,0],"carry":"boss_wake_flash"},
+      {"n":[1,1],"life":[1.2,1.2],"size":[0,0],"box":[0,1.4,0,0,1.4,0],"carry":"boss_wake_glow"},
+      {"n":[28,34],"life":[0.7,1.4],"shape":"puff","size":[0.28,0.45],"box":[-0.2,1.1,-0.2,0.2,1.55,0.2],"outward":[1.5,3.5],"forces":{"boss_air":[2.5,4.5],"boss_heat":[0.2,0.4]},"grows":[[0,0.5],[0.2,1],[1,2]],"tints":[[0,10354649],[0.12,2787944],[0.35,1456684],[1,659213]],"alphas":[[0,0],[0.06,0.45],[0.5,0.25],[1,0]],"spin":1.2},
+      {"n":[180,200],"life":[1.2,2.4],"shape":"puff2","size":[0.16,0.32],"box":[-0.28,0.25,-0.28,0.28,2.05,0.28],"outward":[0.3,1.2],"forces":{"boss_air":[1,2],"boss_gravity":[0.04,0.12]},"grows":[[0,0.4],[0.25,1],[1,2.2]],"tints":[[0,10130050],[1,8222571]],"alphas":[[0,0],[0.1,0.42],[0.6,0.25],[1,0]],"spin":0.4},
+      {"n":[110,130],"life":[0.9,1.6],"shape":"spark","size":[0.03,0.05],"box":[-0.3,0.6,-0.3,0.3,2.05,0.3],"outward":[0.5,2.4],"forces":{"boss_air":0.6,"boss_gravity":1},"bounce":0.2,"tint":4867130,"alphas":[[0,1],[0.8,1],[1,0]]},
+      {"n":[1,1],"life":[0.1,0.1],"size":[0,0],"box":[0,0.05,0,0,0.05,0],"carry":"boss_wake_floor"},
+      {"n":[45,55],"life":[0.6,1.4],"shape":"spark","size":[0.04,0.07],"box":[-0.15,1.15,-0.15,0.15,1.5,0.15],"speed":[2,6],"forces":{"boss_air":1,"boss_gravity":0.3},"tints":[[0,15269878],[0.4,3997616],[1,1006140]],"gain":2.5,"alphas":[[0,1],[0.7,1],[1,0]],"add":true},
+      {"n":[4,5],"after":0.1,"life":[1.1,1.6],"shape":"glow","size":[0.12,0.18],"box":[-3.6,0.3,2.2,3.6,3,3.6],"speed":[1.5,3],"drag":1.4,"forces":{"boss_toheart":[6,9],"boss_wander":1},"tint":12124136,"gain":2,"alphas":[[0,0],[0.15,1],[0.85,1],[1,0]],"add":true,"carry":"boss_wisp_trail"},
+      {"n":[4,5],"after":0.1,"life":[1.1,1.6],"shape":"glow","size":[0.12,0.18],"box":[-3.6,0.3,-3.6,3.6,3,-2.2],"speed":[1.5,3],"drag":1.4,"forces":{"boss_toheart":[6,9],"boss_wander":1},"tint":12124136,"gain":2,"alphas":[[0,0],[0.15,1],[0.85,1],[1,0]],"add":true,"carry":"boss_wisp_trail"},
+      {"n":[4,5],"after":0.1,"life":[1.1,1.6],"shape":"glow","size":[0.12,0.18],"box":[2.2,0.3,-2.2,3.6,3,2.2],"speed":[1.5,3],"drag":1.4,"forces":{"boss_toheart":[6,9],"boss_wander":1},"tint":12124136,"gain":2,"alphas":[[0,0],[0.15,1],[0.85,1],[1,0]],"add":true,"carry":"boss_wisp_trail"},
+      {"n":[4,5],"after":0.1,"life":[1.1,1.6],"shape":"glow","size":[0.12,0.18],"box":[-3.6,0.3,-2.2,-2.2,3,2.2],"speed":[1.5,3],"drag":1.4,"forces":{"boss_toheart":[6,9],"boss_wander":1},"tint":12124136,"gain":2,"alphas":[[0,0],[0.15,1],[0.85,1],[1,0]],"add":true,"carry":"boss_wisp_trail"}
+    ],
+    "boss_wake_floor": [
+      {"n":[220,240],"life":[1,2],"shape":"puff2","size":[0.3,0.5],"origin":[0.5,0.85],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[8,11],"forces":{"boss_air":[1.8,2.6]},"grows":[[0,0.4],[0.15,1.1],[1,2.2]],"tints":[[0,11774874],[1,8222571]],"alphas":[[0,0],[0.08,0.5],[0.5,0.3],[1,0]],"spin":0.3},
+      {"n":[110,130],"life":[0.35,0.6],"shape":"glow","size":[0.3,0.45],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[9,12],"forces":{"boss_air":[1,1.5]},"tint":3134874,"alphas":[[0,0],[0.15,0],[0.3,0.5],[1,0]]},
+      {"n":[70,90],"life":[0.25,0.45],"shape":"streak","stretch":true,"size":[0.4,0.65],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[10,14],"forces":{"boss_air":[1,1.5]},"tints":[[0,12124136],[1,3997616]],"gain":1.4,"alphas":[[0,0],[0.15,0],[0.3,1],[1,0]],"add":true}
+    ],
+    "boss_wake_flash": [
+      {"lamp":{"intensity":300,"distance":12,"decay":2,"tint":3997616,"flicker":0.3}}
+    ],
+    "boss_wake_glow": [
+      {"lamp":{"intensity":60,"distance":9,"decay":2,"tint":3997616,"flicker":0.4}}
+    ],
+    "boss_wisp_trail": [
+      {"n":[1,1],"every":0.008,"life":[0.18,0.26],"shape":"streak","stretch":true,"size":[0.2,0.26],"inherit":1,"drag":10,"tints":[[0,12124136],[0.5,3997616],[1,1006140]],"gain":1.3,"alphas":[[0,0.9],[1,0]],"add":true},
+      {"n":[1,1],"every":0.025,"life":[0.3,0.45],"shape":"glow","size":[0.3,0.42],"tint":3997616,"gain":1,"alphas":[[0,0.08],[1,0]],"add":true}
+    ],
+    "king_aura_p1": [
+      {"n":[1,1],"every":0.05,"life":[3,4.5],"shape":"puff2","size":[0.9,1.4],"origin":[0.5,0.85],"box":[-1.3,0,-1.3,1.3,0.12,1.3],"forces":{"boss_mist":1,"boss_turn":0.25},"grows":[[0,0.5],[0.3,1],[1,1.6]],"tints":[[0,8227972],[1,4871760]],"alphas":[[0,0],[0.2,0.22],[0.7,0.16],[1,0]],"spin":0.2},
+      {"n":[1,1],"every":0.09,"life":[2,3],"shape":"puff","size":[0.5,0.8],"origin":[0.5,0.85],"box":[-0.5,0,-0.5,0.5,0.2,0.5],"outward":[0.2,0.6],"forces":{"boss_mist":1},"grows":[[0,0.6],[1,1.8]],"tints":[[0,3819586],[1,2042149]],"alphas":[[0,0],[0.25,0.26],[1,0]],"spin":0.3},
+      {"n":[1,1],"every":0.12,"life":[1.5,2.5],"shape":"puff2","size":[0.7,1],"origin":[0.5,0.85],"box":[-0.8,0,-0.8,0.8,0.1,0.8],"forces":{"boss_mist":1},"grows":[[0,0.6],[1,1.5]],"tint":3997616,"alphas":[[0,0],[0.3,0.05],[1,0]],"spin":0.3,"add":true},
+      {"n":[1,1],"every":0.05,"life":[1.5,3],"shape":"spark","size":[0.035,0.06],"box":[-0.4,0.1,-0.4,0.4,1.4,0.4],"dir":[0,1,0],"spread":0.5,"speed":[0.3,0.8],"drag":0.5,"forces":{"boss_heat":[0.3,0.6]},"tints":[[0,16773296],[0.3,14205530],[0.7,10135632],[1,2767392]],"alphas":[[0,0],[0.1,1],[0.75,0.8],[1,0]],"gain":1.2},
+      {"n":[2,2],"every":0.06,"life":[0.08,0.2],"shape":"glow","size":[0.08,0.15],"follow":true,"box":[0,1.86,0,0,1.86,0],"spread":0.32,"speed":[0.9,0.9],"pace":[[0.15,0]],"tints":[[0,3997616],[1,12124136]],"gain":2.2,"alphas":[[0,0],[0.3,0.9],[1,0]],"add":true},
+      {"n":[1,1],"every":0.12,"life":[1.2,2],"shape":"puff","size":[0.2,0.3],"box":[-0.3,1,-0.3,0.3,1.9,0.3],"dir":[0,1,0],"spread":0.4,"speed":[0.2,0.5],"forces":{"boss_heat":0.3},"grows":[[0,0.6],[1,2.5]],"tint":10470581,"tint1":4874071,"alphas":[[0,0],[0.2,0.1],[1,0]],"spin":0.6},
+      {"lamp":{"at":[0,1.6,0],"intensity":6,"distance":5,"decay":2,"tint":3997616,"flicker":0.45}}
+    ],
+    "king_cleave_windup": [
+      {"n":[3,3],"life":[0.75,0.75],"size":[0,0],"box":[0,1.45,0,0,1.45,0],"spread":0.14,"speed":[60,72],"drag":30,"carry":"boss_windup_arm"},
+      {"n":[1,1],"life":[0.55,0.55],"size":[0,0],"box":[0,1.5,0,0,1.5,0],"carry":"boss_windup_inrush"},
+      {"n":[1,1],"life":[0.65,0.65],"size":[0,0],"box":[0,1.6,0,0,1.6,0],"carry":"boss_windup_light"}
+    ],
+    "boss_windup_arm": [
+      {"n":[1,1],"after":0.1,"life":[0.5,0.55],"size":[0,0],"dir":[0,1,0],"spread":0,"speed":[5.7,5.7],"forces":{"boss_windup_orbit":29.6},"carry":"boss_windup_trail"}
+    ],
+    "boss_windup_trail": [
+      {"n":[1,1],"every":0.012,"life":[0.4,0.7],"shape":"puff","size":[0.2,0.3],"speed":[0,0.3],"grows":[[0,0.4],[0.4,1],[1,1.5]],"tints":[[0,2059090],[0.3,928288],[1,659213]],"alphas":[[0,0],[0.2,0.55],[1,0]],"spin":2},
+      {"n":[1,1],"every":0.015,"life":[0.4,0.6],"shape":"glow","size":[0.3,0.45],"tints":[[0,3997616],[1,1006140]],"gain":1.2,"alphas":[[0,0],[0.25,0.35],[1,0]],"add":true},
+      {"n":[1,1],"every":0.008,"life":[0.3,0.5],"shape":"streak","stretch":true,"size":[0.25,0.35],"inherit":1,"drag":12,"tints":[[0,12124136],[0.4,3997616],[1,1006140]],"gain":1.4,"alphas":[[0,0.9],[1,0]],"add":true},
+      {"n":[2,3],"every":0.02,"life":[0.25,0.35],"shape":"spark","size":[0.03,0.05],"jitter":[0.6,0.6,0.6],"pull":18,"drag":3,"tint":3997616,"gain":2,"alphas":[[0,0],[0.4,1],[1,0]],"add":true}
+    ],
+    "boss_windup_inrush": [
+      {"n":[1,1],"every":0.05,"life":[0.3,0.42],"shape":"streak","stretch":true,"size":[0.18,0.3],"box":[-1.6,-0.8,0.9,1.6,1.1,1.6],"pull":18,"drag":1.5,"tint":993824,"alphas":[[0,0],[0.4,0.45],[1,0]]},
+      {"n":[1,1],"every":0.05,"life":[0.3,0.42],"shape":"streak","stretch":true,"size":[0.18,0.3],"box":[-1.6,-0.8,-1.6,1.6,1.1,-0.9],"pull":18,"drag":1.5,"tint":993824,"alphas":[[0,0],[0.4,0.45],[1,0]]},
+      {"n":[1,1],"every":0.05,"life":[0.3,0.42],"shape":"streak","stretch":true,"size":[0.18,0.3],"box":[0.9,-0.8,-0.9,1.6,1.1,0.9],"pull":18,"drag":1.5,"tint":993824,"alphas":[[0,0],[0.4,0.45],[1,0]]},
+      {"n":[1,1],"every":0.05,"life":[0.3,0.42],"shape":"streak","stretch":true,"size":[0.18,0.3],"box":[-1.6,-0.8,-0.9,-0.9,1.1,0.9],"pull":18,"drag":1.5,"tint":993824,"alphas":[[0,0],[0.4,0.45],[1,0]]},
+      {"n":[1,1],"every":0.06,"life":[0.3,0.42],"shape":"streak","stretch":true,"size":[0.15,0.25],"box":[-1.6,-0.8,0.9,1.6,1.1,1.6],"pull":18,"drag":1.5,"tints":[[0,3997616],[1,12124136]],"gain":1.5,"alphas":[[0,0],[0.5,0.9],[1,0]],"add":true},
+      {"n":[1,1],"every":0.06,"life":[0.3,0.42],"shape":"streak","stretch":true,"size":[0.15,0.25],"box":[-1.6,-0.8,-1.6,1.6,1.1,-0.9],"pull":18,"drag":1.5,"tints":[[0,3997616],[1,12124136]],"gain":1.5,"alphas":[[0,0],[0.5,0.9],[1,0]],"add":true},
+      {"n":[1,1],"every":0.06,"life":[0.3,0.42],"shape":"streak","stretch":true,"size":[0.15,0.25],"box":[0.9,-0.8,-0.9,1.6,1.1,0.9],"pull":18,"drag":1.5,"tints":[[0,3997616],[1,12124136]],"gain":1.5,"alphas":[[0,0],[0.5,0.9],[1,0]],"add":true},
+      {"n":[1,1],"every":0.06,"life":[0.3,0.42],"shape":"streak","stretch":true,"size":[0.15,0.25],"box":[-1.6,-0.8,-0.9,-0.9,1.1,0.9],"pull":18,"drag":1.5,"tints":[[0,3997616],[1,12124136]],"gain":1.5,"alphas":[[0,0],[0.5,0.9],[1,0]],"add":true}
+    ],
+    "boss_windup_light": [
+      {"lamp":{"intensity":25,"distance":6,"decay":2,"tint":3997616,"flicker":0.5}}
+    ],
+    "king_cleave": [
+      {"n":[1,1],"life":[0.45,0.45],"size":[0,0],"box":[0,1.45,0,0,1.45,0],"spread":0,"speed":[90,90],"drag":30,"swirl":-15.7,"axis":[0,1,0],"carry":"boss_cleave_turn"}
+    ],
+    "boss_cleave_turn": [
+      {"n":[3,3],"after":0.0666,"life":[0.22,0.24],"size":[0,0],"box":[0,0.05,0,0,0.5,0],"spread":0.03,"speed":[15.5,16.5],"g":45,"forces":{"boss_quarter":94.25,"boss_cleave_orbit":180},"carry":"boss_cleave_trail"},
+      {"lamp":{"intensity":90,"distance":7,"decay":2,"tint":3997616,"flicker":0.3}}
+    ],
+    "boss_cleave_trail": [
+      {"n":[1,1],"every":0.003,"life":[0.14,0.2],"shape":"streak","stretch":true,"size":[0.3,0.42],"inherit":1,"forces":{"boss_stop":[20,60]},"tints":[[0,15269878],[0.4,12124136],[1,3997616]],"gain":1.3,"alphas":[[0,1],[0.5,0.7],[1,0]],"add":true},
+      {"n":[1,1],"every":0.005,"life":[0.18,0.3],"shape":"glow","size":[0.24,0.32],"inherit":1,"forces":{"boss_stop":[20,60]},"tints":[[0,3997616],[1,1006140]],"gain":1,"alphas":[[0,0.32],[1,0]],"add":true},
+      {"n":[1,1],"every":0.012,"life":[0.25,0.4],"shape":"glow","size":[0.5,0.7],"inherit":1,"forces":{"boss_stop":[20,60]},"tint":3997616,"alphas":[[0,0.08],[1,0]],"add":true},
+      {"n":[1,1],"every":0.005,"life":[0.25,0.5],"shape":"puff","size":[0.14,0.2],"inherit":1,"forces":{"boss_stop":[20,60]},"grow":2.2,"tints":[[0,1923653],[0.3,928288],[1,659213]],"alphas":[[0,0],[0.1,0.3],[1,0]],"spin":2},
+      {"n":[1,2],"every":0.012,"life":[0.25,0.5],"shape":"streak","stretch":true,"size":[0.14,0.24],"spread":0.45,"speed":[4,10],"inherit":0.3,"forces":{"boss_gravity":1},"drag":1.5,"tints":[[0,15269878],[0.4,3997616],[1,13214010]],"gain":2,"alphas":[[0,1],[1,0]],"add":true},
+      {"n":[1,1],"every":0.02,"life":[0.4,0.8],"shape":"spark","size":[0.035,0.055],"spread":0.6,"speed":[2,6],"inherit":0.2,"forces":{"boss_gravity":0.6},"drag":1.5,"tints":[[0,15269878],[0.4,3997616],[1,13214010]],"gain":2.2,"alphas":[[0,1],[1,0]],"add":true},
+      {"n":[1,1],"every":0.02,"life":[0.6,1.2],"shape":"puff2","size":[0.2,0.3],"spread":0.8,"speed":[1,4],"inherit":0.15,"grow":2.5,"forces":{"boss_gravity":0.3,"boss_air":1.5},"tints":[[0,11774874],[1,8222571]],"alphas":[[0,0],[0.1,0.25],[1,0]],"spin":0.5}
+    ],
+    "king_phase2": [
+      {"n":[1,1],"life":[1.05,1.05],"size":[0,0],"box":[0,1.3,0,0,1.3,0],"carry":"boss_p2_inrush"},
+      {"n":[1,1],"life":[1.25,1.25],"shape":"glow","size":[0.2,0.2],"grow":11,"box":[0,1.3,0,0,1.3,0],"tints":[[0,3997616],[1,12124136]],"gain":1.6,"a0":0.2,"a1":0.9,"add":true},
+      {"n":[1,1],"life":[1.25,1.25],"shape":"puff2","size":[7,7],"grow":0.06,"box":[0,1.3,0,0,1.3,0],"tint":858644,"a0":0,"a1":0.45,"spin":1.5},
+      {"n":[1,1],"life":[1.25,1.25],"shape":"halo","size":[7,7],"grow":0.05,"box":[0,1.3,0,0,1.3,0],"tint":3997616,"gain":1.3,"a0":0,"a1":0.8,"add":true},
+      {"n":[1,1],"life":[1.2,1.2],"size":[0,0],"box":[0,1.3,0,0,1.3,0],"carry":"boss_p2_light_low"},
+      {"n":[1,1],"after":0.6,"life":[0.6,0.6],"size":[0,0],"box":[0,1.3,0,0,1.3,0],"carry":"boss_p2_light_mid"},
+      {"n":[1,1],"after":0.95,"life":[0.25,0.25],"size":[0,0],"box":[0,1.3,0,0,1.3,0],"carry":"boss_p2_light_high"},
+      {"n":[1,1],"after":0.5,"life":[0.7,0.7],"size":[0,0],"box":[0,1.3,0,0,1.3,0],"carry":"boss_p2_crawl"},
+      {"n":[1,1],"after":1.2,"life":[2.2,2.2],"size":[0,0],"box":[0,1.3,0,0,1.3,0],"carry":"boss_p2_crawl_hard"},
+      {"n":[1,1],"after":1.2,"life":[0.3,0.3],"shape":"glow","size":[4.5,4.5],"grow":1.3,"box":[0,1.3,0,0,1.3,0],"tint":2085770,"alphas":[[0,0.55],[1,0]]},
+      {"n":[1,1],"after":1.2,"life":[0.1,0.1],"shape":"star","size":[6,6],"grow":1.4,"box":[0,1.3,0,0,1.3,0],"tint":12124136,"gain":1.8,"a1":0,"add":true},
+      {"n":[1,1],"after":1.2,"life":[0.22,0.22],"shape":"glow","size":[4,4],"grows":[[0,0.7],[1,1.4]],"box":[0,1.3,0,0,1.3,0],"tints":[[0,10354649],[1,3997616]],"gain":1.5,"alphas":[[0,1],[1,0]],"add":true},
+      {"n":[1,1],"after":1.2,"life":[0.15,0.15],"size":[0,0],"box":[0,1.3,0,0,1.3,0],"carry":"boss_p2_flash"},
+      {"n":[1,1],"after":1.2,"life":[0.8,0.8],"size":[0,0],"box":[0,1.3,0,0,1.3,0],"carry":"boss_p2_after"},
+      {"n":[1,1],"after":1.2,"life":[2.4,2.4],"size":[0,0],"box":[0,1.3,0,0,1.3,0],"carry":"boss_p2_glow"},
+      {"n":[1,1],"after":1.2,"life":[0.6,0.6],"shape":"ring","size":[0.5,0.5],"grow":26,"box":[0,1.3,0,0,1.3,0],"tint":12124136,"gain":1.8,"a0":0.9,"a1":0,"add":true},
+      {"n":[1,1],"after":1.25,"life":[0.8,0.8],"shape":"halo","size":[0.5,0.5],"grow":20,"box":[0,1.3,0,0,1.3,0],"tint":3997616,"gain":1.3,"a0":0.7,"a1":0,"add":true},
+      {"n":[1,1],"after":1.2,"life":[0.1,0.1],"size":[0,0],"box":[0,0.06,0,0,0.06,0],"carry":"boss_p2_floor"},
+      {"n":[150,170],"after":1.2,"life":[0.6,1.3],"shape":"streak","stretch":true,"size":[0.6,1.2],"box":[-0.15,0.2,-0.15,0.15,1.5,0.15],"dir":[0,1,0],"spread":0.04,"speed":[10,40],"drag":1,"tints":[[0,12124136],[0.4,8257488],[1,3997616]],"gain":1.4,"alphas":[[0,1],[0.6,0.8],[1,0]],"add":true},
+      {"n":[40,50],"after":1.2,"life":[1.4,2.4],"shape":"glow","size":[0.8,1.1],"box":[-0.1,0,-0.1,0.1,12,0.1],"tint":3134874,"alphas":[[0,0],[0.08,0.35],[0.6,0.25],[1,0]]},
+      {"n":[70,80],"after":1.2,"life":[1.2,2.2],"shape":"glow","size":[0.3,0.45],"box":[-0.04,0,-0.04,0.04,11,0.04],"tints":[[0,15269878],[0.5,12124136],[1,3997616]],"gain":1.5,"alphas":[[0,0],[0.06,0.9],[0.6,0.6],[1,0]],"add":true},
+      {"n":[55,65],"after":1.2,"life":[1.4,2.4],"shape":"glow","size":[0.9,1.3],"box":[-0.12,0,-0.12,0.12,12,0.12],"tints":[[0,8257488],[0.5,3997616],[1,1006140]],"gain":1.1,"alphas":[[0,0],[0.08,0.5],[0.6,0.35],[1,0]],"add":true},
+      {"n":[22,26],"after":1.2,"life":[1.6,2.6],"shape":"glow","size":[2.6,3.2],"box":[-0.2,0,-0.2,0.2,12,0.2],"tint":3997616,"alphas":[[0,0],[0.1,0.14],[0.6,0.1],[1,0]],"add":true},
+      {"n":[1,1],"after":1.25,"life":[2.2,2.2],"size":[0,0],"box":[0,0.1,0,0,0.1,0],"carry":"boss_p2_column"},
+      {"n":[22,26],"after":1.2,"life":[3.5,5],"size":[0.04,0.11],"box":[-0.4,0.05,-0.4,0.4,0.3,0.4],"dir":[0,1,0],"spread":0.75,"speed":[5,11],"forces":{"boss_gravity":1,"boss_air":0.15},"bounce":0.3,"spin":8,"carry":"boss_rocktrail","mesh":{"rows":["a","b","c","d"],"seed":31,"look":{"shape":{"detail":1,"lumpy":[0.9,0.45],"squash":0.7},"colour":"#4f4b43","lods":[0],"shadow":0,"leaf":0}}},
+      {"n":[150,170],"after":1.2,"life":[3,4.5],"size":[0.01,0.028],"box":[-0.4,0.05,-0.4,0.4,0.3,0.4],"dir":[0,1,0],"spread":0.9,"speed":[3,10],"forces":{"boss_gravity":1,"boss_air":0.2},"bounce":0.3,"spin":16,"mesh":{"rows":["a","b","c","d"],"seed":37,"look":{"shape":{"detail":0,"lumpy":[0.9,0.45],"squash":0.7},"colour":"#5a554b","lods":[0],"shadow":0,"leaf":0}}},
+      {"n":[250,270],"after":1.2,"life":[1.2,2.4],"shape":"puff2","size":[0.18,0.32],"box":[-0.4,0,-0.4,0.4,0.2,0.4],"dir":[0,1,0],"spread":0.6,"speed":[2,8],"outward":[0.5,2],"forces":{"boss_gravity":0.8,"boss_air":[0.6,1.4]},"grows":[[0,0.5],[0.2,1.2],[1,2.6]],"tints":[[0,5918012],[1,3813929]],"alphas":[[0,0],[0.06,0.65],[0.6,0.4],[1,0]],"spin":0.6},
+      {"n":[170,190],"after":1.2,"life":[1.5,3.5],"shape":"puff","size":[0.45,0.8],"box":[-0.3,0.6,-0.3,0.3,2,0.3],"outward":[3,8],"forces":{"boss_air":[2.5,4],"boss_heat":0.5},"grows":[[0,0.5],[0.15,1.2],[1,2.4]],"tints":[[0,12124136],[0.015,3111519],[0.05,1916209],[0.4,1317655],[1,659213]],"alphas":[[0,0.8],[0.5,0.45],[1,0]],"spin":0.8},
+      {"n":[140,160],"after":1.2,"life":[1,2.5],"shape":"spark","size":[0.04,0.08],"box":[-0.2,1,-0.2,0.2,1.6,0.2],"speed":[4,12],"forces":{"boss_air":1,"boss_gravity":0.5},"tints":[[0,15269878],[0.3,3997616],[1,1006140]],"gain":2.5,"alphas":[[0,1],[0.7,1],[1,0]],"add":true},
+      {"n":[110,130],"after":1.5,"life":[2,4],"shape":"spark","size":[0.03,0.06],"box":[-3,0.2,-3,3,4,3],"speed":[0.2,0.6],"forces":{"boss_heat":0.3},"tints":[[0,16773296],[0.3,14205530],[0.7,10135632],[1,2767392]],"gain":1.2,"alphas":[[0,0],[0.15,1],[0.8,0.8],[1,0]]},
+      {"n":[110,130],"after":1.6,"life":[3,5],"shape":"puff2","size":[0.8,1.3],"origin":[0.5,0.85],"box":[-3,0,-3,3,0.3,3],"forces":{"boss_mist":1},"grows":[[0,0.5],[0.3,1],[1,1.6]],"tints":[[0,4872015],[1,2502699]],"alphas":[[0,0],[0.2,0.32],[0.7,0.24],[1,0]],"spin":0.2}
+    ],
+    "boss_p2_inrush": [
+      {"n":[1,2],"every":0.02,"life":[0.45,0.65],"shape":"streak","stretch":true,"size":[0.22,0.45],"box":[-4.2,-1.1,2.4,4.2,2.8,4.2],"drag":0.6,"forces":{"boss_collapse":1.2},"tints":[[0,3997616],[1,12124136]],"gain":1.5,"alphas":[[0,0],[0.5,1],[0.85,0.8],[1,0]],"add":true},
+      {"n":[1,2],"every":0.02,"life":[0.45,0.65],"shape":"streak","stretch":true,"size":[0.22,0.45],"box":[-4.2,-1.1,-4.2,4.2,2.8,-2.4],"drag":0.6,"forces":{"boss_collapse":1.2},"tints":[[0,3997616],[1,12124136]],"gain":1.5,"alphas":[[0,0],[0.5,1],[0.85,0.8],[1,0]],"add":true},
+      {"n":[1,2],"every":0.02,"life":[0.45,0.65],"shape":"streak","stretch":true,"size":[0.22,0.45],"box":[2.4,-1.1,-2.4,4.2,2.8,2.4],"drag":0.6,"forces":{"boss_collapse":1.2},"tints":[[0,3997616],[1,12124136]],"gain":1.5,"alphas":[[0,0],[0.5,1],[0.85,0.8],[1,0]],"add":true},
+      {"n":[1,2],"every":0.02,"life":[0.45,0.65],"shape":"streak","stretch":true,"size":[0.22,0.45],"box":[-4.2,-1.1,-2.4,-2.4,2.8,2.4],"drag":0.6,"forces":{"boss_collapse":1.2},"tints":[[0,3997616],[1,12124136]],"gain":1.5,"alphas":[[0,0],[0.5,1],[0.85,0.8],[1,0]],"add":true},
+      {"n":[1,1],"every":0.06,"life":[0.8,1.1],"shape":"puff","size":[0.35,0.55],"grow":0.4,"box":[-3,-0.9,1.6,3,1.8,3],"drag":0.8,"forces":{"boss_collapse":0.6},"tints":[[0,3820098],[1,1054740]],"alphas":[[0,0],[0.5,0.35],[1,0]],"spin":1},
+      {"n":[1,1],"every":0.06,"life":[0.8,1.1],"shape":"puff","size":[0.35,0.55],"grow":0.4,"box":[-3,-0.9,-3,3,1.8,-1.6],"drag":0.8,"forces":{"boss_collapse":0.6},"tints":[[0,3820098],[1,1054740]],"alphas":[[0,0],[0.5,0.35],[1,0]],"spin":1},
+      {"n":[1,1],"every":0.06,"life":[0.8,1.1],"shape":"puff","size":[0.35,0.55],"grow":0.4,"box":[1.6,-0.9,-1.6,3,1.8,1.6],"drag":0.8,"forces":{"boss_collapse":0.6},"tints":[[0,3820098],[1,1054740]],"alphas":[[0,0],[0.5,0.35],[1,0]],"spin":1},
+      {"n":[1,1],"every":0.06,"life":[0.8,1.1],"shape":"puff","size":[0.35,0.55],"grow":0.4,"box":[-3,-0.9,-1.6,-1.6,1.8,1.6],"drag":0.8,"forces":{"boss_collapse":0.6},"tints":[[0,3820098],[1,1054740]],"alphas":[[0,0],[0.5,0.35],[1,0]],"spin":1},
+      {"n":[1,1],"every":0.04,"life":[0.8,1.1],"shape":"puff2","size":[0.35,0.6],"origin":[0.5,0.85],"box":[-4.5,-1.28,1.5,4.5,-1.2,4.5],"drag":1,"forces":{"boss_column":6},"grows":[[0,0.5],[1,1.3]],"tints":[[0,11774874],[1,8222571]],"alphas":[[0,0],[0.4,0.35],[1,0]],"spin":0.4},
+      {"n":[1,1],"every":0.04,"life":[0.8,1.1],"shape":"puff2","size":[0.35,0.6],"origin":[0.5,0.85],"box":[-4.5,-1.28,-4.5,4.5,-1.2,-1.5],"drag":1,"forces":{"boss_column":6},"grows":[[0,0.5],[1,1.3]],"tints":[[0,11774874],[1,8222571]],"alphas":[[0,0],[0.4,0.35],[1,0]],"spin":0.4},
+      {"n":[1,1],"every":0.04,"life":[0.8,1.1],"shape":"puff2","size":[0.35,0.6],"origin":[0.5,0.85],"box":[1.5,-1.28,-1.5,4.5,-1.2,1.5],"drag":1,"forces":{"boss_column":6},"grows":[[0,0.5],[1,1.3]],"tints":[[0,11774874],[1,8222571]],"alphas":[[0,0],[0.4,0.35],[1,0]],"spin":0.4},
+      {"n":[1,1],"every":0.04,"life":[0.8,1.1],"shape":"puff2","size":[0.35,0.6],"origin":[0.5,0.85],"box":[-4.5,-1.28,-1.5,-1.5,-1.2,1.5],"drag":1,"forces":{"boss_column":6},"grows":[[0,0.5],[1,1.3]],"tints":[[0,11774874],[1,8222571]],"alphas":[[0,0],[0.4,0.35],[1,0]],"spin":0.4},
+      {"n":[2,2],"every":0.04,"life":[0.8,1],"shape":"spark","size":[0.04,0.07],"box":[-3,-1,-3,3,2.5,3],"forces":{"boss_collapse":0.8},"tint":12124136,"gain":2.5,"a0":0,"a1":1,"add":true}
+    ],
+    "boss_p2_light_low": [
+      {"lamp":{"intensity":15,"distance":7,"decay":2,"tint":3997616,"flicker":0.4}}
+    ],
+    "boss_p2_light_mid": [
+      {"lamp":{"intensity":35,"distance":8,"decay":2,"tint":3997616,"flicker":0.5}}
+    ],
+    "boss_p2_light_high": [
+      {"lamp":{"intensity":80,"distance":9,"decay":2,"tint":12124136,"flicker":0.6}}
+    ],
+    "boss_p2_flash": [
+      {"lamp":{"intensity":700,"distance":20,"decay":2,"tint":12124136,"flicker":0.3}}
+    ],
+    "boss_p2_after": [
+      {"lamp":{"intensity":160,"distance":14,"decay":2,"tint":3997616,"flicker":0.4}}
+    ],
+    "boss_p2_glow": [
+      {"lamp":{"intensity":40,"distance":10,"decay":2,"tint":3997616,"flicker":0.5}}
+    ],
+    "boss_p2_crawl": [
+      {"n":[1,2],"every":0.04,"life":[0.14,0.24],"size":[0,0],"box":[-0.35,-1.2,-0.35,0.35,0.65,0.35],"carry":"boss_crawl_hop"}
+    ],
+    "boss_p2_crawl_hard": [
+      {"n":[2,3],"every":0.03,"life":[0.14,0.24],"size":[0,0],"box":[-0.4,-1.2,-0.4,0.4,0.7,0.4],"carry":"boss_crawl_hop"}
+    ],
+    "boss_crawl_hop": [
+      {"n":[1,1],"life":[0.12,0.2],"size":[0,0],"speed":[6,10],"drag":5,"carry":"boss_bolt"},
+      {"n":[1,1],"life":[0.1,0.16],"shape":"glow","size":[0.25,0.35],"tint":3997616,"gain":1.4,"a0":0.5,"a1":0,"add":true}
+    ],
+    "boss_bolt": [
+      {"n":[1,1],"every":0.05,"life":[0.03,0.06],"shape":"bolt","beam":true,"size":[0.16,0.26],"tint":11075551,"gain":2.2,"a1":0.3,"add":true},
+      {"n":[1,1],"after":0.025,"every":0.05,"life":[0.03,0.06],"shape":"bolt2","beam":true,"size":[0.16,0.26],"tint":11075551,"gain":2.2,"a1":0.3,"add":true}
+    ],
+    "boss_p2_floor": [
+      {"n":[480,520],"life":[1.5,3],"shape":"puff2","size":[0.5,0.8],"origin":[0.5,0.85],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[14,20],"forces":{"boss_air":[1.5,2.5]},"grows":[[0,0.4],[0.12,1.1],[1,2.4]],"tints":[[0,11774874],[1,8222571]],"alphas":[[0,0],[0.05,0.55],[0.5,0.35],[1,0]],"spin":0.3},
+      {"n":[190,210],"life":[0.5,0.8],"shape":"glow","size":[0.3,0.45],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[16,22],"forces":{"boss_air":[1,1.5]},"tint":3134874,"alphas":[[0,0],[0.1,0],[0.22,0.5],[1,0]]},
+      {"n":[140,160],"life":[0.3,0.55],"shape":"streak","stretch":true,"size":[0.6,1],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[18,24],"forces":{"boss_air":[1,1.5]},"tints":[[0,12124136],[1,3997616]],"gain":1.2,"alphas":[[0,0],[0.1,0],[0.22,1],[1,0]],"add":true}
+    ],
+    "boss_p2_column": [
+      {"n":[2,3],"every":0.015,"life":[0.5,1],"shape":"streak","stretch":true,"size":[0.5,1],"box":[-0.12,0,-0.12,0.12,0.4,0.12],"dir":[0,1,0],"spread":0.05,"speed":[12,24],"tints":[[0,12124136],[0.5,8257488],[1,3997616]],"gain":1.4,"alphas":[[0,1],[1,0]],"add":true},
+      {"n":[1,1],"every":0.05,"life":[1,1.6],"shape":"glow","size":[0.9,1.4],"box":[-0.1,0,-0.1,0.1,1,0.1],"dir":[0,1,0],"spread":0.05,"speed":[2,5],"tints":[[0,12124136],[1,3997616]],"gain":1.2,"alphas":[[0,0],[0.2,0.5],[1,0]],"add":true}
+    ],
+    "boss_rocktrail": [
+      {"n":[1,1],"every":0.025,"life":[0.5,0.9],"shape":"puff","size":[0.08,0.13],"inherit":0.3,"forces":{"boss_air":2},"grows":[[0,1],[1,3]],"tint":7038039,"alphas":[[0,0.45],[1,0]],"spin":1}
+    ],
+    "king_aura_p2": [
+      {"n":[1,1],"every":0.05,"life":[3,4.5],"shape":"puff2","size":[1,1.6],"origin":[0.5,0.85],"box":[-1.8,0,-1.8,1.8,0.3,1.8],"forces":{"boss_mist":1.4,"boss_turn":0.6},"grows":[[0,0.5],[0.3,1],[1,1.6]],"tints":[[0,6451562],[1,3029300]],"alphas":[[0,0],[0.2,0.3],[0.7,0.22],[1,0]],"spin":0.3},
+      {"n":[1,1],"every":0.05,"life":[2.5,3.5],"shape":"puff2","size":[0.8,1.2],"origin":[0.5,0.85],"box":[-1.2,0,-1.2,1.2,0.5,1.2],"forces":{"boss_mist":1.4,"boss_turn":-0.8},"grows":[[0,0.5],[0.3,1],[1,1.6]],"tints":[[0,3887430],[1,1581597]],"alphas":[[0,0],[0.2,0.28],[0.7,0.22],[1,0]],"spin":0.3},
+      {"n":[1,1],"every":0.15,"life":[0.6,0.9],"shape":"glow","size":[3,3.6],"follow":true,"box":[0,0.15,0,0,0.15,0],"tint":3997616,"alphas":[[0,0],[0.4,0.16],[1,0]],"add":true},
+      {"n":[1,1],"every":0.08,"life":[1.5,2.5],"shape":"puff2","size":[0.8,1.2],"origin":[0.5,0.85],"box":[-1.1,0,-1.1,1.1,0.15,1.1],"forces":{"boss_mist":1.4,"boss_turn":0.6},"grows":[[0,0.6],[1,1.5]],"tint":3997616,"alphas":[[0,0],[0.3,0.07],[1,0]],"spin":0.3,"add":true},
+      {"lamp":{"at":[0,0.3,0],"intensity":25,"distance":6,"decay":2,"tint":3997616,"flicker":0.35}},
+      {"lamp":{"at":[0,1.6,0],"intensity":10,"distance":5,"decay":2,"tint":12124136,"flicker":0.5}},
+      {"n":[1,1],"lasts":true,"size":[0,0],"follow":true,"box":[0,0.9,0,0,0.9,0],"carry":"boss_souls_low"},
+      {"n":[1,1],"lasts":true,"size":[0,0],"follow":true,"box":[0,1.7,0,0,1.7,0],"carry":"boss_souls_high"},
+      {"n":[1,1],"lasts":true,"size":[0,0],"follow":true,"box":[0,1.3,0,0,1.3,0],"carry":"boss_p2_arcs"},
+      {"n":[1,1],"every":0.05,"life":[0.6,1],"shape":"puff","size":[0.22,0.3],"box":[-0.3,0.2,-0.3,0.3,1.8,0.3],"dir":[0,1,0],"spread":0.3,"speed":[0.4,1],"forces":{"boss_heat":0.6},"grows":[[0,0.6],[1,1.8]],"tints":[[0,3997616],[1,1006140]],"gain":0.8,"alphas":[[0,0],[0.2,0.25],[1,0]],"spin":1.5,"add":true},
+      {"n":[1,1],"every":0.04,"life":[1.5,3],"shape":"spark","size":[0.03,0.06],"box":[-0.5,0.1,-0.5,0.5,1.6,0.5],"dir":[0,1,0],"spread":0.6,"speed":[0.4,1.2],"drag":0.5,"forces":{"boss_heat":[0.4,0.8]},"tints":[[0,16773296],[0.3,14205530],[0.7,10135632],[1,2767392]],"alphas":[[0,0],[0.1,1],[0.75,0.8],[1,0]],"gain":1.2},
+      {"n":[2,2],"every":0.04,"life":[0.1,0.22],"shape":"glow","size":[0.12,0.2],"follow":true,"box":[0,1.86,0,0,1.86,0],"spread":0.32,"speed":[0.9,0.9],"pace":[[0.15,0]],"tints":[[0,3997616],[1,15269878]],"gain":2.5,"alphas":[[0,0],[0.3,1],[1,0]],"add":true}
+    ],
+    "boss_souls_low": [
+      {"n":[1,1],"every":0.3,"life":[2.4,3],"shape":"glow","size":[0.14,0.2],"follow":true,"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[72,72],"drag":30,"swirl":2.4,"axis":[0,1,0],"tints":[[0,12124136],[1,3997616]],"gain":2.2,"alphas":[[0,0],[0.15,1],[0.8,1],[1,0]],"add":true,"carry":"boss_soul_tail"}
+    ],
+    "boss_souls_high": [
+      {"n":[1,1],"every":0.32,"life":[2.4,3],"shape":"glow","size":[0.12,0.18],"follow":true,"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[57,57],"drag":30,"swirl":-3,"axis":[0,1,0],"tints":[[0,12124136],[1,3997616]],"gain":2.2,"alphas":[[0,0],[0.15,1],[0.8,1],[1,0]],"add":true,"carry":"boss_soul_tail"}
+    ],
+    "boss_soul_tail": [
+      {"n":[1,1],"every":0.016,"life":[0.2,0.26],"shape":"glow","size":[0.11,0.15],"grow":0.3,"tints":[[0,12124136],[0.5,3997616],[1,1006140]],"gain":1.1,"alphas":[[0,0.5],[1,0]],"add":true},
+      {"n":[1,1],"every":0.1,"life":[0.4,0.5],"shape":"glow","size":[0.3,0.4],"tint":3997616,"alphas":[[0,0.1],[1,0]],"add":true}
+    ],
+    "boss_p2_arcs": [
+      {"n":[1,1],"every":0.09,"life":[0.14,0.26],"size":[0,0],"box":[-0.25,-0.5,-0.25,0.25,0.5,0.25],"speed":[5,9],"g":6,"carry":"boss_arc"},
+      {"n":[1,1],"every":0.3,"life":[0.2,0.3],"size":[0,0],"dir":[0,-1,0],"spread":0.8,"speed":[8,12],"carry":"boss_arc"}
+    ],
+    "boss_arc": [
+      {"effect":"boss_bolt"},
+      {"n":[1,1],"life":[0.12,0.2],"shape":"glow","size":[0.4,0.6],"tint":3997616,"gain":1.6,"a0":0.4,"a1":0,"add":true}
+    ],
+    "grave_rise": [
+      {"n":[1,1],"life":[0.1,0.1],"size":[0,0],"box":[0,0.03,0,0,0.03,0],"carry":"boss_rise_cracks"},
+      {"n":[1,1],"life":[1.6,1.6],"shape":"glow","size":[1.4,1.4],"box":[0,0.08,0,0,0.08,0],"tint":3997616,"alphas":[[0,0],[0.08,0.25],[0.6,0.18],[1,0]],"add":true},
+      {"n":[1,1],"life":[0.35,0.35],"size":[0,0],"box":[0,0.3,0,0,0.3,0],"carry":"boss_rise_flash"},
+      {"n":[1,1],"life":[1.6,1.6],"size":[0,0],"box":[0,0.3,0,0,0.3,0],"carry":"boss_rise_glow"},
+      {"n":[14,18],"life":[0.3,0.6],"shape":"streak","stretch":true,"size":[0.25,0.45],"box":[-0.5,0,-0.5,0.5,0.05,0.5],"dir":[0,1,0],"spread":0.12,"speed":[2,5],"tints":[[0,12124136],[1,3997616]],"gain":1,"alphas":[[0,0],[0.15,0.8],[1,0]],"add":true},
+      {"n":[85,95],"after":0.15,"life":[0.8,1.6],"shape":"puff2","size":[0.14,0.26],"box":[-0.25,0,-0.25,0.25,0.1,0.25],"dir":[0,1,0],"spread":0.5,"speed":[2,5.5],"forces":{"boss_gravity":0.8,"boss_air":[0.6,1.2]},"grows":[[0,0.5],[0.2,1.1],[1,2.4]],"tints":[[0,5918012],[1,3813929]],"alphas":[[0,0],[0.06,0.7],[0.6,0.45],[1,0]],"spin":0.6},
+      {"n":[22,26],"after":0.15,"life":[0.8,1.2],"shape":"puff2","size":[0.05,0.09],"box":[-0.25,0,-0.25,0.25,0.1,0.25],"dir":[0,1,0],"spread":0.6,"speed":[3,6],"forces":{"boss_gravity":1},"bounce":0.2,"tint":3813672,"alphas":[[0,0.9],[0.6,0.9],[1,0]],"spin":3},
+      {"n":[9,11],"after":0.15,"life":[2.5,3.5],"size":[0.03,0.06],"box":[-0.3,0.02,-0.3,0.3,0.1,0.3],"dir":[0,1,0],"spread":0.6,"speed":[3,6],"forces":{"boss_gravity":1,"boss_air":0.1},"bounce":0.3,"spin":10,"carry":"boss_rocktrail","mesh":{"rows":["a","b","c","d"],"seed":41,"look":{"shape":{"detail":1,"lumpy":[0.9,0.45],"squash":0.7},"colour":"#4f4b43","lods":[0],"shadow":0,"leaf":0}}},
+      {"n":[28,32],"after":0.15,"life":[2.5,3.5],"size":[0.008,0.018],"box":[-0.3,0.02,-0.3,0.3,0.1,0.3],"dir":[0,1,0],"spread":0.8,"speed":[2,6],"forces":{"boss_gravity":1,"boss_air":0.1},"bounce":0.3,"spin":16,"mesh":{"rows":["a","b","c","d"],"seed":43,"look":{"shape":{"detail":0,"lumpy":[0.9,0.45],"squash":0.7},"colour":"#5a554b","lods":[0],"shadow":0,"leaf":0}}},
+      {"n":[3,3],"after":0.25,"life":[1.6,2],"shape":"glow","size":[0.18,0.24],"box":[-0.3,0.1,-0.3,0.3,0.15,0.3],"dir":[0,1,0],"spread":0.1,"speed":[1.2,1.6],"swirl":7,"axis":[0,1,0],"tints":[[0,12124136],[1,3997616]],"gain":2,"alphas":[[0,0],[0.1,1],[0.8,1],[1,0]],"add":true,"carry":"boss_soul_tail"},
+      {"n":[1,1],"after":0.25,"life":[1.8,1.8],"shape":"glow","size":[0.6,0.6],"box":[0,0.2,0,0,0.2,0],"dir":[0,1,0],"spread":0,"speed":[1.3,1.3],"tints":[[0,12124136],[1,3997616]],"gain":1.2,"alphas":[[0,0],[0.15,0.6],[0.7,0.5],[1,0]],"add":true},
+      {"n":[28,32],"after":0.25,"life":[1.2,2],"shape":"puff","size":[0.25,0.4],"box":[-0.2,0.2,-0.2,0.2,0.6,0.2],"dir":[0,1,0],"spread":0.2,"speed":[0.8,1.5],"swirl":3,"axis":[0,1,0],"grows":[[0,0.6],[1,2]],"tints":[[0,10479820],[1,2906698]],"alphas":[[0,0],[0.2,0.3],[1,0]],"spin":1},
+      {"n":[28,32],"after":0.2,"life":[1.5,2.5],"shape":"spark","size":[0.03,0.05],"box":[-0.5,0,-0.5,0.5,0.3,0.5],"dir":[0,1,0],"spread":0.4,"speed":[0.5,1.5],"forces":{"boss_heat":0.4},"tints":[[0,12124136],[1,3997616]],"gain":2.2,"alphas":[[0,0],[0.1,1],[1,0]],"add":true},
+      {"n":[65,75],"after":0.3,"life":[2.5,4],"shape":"puff2","size":[0.4,0.7],"box":[-0.8,0,-0.8,0.8,1.2,0.8],"speed":[0.1,0.4],"drag":1,"g":-0.05,"grows":[[0,0.5],[0.3,1.2],[1,2]],"tints":[[0,9077362],[1,6182990]],"alphas":[[0,0],[0.2,0.35],[1,0]],"spin":0.3}
+    ],
+    "boss_rise_cracks": [
+      {"n":[6,7],"life":[0.15,0.28],"size":[0,0],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[4,6],"swirl":2,"axis":[0,1,0],"g":30,"forces":{"boss_crackwander":1},"carry":"boss_rise_crack"},
+      {"n":[6,7],"life":[0.15,0.28],"size":[0,0],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[4,6],"swirl":-2,"axis":[0,1,0],"g":30,"forces":{"boss_crackwander":1},"carry":"boss_rise_crack"}
+    ],
+    "boss_rise_crack": [
+      {"n":[1,1],"every":0.0045,"life":[1,1.4],"shape":"glow","size":[0.08,0.11],"box":[0,0.03,0,0,0.03,0],"inherit":1,"forces":{"boss_stop":[15,60]},"tints":[[0,15269878],[0.3,12124136],[0.7,3997616],[1,1006140]],"gain":1.3,"alphas":[[0,1],[0.6,0.7],[1,0]],"add":true},
+      {"n":[1,1],"every":0.02,"life":[1,1.4],"shape":"glow","size":[0.22,0.3],"box":[0,0.05,0,0,0.05,0],"inherit":1,"forces":{"boss_stop":[20,60]},"tint":3997616,"alphas":[[0,0.18],[1,0]],"add":true}
+    ],
+    "boss_rise_flash": [
+      {"lamp":{"intensity":60,"distance":6,"decay":2,"tint":3997616,"flicker":0.3}}
+    ],
+    "boss_rise_glow": [
+      {"lamp":{"intensity":15,"distance":5,"decay":2,"tint":3997616,"flicker":0.5}}
+    ],
+    "king_slam_tell": [
+      {"n":[1,1],"life":[1.05,1.05],"size":[0,0],"box":[0,0.08,0,0,0.08,0],"carry":"boss_tell_ring"},
+      {"n":[1,1],"life":[1,1],"shape":"glow","size":[0.6,0.6],"grow":5,"box":[0,0.1,0,0,0.1,0],"tint":3997616,"alphas":[[0,0],[1,0.4]],"add":true},
+      {"n":[1,1],"life":[1,1],"size":[0,0],"box":[0,0.3,0,0,0.3,0],"carry":"boss_tell_light_a"},
+      {"n":[1,1],"after":0.34,"life":[0.66,0.66],"size":[0,0],"box":[0,0.3,0,0,0.3,0],"carry":"boss_tell_light_b"},
+      {"n":[1,1],"after":0.67,"life":[0.33,0.33],"size":[0,0],"box":[0,0.3,0,0,0.3,0],"carry":"boss_tell_light_c"}
+    ],
+    "boss_tell_ring": [
+      {"n":[360,360],"life":[0.95,1],"shape":"glow","size":[0.16,0.22],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[24,24],"pace":[[0.16,0]],"tints":[[0,12124136],[1,3997616]],"gain":1,"alphas":[[0,0.4],[0.15,0.9],[0.85,1],[1,0]],"add":true},
+      {"n":[140,140],"life":[0.95,1],"shape":"glow","size":[0.5,0.7],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[24,24],"pace":[[0.16,0]],"tint":3134874,"alphas":[[0,0],[0.15,0.3],[0.85,0.35],[1,0]]},
+      {"n":[80,90],"life":[0.9,1],"shape":"puff","size":[0.35,0.5],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[24,24],"forces":{"boss_halt_rise":1},"grows":[[0,0.5],[1,1.4]],"tints":[[0,1919546],[1,659213]],"alphas":[[0,0],[0.2,0.25],[0.8,0.22],[1,0]],"spin":0.6},
+      {"n":[300,300],"life":[1,1],"shape":"glow","size":[0.14,0.2],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[24,24],"forces":{"boss_halt_once":1},"pull":11,"tints":[[0,3997616],[1,12124136]],"gain":1,"alphas":[[0,0],[0.18,0],[0.3,0.9],[0.7,0.8],[0.92,0.5],[1,0]],"add":true},
+      {"n":[120,120],"life":[1,1],"shape":"glow","size":[0.45,0.6],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[24,24],"forces":{"boss_halt_once":1},"pull":11,"tint":3134874,"alphas":[[0,0],[0.18,0],[0.3,0.28],[0.9,0.3],[1,0]]},
+      {"n":[60,70],"life":[1,1],"shape":"puff2","size":[0.4,0.6],"origin":[0.5,0.85],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[24,24],"forces":{"boss_halt_once":1},"pull":5,"grows":[[0,0.5],[1,1.2]],"tints":[[0,4016708],[1,1713184]],"alphas":[[0,0],[0.25,0.2],[0.9,0.2],[1,0]],"spin":0.4},
+      {"n":[60,70],"life":[0.8,1],"shape":"spark","size":[0.03,0.05],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[0,22],"forces":{"boss_halt_rise":1},"tint":3997616,"gain":2,"alphas":[[0,0],[0.3,1],[1,0]],"add":true}
+    ],
+    "boss_tell_light_a": [
+      {"lamp":{"intensity":8,"distance":6,"decay":2,"tint":3997616,"flicker":0.3}}
+    ],
+    "boss_tell_light_b": [
+      {"lamp":{"intensity":20,"distance":6,"decay":2,"tint":3997616,"flicker":0.3}}
+    ],
+    "boss_tell_light_c": [
+      {"lamp":{"intensity":45,"distance":6,"decay":2,"tint":12124136,"flicker":0.4}}
+    ],
+    "king_slam": [
+      {"n":[1,1],"life":[0.2,0.2],"shape":"glow","size":[3,3],"grow":1.3,"box":[0,0.4,0,0,0.4,0],"tint":2085770,"alphas":[[0,0.55],[1,0]]},
+      {"n":[1,1],"life":[0.15,0.15],"shape":"glow","size":[2.6,2.6],"grow":1.4,"box":[0,0.4,0,0,0.4,0],"tints":[[0,10354649],[1,3997616]],"gain":1.4,"a1":0,"add":true},
+      {"n":[1,1],"life":[0.08,0.08],"shape":"star","size":[3.5,3.5],"grow":1.4,"box":[0,0.4,0,0,0.4,0],"tint":12124136,"gain":1.8,"a1":0,"add":true},
+      {"n":[1,1],"life":[0.12,0.12],"size":[0,0],"box":[0,0.5,0,0,0.5,0],"carry":"boss_slam_flash"},
+      {"n":[1,1],"life":[0.6,0.6],"size":[0,0],"box":[0,0.5,0,0,0.5,0],"carry":"boss_slam_glow"},
+      {"n":[1,1],"life":[0.1,0.1],"size":[0,0],"box":[0,0.06,0,0,0.06,0],"carry":"boss_slam_floor"},
+      {"n":[15,17],"life":[3,4.5],"size":[0.035,0.09],"box":[-0.5,0.05,-0.5,0.5,0.2,0.5],"dir":[0,1,0],"spread":0.55,"speed":[5,9],"forces":{"boss_gravity":1,"boss_air":0.15},"bounce":0.3,"spin":9,"carry":"boss_rocktrail","mesh":{"rows":["a","b","c","d"],"seed":51,"look":{"shape":{"detail":1,"lumpy":[0.9,0.45],"squash":0.7},"colour":"#4f4b43","lods":[0],"shadow":0,"leaf":0}}},
+      {"n":[75,85],"life":[3,4],"size":[0.01,0.025],"box":[-0.5,0.05,-0.5,0.5,0.2,0.5],"dir":[0,1,0],"spread":0.75,"speed":[3,9],"forces":{"boss_gravity":1,"boss_air":0.2},"bounce":0.3,"spin":16,"mesh":{"rows":["a","b","c","d"],"seed":53,"look":{"shape":{"detail":0,"lumpy":[0.9,0.45],"squash":0.7},"colour":"#5a554b","lods":[0],"shadow":0,"leaf":0}}},
+      {"n":[190,210],"life":[0.9,1.8],"shape":"puff2","size":[0.12,0.24],"box":[-0.4,0,-0.4,0.4,0.2,0.4],"dir":[0,1,0],"spread":0.6,"speed":[3,10],"forces":{"boss_gravity":1,"boss_air":[0.3,0.8]},"grows":[[0,0.5],[0.2,1.2],[1,2.8]],"tints":[[0,5918012],[1,7234386]],"alphas":[[0,0],[0.06,0.6],[0.6,0.35],[1,0]],"spin":0.6},
+      {"n":[65,75],"life":[0.6,1.4],"shape":"spark","size":[0.04,0.07],"box":[-0.3,0.05,-0.3,0.3,0.3,0.3],"dir":[0,1,0],"spread":1.2,"speed":[3,8],"forces":{"boss_gravity":1,"boss_air":0.5},"bounce":0.3,"tints":[[0,15269878],[0.4,3997616],[1,1006140]],"gain":2.5,"alphas":[[0,1],[0.7,1],[1,0]],"add":true},
+      {"n":[95,105],"after":0.15,"life":[3,5],"shape":"puff2","size":[0.8,1.2],"origin":[0.5,0.85],"box":[-2.5,0,-2.5,2.5,0.3,2.5],"forces":{"boss_mist":1},"grows":[[0,0.5],[0.3,1],[1,1.6]],"tints":[[0,5661789],[1,2831921]],"alphas":[[0,0],[0.15,0.24],[0.7,0.18],[1,0]],"spin":0.2},
+      {"n":[45,55],"after":0.3,"life":[2.5,4],"shape":"puff2","size":[0.4,0.7],"box":[-1.5,0.2,-1.5,1.5,1.6,1.5],"speed":[0.1,0.3],"drag":1,"grows":[[0,0.5],[0.3,1.2],[1,2]],"tints":[[0,9077362],[1,6182990]],"alphas":[[0,0],[0.2,0.25],[1,0]],"spin":0.3}
+    ],
+    "boss_slam_floor": [
+      {"n":[340,380],"life":[1.2,2.4],"shape":"puff2","size":[0.3,0.5],"origin":[0.5,0.85],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[8,12],"forces":{"boss_air":[2,3]},"grows":[[0,0.4],[0.12,1.1],[1,2.4]],"tints":[[0,11774874],[1,8222571]],"alphas":[[0,0],[0.05,0.55],[0.5,0.35],[1,0]],"spin":0.3},
+      {"n":[190,210],"life":[0.35,0.55],"shape":"glow","size":[0.25,0.35],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[11,14],"forces":{"boss_air":1.4},"tint":3134874,"alphas":[[0,0],[0.12,0],[0.25,0.5],[1,0]]},
+      {"n":[110,130],"life":[0.22,0.4],"shape":"streak","stretch":true,"size":[0.4,0.7],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[13,17],"forces":{"boss_air":1.4},"tints":[[0,12124136],[1,3997616]],"gain":1.3,"alphas":[[0,0],[0.12,0],[0.25,1],[1,0]],"add":true}
+    ],
+    "boss_slam_flash": [
+      {"lamp":{"intensity":400,"distance":12,"decay":2,"tint":12124136,"flicker":0.3}}
+    ],
+    "boss_slam_glow": [
+      {"lamp":{"intensity":80,"distance":10,"decay":2,"tint":3997616,"flicker":0.4}}
+    ],
+    "king_death": [
+      {"n":[1,1],"life":[0.25,0.25],"shape":"glow","size":[2.2,2.2],"grow":1.3,"box":[0,1.3,0,0,1.3,0],"tint":2085770,"alphas":[[0,0.55],[1,0]]},
+      {"n":[1,1],"life":[0.2,0.2],"shape":"glow","size":[1.8,1.8],"grow":1.3,"box":[0,1.3,0,0,1.3,0],"tints":[[0,12124136],[1,3997616]],"gain":1.8,"a1":0,"add":true},
+      {"n":[1,1],"life":[0.45,0.45],"shape":"halo","size":[0.5,0.5],"grow":8,"box":[0,1.3,0,0,1.3,0],"tint":3997616,"gain":1.4,"a0":0.8,"a1":0,"add":true},
+      {"n":[1,1],"life":[0.2,0.2],"size":[0,0],"box":[0,1.3,0,0,1.3,0],"carry":"boss_death_flash"},
+      {"n":[1,1],"life":[1.6,1.6],"size":[0,0],"box":[0,1.5,0,0,1.5,0],"carry":"boss_death_soul"},
+      {"n":[150,170],"life":[0.5,1.1],"shape":"streak","stretch":true,"size":[0.3,0.6],"box":[-0.15,1.1,-0.15,0.15,1.5,0.15],"dir":[0,1,0],"spread":0.5,"speed":[4,9],"swirl":4,"axis":[0,1,0],"drag":0.8,"tints":[[0,15269878],[0.4,12124136],[1,3997616]],"gain":1.8,"alphas":[[0,1],[0.6,0.8],[1,0]],"add":true},
+      {"n":[8,8],"life":[1.6,2.2],"shape":"glow","size":[0.16,0.22],"box":[-0.1,1.2,-0.1,0.1,1.4,0.1],"dir":[0,1,0],"spread":0.15,"speed":[2,3],"outward":[1.2,2],"drag":0.2,"swirl":6.5,"axis":[0,1,0],"tints":[[0,15269878],[1,3997616]],"gain":2,"alphas":[[0,1],[0.8,1],[1,0]],"add":true,"carry":"boss_death_ribbon"},
+      {"n":[1,1],"life":[1.6,1.6],"shape":"glow","size":[0.9,0.9],"box":[0,1.3,0,0,1.3,0],"dir":[0,1,0],"spread":0,"speed":[1.8,1.8],"drag":0.3,"tints":[[0,12124136],[1,3997616]],"gain":1.8,"alphas":[[0,1],[0.6,0.8],[1,0]],"add":true},
+      {"n":[24,28],"life":[1.2,2],"shape":"puff","size":[0.3,0.45],"box":[-0.15,1.1,-0.15,0.15,1.5,0.15],"dir":[0,1,0],"spread":0.3,"speed":[1.2,2.4],"swirl":3,"axis":[0,1,0],"grows":[[0,0.6],[1,2]],"tints":[[0,10479820],[1,2906698]],"alphas":[[0,0],[0.2,0.35],[1,0]],"spin":1},
+      {"n":[1,1],"after":0.3,"life":[3.5,3.5],"size":[0,0],"box":[0,0.3,0,0,0.3,0],"carry":"boss_death_ash"},
+      {"n":[190,210],"after":0.8,"life":[1.5,3],"shape":"puff2","size":[0.35,0.55],"box":[-0.4,0.1,-0.4,0.4,1.4,0.4],"outward":[0.5,2],"forces":{"boss_rise":[0.4,0.9],"boss_column":0.8,"boss_air":1.5},"grows":[[0,0.5],[0.2,1.2],[1,2.4]],"tints":[[0,4868420],[1,9407620]],"alphas":[[0,0],[0.1,0.45],[0.6,0.3],[1,0]],"spin":0.5},
+      {"n":[1,1],"after":1.6,"life":[0.2,0.2],"shape":"glow","size":[3,3],"grow":1.3,"box":[0,0.8,0,0,0.8,0],"tint":2085770,"alphas":[[0,0.55],[1,0]]},
+      {"n":[1,1],"after":1.6,"life":[0.15,0.15],"shape":"glow","size":[2.6,2.6],"grow":1.4,"box":[0,0.8,0,0,0.8,0],"tints":[[0,10354649],[1,3997616]],"gain":1.4,"a1":0,"add":true},
+      {"n":[1,1],"after":1.6,"life":[0.6,0.6],"shape":"ring","size":[0.5,0.5],"grow":22,"box":[0,0.8,0,0,0.8,0],"tint":3997616,"gain":1.4,"a0":0.8,"a1":0,"add":true},
+      {"n":[1,1],"after":1.6,"life":[0.15,0.15],"size":[0,0],"box":[0,0.8,0,0,0.8,0],"carry":"boss_death_flash"},
+      {"n":[1,1],"after":1.6,"life":[0.1,0.1],"size":[0,0],"box":[0,0.06,0,0,0.06,0],"carry":"boss_death_floor"},
+      {"n":[110,130],"after":1.6,"life":[2.5,4.5],"shape":"spark","size":[0.035,0.06],"box":[-0.2,0.6,-0.2,0.2,1,0.2],"dir":[0,1,0],"spread":1.2,"speed":[3,7],"forces":{"boss_air":1.2},"g":0.6,"tints":[[0,16773296],[0.3,14731360],[0.7,10135632],[1,2767392]],"gain":1.2,"alphas":[[0,1],[0.8,0.9],[1,0]]},
+      {"n":[1,1],"after":1.6,"life":[4,4],"size":[0,0],"box":[0,4,0,0,4,0],"carry":"boss_death_embers"}
+    ],
+    "boss_death_ribbon": [
+      {"n":[1,1],"every":0.008,"life":[0.5,0.7],"shape":"streak","stretch":true,"size":[0.25,0.35],"inherit":1,"drag":8,"tints":[[0,12124136],[0.5,3997616],[1,1006140]],"gain":1.5,"alphas":[[0,0.9],[1,0]],"add":true},
+      {"n":[1,1],"every":0.03,"life":[0.4,0.6],"shape":"glow","size":[0.3,0.4],"tint":3997616,"gain":1,"alphas":[[0,0.1],[1,0]],"add":true}
+    ],
+    "boss_death_ash": [
+      {"n":[2,2],"every":0.03,"life":[2.5,4],"shape":"puff2","size":[0.3,0.5],"box":[-0.4,0,-0.4,0.4,1.2,0.4],"dir":[0,1,0],"spread":0.3,"speed":[0.5,1.5],"forces":{"boss_rise":[1.2,2],"boss_column":1.2,"boss_air":1},"grows":[[0,0.5],[0.2,1.2],[1,2.8]],"tints":[[0,4013112],[0.5,7039588],[1,10591893]],"alphas":[[0,0],[0.15,0.5],[0.6,0.35],[1,0]],"spin":0.4},
+      {"n":[1,2],"every":0.03,"life":[2,3.5],"shape":"spark","size":[0.025,0.04],"box":[-0.4,0,-0.4,0.4,1.2,0.4],"dir":[0,1,0],"spread":0.4,"speed":[0.8,2],"forces":{"boss_rise":[1.2,2],"boss_column":0.8},"tint":2763046,"alphas":[[0,0],[0.1,1],[0.8,1],[1,0]]}
+    ],
+    "boss_death_floor": [
+      {"n":[280,320],"life":[1.2,2.2],"shape":"puff2","size":[0.3,0.5],"origin":[0.5,0.85],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[9,13],"forces":{"boss_air":[1.8,2.6]},"grows":[[0,0.4],[0.15,1.1],[1,2.2]],"tints":[[0,11774874],[1,8222571]],"alphas":[[0,0],[0.08,0.5],[0.5,0.3],[1,0]],"spin":0.3},
+      {"n":[140,160],"life":[0.35,0.6],"shape":"glow","size":[0.25,0.35],"box":[-0.002,0,-0.002,0.002,0,0.002],"outward":[11,14],"forces":{"boss_air":1.2},"tint":3134874,"alphas":[[0,0],[0.12,0],[0.25,0.5],[1,0]]}
+    ],
+    "boss_death_embers": [
+      {"n":[1,1],"every":0.02,"life":[3,5],"shape":"spark","size":[0.05,0.09],"box":[-1.8,-0.5,-1.8,1.8,1.5,1.8],"speed":[0.1,0.4],"g":0.35,"drag":0.6,"forces":{"boss_wander":0.15},"tints":[[0,16773296],[0.5,14731360],[0.85,10135632],[1,2767392]],"alphas":[[0,0],[0.1,1],[0.8,0.9],[1,0]],"gain":1.4}
+    ],
+    "boss_death_flash": [
+      {"lamp":{"intensity":200,"distance":12,"decay":2,"tint":12124136,"flicker":0.3}}
+    ],
+    "boss_death_soul": [
+      {"lamp":{"intensity":50,"distance":8,"decay":2,"tint":3997616,"flicker":0.5}}
+    ]
+  }
+}
