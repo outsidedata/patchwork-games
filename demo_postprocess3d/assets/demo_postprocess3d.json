@@ -1,0 +1,35 @@
+{
+  "player": {
+    "effects": [
+      { "key": "1", "effect": "dof", "label": "Depth of field" },
+      { "key": "2", "effect": "aberration", "label": "Aberration" },
+      { "key": "3", "effect": "vignette", "label": "Vignette" },
+      { "key": "4", "effect": "dither", "label": "Dither" }
+    ],
+    "line": 27
+  },
+  "stage": {
+    "floor": { "tile": 1, "across": 24, "deep": 80, "near": 9, "colours": ["#d8d2c4", "#3b4460"], "roughness": 0.5 },
+    "sky": ["#8fa6e0", "#4a3a34", 1.1],
+    "sun": { "at": [-9, 14, 10], "colour": "#ffd9a8", "intensity": 2.6, "half": 26, "map": 2048, "bias": -0.0004, "normalBias": 0.03 },
+    "things": [
+      { "shape": "box", "size": [1.5, 0.9, 1.5], "at": [0, 0, 0], "colour": "#e9e3d6" },
+      { "shape": "box", "size": [0.7, 5, 0.7], "at": [-4, 0, 3], "colour": "#e2d9c8", "repeat": { "across": 2, "deep": 12, "spacing": [8, -5] } },
+      { "shape": "box", "size": [1.1, 0.35, 1.1], "at": [-4, 5, 3], "colour": "#b9492f", "repeat": { "across": 2, "deep": 12, "spacing": [8, -5] } },
+      { "shape": "sphere", "size": [0.5], "at": [-4, 5.35, 3], "colour": "#ffc76a", "glow": 2.5, "repeat": { "across": 2, "deep": 12, "spacing": [8, -5] } },
+      { "shape": "box", "size": [0.3, 0.95, 0.3], "at": [-1.2, 0, 5.8], "colour": "#e9e3d6" },
+      { "shape": "sphere", "size": [0.5], "at": [-1.2, 0.95, 5.8], "colour": "#e2473b", "roughness": 0.3 },
+      { "shape": "box", "size": [0.3, 1, 0.3], "at": [0.85, 0, 6.4], "colour": "#e9e3d6" },
+      { "shape": "sphere", "size": [0.38], "at": [0.85, 1, 6.4], "colour": "#2f8fd8", "roughness": 0.3 },
+      { "shape": "box", "size": [0.8, 0.8, 0.8], "at": [-2.2, 0, -8], "colour": "#3fa67a" },
+      { "shape": "box", "size": [0.8, 0.8, 0.8], "at": [2.2, 0, -14], "colour": "#d9a62e" },
+      { "shape": "box", "size": [0.8, 0.8, 0.8], "at": [-2.2, 0, -22], "colour": "#a45bd0" }
+    ],
+    "movers": [
+      { "shape": "knot", "size": [0.55, 0.17], "at": [0, 1.9, 0], "colour": "#f0b23c", "roughness": 0.25, "spin": 0.12, "radius": 0, "speed": 0, "phase": 0 },
+      { "shape": "sphere", "size": [0.4], "at": [0, 1.2, -20], "colour": "#7fe0ff", "glow": 2, "spin": 0, "radius": 16, "speed": 0.05, "phase": 0 },
+      { "shape": "sphere", "size": [0.4], "at": [0, 1.6, -20], "colour": "#ff8fc0", "glow": 2, "spin": 0, "radius": 16, "speed": 0.05, "phase": 0.5 }
+    ],
+    "narrow": 0.12
+  }
+}
