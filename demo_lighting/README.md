@@ -6,7 +6,9 @@ light maps, the sun through the sun room's window and door, and the hero's shado
 
 The place is the library's stronghold solver `lightlab`, baked as world3d's place `lightlab.art`. Its rooms: the sun
 room, the two rooms (west and east, a door between them and no sky in either), the hearth room, the long room, the
-crowded room, the stairwell's two floors and the torch hall, each with a baked light map. A bear, a dog, a bird and
+crowded room, the stairwell's two floors, the torch hall, the lever room (two doors one lever opens, a hanging lamp
+that casts shadows) and the dark room (red and dark while you are in it, by its own look; every room that gives no look
+of its own takes the place's), each with a baked light map. A bear, a dog, a bird and
 bugs, the solver's, go about the place. The player is castle_walker, a torch put away at the start, its flame and light
 lit when it is taken out.
 
@@ -43,7 +45,8 @@ lit when it is taken out.
   `assets/player.rig.json`, by anim's `bakeRig`, from the FBX files its `bodies` name.
 
 The grass (`assets/ground/`) is cut from the set `assets/cc0-textures.json` names. The particle sheet
-(`assets/particles/`) and the torch stick (`assets/torch.glb`) are demo_world3d's, copied.
+(`assets/particles/`), the torch stick (`assets/torch.glb`) and the sun room's two pictures (`assets/decals/`, named by
+`assets/demo_lighting.decals.json`) are demo_world3d's, copied.
 
 ## Credit
 

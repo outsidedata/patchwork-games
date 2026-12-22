@@ -6,7 +6,8 @@
 // (`demo_lighting.items.json`), into `assets/items/`, and each animal's clips measured (`demo_lighting.measure.json`,
 // animal3d's bake). After it, the people's bodies, castle_walker (the player, drawn by anim) and castle_woman, with
 // every clip of `player.rig.json`, by anim's `bakeRig`. `demo_lighting.animals.json` and `demo_lighting.bugs.json` are
-// the game's animals and bugs tables, which world3d's bake lays on the place's animals and bugs files.
+// the game's animals and bugs tables, which world3d's bake lays on the place's animals and bugs files, and
+// `demo_lighting.decals.json` maps each picture the sun room hangs (`foo`, `bar`) to its file in `decals/`.
 import fs from 'node:fs'
 import path from 'node:path'
 import type { Tools } from '#scripts/bake.ts'
@@ -24,6 +25,7 @@ export const PLACES: Place[] = [
 export const GAME = {
   assets: here, url: '/games/demo_lighting/assets/', verbs: path.join(here, 'demo_lighting.verbs.json'), rig,
   animals: path.join(here, 'demo_lighting.animals.json'), bugs: path.join(here, 'demo_lighting.bugs.json'),
+  decals: path.join(here, 'demo_lighting.decals.json'),
 }
 // the scene whose place draws the items, and the folder they are written into (under this one)
 const ITEMS = { scene: 'lightlab.scene.json', folder: 'items', sheet: 'demo_lighting.items.json', measure: 'demo_lighting.measure.json' }

@@ -110,24 +110,24 @@
           "url": "/games/demo_lighting/assets/lightlab/lightlab.art.world.json",
           "preload": true
         },
-        "brown_bear-rig": {
-          "type": "json",
-          "url": "/games/demo_lighting/assets/brown_bear.rig.json",
-          "preload": true
-        },
         "bugs": {
           "type": "json",
           "url": "/games/demo_lighting/assets/bugs.json",
           "preload": true
         },
-        "crow-rig": {
+        "lightlab.art.spaces": {
           "type": "json",
-          "url": "/games/demo_lighting/assets/crow.rig.json",
+          "url": "/games/demo_lighting/assets/lightlab/lightlab.art.spaces.json",
           "preload": true
         },
-        "labrador-rig": {
+        "lightlab.art.pictures": {
           "type": "json",
-          "url": "/games/demo_lighting/assets/labrador.rig.json",
+          "url": "/games/demo_lighting/assets/lightlab/lightlab.art.pictures.json",
+          "preload": true
+        },
+        "lightlab.art.decals": {
+          "type": "json",
+          "url": "/games/demo_lighting/assets/lightlab/lightlab.art.decals.json",
           "preload": true
         },
         "brown_bear-glb": {
@@ -359,6 +359,16 @@
           "type": "json",
           "url": "/games/demo_lighting/assets/lightlab/lightlab.art.bugs.json",
           "preload": true
+        },
+        "picture-foo": {
+          "type": "texture",
+          "url": "/games/demo_lighting/assets/decals/foo.png",
+          "preload": true
+        },
+        "picture-bar": {
+          "type": "texture",
+          "url": "/games/demo_lighting/assets/decals/bar.png",
+          "preload": true
         }
       }
     },
@@ -552,7 +562,10 @@
             "grounded": "grounded",
             "limp": "limp"
           }
-        }
+        },
+        "bear": null,
+        "bird": null,
+        "dog": null
       },
       "mods": {
         "models": "item3d"
@@ -817,6 +830,18 @@
       "at": "",
       "going": "",
       "transfer": ""
+    },
+    "bear": {
+      "verb": "idle",
+      "clipT": 0
+    },
+    "dog": {
+      "verb": "idle",
+      "clipT": 0
+    },
+    "bird": {
+      "verb": "look",
+      "clipT": 0
     }
   },
   "actors": [
