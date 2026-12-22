@@ -348,6 +348,45 @@
           }
         }
       ]
+    },
+    "shot": {
+      "duration": "instant",
+      "modifiers": [
+        {
+          "attribute": "health",
+          "add": -1,
+          "plus": {
+            "attribute": "power",
+            "times": -1
+          }
+        }
+      ]
+    },
+    "fan": {
+      "duration": "instant",
+      "modifiers": [
+        {
+          "attribute": "health",
+          "add": -1,
+          "plus": {
+            "attribute": "power",
+            "times": -1
+          }
+        }
+      ]
+    },
+    "heavyRound": {
+      "duration": "instant",
+      "modifiers": [
+        {
+          "attribute": "health",
+          "add": -5,
+          "plus": {
+            "attribute": "power",
+            "times": -1
+          }
+        }
+      ]
     }
   },
   "abilities": {
@@ -544,6 +583,57 @@
       "effects": []
     },
     "taunt": {
+      "press": "skill",
+      "cost": {
+        "mana": 15
+      },
+      "cooldown": 20,
+      "delivery": {
+        "self": true
+      },
+      "effects": [
+        "rallied"
+      ]
+    },
+    "shot": {
+      "press": "light",
+      "delivery": {
+        "gun": {
+          "rounds": 1
+        }
+      },
+      "effects": [
+        "shot"
+      ]
+    },
+    "fan": {
+      "press": "heavy",
+      "cooldown": 3,
+      "delivery": {
+        "gun": {
+          "rounds": 3
+        }
+      },
+      "effects": [
+        "fan"
+      ]
+    },
+    "heavyRound": {
+      "press": "special",
+      "cost": {
+        "mana": 10
+      },
+      "cooldown": 4,
+      "delivery": {
+        "gun": {
+          "rounds": 1
+        }
+      },
+      "effects": [
+        "heavyRound"
+      ]
+    },
+    "steady": {
       "press": "skill",
       "cost": {
         "mana": 15

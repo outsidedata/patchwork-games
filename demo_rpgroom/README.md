@@ -16,8 +16,8 @@ Control blocks. B is the bag, C what you wear, G the forge, L the quests. All of
 
 ## The arena
 
-`localhost:5173/games/demo_rpgroom/dev.html?scene=arena` is the same floor with a third class on it, the brawler, who
-fights bare-handed: a hit lands where the fist or the shin touches, freezes you both, and shoves, bends and bloodies the
+`localhost:5173/games/demo_rpgroom/dev.html?scene=arena` is the same floor with two more classes on it, the brawler and
+the gunfighter. The brawler fights bare-handed: a hit lands where the fist or the shin touches, freezes you both, and shoves, bends and bloodies the
 one struck (`plugins/fight3d`). To the right of the start stands a practice zombie that never fights back and walks back
 to its spot; the dead and the Barrow King are where they are in the room, with more health.
 
@@ -32,6 +32,26 @@ to its spot; the dead and the Barrow King are where they are in the room, with m
 
 A hit that takes enough health knocks them down (`knockdown.from`). What a punch or kick takes is
 `assets/arena/gas3d.json`; how it feels when it lands is `world.fight3d` in `arena.scene.json`.
+
+The gunfighter carries a pistol (`plugins/guns3d`) and always faces where the camera looks, which sits over the
+shoulder. A round goes where the reticle in the middle of the screen points, and takes what its ability says from
+whoever it hits.
+
+| key | the gunfighter |
+| --- | --- |
+| J, or the left mouse button | a shot |
+| K | fan: three rounds, each thrown wider than the last; then it cools |
+| Q | a heavy round: takes more, costs mana, then it cools |
+| R | steady: more power for a while |
+| Control | the pistol up to the sights: the view goes down them, and the rounds group tighter |
+| T | reload; the trigger on an empty pistol reloads too |
+| E | roll; dive running; side step or step back with Control held |
+| right mouse button, dragged | turn the look |
+
+The class and its pistol are `gunfighter` in `assets/arena/classes.json` (`gun`), what each ability's round takes is
+`assets/arena/gas3d.json` (`delivery: { gun: { rounds } }`), and the pistol itself, its magazine, cone, kick, sights and
+moves, is `assets/arena/guns.json`. Its flash, smoke, dirt, case and magazine are in `assets/arena.effects.json`, the
+arena's copy of `assets/effects.json`.
 
 ## Testing
 
@@ -50,6 +70,8 @@ A hit that takes enough health knocks them down (`knockdown.from`). What a punch
 | `room.boss.test.ts` | the Barrow King's phases, blows, servants and death |
 | `arena.fight.test.ts` | the brawler's punches and kicks, and what they do to the one they touch |
 | `arena.class.test.ts` | the brawler as a class: keys, costs, guard, dodges, gear, people, a quest, dying |
+| `arena.gun.test.ts` | the gunfighter: the pistol in hand, the shot, the fan, the heavy round, steadying, the sights, the reload |
+| `room.move.test.ts` | a fighter with the sword put away turning to run straight back from a stand |
 
 They send the messages the page's keys send to the real game (`room.play.ts`) and read every number from the files in
 `assets/room/` and `assets/arena/`.
@@ -59,4 +81,6 @@ They send the messages the page's keys send to the real game (`room.play.ts`) an
 Who stands where is `assets/room/landmarks.json`; who they are, when they come back and what wakes the king is
 `assets/room/place.json`. Everything else is the file of its system in `assets/room/`.
 The arena reads its own copy of the files that differ, in `assets/arena/`, and the room's for the rest. Its two enemy
-bodies, with the clips that throw them down and get them up, are baked by `yarn bake demo_rpgroom`.
+bodies, with the clips that throw them down and get them up, are baked by `yarn bake demo_rpgroom`, and so are the
+pistol, its case and its magazine (`assets/arena/items.json`), the looks they are drawn in (`assets/arena/arena.looks.json`)
+and the pistol held on the class screen. The gunfighter's four icons are drawn by `assets/icons/gunfighter.icons.py`.

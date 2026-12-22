@@ -118,7 +118,7 @@
         },
         "effects": {
           "type": "json",
-          "url": "/games/demo_rpgroom/assets/effects.json",
+          "url": "/games/demo_rpgroom/assets/arena.effects.json",
           "preload": true
         },
         "particles": {
@@ -326,6 +326,110 @@
           "url": "/games/demo_rpgroom/assets/icons/taunt.png",
           "for": "ui",
           "preload": true
+        },
+        "guns": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/guns.json",
+          "preload": true
+        },
+        "move-pistol-ready": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/moves/pistol-ready.move.json",
+          "preload": true
+        },
+        "move-pistol-aim": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/moves/pistol-aim.move.json",
+          "preload": true
+        },
+        "move-pistol-sprint": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/moves/pistol-sprint.move.json",
+          "preload": true
+        },
+        "move-pistol-shot": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/moves/pistol-shot.move.json",
+          "preload": true
+        },
+        "move-pistol-shot-last": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/moves/pistol-shot-last.move.json",
+          "preload": true
+        },
+        "move-pistol-reload": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/moves/pistol-reload.move.json",
+          "preload": true
+        },
+        "move-pistol-reload-empty": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/moves/pistol-reload-empty.move.json",
+          "preload": true
+        },
+        "glock17-glb": {
+          "type": "binary",
+          "url": "/games/demo_rpgroom/assets/arena/items/glock17.glb",
+          "preload": true
+        },
+        "glock17-item": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/items/glock17.item.json",
+          "preload": true
+        },
+        "case9-glb": {
+          "type": "binary",
+          "url": "/games/demo_rpgroom/assets/arena/items/case9.glb",
+          "preload": true
+        },
+        "case9-item": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/items/case9.item.json",
+          "preload": true
+        },
+        "mag9-glb": {
+          "type": "binary",
+          "url": "/games/demo_rpgroom/assets/arena/items/mag9.glb",
+          "preload": true
+        },
+        "mag9-item": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/items/mag9.item.json",
+          "preload": true
+        },
+        "looks": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/arena.looks.json",
+          "preload": true
+        },
+        "pistol": {
+          "type": "model",
+          "url": "/games/demo_rpgroom/assets/pistol.glb",
+          "preload": true
+        },
+        "icon.shot": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/shot.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.fan": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/fan.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.heavyRound": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/heavyRound.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.steady": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/steady.png",
+          "for": "ui",
+          "preload": true
         }
       }
     },
@@ -333,14 +437,16 @@
       "effects": "effects",
       "mods": {
         "behaviors": [
-          "instances3d"
+          "instances3d",
+          "item3d"
         ]
       }
     },
     "ui": {
       "mods": {
         "behaviors": [
-          "loader"
+          "loader",
+          "guns3d"
         ]
       },
       "panels": {
@@ -597,6 +703,38 @@
         },
         "closeup3dPrompt": {
           "anchor": "top-left"
+        },
+        "rounds": {
+          "anchor": "bottom-right",
+          "at": [
+            -24,
+            -84
+          ],
+          "size": [
+            120,
+            60
+          ],
+          "rounds": {
+            "style": "rounds",
+            "at": [
+              60,
+              30
+            ]
+          }
+        },
+        "reticle": {
+          "anchor": "center",
+          "size": [
+            200,
+            200
+          ],
+          "reticle": {
+            "colour": 16777215,
+            "width": 2,
+            "length": 9,
+            "gap": 4,
+            "per": 9
+          }
         }
       },
       "keys": {
@@ -997,6 +1135,17 @@
             "fontSize": 12,
             "fill": "#e6e6e6"
           }
+        },
+        "rounds": {
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": 44,
+          "fontWeight": "bold",
+          "fill": 16777215,
+          "stroke": {
+            "color": 0,
+            "width": 4,
+            "join": "round"
+          }
         }
       }
     },
@@ -1230,7 +1379,8 @@
           "fight",
           "hurt",
           "swordshield",
-          "magic"
+          "magic",
+          "gun"
         ],
         "priority": 0,
         "data": {
@@ -1342,7 +1492,13 @@
         "wound": "fight3d",
         "freeze": "fight3d",
         "shoved": "fight3d",
-        "settle": "fight3d"
+        "settle": "fight3d",
+        "arm": "guns3d",
+        "run": "guns3d",
+        "pull": "guns3d",
+        "reload": "guns3d",
+        "carry": "guns3d",
+        "fed": "guns3d"
       }
     },
     "closeup3d": {
@@ -1925,16 +2081,66 @@
           "motion3d"
         ]
       }
+    },
+    "supershader3d": {
+      "looks": "looks"
+    },
+    "item3d": {
+      "items": {
+        "glock17": {
+          "glb": "glock17-glb",
+          "file": "glock17-item"
+        },
+        "case9": {
+          "glb": "case9-glb",
+          "file": "case9-item"
+        },
+        "mag9": {
+          "glb": "mag9-glb",
+          "file": "mag9-item"
+        }
+      }
+    },
+    "guns3d": {
+      "sheet": "guns",
+      "hold": 0.6,
+      "mods": {
+        "holder": "motion3d",
+        "body": "motion3d",
+        "behaviors": [
+          "guns3d",
+          "hitscan3d",
+          "chasecamera3d",
+          "particle3d",
+          "rpg3d"
+        ]
+      }
+    },
+    "ik3d": {
+      "kinds": {},
+      "mods": {
+        "body": "guns3d",
+        "limbs": "guns3d"
+      }
+    },
+    "chasecamera3d": {
+      "mods": {
+        "eye": "guns3d"
+      }
     }
   },
   "plugins": [
     "loader",
     "scenemanager",
     "player",
+    "supershader3d",
+    "item3d",
     "crowd3d",
     "terrain3d",
     "anim",
     "motion3d",
+    "guns3d",
+    "ik3d",
     "melee3d",
     "npc3d",
     "environment3d",
@@ -2069,7 +2275,10 @@
       "stop": 0,
       "edges": {},
       "swing": null,
-      "struck": []
+      "struck": [],
+      "gun": null,
+      "firing": null,
+      "aimUp": 0
     },
     "factsdb": {
       "factsdb": {}

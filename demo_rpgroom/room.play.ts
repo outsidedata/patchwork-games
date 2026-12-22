@@ -8,6 +8,8 @@
 //   walk(what, to, within)  the same, walked and stood still at the end, so it faces what it walked to
 //   talk(kind, ...concepts)  walks up to that person, talks, and picks the choice of each concept in turn
 //   bye                 leaves whoever it talks to
+//   aim(at)             turns the look so the middle of the screen, where a gun's round goes (`chasecamera3d.guns3d.ts`),
+//                       is on the point [x, y, z]
 //   fight(what, foe, done)  closes on the row `foe()` hands and strikes it with the class's light blow until `done()`, from
 //                       the blow's reach, or for one that lands by touch from an arm's length (`ARM`, metres)
 import { boot, type Arg, type Row, type Scene } from '#engine/engine.ts'
@@ -69,6 +71,18 @@ export async function play(name: keyof typeof arenaClasses.classes, place_: keyo
   const gap = (at: number[]) => Math.hypot(me().data.pos[0] - at[0], me().data.pos[2] - at[2])
   const place = (x: number[] | Row): number[] => (Array.isArray(x) ? x : x.data.pos)
   const face = (at: number[]) => send('look', Math.atan2(at[0] - me().data.pos[0], at[2] - me().data.pos[2]) - me().data.look.yaw, 0)
+  // The look's pivot stands `look.side` to the right of the body, so the yaw that puts the point in the middle is found
+  // in a few rounds, each from the pivot of the yaw before.
+  const aim = (at: number[]) => {
+    const d = me().data
+    let yaw: number = d.look.yaw, pitch: number = d.look.pitch
+    for (let i = 0; i < 4; i++) {
+      const x = d.pos[0] - Math.cos(yaw) * d.look.side, z = d.pos[2] + Math.sin(yaw) * d.look.side
+      yaw = Math.atan2(at[0] - x, at[2] - z)
+      pitch = Math.atan2(d.pos[1] + d.lift - at[1], Math.hypot(at[0] - x, at[2] - z))
+    }
+    press('look', yaw - d.look.yaw, pitch - d.look.pitch)
+  }
 
   const bye = () => {
     wait('the talk left', 10, () => {
@@ -135,7 +149,7 @@ export async function play(name: keyof typeof arenaClasses.classes, place_: keyo
 
   press('pickClass', name)
   wait(`the ${name}'s weapon drawn`, 10, () => me().data.class === name && (!klass.weapons.length || me().data.upperMotion === klass.weapons[0]))
-  return { room, me, all, one, living, val, tagged, fact, entries, count, item, worn, gap, face, send, press, step, wait, pass, bye, go, walk, talk, fight }
+  return { room, me, all, one, living, val, tagged, fact, entries, count, item, worn, gap, face, aim, send, press, step, wait, pass, bye, go, walk, talk, fight }
 }
 
 export type Play = Awaited<ReturnType<typeof play>>

@@ -368,6 +368,9 @@
         "draw": [
           "x",
           "Pad11"
+        ],
+        "reload": [
+          "t"
         ]
       },
       "target": [
@@ -546,7 +549,8 @@
       "classColours": {
         "fighter": "#c79c6e",
         "wizard": "#69ccf0",
-        "brawler": "#d9603b"
+        "brawler": "#d9603b",
+        "gunfighter": "#b8c2cc"
       },
       "quality": {
         "grey": "#9d9d9d",
@@ -583,7 +587,11 @@
         "fists": "Fists",
         "kicks": "Kicks",
         "mmaKick": "MMA kick",
-        "taunt": "Taunt"
+        "taunt": "Taunt",
+        "shot": "Shot",
+        "fan": "Fan",
+        "heavyRound": "Heavy round",
+        "steady": "Steady"
       },
       "columns": [
         "Attribute",
@@ -1124,24 +1132,24 @@
           34
         ],
         "first": [
-          80,
-          494
+          25,
+          478
         ],
-        "step": 400,
+        "step": 310,
         "size": [
-          320,
-          206
+          300,
+          226
         ],
         "pad": 12,
         "about": 44,
-        "stats": 92,
-        "abilities": 112,
+        "stats": 112,
+        "abilities": 132,
         "ability": [
           36,
           36
         ],
         "abilityStep": 40,
-        "button": 162,
+        "button": 182,
         "shown": [
           "health",
           "mana",
@@ -1227,9 +1235,10 @@
     "lineup": {
       "depth": 4.2,
       "across": [
-        -0.62,
-        0,
-        0.62
+        -0.727,
+        -0.242,
+        0.242,
+        0.727
       ],
       "feet": -0.26,
       "face": 18,

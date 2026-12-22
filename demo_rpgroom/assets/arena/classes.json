@@ -164,6 +164,79 @@
         "model": "xbot",
         "clip": "uaguard"
       }
+    },
+    "gunfighter": {
+      "name": "Gunfighter",
+      "about": "A pistol. Shoots where the reticle points, fans three rounds, loads a heavy round and steadies for power.",
+      "attributes": {
+        "health": 13,
+        "maxHealth": 13,
+        "mana": 50,
+        "maxMana": 50,
+        "power": 1
+      },
+      "effects": [
+        "manaRegen"
+      ],
+      "abilities": [
+        "shot",
+        "fan",
+        "heavyRound",
+        "steady"
+      ],
+      "items": [
+        {
+          "item": "leatherJerkin",
+          "count": 1
+        },
+        {
+          "item": "gold",
+          "count": 80
+        },
+        {
+          "item": "ironBar",
+          "count": 4
+        },
+        {
+          "item": "graveRing",
+          "count": 1
+        }
+      ],
+      "weapons": [],
+      "gun": {
+        "name": "glock17",
+        "stance": "gun",
+        "reload": "reload",
+        "raise": 0.6,
+        "view": {
+          "pitch": 0.1,
+          "dist": 3,
+          "side": 0.45
+        },
+        "carries": {
+          "stand": "ready",
+          "aim": "aim",
+          "run": "sprint"
+        }
+      },
+      "look": {
+        "model": "xbot",
+        "clip": "ptidle",
+        "prop": {
+          "model": "pistol",
+          "bone": "RightHand",
+          "at": [
+            0,
+            0.085,
+            0.025
+          ],
+          "turn": [
+            90,
+            0,
+            -90
+          ]
+        }
+      }
     }
   }
 }

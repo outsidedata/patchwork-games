@@ -126,6 +126,24 @@
     "getup": { "target": "triangles", "clips": ["uagetup"], "from": ["death"] }
    }
   },
+  "gun": {
+   "normal": [0, 1, 0],
+   "motions": {
+    "gundive": { "target": "triangles", "clips": ["uadive"], "press": "use", "when": ["ground", "!near", "fast", "pushed"], "from": ["gunstand", "gunwalk", "gunrun"] },
+    "gundodge": { "target": "triangles", "clips": ["uastepback", "uastepforward", "uastepleft", "uastepright"], "press": "use", "when": ["ground", "!near", "guard"], "from": ["gunstand", "gunwalk", "gunrun"] },
+    "gunroll": { "target": "triangles", "clips": ["uaroll"], "press": "use", "when": ["ground", "!near", "pushed"], "from": ["gunstand", "gunwalk", "gunrun"] },
+    "gunbackstep": { "target": "triangles", "clips": ["uastepback"], "press": "use", "when": ["ground", "!near"], "from": ["gunstand", "gunwalk", "gunrun"] },
+    "gunsteady": { "target": "triangles", "clips": ["ptholster"], "press": "skill", "when": ["ground"], "from": ["gunstand", "gunwalk", "gunrun"] },
+    "gunhit": { "target": "triangles", "clips": ["pthit"], "press": "hit", "when": ["ground"], "from": ["gunstand", "gunwalk", "gunrun", "gundive", "gundodge", "gunroll", "gunbackstep", "gunsteady"] },
+    "gundeath": { "target": "triangles", "clips": ["uadeath"], "press": "die", "when": ["ground"], "from": ["gunstand", "gunwalk", "gunrun", "gundive", "gundodge", "gunroll", "gunbackstep", "gunsteady"], "then": "gungetup" },
+    "gungetup": { "target": "triangles", "clips": ["uagetup"], "from": ["gundeath"] },
+    "gunjump": { "target": "triangles", "behavior": "jump", "clips": ["ptjump"], "press": "jump", "from": ["gunstand", "gunwalk", "gunrun"], "then": "gunfall" },
+    "gunfall": { "target": "triangles", "clips": ["fall"], "when": ["falling", "gun"] },
+    "gunrun": { "target": "triangles", "clips": ["ptrun", "ptstrafeleft", "ptstraferight", "ptrunback"], "when": ["ground", "pushed", "fast", "gun"], "mix": "way", "gait": "gunwalk" },
+    "gunwalk": { "target": "triangles", "clips": ["ptwalk", "ptstrafeleft", "ptstraferight", "ptwalkback"], "when": ["ground", "pushed", "gun"], "mix": "way", "gait": "gunrun" },
+    "gunstand": { "target": "triangles", "clips": ["ptidle"], "when": ["ground", "!pushed", "gun"] }
+   }
+  },
   "cup": {
    "motions": {
     "cup": { "clips": [], "over": "Spine", "press": "cup", "carry": "cup" },
