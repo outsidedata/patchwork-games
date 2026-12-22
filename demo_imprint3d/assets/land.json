@@ -57,7 +57,8 @@
     "cliffSlope": 0.6,
     "cliffDrop": 10,
     "flatAngle": 0.03,
-    "records": 50000
+    "records": 50000,
+    "softStep": 2
   },
   "ground": {
     "compose": "stack",
@@ -144,7 +145,12 @@
             ],
             "rotate": 3
           }
-        ]
+        ],
+        "soft": {
+          "depth": 0.18,
+          "recover": 120,
+          "edge": 0.03
+        }
       },
       {
         "name": "sand",
@@ -190,7 +196,12 @@
             ],
             "rotate": 4
           }
-        ]
+        ],
+        "soft": {
+          "depth": 0.08,
+          "recover": 40,
+          "edge": 0.04
+        }
       },
       {
         "name": "mud",
@@ -236,7 +247,12 @@
             ],
             "rotate": 5
           }
-        ]
+        ],
+        "soft": {
+          "depth": 0.1,
+          "recover": 600,
+          "edge": 0.02
+        }
       }
     ],
     "heightBlend": {

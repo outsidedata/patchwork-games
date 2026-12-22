@@ -1,13 +1,13 @@
 # demo_imprint3d
 
-A hatch driven over land that has snow on its high ground, mud where it is wet and sand on its low ground, all
-imprint3d's soft ground, which terrain3d draws as the land itself, and X Bots walking between them. The hatch's wheels leave ruts and the bodies' feet
-leave prints, each filling back in at its ground's own pace: snow in two minutes, sand in forty seconds, mud
-in ten.
+A hatch driven over land that has snow on its high ground, mud where it is wet and sand on its low ground, and X
+Bots walking between them. Everything stands on the firm ground under it: the hatch's tyres leave their tread, the
+bodies' feet the shape of their soles, and a body the hatch runs into falls and leaves a print of itself, lies a
+while and gets up. Each imprint fills back in at its ground's own pace: snow in two minutes, sand in forty seconds,
+mud in ten minutes.
 
 The land is `assets/land.json`, written by `assets/land.mjs`: demo_grass3d's rolling hills, the cc0 Grass004
-ground, and a ground layer each of snow, sand and mud by the same rules over the land record that their soft
-ground lies by (`assets/grounds.json`).
+ground, and a ground layer each of snow, sand and mud, its `soft` saying how deep it is and how fast it fills in.
 
 ## Controls
 
@@ -18,9 +18,11 @@ w and s or the triggers are the pedal (s from a stop reverses), a and d or the s
 - `yarn dev`, then `localhost:5173/games/demo_imprint3d/index.html`.
 - `yarn serve demo_imprint3d`, then `localhost:5173/games/demo_imprint3d/client.html`, drives it against the
   game's server.
-- `dev.html` has imprint3d's panel, every number of the grounds file; views that hold the camera (`over`,
-  straight down on the ground round the car; `snow`, `sand`, `mud`); and a readout of the blocks held and the
-  ground under the car. `?view=<name>` starts in one.
+- `dev.html` is where the imprints are judged: the ground is a checkerboard of 0.1 m squares and there are no shadows,
+  so nothing but the imprints marks it. `?ground=own maps` and `?shadows` bring them back. It has imprint3d's panel,
+  how soft each ground is, a button that lays the bodies down, a readout, and views that hold the camera: `feet in
+  snow`, `feet in sand`, `feet in mud` (the newest footprint there), `tyre`, `over`, `far away` and more;
+  `?view=<name>` starts in one.
 
 ## Remaking the art
 

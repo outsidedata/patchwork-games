@@ -48,11 +48,6 @@
     },
     "loader": {
       "assets": {
-        "grounds": {
-          "type": "json",
-          "url": "/games/demo_imprint3d/assets/grounds.json",
-          "preload": true
-        },
         "demo_imprint3d": {
           "type": "json",
           "url": "/games/demo_imprint3d/assets/demo_imprint3d.json",
@@ -126,8 +121,12 @@
       "field": "land",
       "rings": [
         {
-          "reach": 16,
+          "reach": 8,
           "seg": 512
+        },
+        {
+          "reach": 24,
+          "seg": 384
         },
         {
           "reach": 64,
@@ -147,9 +146,6 @@
       "seabed": false,
       "preload": true,
       "mods": {
-        "ready": [
-          "imprint3d"
-        ],
         "bends": [
           "imprint3d"
         ]
@@ -536,7 +532,13 @@
       "mods": {
         "gravity": "box3d",
         "grip": "terrain3d",
-        "drag": "terrain3d"
+        "drag": "terrain3d",
+        "bodies": "hitscan3d",
+        "strike": "hitscan3d"
+      },
+      "hit": {
+        "speed": 3,
+        "damage": 10
       }
     },
     "walker": {
@@ -594,6 +596,40 @@
           },
           "capsules": [
             {
+              "from": "Hips",
+              "to": "Spine2",
+              "radius": 0.13
+            },
+            {
+              "from": "Spine2",
+              "to": "Neck",
+              "radius": 0.12
+            },
+            {
+              "bone": "Head",
+              "at": [
+                0,
+                0.09,
+                0.01
+              ],
+              "radius": 0.1
+            },
+            {
+              "from": "LeftArm",
+              "to": "LeftForeArm",
+              "radius": 0.05
+            },
+            {
+              "from": "LeftForeArm",
+              "to": "LeftHand",
+              "radius": 0.04
+            },
+            {
+              "from": "LeftUpLeg",
+              "to": "LeftLeg",
+              "radius": 0.08
+            },
+            {
               "from": "LeftLeg",
               "to": "LeftFoot",
               "radius": 0.06
@@ -602,6 +638,21 @@
               "from": "LeftFoot",
               "to": "LeftToeBase",
               "radius": 0.05
+            },
+            {
+              "from": "RightArm",
+              "to": "RightForeArm",
+              "radius": 0.05
+            },
+            {
+              "from": "RightForeArm",
+              "to": "RightHand",
+              "radius": 0.04
+            },
+            {
+              "from": "RightUpLeg",
+              "to": "RightLeg",
+              "radius": 0.08
             },
             {
               "from": "RightLeg",
@@ -613,35 +664,115 @@
               "to": "RightToeBase",
               "radius": 0.05
             }
+          ],
+          "feet": [
+            {
+              "from": "LeftFoot",
+              "to": "LeftToeBase"
+            },
+            {
+              "from": "RightFoot",
+              "to": "RightToeBase"
+            }
           ]
         }
       }
     },
-    "gpgpu3d": {
-      "reach": 60,
-      "mods": {
-        "things": [
-          "box3dvehicle",
-          "anim"
-        ],
-        "behaviors": [
-          "box3dvehicle",
-          "anim"
-        ]
-      }
-    },
     "imprint3d": {
-      "grounds": "grounds",
+      "maps": [
+        {
+          "reach": 12,
+          "cell": 0.0125,
+          "fade": 2
+        },
+        {
+          "reach": 48,
+          "cell": 0.05,
+          "fade": 8
+        }
+      ],
+      "moves": 24,
+      "most": 20000,
+      "still": 0.6,
       "mods": {
         "land": "terrain3d",
-        "pressed": "gpgpu3d",
-        "behaviors": [
+        "contacts": [
           "box3dvehicle",
           "anim"
         ]
       }
     },
-    "seed": 1
+    "seed": 1,
+    "hitscan3d": {
+      "kinds": {
+        "wanderer": {
+          "off": "limp"
+        }
+      },
+      "mods": {
+        "bodies": "walker"
+      }
+    },
+    "ragdoll3d": {
+      "kinds": [
+        "wanderer"
+      ],
+      "bones": {
+        "hips": "Hips",
+        "spine": "Spine2",
+        "head": "Head",
+        "armL": "LeftArm",
+        "forearmL": "LeftForeArm",
+        "handL": "LeftHand",
+        "armR": "RightArm",
+        "forearmR": "RightForeArm",
+        "handR": "RightHand",
+        "uplegL": "LeftUpLeg",
+        "legL": "LeftLeg",
+        "footL": "LeftFoot",
+        "uplegR": "RightUpLeg",
+        "legR": "RightLeg",
+        "footR": "RightFoot"
+      },
+      "damp": 0.98,
+      "iter": 6,
+      "sweeps": 30,
+      "radius": 0.08,
+      "vmax": 0.5,
+      "friction": 0.4,
+      "spread": 0.3,
+      "limits": {
+        "elbow": [
+          0,
+          160
+        ],
+        "knee": [
+          0,
+          160
+        ],
+        "spine": [
+          0,
+          60
+        ],
+        "hip": [
+          0,
+          150
+        ],
+        "shoulder": [
+          0,
+          170
+        ]
+      },
+      "still": 0.001,
+      "calm": 30,
+      "settle": 4,
+      "mods": {
+        "model": "anim",
+        "pose": "anim",
+        "land": "terrain3d",
+        "gravity": "walker"
+      }
+    }
   },
   "plugins": [
     "loader",
@@ -649,9 +780,9 @@
     "player",
     "terrain3d",
     "anim",
+    "ragdoll3d",
     "box3d",
     "box3dvehicle",
-    "gpgpu3d",
     "imprint3d",
     "environment3d",
     "render3d",
@@ -822,7 +953,11 @@
       "face": null,
       "jump": false,
       "wait": 0,
-      "post": 0
+      "post": 0,
+      "limp": false,
+      "limpFor": 0,
+      "blow": null,
+      "pose": null
     },
     "post": {
       "pos": [

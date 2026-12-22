@@ -15,24 +15,25 @@
     <script type="module">
       // The demo: index.html with three's lil-gui at the top right and a readout at the bottom left.
       //
-      // The imprint folder is imprint3d's panel (`plugins/imprint3d/imprint3d.panel.ts`): every number of this
-      // page's copy of the grounds file, made again as it changes; `copy grounds JSON` copies it for
-      // `assets/grounds.json`.
+      // The imprint folder is imprint3d's panel (`plugins/imprint3d/imprint3d.panel.ts`), and the soft folder how deep
+      // each ground of this page's copy of the land is, how fast it fills in and how wide a print's walls are.
+      //
+      // `ground` draws the land as a checkerboard of 0.1 m squares, which it opens in, so the shape of an imprint shows
+      // and can be measured, or in its own maps; `?ground=own maps` opens in those.
+      //
+      // The sun casts no shadow here, so nothing but the imprints marks the ground; `?shadows` has it cast them.
       //
       // The view folder holds render3d's camera at a place of its own instead of behind the car: `drive` gives it
       // back; `over` looks straight down on the ground round the car from over it, following it; `snow`, `sand`
-      // and `mud` look down at each. `?view=<name>` starts in one.
+      // and `mud` look down at each; `feet in …` follows a body there, over its trail; `tyre` follows a wheel of the car. `?view=<name>` starts in one.
       //
       // `terrain view` is terrain3d's view of the ground: `look`, or `bends`, grey by how far imprint3d moves the
       // surface, black none to white 0.25 m, and red by how steep it makes it. `?terrain=bends` starts in it.
       //
-      // `find seams` asks imprint3d for every place in its window where the lift steps between two neighbouring
-      // points by more than `step over` metres, and why (`unfilled`, `fade`, `share`, `press`), shown in the
-      // readout and kept on `window.__seams`.
+      // `lie down` knocks every body limp where it stands, as the car does.
       //
-      // The readout: frames a second over the last second, the blocks imprint3d holds of its window, those asked of
-      // its workers and those queued, the car's speed, the lattice point under the car: its height, each ground's
-      // share, and how far it was pressed, and the last seams found.
+      // The readout: frames a second over the last second, the car's speed, the imprints kept and those drawn last
+      // frame, and under the car's middle how deep the soft ground is and how far it is pressed.
       //
       // The truths this tab holds are on `window.__scenes`, the page on `window.__page`, its client on
       // `window.__client`, and `window.__view(name)` sets a view.
@@ -51,7 +52,11 @@
       let client
       const page = view(link(loopback(accept(manager(truth)))), file, import.meta.url, (me, scene) => {
         client = me
+        // no shadows here, so nothing but the imprints marks the ground
+        if (scene.prefabs.environment3d?.sun && !params.has('shadows')) delete scene.prefabs.environment3d.sun.shadow
+        if (scene.world?.loader) scene.world.loader.assets.checker = { type: 'texture', url: '/games/demo_imprint3d/assets/checker.png', wrap: 'repeat', anisotropy: 16 }
         window.__client = me
+        window.__scene = scene
         for (const surface of [me.plugins.render3d ?? me.plugins.render2d, me.plugins.ui]) {
           if (!surface) continue
           const canvas = document.createElement('canvas')
@@ -72,27 +77,45 @@
         snow: () => ({ at: [16, 5, -24], look: [24, 0, -34] }),
         sand: () => ({ at: [-20, 5, 22], look: [-32, 0, 34] }),
         mud: () => ({ at: [30, 5, 16], look: [40, 0, 26] }),
+        'feet in snow': () => feet('snow'),
+        'feet in sand': () => feet('sand'),
+        'feet in mud': () => feet('mud'),
+        'far away': () => ({ at: [224, 5, -36], look: [230, 0, -30] }),
+        tyre: () => {
+          const w = window.__scenes.get('main')?.rows.filter(r => r.kind === 'wheel').at(-1)?.data.pos ?? [0, 0, 0], v = car()?.data.vel ?? [0, 0, 0]
+          const l = Math.hypot(v[0], v[2]), d = l > 0.5 ? [v[0] / l, v[2] / l] : [1, 0]
+          return { at: [w[0] - d[0] * 3.6 - d[1] * 0.4, 1.5, w[2] - d[1] * 3.6 + d[0] * 0.4], look: [w[0] - d[0] * 0.9, 0, w[2] - d[1] * 0.9] }
+        },
+      }
+      // over the newest footprint in the ground of that name, along the way it points
+      const feet = name => {
+        const p = client?.plugins, own = p?.loader?.get(p.wire.scene.world?.terrain3d?.field)?.ground.layers.find(l => l.name === name)?.soft
+        const f = own && p.imprint3d.prints().findLast(q => !q.rolls && q.shape.length > 0.2 && Math.abs(q.recover / own.recover - 1) < 0.1 && q.depth[0] > own.depth / 2)
+        if (!f) return { at: [0, 5, 0], look: [1, 0, 0] }
+        const d = [f.b[0] - f.a[0], f.b[1] - f.a[1]], l = Math.hypot(d[0], d[1]) || 1, s = d[0] / l, c = d[1] / l
+        return { at: [f.a[0] - s * 2.2 + c * 0.6, 1.3, f.a[1] - c * 2.2 - s * 0.6], look: [f.a[0] - s * 0.4, 0, f.a[1] - c * 0.4] }
       }
       const OWNER = 'dev.html view'
       let held = params.get('view') ?? 'drive'
       const place = () => {
         const r3 = client?.plugins.render3d, ground = client?.plugins.terrain3d?.ground
         if (!r3?.camera || !ground) return
-        const v = VIEWS[held]?.()
+        const v = typeof held === 'object' ? held : VIEWS[held]?.()
         if (!v) { r3.release(OWNER); return }
         r3.claim(OWNER)
         const up = (p) => [p[0], p[1] + ground.height(p[0], p[2]), p[2]]
         r3.camera.position.set(...up(v.at))
         r3.camera.lookAt(...up(v.look))
       }
+      // a view by its name, or `{ at, look }`
       window.__view = name => { held = name; place() }
 
       const gui = new GUI({ title: 'demo_imprint3d' })
       for (const type of ['keydown', 'keyup']) gui.domElement.addEventListener(type, e => e.stopPropagation())
-      gui.add({ get view() { return held }, set view(v) { held = v } }, 'view', Object.keys(VIEWS)).listen()
+      gui.add({ get view() { return typeof held === 'string' ? held : 'drive' }, set view(v) { held = v } }, 'view', Object.keys(VIEWS)).listen()
       const imprint = imprintPanel(gui)
       // terrain3d's view of the ground (its Views): `look` as it is, `bends` grey by how far imprint3d moves the
-      // surface up and red by how steep it makes it (view 12)
+      // surface down and red by how steep it makes it (view 12)
       const TERRAIN = { look: 0, bends: 12 }
       let terrainView = params.get('terrain') ?? 'look'
       const debugGround = () => {
@@ -100,21 +123,45 @@
         if (m?.userData.terrain3d) m.userData.terrain3d.tdDebug.value = TERRAIN[terrainView]
       }
       gui.add({ get view() { return terrainView }, set view(v) { terrainView = v } }, 'view', Object.keys(TERRAIN)).name('terrain view').listen()
-      // imprint3d's seams: every place in its window where the lift steps between two neighbouring points by more
-      // than `more` metres, counted by why, and the worst, kept on `window.__seams`
-      let seamed = ''
-      const seamCheck = { more: 0.03, find() {
-        const s = client?.plugins.imprint3d?.seams(seamCheck.more) ?? []
-        window.__seams = s
-        const by = {}
-        for (const x of s) by[x.why] = (by[x.why] ?? 0) + 1
-        const w = s[0]
-        const ring = client.plugins.wire.scene.world.terrain3d.rings[0], cell = (2 * ring.reach) / ring.seg
-        seamed = `seams over ${seamCheck.more} m: ${s.length} ${JSON.stringify(by)}${w ? `   worst ${w.step.toFixed(3)} m at x ${(w.i * cell).toFixed(2)} z ${(w.j * cell).toFixed(2)}, ${w.why}` : ''}`
-      } }
-      const sf = gui.addFolder('seams')
-      sf.add(seamCheck, 'more', 0.005, 0.2, 0.005).name('step over (m)')
-      sf.add(seamCheck, 'find').name('find seams')
+      const softened = new WeakSet()
+      const soft = () => {
+        const p = client?.plugins, f = p?.loader?.get(p.wire.scene.world?.terrain3d?.field)
+        if (!f || softened.has(f)) return
+        softened.add(f)
+        const folder = gui.addFolder('soft')
+        for (const l of f.ground.layers) {
+          if (!l.soft) continue
+          const g = folder.addFolder(l.name)
+          g.add(l.soft, 'depth', 0.01, 0.6, 0.01).name('depth (m)')
+          g.add(l.soft, 'recover', 1, 1200, 1).name('recover (s)')
+          g.add(l.soft, 'edge', 0, 0.2, 0.005).name('edge (m)')
+        }
+      }
+      // the ground as a checkerboard of 0.1 m squares, or in its own maps, on this page's copy of the land
+      let board = params.get('ground') ?? 'checker', drawn, own
+      const boards = () => {
+        const p = client?.plugins, f = p?.loader?.get(p.wire.scene.world?.terrain3d?.field)
+        if (!f) return
+        if (f !== own?.f) { own = { f, ground: structuredClone(f.ground) }; drawn = 'own maps' }
+        if (drawn === board) return
+        drawn = board
+        const soft = f.ground.layers.map(l => l.soft)
+        if (board === 'checker') {
+          f.ground.layers = own.ground.layers.map(({ name, where, edge }) => ({ name, map: 'checker', scale: 0.8, ...(where && { where, edge }) }))
+          delete f.ground.far
+          delete f.ground.heightBlend
+        } else Object.assign(f.ground, structuredClone(own.ground))
+        f.ground.layers.forEach((l, k) => { if (soft[k]) l.soft = soft[k] })
+      }
+      gui.add({ get ground() { return board }, set ground(v) { board = v } }, 'ground', ['checker', 'own maps'])
+
+      window.__fall = () => {
+        const main = window.__scenes.get('main')
+        for (const r of main.rows) if (r.kind === 'wanderer' && !r.data.limp) {
+          Object.assign(r.data, { limp: true, limpFor: 0, blow: { dir: [Math.sin(r.data.yaw), Math.cos(r.data.yaw)], speed: 2, height: 1.2 }, pose: { clip: r.data.clip, clipT: r.data.clipT } })
+        }
+      }
+      gui.add({ fall: window.__fall }, 'fall').name('lie down')
 
       const readout = document.getElementById('readout')
       let frames = 0, since = performance.now(), fps = 0
@@ -126,15 +173,12 @@
         const c = car()
         const speed = c ? Math.hypot(c.data.vel[0], c.data.vel[2]) * 3.6 : 0
         const lines = [`${fps.toFixed(0)} fps   car ${speed.toFixed(0)} km/h`]
-        if (p) {
-          const b = p.blocks()
-          lines.push(`blocks ${b.held}/${b.of} held, ${b.asked} asked, ${b.queued} queued`)
-          const cell = client.plugins.wire.scene.world.terrain3d.rings[0]
-          const step = (2 * cell.reach) / cell.seg
-          const at = c && p.at(Math.round(c.data.pos[0] / step), Math.round(c.data.pos[2] / step))
-          if (at) lines.push(`under the car: height ${at.height.toFixed(2)}   shares ${at.keeps.map(k => k.toFixed(2)).join(' ')}   pressed ${at.pressed.toFixed(3)} m`)
+        const ground = client?.plugins.terrain3d?.ground
+        if (p && ground) {
+          const n = p.counts()
+          lines.push(`imprints ${n.kept} kept, ${n.drawn} drawn`)
+          if (c) lines.push(`under the car: soft ${ground.soft(c.data.pos[0], c.data.pos[2]).depth.toFixed(3)} m, pressed ${p.at(c.data.pos[0], c.data.pos[2]).toFixed(3)} m`)
         }
-        if (seamed) lines.push(seamed)
         readout.textContent = lines.join('\n')
       }
 
@@ -147,9 +191,24 @@
       addEventListener('error', e => fail(e.error ?? e.message))
       addEventListener('unhandledrejection', e => fail(e.reason))
 
+      // `window.__run(n)` steps the game `n` steps, a frame drawn after each, and holds the page there; `__run(0)` lets
+      // it go on by itself.
+      let run = 0, stopped = false
+      window.__run = n => { stopped = n > 0; run = n; return new Promise(done => { window.__ran = done; if (!n) done() }) }
       let last = performance.now(), owed = 0
       const loop = async now => {
         try {
+          if (stopped) {
+            for (let k = 0; run > 0 && k < 60; k++, run--) { page.input(); truth.step(dt); place(); await page.frame(1) }
+            if (!run) { window.__ran?.(); window.__ran = undefined }
+            place()
+            boards()
+            await page.frame(1)
+            last = now
+            read()
+            requestAnimationFrame(loop)
+            return
+          }
           owed += Math.min((now - last) / 1000, 0.25)
           last = now
           page.input()
@@ -157,6 +216,8 @@
           place()
           await page.frame(owed / dt)
           imprint(client?.plugins)
+          boards()
+          soft()
           debugGround()
           read()
         } catch (e) { fail(e); return }
