@@ -79,8 +79,8 @@
    "normal": [0, 1, 0],
    "motions": {
     "fall": { "target": "triangles", "clips": ["fall"], "when": ["falling", "!armed"] },
-    "turnwalk": { "target": "triangles", "clips": ["walkturn"], "when": ["ground", "pushed", "reversed", "!fast", "!guard", "!armed"], "from": ["walk", "start"], "then": "walk" },
-    "turnrun": { "target": "triangles", "clips": ["runturn"], "when": ["ground", "pushed", "reversed", "fast", "!guard", "!armed"], "from": ["run"], "then": "run" },
+    "turnwalk": { "target": "triangles", "clips": ["walkturn"], "when": ["ground", "pushed", "reversed", "!fast", "!guard", "!armed"], "then": "walk" },
+    "turnrun": { "target": "triangles", "clips": ["runturn"], "when": ["ground", "pushed", "reversed", "fast", "!guard", "!armed"], "then": "run" },
     "start": { "target": "triangles", "clips": ["walkstart"], "when": ["ground", "pushed", "!fast", "!guard", "!armed"], "from": ["stand"], "then": "walk", "steer": true, "end": "landing", "yields": true },
     "stopwalk": { "target": "triangles", "clips": ["walkstop"], "when": ["ground", "!pushed", "!guard", "!armed"], "from": ["walk", "start"], "then": "stand", "begin": 1.3, "yields": true },
     "stoprun": { "target": "triangles", "clips": ["runstop"], "when": ["ground", "!pushed", "!guard", "!armed"], "from": ["run"], "then": "stand", "yields": true },
