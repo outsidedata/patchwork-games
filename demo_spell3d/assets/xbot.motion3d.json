@@ -1,0 +1,236 @@
+{
+  "rig": "xbot.rig.json",
+  "moves": 0.05,
+  "turns": 30,
+  "down": 0.02,
+  "buffer": {
+    "hold": 0.4,
+    "cancel": {
+      "*": {
+        "*": "85%"
+      },
+      "light": {
+        "light": "strike+0.1",
+        "heavy": "strike+0.1",
+        "use": 0,
+        "stick": "strike+0.25",
+        "*": "70%"
+      },
+      "heavy": {
+        "light": "strike",
+        "heavy": "strike",
+        "use": 0,
+        "*": "80%"
+      },
+      "special": {
+        "use": 0,
+        "*": "75%"
+      },
+      "use": {
+        "light": "60%",
+        "heavy": "60%",
+        "use": "65%",
+        "*": "75%"
+      },
+      "skill": {
+        "use": 0,
+        "*": "85%"
+      }
+    }
+  },
+  "carries": {
+    "magic": {
+      "prop": "wand",
+      "anchor": {
+        "bone": "RightHand",
+        "at": [0, 0.085, 0.025],
+        "turn": [-180, 0, -90],
+        "point": "grip"
+      },
+      "limbs": []
+    }
+  },
+  "activities": {
+    "magic": {
+      "normal": [0, 1, 0],
+      "motions": {
+        "land": {
+          "target": "triangles",
+          "clips": ["mgland"],
+          "when": ["ground"],
+          "from": ["fall"]
+        },
+        "stand": {
+          "target": "triangles",
+          "clips": ["mgidle"],
+          "when": ["ground", "!pushed"]
+        },
+        "fall": {
+          "target": "triangles",
+          "clips": ["fall"],
+          "when": ["falling"]
+        },
+        "run": {
+          "target": "triangles",
+          "clips": ["mgrun", "mgrunleft", "mgrunright", "mgrunback"],
+          "when": ["ground", "pushed", "fast"],
+          "mix": "way",
+          "gait": "walk"
+        },
+        "walk": {
+          "target": "triangles",
+          "clips": ["mgwalk", "mgwalkleft", "mgwalkright", "mgwalkback"],
+          "when": ["ground", "pushed"],
+          "mix": "way",
+          "gait": "run"
+        },
+        "draw": {
+          "clips": ["mgdraw"],
+          "over": "Spine",
+          "press": "draw",
+          "then": "magic",
+          "carry": "magic"
+        },
+        "magic": {
+          "clips": [],
+          "over": "Spine",
+          "carry": "magic"
+        },
+        "dive": {
+          "target": "triangles",
+          "clips": ["uadive"],
+          "press": "use",
+          "when": ["ground", "fast", "pushed"],
+          "from": ["stand", "walk", "run", "runlight", "light1", "light2", "light3", "runheavy", "heavy", "special", "skill"]
+        },
+        "roll": {
+          "target": "triangles",
+          "clips": ["uaroll"],
+          "press": "use",
+          "when": ["ground", "pushed"],
+          "from": ["stand", "walk", "run", "runlight", "light1", "light2", "light3", "runheavy", "heavy", "special", "skill"]
+        },
+        "backstep": {
+          "target": "triangles",
+          "clips": ["uastepback"],
+          "press": "use",
+          "when": ["ground"],
+          "from": ["stand", "walk", "run", "runlight", "light1", "light2", "light3", "runheavy", "heavy", "special", "skill"]
+        },
+        "runlight": {
+          "target": "triangles",
+          "clips": ["mgbolt1"],
+          "press": "light",
+          "when": ["ground", "fast", "pushed"],
+          "from": ["stand", "walk", "run"],
+          "warp": {
+            "until": "strike",
+            "reach": 0,
+            "turn": 60,
+            "accel": 60,
+            "short": 0
+          }
+        },
+        "light1": {
+          "target": "triangles",
+          "clips": ["mgbolt1"],
+          "press": "light",
+          "when": ["ground"],
+          "from": ["stand", "walk", "run"],
+          "warp": {
+            "until": "strike",
+            "reach": 0,
+            "turn": 60,
+            "accel": 60,
+            "short": 0
+          }
+        },
+        "light2": {
+          "target": "triangles",
+          "clips": ["mgbolt2"],
+          "press": "light",
+          "when": ["ground"],
+          "from": ["light1"],
+          "warp": {
+            "until": "strike",
+            "reach": 0,
+            "turn": 60,
+            "accel": 60,
+            "short": 0
+          }
+        },
+        "light3": {
+          "target": "triangles",
+          "clips": ["mgbolt3"],
+          "press": "light",
+          "when": ["ground"],
+          "from": ["light2"],
+          "warp": {
+            "until": "strike",
+            "reach": 0,
+            "turn": 60,
+            "accel": 60,
+            "short": 0
+          }
+        },
+        "runheavy": {
+          "target": "triangles",
+          "clips": ["mgarea"],
+          "press": "heavy",
+          "when": ["ground", "fast", "pushed"],
+          "from": ["stand", "walk", "run"],
+          "warp": {
+            "until": "strike",
+            "reach": 0,
+            "turn": 60,
+            "accel": 60,
+            "short": 0
+          }
+        },
+        "heavy": {
+          "target": "triangles",
+          "clips": ["mgblast"],
+          "press": "heavy",
+          "when": ["ground"],
+          "from": ["stand", "walk", "run"],
+          "warp": {
+            "until": "strike",
+            "reach": 0,
+            "turn": 60,
+            "accel": 60,
+            "short": 0
+          }
+        },
+        "special": {
+          "target": "triangles",
+          "clips": ["mgnova"],
+          "press": "special",
+          "when": ["ground"],
+          "from": ["stand", "walk", "run"],
+          "warp": {
+            "until": "strike",
+            "reach": 0,
+            "turn": 60,
+            "accel": 60,
+            "short": 0
+          }
+        },
+        "skill": {
+          "target": "triangles",
+          "clips": ["mgcast"],
+          "press": "skill",
+          "when": ["ground"],
+          "from": ["stand", "walk", "run"]
+        },
+        "jump": {
+          "target": "triangles",
+          "behavior": "jump",
+          "clips": ["mgjump"],
+          "press": "jump",
+          "from": ["stand", "walk", "run"],
+          "then": "fall"
+        }
+      }
+    }
+  }
+}

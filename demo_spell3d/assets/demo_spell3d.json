@@ -1,0 +1,26 @@
+{
+  "player": {
+    "sens": 0.0022, "hold": 0.4,
+    "camera": { "minPitch": -0.7, "maxPitch": 1.2, "minDist": 1.4, "maxDist": 8, "zoom": 0.0015 },
+    "keys": {
+      "stick": [["a", "ArrowLeft"], ["d", "ArrowRight"], ["w", "ArrowUp"], ["s", "ArrowDown"]],
+      "fast": ["Shift"],
+      "jump": [" "],
+      "roll": ["c"],
+      "spells": { "arcaneBolt": ["Mouse0", "1"], "firebolt": ["Mouse2", "2"], "frostRing": ["q", "3"], "ward": ["e", "4"] }
+    },
+    "reticle": { "colour": 16777215, "size": 3 },
+    "controls": { "first": [12, 10], "step": 24, "text": 150, "lines": [
+      { "key": "Click", "text": "Take the mouse" },
+      { "key": "Left or 1", "text": "Arcane bolt" },
+      { "key": "Right or 2", "text": "Firebolt" },
+      { "key": "Q or 3", "text": "Frost ring" },
+      { "key": "E or 4", "text": "Ward" },
+      { "key": "W A S D", "text": "Move" },
+      { "key": "Shift", "text": "Run" },
+      { "key": "Space", "text": "Jump" },
+      { "key": "C", "text": "Roll, and drop the spell" }
+    ] }
+  },
+  "post": { "band": { "at": 0.8, "deep": 0.12, "proud": 0.008, "colour": "#d8cfc0", "lit": "#7fd0ff", "seconds": 0.6 } }
+}
