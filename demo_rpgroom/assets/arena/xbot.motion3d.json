@@ -15,6 +15,8 @@
   }
  },
  "carries": {
+  "bowm": {"prop": "bow", "anchor": {"bone": "LeftHand", "at": [0, 0.085, 0.025], "turn": [78.39, -14.67, 105.31], "point": "grip"}, "limbs": []},
+  "bowmdrawn": {"prop": "bow", "anchor": {"bone": "LeftHand", "at": [0, 0.085, 0.025], "turn": [78.39, -14.67, 105.31], "point": "grip"}, "limbs": [{"bones": ["RightArm", "RightForeArm", "RightHand"], "target": "hand", "pole": [-1, 0.3, -0.3]}]},
   "cup": {
    "prop": "cup",
    "anchor": { "bone": "LeftHand", "at": [0, 0.08, 0.03], "turn": [0, 0, 0], "point": "handle" },
@@ -124,6 +126,30 @@
     "hit": { "target": "triangles", "clips": ["uahit"], "press": "hit", "when": ["ground"], "from": ["stand", "walk", "run", "guardwalk", "guardrun", "block", "dive", "dodge", "roll", "backstep", "light1", "light2", "light3", "finisher", "finisher2", "heavy", "runspecial", "special", "skill", "taunt", "start", "stopwalk", "turnwalk", "stoprun", "turnrun"] },
     "death": { "target": "triangles", "clips": ["uadeath"], "press": "die", "when": ["ground"], "from": ["stand", "walk", "run", "guardwalk", "guardrun", "block", "dive", "dodge", "roll", "backstep", "light1", "light2", "light3", "finisher", "finisher2", "heavy", "runspecial", "special", "skill", "taunt", "start", "stopwalk", "turnwalk", "stoprun", "turnrun"], "then": "getup" },
     "getup": { "target": "triangles", "clips": ["uagetup"], "from": ["death"] }
+   }
+  },
+  "archer": {
+   "normal": [0, 1, 0],
+   "motions": {
+    "bowmdive": {"target": "triangles", "clips": ["bwdive"], "press": "use", "when": ["ground", "!near", "fast", "pushed"], "from": ["bowmstand", "bowmwalk", "bowmrun", "bowmaimwalk", "bowmaimstand"]},
+    "bowmdodge": {"target": "triangles", "clips": ["bwdodgeforward", "bwdodgeleft", "bwdodgeright", "bwdodgeback"], "press": "use", "when": ["ground", "!near"], "from": ["bowmstand", "bowmwalk", "bowmrun", "bowmaimwalk", "bowmaimstand"]},
+    "bowmsteady": {"target": "triangles", "clips": ["bwexamine"], "press": "skill", "when": ["ground"], "from": ["bowmstand", "bowmwalk", "bowmrun", "bowmaimwalk", "bowmaimstand"]},
+    "bowmhit": {"target": "triangles", "clips": ["bwhit"], "press": "hit", "when": ["ground"], "from": ["bowmstand", "bowmwalk", "bowmrun", "bowmaimwalk", "bowmaimstand", "bowmdive", "bowmdodge", "bowmsteady"]},
+    "bowmdeath": {"target": "triangles", "clips": ["bwdeath"], "press": "die", "when": ["ground"], "from": ["bowmstand", "bowmwalk", "bowmrun", "bowmaimwalk", "bowmaimstand", "bowmdive", "bowmdodge", "bowmsteady", "bowmhit"], "then": "bowmgetup"},
+    "bowmgetup": {"target": "triangles", "clips": ["uagetup"], "from": ["bowmdeath"]},
+    "bowmjump": {"target": "triangles", "behavior": "jump", "clips": ["jump"], "press": "jump", "from": ["bowmstand", "bowmwalk", "bowmrun", "bowmaimwalk", "bowmaimstand"], "then": "bowmfall"},
+    "bowmfall": {"target": "triangles", "clips": ["bwfall"], "when": ["falling", "bow"]},
+    "bowmaimwalk": {"target": "triangles", "clips": ["bwaimwalk", "bwaimwalkleft", "bwaimwalkright", "bwaimwalkback"], "when": ["ground", "pushed", "drawing"], "mix": "way"},
+    "bowmaimstand": {"target": "triangles", "clips": ["bwaim"], "when": ["ground", "!pushed", "drawing"]},
+    "bowmrun": {"target": "triangles", "clips": ["bwrun", "bwrunleft", "bwrunright", "bwrunback"], "when": ["ground", "pushed", "fast", "bow", "!drawing"], "mix": "way", "gait": "bowmwalk"},
+    "bowmwalk": {"target": "triangles", "clips": ["bwwalk", "bwwalkleft", "bwwalkright", "bwwalkback"], "when": ["ground", "pushed", "bow", "!drawing"], "mix": "way", "gait": "bowmrun"},
+    "bowmstand": {"target": "triangles", "clips": ["bwidle"], "when": ["ground", "!pushed", "bow", "!drawing"]},
+    "bowmequip": {"clips": ["bwdraw"], "over": "Spine", "press": "bow.out", "then": "bowmready", "carry": "bowm"},
+    "bowmready": {"clips": [], "over": "Spine", "press": "bow.drop", "from": ["bowmdraw", "bowmdrawn"], "carry": "bowm"},
+    "bowmdraw": {"clips": ["bwnock"], "over": "Spine", "press": "bow.draw", "then": "bowmdrawn", "from": ["bowmready"], "carry": "bowm"},
+    "bowmdrawn": {"clips": ["bwaim"], "over": "Spine", "from": ["bowmdraw"], "carry": "bowmdrawn"},
+    "bowmloose": {"clips": ["bwrecoil"], "over": "Spine", "press": "bow.loose", "then": "bowmready", "from": ["bowmdrawn"], "carry": "bowm"},
+    "bowmdisarm": {"clips": ["bwsheath"], "over": "Spine", "press": "bow.away", "from": ["bowmready"], "carry": "bowm"}
    }
   },
   "gun": {

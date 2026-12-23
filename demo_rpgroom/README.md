@@ -16,8 +16,8 @@ Control blocks. B is the bag, C what you wear, G the forge, L the quests. All of
 
 ## The arena
 
-`localhost:5173/games/demo_rpgroom/dev.html?scene=arena` is the same floor with two more classes on it, the brawler and
-the gunfighter. The brawler fights bare-handed: a hit lands where the fist or the shin touches, freezes you both, and shoves, bends and bloodies the
+`localhost:5173/games/demo_rpgroom/dev.html?scene=arena` is the same floor with three more classes on it, the brawler,
+the gunfighter and the archer. The brawler fights bare-handed: a hit lands where the fist or the shin touches, freezes you both, and shoves, bends and bloodies the
 one struck (`plugins/fight3d`). To the right of the start stands a practice zombie that never fights back and walks back
 to its spot; the dead and the Barrow King are where they are in the room, with more health.
 
@@ -84,3 +84,25 @@ The arena reads its own copy of the files that differ, in `assets/arena/`, and t
 bodies, with the clips that throw them down and get them up, are baked by `yarn bake demo_rpgroom`, and so are the
 pistol, its case and its magazine (`assets/arena/items.json`), the looks they are drawn in (`assets/arena/arena.looks.json`)
 and the pistol held on the class screen. The gunfighter's four icons are drawn by `assets/icons/gunfighter.icons.py`.
+
+The archer shoots a compound bow (`plugins/archer3d`) and always faces where the camera looks. One press takes an arrow,
+draws, holds as long as the ability says and lets go; a roll before then lets the bow down and costs nothing.
+
+| key | the archer |
+| --- | --- |
+| J | a quick arrow |
+| K | a full draw: hits harder, then cools |
+| Q | a broadhead: hits hardest, and costs mana |
+| R | steady: more power for a while |
+| E | dodge the way the stick is held; dive running |
+
+The bow is `assets/arena/archery.json`.
+
+## The sword
+
+The fighter's sword is arcade (`plugins/melee3d`): whoever is in front and in reach is hit. Its reach is `weapons.json`,
+in `assets/room/` and `assets/arena/`. In the arena the hit freezes and shoves as a punch does.
+
+## The spells
+
+The wizard's are `spells.json` in the same two folders (`plugins/spell3d`). What each costs and does is `gas3d.json`.

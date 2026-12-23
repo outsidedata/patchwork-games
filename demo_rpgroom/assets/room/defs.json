@@ -312,18 +312,6 @@
         "charge": {
           "effect": "charge_trail",
           "at": "feet"
-        },
-        "arcaneBolt": {
-          "effect": "arcane_cast",
-          "at": "hand"
-        },
-        "firebolt": {
-          "effect": "fire_cast",
-          "at": "hand"
-        },
-        "frostRing": {
-          "effect": "frost_cast",
-          "at": "hand"
         }
       },
       "struck": {
@@ -331,12 +319,8 @@
         "strike": "strike_hit",
         "charge": "charge_hit"
       },
-      "delivered": {
-        "frostRing": "frost_ring"
-      },
       "tagOn": {
-        "rallied": "rally",
-        "warded": "ward_up"
+        "rallied": "rally"
       },
       "broken": {
         "warded": {
@@ -344,11 +328,7 @@
           "left": 0.1
         }
       },
-      "block": "shield_block",
-      "impacts": {
-        "firebolt": "fire_impact",
-        "arcane": "arcane_impact"
-      }
+      "block": "shield_block"
     },
     "release": {
       "effect": "risen"
@@ -1159,8 +1139,6 @@
       "colour": "#ffd400"
     },
     "cast": {
-      "ahead": 0.6,
-      "up": 1.4,
       "aimUp": 1.2
     },
     "aimOf": {},

@@ -22,11 +22,14 @@ import room_ from './room.scene.json' with { type: 'json' }
 import gas from './assets/room/gas3d.json' with { type: 'json' }
 import classes from './assets/room/classes.json' with { type: 'json' }
 import arenaGas from './assets/arena/gas3d.json' with { type: 'json' }
+import roomSpells from './assets/room/spells.json' with { type: 'json' }
+import { weapons } from './assets/arena/weapons.json' with { type: 'json' }
+import arenaSpells from './assets/arena/spells.json' with { type: 'json' }
 import arenaClasses from './assets/arena/classes.json' with { type: 'json' }
 
 const DT = file.prefabs.engine.dt
 const ARM = 1.1
-const FILES = { room: { gas, classes }, arena: { gas: arenaGas, classes: arenaClasses } }
+const FILES = { room: { gas, classes, spells: roomSpells.spells }, arena: { gas: arenaGas, classes: arenaClasses, spells: arenaSpells.spells } }
 const REACH = room_.world.closeup3d.offers[0].reach
 
 type Entry = { instance: { id: number; definition: string; enchant: { name: string } | null }; count: number }
@@ -129,7 +132,7 @@ export async function play(name: keyof typeof arenaClasses.classes, place_: keyo
   const files = FILES[place_]
   const klass = (files.classes.classes as unknown as typeof arenaClasses.classes)[name]
   const light = klass.abilities.map(a => (files.gas.abilities as Record<string, any>)[a]).find(a => a.press === 'light')
-  const far = light.delivery.reach ?? (light.delivery.touch ? ARM : light.delivery.range * 0.4)
+  const far = (klass as { melee?: string }).melee === 'sword' ? weapons.sword.arcade.reach['*'] : (light.delivery.touch ? ARM : (files.spells as Record<string, any>)[light.delivery.spell]?.bolt.range * 0.4)
   const fight = (what: string, foe: () => Row | undefined, done: () => boolean, seconds = 60) => {
     let i = 0
     wait(what, seconds, () => {

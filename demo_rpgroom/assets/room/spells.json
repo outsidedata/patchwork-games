@@ -1,0 +1,28 @@
+{
+  "spells": {
+    "arcaneBolt": {
+      "key": "light",
+      "damage": 0,
+      "bolt": {"flight": "arcane", "range": 25, "from": [0, 1.4, 0.6]},
+      "looks": {"cast": {"effect": "arcane_cast", "bone": "RightHand"}, "lands": "arcane_impact"}
+    },
+    "firebolt": {
+      "key": "skill",
+      "damage": 0,
+      "bolt": {"flight": "firebolt", "range": 30, "from": [0, 1.4, 0.6]},
+      "looks": {"cast": {"effect": "fire_cast", "bone": "RightHand"}, "lands": "fire_impact"}
+    },
+    "frostRing": {
+      "key": "heavy",
+      "damage": 0,
+      "ring": {"radius": 4},
+      "looks": {"cast": {"effect": "frost_cast", "bone": "RightHand"}, "off": "frost_ring"}
+    },
+    "ward": {
+      "key": "special",
+      "damage": 0,
+      "self": {},
+      "looks": {"off": "ward_up"}
+    }
+  }
+}

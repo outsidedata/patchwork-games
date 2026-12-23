@@ -3,6 +3,8 @@
 import { expect, test } from 'vitest'
 import { play, type Play } from './room.play.ts'
 import gas from './assets/room/gas3d.json' with { type: 'json' }
+import { spells } from './assets/room/spells.json' with { type: 'json' }
+import { weapons } from './assets/room/weapons.json' with { type: 'json' }
 import loot from './assets/room/loot.json' with { type: 'json' }
 
 const A = gas.abilities, E = gas.effects
@@ -20,9 +22,11 @@ const close = (p: Play, within: number) => {
   return z
 }
 
+const REACH = weapons.sword.arcade.reach['*']
+
 test('a slash takes what the file says, with the striker\'s power in it', async () => {
   const p = await play('fighter')
-  const z = close(p, A.slash.delivery.reach * 0.7)
+  const z = close(p, REACH * 0.7)
   const was = p.val(z, 'health')
   const m = E.slash.modifiers[0]
   const blow = -m.add - m.plus.times * p.val(p.me(), 'power')
@@ -37,6 +41,20 @@ test('a slash out of reach lands on nobody', async () => {
   use(p, 'slash', 'light')
   p.pass(2)
   expect(p.living('zombie').map(z => p.val(z, 'health'))).toEqual(was)
+})
+
+test('a slash takes everyone in front and in reach, wherever the blade went, and no one behind', async () => {
+  const p = await play('fighter')
+  const [a, b, c] = p.living('zombie')
+  const { pos, yaw } = p.me().data
+  // Two in front, one of them well off to the side, and one as near behind.
+  const put = (z: typeof a, turn: number, far: number) => { z.data.pos = [pos[0] + Math.sin(yaw + turn) * far, pos[1], pos[2] + Math.cos(yaw + turn) * far] }
+  const was = [a, b, c].map(z => p.val(z, 'health'))
+  p.send('press', 'light')
+  p.wait('it lands', 5, () => { put(a, 0.2, REACH * 0.8); put(b, -1.3, REACH * 0.9); put(c, Math.PI, REACH * 0.6); return p.val(a, 'health') < was[0] })
+  expect([a, b, c].map((z, i) => p.val(z, 'health') < was[i])).toEqual([true, true, false])
+  p.pass(1)
+  expect(p.me().data.casting).toBe(null)
 })
 
 test('rally is paid for, gives power for its time, and cannot be used again until it has cooled', async () => {
@@ -82,7 +100,7 @@ test('a bolt flies to its target and lands, and a firebolt leaves it burning', a
 test('a frost ring takes everyone round the caster and chills them', async () => {
   const p = await play('wizard')
   close(p, 2)
-  p.wait('two of them near', 15, () => p.living('zombie').filter(z => p.gap(z.data.pos) < A.frostRing.delivery.radius * 0.8).length >= 2)
+  p.wait('two of them near', 15, () => p.living('zombie').filter(z => p.gap(z.data.pos) < spells.frostRing.ring.radius * 0.8).length >= 2)
   use(p, 'frostRing', 'heavy')
   p.wait('two chilled', 5, () => p.all('zombie').filter(z => p.tagged(z, 'chilled')).length >= 2)
 })

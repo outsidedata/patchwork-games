@@ -51,6 +51,16 @@
           "url": "/games/demo_rpgroom/assets/arena/gas3d.json",
           "preload": true
         },
+        "spells": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/spells.json",
+          "preload": true
+        },
+        "weapons": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/weapons.json",
+          "preload": true
+        },
         "vendor": {
           "type": "json",
           "url": "/games/demo_rpgroom/assets/room/vendor.json",
@@ -98,7 +108,7 @@
         },
         "volleys": {
           "type": "json",
-          "url": "/games/demo_rpgroom/assets/room/volleys.json",
+          "url": "/games/demo_rpgroom/assets/arena/volleys.json",
           "preload": true
         },
         "zombieRig": {
@@ -430,6 +440,49 @@
           "url": "/games/demo_rpgroom/assets/icons/steady.png",
           "for": "ui",
           "preload": true
+        },
+        "archery": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/archery.json",
+          "preload": true
+        },
+        "bow-glb": {
+          "type": "binary",
+          "url": "/games/demo_rpgroom/assets/arena/items/bow.glb",
+          "preload": true
+        },
+        "bow-item": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/arena/items/bow.item.json",
+          "preload": true
+        },
+        "arrow": {
+          "type": "model",
+          "url": "/games/demo_rpgroom/assets/arrow.glb",
+          "preload": true
+        },
+        "icon.arrow": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/arrow.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.fullDraw": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/fullDraw.png",
+          "for": "ui",
+          "preload": true
+        },
+        "icon.broadhead": {
+          "type": "texture",
+          "url": "/games/demo_rpgroom/assets/icons/broadhead.png",
+          "for": "ui",
+          "preload": true
+        },
+        "bow-stand-in": {
+          "type": "model",
+          "url": "/games/demo_rpgroom/assets/bow.glb",
+          "preload": true
         }
       }
     },
@@ -446,7 +499,8 @@
       "mods": {
         "behaviors": [
           "loader",
-          "guns3d"
+          "guns3d",
+          "archer3d"
         ]
       },
       "panels": {
@@ -734,6 +788,20 @@
             "length": 9,
             "gap": 4,
             "per": 9
+          }
+        },
+        "draw": {
+          "anchor": "center",
+          "size": [
+            200,
+            200
+          ],
+          "draw": {
+            "colour": 16777215,
+            "width": 2,
+            "length": 9,
+            "open": 26,
+            "shut": 5
           }
         }
       },
@@ -1361,6 +1429,45 @@
             }
           ],
           "pace": 0.05
+        },
+        "archer": {
+          "motion": "xbot-motion3d",
+          "baked": "xbot-motion3d-baked",
+          "rig": "xbot-rig",
+          "measured": "xbot-rig-baked",
+          "model": "xbot",
+          "glb": "xbot-glb",
+          "fade": 0.2,
+          "blend": "cross",
+          "lean": {
+            "most": 0.25,
+            "ease": 0.12
+          },
+          "reads": {
+            "pos": "pos",
+            "yaw": "yaw",
+            "vel": "vel",
+            "grounded": "grounded",
+            "limp": "limp",
+            "target": "foe"
+          },
+          "props": [
+            {
+              "item": "bow",
+              "bone": "LeftHand",
+              "at": [
+                0.3258,
+                -0.0199,
+                0.1436
+              ],
+              "turn": [
+                78.39,
+                -14.67,
+                105.31
+              ]
+            }
+          ],
+          "pace": 0.05
         }
       },
       "anywhere": {
@@ -1380,7 +1487,8 @@
           "hurt",
           "swordshield",
           "magic",
-          "gun"
+          "gun",
+          "archer"
         ],
         "priority": 0,
         "data": {
@@ -1389,11 +1497,42 @@
           }
         }
       },
-      "ease": 0.15
+      "ease": 0.15,
+      "mods": {
+        "props": "archer3d"
+      }
     },
     "kinematics3d": {
       "kinds": {
         "xbot": {
+          "triangles": {
+            "radius": 0.3,
+            "height": 1.8,
+            "step": 0.45,
+            "maxSlope": 0.9,
+            "slopeBand": 0.2,
+            "slide": 4,
+            "wade": 0.8,
+            "span": 0.3,
+            "probe": 0.5
+          },
+          "move": {
+            "accel": 12,
+            "turnRate": 12,
+            "still": 0.05,
+            "reverse": 135
+          },
+          "fall": {
+            "gravity": 20,
+            "airAccel": 2
+          },
+          "jump": {
+            "jumpH": 2,
+            "jumpVelocityBoostMagnitude": 2,
+            "cut": 0.4
+          }
+        },
+        "archer": {
           "triangles": {
             "radius": 0.3,
             "height": 1.8,
@@ -1482,7 +1621,6 @@
         "rigOf": "motion3d",
         "nearest": "kinematics3d",
         "relative": "kinematics3d",
-        "fire": "volley3d",
         "use": "closeup3d",
         "leave": "closeup3d",
         "busy": "closeup3d",
@@ -1498,7 +1636,15 @@
         "pull": "guns3d",
         "reload": "guns3d",
         "carry": "guns3d",
-        "fed": "guns3d"
+        "fed": "guns3d",
+        "cast": "spell3d",
+        "channel": "spell3d",
+        "uncast": "spell3d",
+        "nock": "archer3d",
+        "lower": "archer3d",
+        "sling": "archer3d",
+        "draw": "archer3d",
+        "loose": "volley3d"
       }
     },
     "closeup3d": {
@@ -1577,6 +1723,38 @@
             "uaflykick": {
               "knock": 7,
               "stop": 0.15
+            },
+            "ssslash3": {
+              "knock": 3,
+              "stop": 0.07
+            },
+            "osoutward": {
+              "knock": 4,
+              "stop": 0.09
+            },
+            "ssslash4": {
+              "knock": 4.5,
+              "stop": 0.1
+            },
+            "ssjumpattack": {
+              "knock": 5,
+              "stop": 0.12
+            },
+            "sscombo": {
+              "knock": 5.5,
+              "stop": 0.13
+            },
+            "sshigh": {
+              "knock": 6.5,
+              "stop": 0.14
+            },
+            "sslow": {
+              "knock": 6.5,
+              "stop": 0.14
+            },
+            "sskick": {
+              "knock": 6,
+              "stop": 0.12
             }
           }
         },
@@ -1963,32 +2141,10 @@
       }
     },
     "melee3d": {
+      "sheet": "weapons",
       "kinds": {
         "player": {
-          "motion3d": {
-            "strikers": {
-              "fistL": {
-                "limb": "handL",
-                "from": "LeftForeArm",
-                "to": "LeftHandMiddle4"
-              },
-              "fistR": {
-                "limb": "handR",
-                "from": "RightForeArm",
-                "to": "RightHandMiddle4"
-              },
-              "shinL": {
-                "limb": "footL",
-                "from": "LeftLeg",
-                "to": "LeftToe_End"
-              },
-              "shinR": {
-                "limb": "footR",
-                "from": "RightLeg",
-                "to": "RightToe_End"
-              }
-            }
-          }
+          "motion3d": {}
         },
         "zombie": {
           "anim": {}
@@ -2079,7 +2235,8 @@
         "behaviors": [
           "anim",
           "motion3d"
-        ]
+        ],
+        "bodies": "hitscan3d"
       }
     },
     "supershader3d": {
@@ -2098,6 +2255,10 @@
         "mag9": {
           "glb": "mag9-glb",
           "file": "mag9-item"
+        },
+        "bow": {
+          "glb": "bow-glb",
+          "file": "bow-item"
         }
       }
     },
@@ -2127,6 +2288,31 @@
       "mods": {
         "eye": "guns3d"
       }
+    },
+    "spell3d": {
+      "sheet": "spells",
+      "mods": {
+        "body": "motion3d",
+        "aim": "rpg3d",
+        "bodies": "hitscan3d",
+        "strike": "hitscan3d",
+        "behaviors": [
+          "volley3d"
+        ],
+        "hand": "motion3d",
+        "landed": "volley3d",
+        "ground": "terrain3d"
+      }
+    },
+    "archer3d": {
+      "sheet": "archery",
+      "mods": {
+        "body": "motion3d",
+        "carried": "motion3d",
+        "eye": "chasecamera3d",
+        "loose": "rpg3d",
+        "rounds": "volley3d"
+      }
     }
   },
   "plugins": [
@@ -2138,6 +2324,8 @@
     "crowd3d",
     "terrain3d",
     "anim",
+    "volley3d",
+    "archer3d",
     "motion3d",
     "guns3d",
     "ik3d",
@@ -2146,8 +2334,8 @@
     "environment3d",
     "solids",
     "hitscan3d",
-    "volley3d",
     "instances3d",
+    "spell3d",
     "particle3d",
     "render3d",
     "ui",
@@ -2238,7 +2426,6 @@
       "guard": false,
       "weapon": "",
       "waiting": null,
-      "casts": 0,
       "gas": null,
       "casting": null,
       "target": null,
@@ -2278,7 +2465,14 @@
       "struck": [],
       "gun": null,
       "firing": null,
-      "aimUp": 0
+      "aimUp": 0,
+      "spell": {
+        "name": null,
+        "motion": null,
+        "with": {},
+        "gone": 0,
+        "last": null
+      }
     },
     "factsdb": {
       "factsdb": {}

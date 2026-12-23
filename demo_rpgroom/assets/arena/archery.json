@@ -1,0 +1,13 @@
+{ "bows": { "compound": {
+  "item": "bow",
+  "grip": {"at": [0, 0.04, 0.36], "turn": [0, 0, 0]},
+  "string": {"relaxed": [0, -0.106, 0.43], "full": [0, -0.6, 0.43], "hand": {"at": [0.004, -0.155, -0.022], "turn": [115.2, -71.3, -161.7]}},
+  "motions": {"equip": "bowmequip", "ready": "bowmready", "draw": "bowmdraw", "drawn": "bowmdrawn", "loose": "bowmloose", "disarm": "bowmdisarm"},
+  "keys": {"out": "bow.out", "draw": "bow.draw", "loose": "bow.loose", "drop": "bow.drop", "away": "bow.away"},
+  "drops": ["bowmdodge", "bowmdive", "bowmfall", "bowmhit", "bowmdeath", "bowmjump", "bowmsteady"],
+  "draws": [{"t": 0, "flight": "arrow", "damage": 0}, {"t": 0.8, "flight": "arrow full", "damage": 0}],
+  "nock": [0, 1.5, 0.2],
+  "range": 100,
+  "arrow": {"model": "arrow", "sink": 0.12, "stand": 10, "from": 0.4},
+  "bend": {"clip": "bow_draw", "seconds": 1.2, "from": 0.6, "over": 0.4}
+} } }

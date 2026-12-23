@@ -14,7 +14,8 @@
         "xbot-glb": { "type": "binary", "url": "/games/demo_fight3d/assets/xbot.glb", "preload": true },
         "xbot-motion3d": { "type": "json", "url": "/games/demo_fight3d/assets/xbot.motion3d.json", "preload": true },
         "xbot-motion3d-baked": { "type": "json", "url": "/games/demo_fight3d/assets/xbot.motion3d.baked.json", "preload": true },
-        "effects": { "type": "json", "url": "/games/demo_fight3d/assets/effects.json", "preload": true }
+        "effects": { "type": "json", "url": "/games/demo_fight3d/assets/effects.json", "preload": true },
+        "weapons": { "type": "json", "url": "/games/demo_fight3d/assets/weapons.json", "preload": true }
       }
     },
     "terrain3d": {
@@ -108,17 +109,9 @@
       "mods": { "height": "terrain3d" }
     },
     "melee3d": {
+      "sheet": "weapons",
       "kinds": {
-        "player": {
-          "motion3d": {
-            "strikers": {
-              "fistL": { "limb": "handL", "from": "LeftForeArm", "to": "LeftHandMiddle4" },
-              "fistR": { "limb": "handR", "from": "RightForeArm", "to": "RightHandMiddle4" },
-              "shinL": { "limb": "footL", "from": "LeftLeg", "to": "LeftToe_End" },
-              "shinR": { "limb": "footR", "from": "RightLeg", "to": "RightToe_End" }
-            }
-          }
-        },
+        "player": { "motion3d": {} },
         "foe": { "anim": {} }
       },
       "limbs": {
@@ -244,6 +237,7 @@
       "seat": 0,
       "stood": false,
       "as": "xbot",
+      "melee": { "name": "fists" },
       "stick": [0, 0],
       "turning": [0, 0],
       "fast": false,

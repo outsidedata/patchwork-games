@@ -8,6 +8,7 @@ import scene from './arena.scene.json' with { type: 'json' }
 import classes from './assets/arena/classes.json' with { type: 'json' }
 import defs from './assets/arena/defs.json' with { type: 'json' }
 import gas from './assets/arena/gas3d.json' with { type: 'json' }
+import { weapons } from './assets/arena/weapons.json' with { type: 'json' }
 import crafting from './assets/room/crafting.json' with { type: 'json' }
 import enchanting from './assets/room/enchanting.json' with { type: 'json' }
 import vendor from './assets/room/vendor.json' with { type: 'json' }
@@ -245,15 +246,17 @@ test('from a stand, and from every stop and guard, running back the way it came 
 })
 
 test('a fighter\'s sword and a wizard\'s bolt land on the arena\'s dead as they do on the room\'s', async () => {
-  for (const [name, ability, key] of [['fighter', 'slash', 'light'], ['wizard', 'arcaneBolt', 'light']] as const) {
+  for (const [name, ability, effect] of [['fighter', 'slash', 'slash'], ['wizard', 'arcaneBolt', 'arcane']] as const) {
     const p = await play(name, 'arena')
-    const z = met(p, name === 'fighter' ? A.slash.delivery.reach * 0.7 : 6)
-    const m = (E as any)[A[ability].effects[0]].modifiers[0]
+    const z = met(p, name === 'fighter' ? weapons.sword.arcade.reach['*'] * 0.7 : 6)
+    const m = (E as any)[effect].modifiers[0]
     const was = p.val(z, 'health')
-    p.send('press', key)
+    p.send('press', 'light')
     p.wait(`the ${ability} landed`, 5, () => p.val(z, 'health') < was)
     expect(was - p.val(z, 'health')).toBe(-m.add + (m.plus ? p.val(p.me(), 'power') : 0))
-    expect(z.data.clip).toBe('hit')
     expect(z.data.down).toBe(0)
+    // The sword lands as a punch does: both freeze, and the one struck is shoved and bent. A bolt makes it flinch.
+    if (name === 'fighter') expect([p.me().data.stop > 0, z.data.stop > 0, z.data.hits, Object.keys(z.data.jolt).length > 0]).toEqual([true, true, 1, true])
+    else expect([z.data.clip, z.data.hits]).toEqual(['hit', 0])
   }
 })

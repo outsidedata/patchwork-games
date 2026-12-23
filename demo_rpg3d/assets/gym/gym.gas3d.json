@@ -25,18 +25,18 @@
     "manaRegen": { "duration": "until", "every": 1, "modifiers": [{ "attribute": "mana", "add": 5 }] }
   },
   "abilities": {
-    "slash": { "press": "light", "delivery": { "reach": 1.9 }, "effects": ["slash"] },
-    "strike": { "press": "heavy", "cooldown": 1.5, "delivery": { "reach": 2.0 }, "effects": ["strike"] },
-    "charge": { "press": "special", "cost": { "mana": 10 }, "cooldown": 8, "delivery": { "reach": 2.5 }, "effects": ["charge"] },
+    "slash": { "press": "light", "delivery": { "touch": { "*": ["slash"] } }, "effects": [] },
+    "strike": { "press": "heavy", "cooldown": 1.5, "delivery": { "touch": { "*": ["strike"] } }, "effects": [] },
+    "charge": { "press": "special", "cost": { "mana": 10 }, "cooldown": 8, "delivery": { "touch": { "*": ["charge"] } }, "effects": [] },
     "rally": { "press": "skill", "cost": { "mana": 15 }, "cooldown": 20, "delivery": { "self": true }, "effects": ["rallied"] },
-    "arcaneBolt": { "press": "light", "cost": { "mana": 5 }, "delivery": { "bolt": "arcane", "range": 25 }, "effects": ["arcane"] },
-    "frostRing": { "press": "heavy", "cost": { "mana": 15 }, "cooldown": 5, "delivery": { "radius": 4 }, "effects": ["frost", "chilled"] },
-    "ward": { "press": "special", "cost": { "mana": 20 }, "cooldown": 12, "delivery": { "self": true }, "effects": ["warded"] },
+    "arcaneBolt": { "press": "light", "cost": { "mana": 5 }, "delivery": { "spell": "arcaneBolt" }, "effects": ["arcane"] },
+    "frostRing": { "press": "heavy", "cost": { "mana": 15 }, "cooldown": 5, "delivery": { "spell": "frostRing" }, "effects": ["frost", "chilled"] },
+    "ward": { "press": "special", "cost": { "mana": 20 }, "cooldown": 12, "delivery": { "spell": "ward" }, "effects": ["warded"] },
     "kingBite": { "clip": "attack", "cooldown": 2, "delivery": { "reach": 1.6 }, "effects": ["kingBite"] },
     "cleave": { "clip": "attack", "cooldown": 4, "delivery": { "reach": 2.2 }, "effects": ["cleave"] },
     "slam": { "clip": "attack", "cooldown": 6, "delivery": { "reach": 4 }, "effects": ["slam"] },
     "bite": { "clip": "attack", "cooldown": 2, "delivery": { "reach": 1.4 }, "effects": ["bite"] },
-    "firebolt": { "press": "skill", "cost": { "mana": 20 }, "cooldown": 1.5, "delivery": { "bolt": "firebolt", "range": 30 }, "effects": ["firebolt", "burning"] }
+    "firebolt": { "press": "skill", "cost": { "mana": 20 }, "cooldown": 1.5, "delivery": { "spell": "firebolt" }, "effects": ["firebolt", "burning"] }
   },
   "cues": {
     "burning": "burning",

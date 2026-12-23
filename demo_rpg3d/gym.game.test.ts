@@ -29,6 +29,8 @@ import gymScene from './gym.scene.json' with { type: 'json' }
 import place from './assets/gym/gym.rpg3d.json' with { type: 'json' }
 import crowd from './assets/gym/rpg3d.art.crowd.json' with { type: 'json' }
 import gasFile from './assets/gym/gym.gas3d.json' with { type: 'json' }
+import { spells } from './assets/gym/gym.spells.json' with { type: 'json' }
+import { weapons } from './assets/gym/gym.weapons.json' with { type: 'json' }
 import classesFile from './assets/gym/gym.classes.json' with { type: 'json' }
 import vendorFile from './assets/gym/gym.vendor.json' with { type: 'json' }
 import inventoryFile from './assets/gym/gym.inventory.json' with { type: 'json' }
@@ -123,7 +125,7 @@ async function play(name: keyof typeof classesFile.classes) {
   const klass = classesFile.classes[name]
   const abilities = klass.abilities.map(a => [a, (gasFile.abilities as Record<string, any>)[a]] as const)
   const melee = abilities.find(([, a]) => a.press === 'light')![1]
-  const reach = melee.delivery.reach ?? melee.delivery.range * 0.6
+  const reach = melee.delivery.touch ? weapons.sword.arcade.reach['*'] : (spells as Record<string, any>)[melee.delivery.spell].bolt.range * 0.6
 
   // Fights the nearest living row of the kinds until `done`, targeting it, closing to its reach and pressing the
   // class's light, heavy and special keys.

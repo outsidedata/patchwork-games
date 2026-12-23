@@ -387,27 +387,70 @@
           }
         }
       ]
+    },
+    "arrow": {
+      "duration": "instant",
+      "modifiers": [
+        {
+          "attribute": "health",
+          "add": -1,
+          "plus": {
+            "attribute": "power",
+            "times": -1
+          }
+        }
+      ]
+    },
+    "fullDraw": {
+      "duration": "instant",
+      "modifiers": [
+        {
+          "attribute": "health",
+          "add": -3,
+          "plus": {
+            "attribute": "power",
+            "times": -1
+          }
+        }
+      ]
+    },
+    "broadhead": {
+      "duration": "instant",
+      "modifiers": [
+        {
+          "attribute": "health",
+          "add": -5,
+          "plus": {
+            "attribute": "power",
+            "times": -1
+          }
+        }
+      ]
     }
   },
   "abilities": {
     "slash": {
       "press": "light",
       "delivery": {
-        "reach": 1.9
+        "touch": {
+          "*": [
+            "slash"
+          ]
+        }
       },
-      "effects": [
-        "slash"
-      ]
+      "effects": []
     },
     "strike": {
       "press": "heavy",
       "cooldown": 1.5,
       "delivery": {
-        "reach": 2.0
+        "touch": {
+          "*": [
+            "strike"
+          ]
+        }
       },
-      "effects": [
-        "strike"
-      ]
+      "effects": []
     },
     "charge": {
       "press": "special",
@@ -416,11 +459,13 @@
       },
       "cooldown": 8,
       "delivery": {
-        "reach": 2.5
+        "touch": {
+          "*": [
+            "charge"
+          ]
+        }
       },
-      "effects": [
-        "charge"
-      ]
+      "effects": []
     },
     "rally": {
       "press": "skill",
@@ -441,8 +486,7 @@
         "mana": 5
       },
       "delivery": {
-        "bolt": "arcane",
-        "range": 25
+        "spell": "arcaneBolt"
       },
       "effects": [
         "arcane"
@@ -455,7 +499,7 @@
       },
       "cooldown": 5,
       "delivery": {
-        "radius": 4
+        "spell": "frostRing"
       },
       "effects": [
         "frost",
@@ -469,7 +513,7 @@
       },
       "cooldown": 12,
       "delivery": {
-        "self": true
+        "spell": "ward"
       },
       "effects": [
         "warded"
@@ -522,8 +566,7 @@
       },
       "cooldown": 1.5,
       "delivery": {
-        "bolt": "firebolt",
-        "range": 30
+        "spell": "firebolt"
       },
       "effects": [
         "firebolt",
@@ -644,6 +687,44 @@
       },
       "effects": [
         "rallied"
+      ]
+    },
+    "arrow": {
+      "press": "light",
+      "delivery": {
+        "bow": {
+          "draw": 0
+        }
+      },
+      "effects": [
+        "arrow"
+      ]
+    },
+    "fullDraw": {
+      "press": "heavy",
+      "cooldown": 3,
+      "delivery": {
+        "bow": {
+          "draw": 0.8
+        }
+      },
+      "effects": [
+        "fullDraw"
+      ]
+    },
+    "broadhead": {
+      "press": "special",
+      "cost": {
+        "mana": 10
+      },
+      "cooldown": 4,
+      "delivery": {
+        "bow": {
+          "draw": 0.8
+        }
+      },
+      "effects": [
+        "broadhead"
       ]
     }
   },

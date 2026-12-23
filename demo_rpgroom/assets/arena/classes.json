@@ -44,6 +44,7 @@
       "weapons": [
         "swordshield"
       ],
+      "melee": "sword",
       "look": {
         "model": "xbot",
         "clip": "ssidle",
@@ -160,6 +161,7 @@
         }
       ],
       "weapons": [],
+      "melee": "fists",
       "look": {
         "model": "xbot",
         "clip": "uaguard"
@@ -237,6 +239,17 @@
           ]
         }
       }
+    },
+    "archer": {
+      "name": "Archer",
+      "about": "A bow. One press draws and lets go: a quick arrow, a full draw that hits hard, a broadhead that hits harder.",
+      "attributes": {"health": 13, "maxHealth": 13, "mana": 50, "maxMana": 50, "power": 1},
+      "effects": ["manaRegen"],
+      "abilities": ["arrow", "fullDraw", "broadhead", "steady"],
+      "items": [{"item": "leatherJerkin", "count": 1}, {"item": "gold", "count": 80}, {"item": "ironBar", "count": 4}, {"item": "graveRing", "count": 1}],
+      "weapons": [],
+      "bow": {"name": "compound", "as": "archer", "view": {"pitch": 0.08, "dist": 3, "side": 0.55}},
+      "look": { "model": "xbot", "clip": "bwidle", "prop": { "model": "bow-stand-in", "bone": "LeftHand", "at": [0, 0.085, 0.025], "turn": [90, 0, 90] } }
     }
   }
 }

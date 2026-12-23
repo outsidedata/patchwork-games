@@ -51,6 +51,16 @@
           "url": "/games/demo_rpgroom/assets/room/gas3d.json",
           "preload": true
         },
+        "spells": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/room/spells.json",
+          "preload": true
+        },
+        "weapons": {
+          "type": "json",
+          "url": "/games/demo_rpgroom/assets/room/weapons.json",
+          "preload": true
+        },
         "vendor": {
           "type": "json",
           "url": "/games/demo_rpgroom/assets/room/vendor.json",
@@ -292,6 +302,16 @@
           "preload": true,
           "wrap": "repeat",
           "anisotropy": 8
+        },
+        "zombie-glb": {
+          "type": "binary",
+          "url": "/games/demo_rpgroom/assets/zombie.glb",
+          "preload": true
+        },
+        "barrow_king-glb": {
+          "type": "binary",
+          "url": "/games/demo_rpgroom/assets/barrow_king.glb",
+          "preload": true
         }
       }
     },
@@ -1068,7 +1088,8 @@
             "vel": "vel",
             "grounded": "grounded",
             "limp": "limp"
-          }
+          },
+          "glb": "zombie-glb"
         },
         "barrow_king": {
           "rig": "zombieRig",
@@ -1080,7 +1101,8 @@
             "vel": "vel",
             "grounded": "grounded",
             "limp": "limp"
-          }
+          },
+          "glb": "barrow_king-glb"
         }
       }
     },
@@ -1256,12 +1278,15 @@
         "rigOf": "motion3d",
         "nearest": "kinematics3d",
         "relative": "kinematics3d",
-        "fire": "volley3d",
         "use": "closeup3d",
         "leave": "closeup3d",
         "busy": "closeup3d",
         "using": "closeup3d",
-        "closeup": "closeup3d"
+        "closeup": "closeup3d",
+        "cast": "spell3d",
+        "channel": "spell3d",
+        "uncast": "spell3d",
+        "swung": "melee3d"
       }
     },
     "closeup3d": {
@@ -1303,6 +1328,117 @@
     "instances3d": {
       "cutout": 0.45,
       "coverage": 0.25
+    },
+    "spell3d": {
+      "sheet": "spells",
+      "mods": {
+        "body": "motion3d",
+        "aim": "rpg3d",
+        "bodies": "hitscan3d",
+        "strike": "hitscan3d",
+        "behaviors": [
+          "volley3d"
+        ],
+        "hand": "motion3d",
+        "landed": "volley3d",
+        "ground": "terrain3d"
+      }
+    },
+    "melee3d": {
+      "sheet": "weapons",
+      "kinds": {
+        "player": {
+          "motion3d": {}
+        },
+        "zombie": {
+          "anim": {}
+        },
+        "barrow_king": {
+          "anim": {}
+        }
+      },
+      "limbs": {
+        "head": {
+          "from": "Neck",
+          "to": "HeadTop_End",
+          "radius": 0.1
+        },
+        "torso": {
+          "from": "Hips",
+          "to": "Neck",
+          "radius": 0.15
+        },
+        "armL": {
+          "from": "LeftArm",
+          "to": "LeftForeArm",
+          "radius": 0.06
+        },
+        "forearmL": {
+          "from": "LeftForeArm",
+          "to": "LeftHand",
+          "radius": 0.05
+        },
+        "handL": {
+          "from": "LeftHand",
+          "to": "LeftHandMiddle4",
+          "radius": 0.045
+        },
+        "armR": {
+          "from": "RightArm",
+          "to": "RightForeArm",
+          "radius": 0.06
+        },
+        "forearmR": {
+          "from": "RightForeArm",
+          "to": "RightHand",
+          "radius": 0.05
+        },
+        "handR": {
+          "from": "RightHand",
+          "to": "RightHandMiddle4",
+          "radius": 0.045
+        },
+        "uplegL": {
+          "from": "LeftUpLeg",
+          "to": "LeftLeg",
+          "radius": 0.08
+        },
+        "legL": {
+          "from": "LeftLeg",
+          "to": "LeftFoot",
+          "radius": 0.06
+        },
+        "footL": {
+          "from": "LeftFoot",
+          "to": "LeftToe_End",
+          "radius": 0.05
+        },
+        "uplegR": {
+          "from": "RightUpLeg",
+          "to": "RightLeg",
+          "radius": 0.08
+        },
+        "legR": {
+          "from": "RightLeg",
+          "to": "RightFoot",
+          "radius": 0.06
+        },
+        "footR": {
+          "from": "RightFoot",
+          "to": "RightToe_End",
+          "radius": 0.05
+        }
+      },
+      "spacing": 0.04,
+      "edge": 2.5,
+      "clash": 0.04,
+      "mods": {
+        "behaviors": [
+          "anim",
+          "motion3d"
+        ],
+        "bodies": "hitscan3d"
+      }
     }
   },
   "plugins": [
@@ -1319,6 +1455,7 @@
     "hitscan3d",
     "volley3d",
     "instances3d",
+    "spell3d",
     "particle3d",
     "render3d",
     "ui",
@@ -1409,7 +1546,6 @@
       "guard": false,
       "weapon": "",
       "waiting": null,
-      "casts": 0,
       "gas": null,
       "casting": null,
       "target": null,
@@ -1441,7 +1577,17 @@
       "closeup3d": {
         "near": null,
         "open": null
-      }
+      },
+      "spell": {
+        "name": null,
+        "motion": null,
+        "with": {},
+        "gone": 0,
+        "last": null
+      },
+      "edges": {},
+      "swing": null,
+      "struck": []
     },
     "factsdb": {
       "factsdb": {}

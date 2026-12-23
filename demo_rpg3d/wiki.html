@@ -107,6 +107,8 @@
       import mmo from './assets/gym/gym.rpg3d.json'
       import defs from './assets/gym/gym.json'
       import volleys from './assets/gym/volleys.json'
+      import spells from './assets/gym/gym.spells.json'
+      import { weapons } from './assets/gym/gym.weapons.json'
       import inventory from './assets/gym/gym.inventory.json'
       import equipment from './assets/gym/gym.equipment.json'
       import loot from './assets/gym/gym.loot.json'
@@ -154,35 +156,43 @@
         ...Object.values(classes.classes).filter(c => c.abilities.includes(name)).map(c => `the ${c.name.toLowerCase()}`),
         ...Object.entries(mobs).filter(([, m]) => m.abilities.includes(name)).map(([kind]) => link('mob', kind)),
       ]
-      const abilitiesApplying = effect => Object.entries(gas.abilities).filter(([, a]) => a.effects.includes(effect)).map(([n]) => n)
+      // What an ability puts on whoever it lands on: a sword's by the clips that land it.
+      const effectsOf = a => (a.delivery.touch ? [...new Set(Object.values(a.delivery.touch).flat())] : a.effects)
+      const abilitiesApplying = effect => Object.entries(gas.abilities).filter(([, a]) => effectsOf(a).includes(effect)).map(([n]) => n)
       const placementsOf = kind => mmo.placements.filter(p => p.kind === kind)
 
       function abilityPage(name) {
         const a = gas.abilities[name]
         const d = a.delivery
-        const bolt = d.bolt ? volleys.patterns[d.bolt] : undefined
-        const range = d.self ? 'Self' : `${num(d.reach ?? d.range ?? d.radius)} m`
+        const spell = d.spell ? spells.spells[d.spell] : {}
+        const bolt = spell.bolt ? volleys.patterns[spell.bolt.flight] : undefined
+        const own = d.self || spell.self, radius = d.radius ?? spell.ring?.radius
+        // A sword's reach is by the clip that swings it: from the shortest to the longest.
+        const reach = d.touch ? Object.values(weapons.sword.arcade.reach) : undefined
+        const range = reach ? `${num(Math.min(...reach))} to ${num(Math.max(...reach))} m` : own ? 'Self' : `${num(d.reach ?? spell.bolt?.range ?? radius)} m`
         const cost = Object.entries(a.cost ?? {}).map(([k, v]) => `${num(v)} ${words(k)}`).join(', ')
-        const lands = d.reach !== undefined
+        const lands = reach
+          ? `It strikes every living mob in front of the user and in the swing's reach, the moment the blow lands.`
+          : d.reach !== undefined
           ? `It strikes the nearest living mob within ${num(d.reach)} m in front of the user, the moment the blow lands.`
-          : d.radius !== undefined
-            ? `The moment the blow lands it strikes every living mob within ${num(d.radius)} m of the user.`
-            : d.self
+          : radius !== undefined
+            ? `The moment the blow lands it strikes every living mob within ${num(radius)} m of the user.`
+            : own
               ? 'The moment the cast lands it is put on the user itself.'
-              : `The moment the cast is thrown it fires a bolt at the user's target, or the nearest living mob in front within ${num(d.range)} m. The bolt flies at ${num(bolt.speed)} m a second for up to ${secs(bolt.life)}, and hits anything within ${num(bolt.radius)} m of its line.`
+              : `The moment the cast is thrown it fires a bolt at the user's target, or the nearest living mob in front within ${num(spell.bolt.range)} m. The bolt flies at ${num(bolt.speed)} m a second for up to ${secs(bolt.life)}, and hits anything within ${num(bolt.radius)} m of its line.`
         const tip = `
           <div class="tip">
             <div class="name ability">${esc(title(name))}</div>
             <div class="row"><span>${cost || 'No cost'}</span><span>${range} range</span></div>
-            <div class="row"><span>${d.bolt ? 'Thrown' : d.radius ? 'Around' : d.self ? 'On self' : 'Melee'}</span><span>${a.cooldown ? `${secs(a.cooldown)} cooldown` : 'No cooldown'}</span></div>
-            <div class="say">${a.effects.map(e => effectSays(gas.effects[e])).join(' ')}</div>
+            <div class="row"><span>${bolt ? 'Thrown' : radius ? 'Around' : own ? 'On self' : 'Melee'}</span><span>${a.cooldown ? `${secs(a.cooldown)} cooldown` : 'No cooldown'}</span></div>
+            <div class="say">${effectsOf(a).map(e => effectSays(gas.effects[e])).join(' ')}</div>
             <div class="note">Key: ${esc(keyOf(a.press) || a.press)}</div>
           </div>`
         const body = `
           <p>${lands}</p>
           ${a.blocked?.length ? `<p>It cannot be used while the user is ${a.blocked.map(words).join(' or ')}.</p>` : ''}
           <h3>Effects it applies</h3>
-          ${list(a.effects.map(e => `${link('effect', e)}: ${esc(effectSays(gas.effects[e]))}`))}
+          ${list(effectsOf(a).map(e => `${link('effect', e)}: ${esc(effectSays(gas.effects[e]))}`))}
           <h3>Used by</h3>
           ${list(usersOf(name))}`
         return page(name, 'Ability', body, tip)
@@ -219,7 +229,7 @@
             <div class="say">${t.abilities.map(a => `Uses ${esc(title(a))}.`).join(' ')}</div>
           </div>`
         const hits = [...new Set(Object.values(classes.classes).flatMap(c => c.abilities))].map(n => [n, gas.abilities[n]]).map(([n, a]) => {
-          const dmg = a.effects.flatMap(e => (gas.effects[e].modifiers ?? []).filter(m => m.attribute === 'health' && m.add < 0).map(m => -m.add * (gas.effects[e].every ? gas.effects[e].for / gas.effects[e].every : 1))).reduce((s, v) => s + v, 0)
+          const dmg = effectsOf(a).flatMap(e => (gas.effects[e].modifiers ?? []).filter(m => m.attribute === 'health' && m.add < 0).map(m => -m.add * (gas.effects[e].every ? gas.effects[e].for / gas.effects[e].every : 1))).reduce((s, v) => s + v, 0)
           return dmg > 0 ? `<tr><td>${link('ability', n)}</td><td>${num(dmg)}</td><td>${Math.ceil(at.health / dmg)}</td></tr>` : ''
         }).join('')
         const body = `
@@ -285,7 +295,7 @@
             <h1>The gym</h1>
             <p class="kind">Everything in the gym scene's files, read as the game reads them.</p>
             <h3>Abilities</h3>
-            <table>${rows('ability', Object.entries(gas.abilities), a => a.effects.map(e => effectSays(gas.effects[e])).join(' '))}</table>
+            <table>${rows('ability', Object.entries(gas.abilities), a => effectsOf(a).map(e => effectSays(gas.effects[e])).join(' '))}</table>
             <h3>Effects</h3>
             <table>${rows('effect', Object.entries(gas.effects), effectSays)}</table>
             <h3>Items</h3>
