@@ -149,6 +149,14 @@
    "on": "face",
    "facing": "into"
   },
+  "ladderclimb": {
+   "spot": ["LeftHand", "RightHand", "LeftFoot", "RightFoot"],
+   "on": "both"
+  },
+  "ladderdown": {
+   "spot": ["LeftHand", "RightHand", "LeftFoot", "RightFoot"],
+   "on": "both"
+  },
   "laddertop": {
    "on": "begin"
   },
@@ -1512,6 +1520,16 @@
     "endOffset": [0, 0.166, 0],
     "beginTurn": 1.54,
     "normal": [0.027, 0, -1]
+   },
+   "ladderclimb": {
+    "beginOffset": [0, 0, 0],
+    "endOffset": [0, 0, 0],
+    "beginTurn": 0
+   },
+   "ladderdown": {
+    "beginOffset": [0, 0, 0],
+    "endOffset": [0, 0, 0],
+    "beginTurn": 0
    },
    "laddertop": {
     "beginOffset": [0, 0, 0],

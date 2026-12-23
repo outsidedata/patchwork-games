@@ -91,7 +91,6 @@ Moves in the library that play against something in the world, which the yard do
 | Moves | Clips | Station |
 |---|---|---|
 | cover: stand to cover, cover idle, sneak along, peek, cover to cover | Action Adventure Pack: `stand to cover`, `left/right cover sneak`, `cover to stand`; mixamo-motions: `Cover Idle`, `Stand Cover To Look`, `Crouch Cover To Cover`, `Standing Cover To Cover`, `Left/Right Cover Sneak W- Rifle` | a waist-high and a full-height wall, a line along each |
-| ladder: a ladder taller than `Climbing To Top`'s, climbed rung by rung | `Climbing Ladder`, `Start Climbing Ladder` | a tall ladder, a line up it |
 | prone and crawl | `Crouch To Prone`, `Prone Idle`, `Prone Forward`, `Crawl Forward`, `Low Crawl`, `Prone Firing Rifle`, `Prone Roll` | a crawl space: a low ceiling over a plane |
 | sitting variations | Sitting Pack: 39 clips (clapping, cheering, talking, typing) | the chair, its own layer (a space offering `idle` while seated) |
 | doors, levers, buttons | `Open Door Outwards`, `Opening Door Inwards`, `Pulling Lever`, `Button Pushing`, `Entering Code` | a door and a panel, a point each |

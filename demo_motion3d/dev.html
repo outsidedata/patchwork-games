@@ -481,7 +481,7 @@
         },
         'ladder': () => {
           const [x, , z] = pos('ladderzone')
-          return { at: [x, 0, z - 3, 0], stages: [walk(x, z, 0.3), still, use, activity('ladder'), walking, grounded, wait(1.5)], camera: { zone: 'ladderzone', look: [0, 1.2, 0.8], yaw: Math.PI * 0.7, pitch: 0.12, dist: 7 } }
+          return { at: [x, 0, z - 3, 0], stages: [walk(x, z, 0.3), still, use, activity('ladder'), send('stick', 0, -1), wait(3), send('stick', 0, 0), wait(1), send('stick', 0, 1), wait(1), send('stick', 0, -1), motion('top', 20), send('stick', 0, 0), walking, grounded, wait(1.5)], camera: { zone: 'ladderzone', look: [0, 3, 0.8], yaw: Math.PI * 0.7, pitch: 0.12, dist: 11 } }
         },
         'tilted climbing wall': () => {
           const [x, , z] = pos('tiltzone')
@@ -1468,6 +1468,7 @@
           'mats: backflip (pink), pick up (blue), shiver (pale blue, stand still)',
           'orange wall: hang; A D shimmy, W + E climb up, S + E drop      chair: sit, E again to stand',
           'bar and ceiling: hang; A D along, E drop      rope and climbing wall: hold W to climb (S down the wall), E let go',
+          'ladder: E take hold, W up, S down, E let go; W at the top steps off',
           'swing, run wall, vault: E      edge: E teeter, E again step down, S step back      stairs: hold W to climb',
           'pool: E fall in, hold W to swim, E by the far wall to climb out      desk, bed: E, and E again to get up',
           'car: E get in, W A S D drive, Space honk, E get out      beam: E get on, hold W to sneak along it, E get off',

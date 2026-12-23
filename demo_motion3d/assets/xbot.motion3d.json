@@ -524,7 +524,15 @@
     "letgo": { "clips": [], "press": "use", "from": ["use", "down", "up"] }
    }
   },
-  "ladder": { "motions": { "use": { "target": "point", "clips": ["laddertop"], "press": "use", "warp": { "until": 0.333 } } } },
+  "ladder": {
+   "motions": {
+    "use": { "target": "plane", "clips": ["ladderclimb"], "press": "use", "warp": { "until": 0.5 } },
+    "top": { "target": "point", "clips": ["laddertop"], "stick": "forward", "from": ["use", "up"], "when": ["stopped"] },
+    "down": { "target": "plane", "clips": ["ladderdown"], "stick": "back", "from": ["use", "up"] },
+    "up": { "target": "plane", "clips": ["ladderclimb"], "stick": "forward", "from": ["down"] },
+    "letgo": { "clips": [], "press": "use", "from": ["use", "down", "up"] }
+   }
+  },
   "wallrun": { "motions": { "use": { "target": "plane", "clips": ["wallside"], "press": "use", "warp": { "until": 0.267 } } } },
   "vault": { "motions": { "use": { "target": "point", "clips": ["vaultone"], "press": "use", "warp": { "until": "plant" } } } },
   "vaultover": {

@@ -33,8 +33,8 @@ panel tunes motion3d's settings and whose readout shows what the body is doing. 
 - The first row past the wall: stand still in the pale blue cold room and the body rubs its shoulder
   and looks about; under the bar E jumps up and hangs, A and D move along it, E drops; at the rope E
   takes hold, W climbs and letting go of W holds on, E lets go; at the rope swing E swings onto the
-  platform; at the climbing wall E takes hold, W climbs up, S down, E lets go. Past it, at the foot of the ladder up the green block, E climbs the ladder and stands on the
-  block's top.
+  platform; at the climbing wall E takes hold, W climbs up, S down, E lets go. Past it, at the foot of the tall ladder up the green block, E takes hold, W climbs up, S down,
+  E lets go, and W at the top steps off onto the block.
 - The second row: at the run wall E runs along it, falls and lands; at the low wall E vaults it; up the step onto the
   block, at its front edge E teeters, E again steps down off it, S steps back; at the foot of the
   stairs E climbs them while W is held; along the landing to the pool's edge, E falls in, W swims to
@@ -131,6 +131,9 @@ the same at every station, and that the body run onto the pad lands in the same 
   page draws the body on the seat as it draws the car (the game's own `yard` plugin's `object`,
   `plugins/yard/yard.motion3d.ts`).
 - `yard`'s page half (`plugins/yard/yard.plugin.ts`) draws the swing's rope and the pool's water.
+- The ladder is written by hand to its clips: a rung every 0.249 m, half a lap of `ladderclimb`; its `Rungs`
+  plane ends where the hands stop, and its `Top` point is where `laddertop` then starts. `ladderdown` and
+  `laddertop` are clips `assets/ladderclips.py` made in the clip collection.
 - The X Bot, its clips, their measures and offsets and the yard are baked by `yarn bake demo_motion3d`
   (`assets/demo_motion3d.bake.ts`): the clips of `assets/xbot.rig.json` onto the library's
   `characters/xbot/xbot.fbx` as `assets/xbot.glb`; what the bake measures of each clip,
@@ -148,7 +151,7 @@ The X Bot and its clips are Mixamo's (Adobe), from the library's `characters/xbo
 `yarn vitest run games/demo_motion3d/demo_motion3d.sim.test.ts`: a seat walks into each zone and
 presses use; hangs from the lip, its drawn hands steady through every change of motion and bent onto
 the lip, shimmies to its end and climbs onto the top; drops back down; sits in the chair; shivers in
-the cold room; hangs from the bar and the ceiling and moves along them; climbs the rope and the wall;
+the cold room; hangs from the bar and the ceiling and moves along them; climbs the rope, the wall and the ladder, stepping off its top;
 swings onto the platform; runs along the wall; vaults; teeters at the edge and steps down; climbs the
 stairs, falls into the pool, swims across and climbs out; sits at the desk; lies on the bed; and gets
 into the car, drives it, honks and gets out; chains three lights pressed during the first swing, each

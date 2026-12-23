@@ -1260,13 +1260,44 @@ async function oneShot(kind: string, clip: string, lane: number, front: number) 
   return j
 }
 
-test('at the ladder it climbs the ladder to the block\'s top and stands there', async () => {
-  const { truth, me, until, row, route, kinds, pressUse } = await joined()
+test('at the ladder it takes hold, climbs while the stick is forward, holds still while not, climbs down while it is back, and lets go', async () => {
+  const { truth, send, me, until, row, route, pressUse } = await joined()
   const zone = row('ladderzone').data.pos
   route([[LANE, ROW1], [zone[0], ROW1], [zone[0], zone[2]]], 0.3)
   pressUse()
   expect(me().data.activity).toBe('ladder')
-  expect(me().data.clip).toBe('laddertop')
+  // Taken hold of, it stays where it is until the stick says.
+  for (let i = 0; i < 60; i++) truth.step(DT)
+  const low = me().data.along[1]
+  for (let i = 0; i < 60; i++) truth.step(DT)
+  expect(me().data.along[1]).toBe(low)
+  send('stick', 0, -1)
+  for (let i = 0; i < 60 * 3; i++) truth.step(DT)
+  const up = me().data.along[1]
+  expect(up).toBeGreaterThan(low + 1)
+  send('stick', 0, 0)
+  truth.step(DT)
+  const still = me().data.along[1]
+  for (let i = 0; i < 60; i++) truth.step(DT)
+  expect(me().data.along[1]).toBe(still)
+  expect(me().data.activity).toBe('ladder')
+  send('stick', 0, 1)
+  for (let i = 0; i < 60; i++) truth.step(DT)
+  expect(me().data.motion).toBe('down')
+  expect(me().data.along[1]).toBeLessThan(still - 0.3)
+  send('stick', 0, 0)
+  send('press', 'use')
+  until(() => me().data.activity === 'walk' && me().data.grounded && Math.abs(me().data.pos[1]) < 1e-6, 60 * 4)
+})
+
+test('at the ladder with the stick held forward it climbs to the top, steps off onto the block and stands there', async () => {
+  const { truth, send, me, until, row, route, kinds, pressUse } = await joined()
+  const zone = row('ladderzone').data.pos
+  route([[LANE, ROW1], [zone[0], ROW1], [zone[0], zone[2]]], 0.3)
+  pressUse()
+  send('stick', 0, -1)
+  until(() => me().data.motion === 'top', 60 * 20)
+  send('stick', 0, 0)
   until(() => me().data.activity === 'walk' && me().data.eased === null && me().data.inert.length === 0 && me().data.grounded, 60 * 8)
   for (let i = 0; i < 30; i++) truth.step(DT)
   const block = row('ladderblock').data.pos
