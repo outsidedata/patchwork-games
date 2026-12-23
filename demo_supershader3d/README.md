@@ -42,7 +42,8 @@ normal) and draws every material in its flat colour.
 
 `yarn bake demo_supershader3d` (`assets/demo_supershader3d.bake.ts`) composes the six materials' looks from the
 library's pro-ng with the bake's `looks` tool, writes `assets/main.looks.json`, and cuts the pictures the looks read to
-1024 pixels square as WebP into `assets/looks/`, their cc0-textures sets downloaded into the library first. Change a
+1024 pixels square as WebP into `assets/looks/`, their cc0-textures sets downloaded into the library first. It puts
+them in one stack there, `main.pictures.ktx2`, which `main.scene.json` lists as `main_pictures`. Change a
 material in the bake file, or a look in the library, and bake again.
 
 ## Tests

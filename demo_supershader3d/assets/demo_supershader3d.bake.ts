@@ -8,8 +8,9 @@
 //                     of each draw call, every setting in the settings table, the shared textures it reads and its
 //                     pictures in the stack's order
 //   looks/<file>.webp the pictures those looks read, each cut from its cc0-textures set in the library
-//                     to 1024 pixels square, named after the set's file, which the scene's catalogue
-//                     lists by that name
+//                     to 1024 pixels square, named after the set's file
+//   looks/main.pictures.ktx2  those pictures in one stack, which the scene's catalogue lists as
+//                     `main_pictures`, the one picture file the page loads
 // Change a material here, or a look in the library, and bake again.
 import path from 'node:path'
 import type { Tools } from '#scripts/bake.ts'
