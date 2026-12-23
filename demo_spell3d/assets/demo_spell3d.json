@@ -1,13 +1,13 @@
 {
   "player": {
-    "sens": 0.0022, "hold": 0.4,
+    "sens": 0.0022, "hold": 0.4, "chest": 1.2, "wears": { "ward": 8, "protect": 8 },
     "camera": { "minPitch": -0.7, "maxPitch": 1.2, "minDist": 1.4, "maxDist": 8, "zoom": 0.0015 },
     "keys": {
       "stick": [["a", "ArrowLeft"], ["d", "ArrowRight"], ["w", "ArrowUp"], ["s", "ArrowDown"]],
       "fast": ["Shift"],
       "jump": [" "],
       "roll": ["c"],
-      "spells": { "arcaneBolt": ["Mouse0", "1"], "firebolt": ["Mouse2", "2"], "frostRing": ["q", "3"], "ward": ["e", "4"] }
+      "spells": { "arcaneBolt": ["Mouse0", "1"], "firebolt": ["Mouse2", "2"], "frostRing": ["q", "3"], "ward": ["e", "4"], "protect": ["r", "5"] }
     },
     "reticle": { "colour": 16777215, "size": 3 },
     "controls": { "first": [12, 10], "step": 24, "text": 150, "lines": [
@@ -16,11 +16,13 @@
       { "key": "Right or 2", "text": "Firebolt" },
       { "key": "Q or 3", "text": "Frost ring" },
       { "key": "E or 4", "text": "Ward" },
+      { "key": "R or 5", "text": "Protect the buddy you look at" },
       { "key": "W A S D", "text": "Move" },
       { "key": "Shift", "text": "Run" },
       { "key": "Space", "text": "Jump" },
       { "key": "C", "text": "Roll, and drop the spell" }
     ] }
   },
-  "post": { "band": { "at": 0.8, "deep": 0.12, "proud": 0.008, "colour": "#d8cfc0", "lit": "#7fd0ff", "seconds": 0.6 } }
+  "buddy": { "walk": [[-4, 7], [4, 7], [4, 9], [-4, 9]], "near": 0.4, "chest": 1.2, "wears": { "protect": 8 } },
+  "post": { "wears": { "firebolt": 2, "frostRing": 3 }, "band": { "at": 0.8, "deep": 0.12, "proud": 0.008, "colour": "#d8cfc0", "lit": "#7fd0ff", "seconds": 0.6 } }
 }

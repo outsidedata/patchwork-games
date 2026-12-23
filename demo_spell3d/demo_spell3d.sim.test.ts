@@ -67,7 +67,27 @@ test('the ring hits every post in its reach and no other; the ward is the caster
   one.press('cast', 'frostRing'); steps(3)
   expect(taken()).toEqual(reached.map(r => (r ? spells.frostRing.damage : 0)))
   one.press('cast', 'ward'); steps(4)
-  expect([one.me().data.wards, two.me().data.wards]).toEqual([1, 0])
+  expect([one.me(), two.me()].map(r => r.data.worn.map((o: { spell: string }) => o.spell))).toEqual([['ward'], []])
+})
+
+test('protect goes to the buddy looked at, stays on them as they walk, and comes off', async () => {
+  const { all, join, steps } = await room()
+  const one = join()
+  steps(1.5)
+  const [buddy] = all('buddy'), on = () => buddy.data.worn.map((o: { spell: string }) => o.spell)
+  one.press('cast', 'protect'); steps(1.6)
+  look(one, [buddy.data.pos[0], 1.2, buddy.data.pos[2]], steps)
+  steps(0.2)
+  expect(on()).toEqual([])
+  steps(0.6)
+  expect(on()).toEqual(['protect'])
+  expect(one.me().data.worn).toEqual([])
+  const was = [...buddy.data.pos]
+  steps(3)
+  expect(Math.hypot(buddy.data.pos[0] - was[0], buddy.data.pos[2] - was[2])).toBeGreaterThan(1)
+  expect(on()).toEqual(['protect'])
+  steps(6)
+  expect(on()).toEqual([])
 })
 
 test('a roll drops the spell: nothing goes off; bolts pressed one after another chain', async () => {
@@ -106,7 +126,7 @@ test('the page draws each spell: cast in the hand, the ring going off, and a bol
   player.cast('frostRing'); await run(3)
   player.cast('ward'); await run(3)
   const named = (n: string) => thrown.filter(t => t.name === n)
-  for (const n of ['arcane_cast', 'arcane_impact', 'frost_cast', 'frost_ring', 'ward_up']) expect([n, named(n).length]).toEqual([n, 1])
-  expect(named('arcane_cast')[0].at[1]).toBeGreaterThan(0.6)
+  for (const [n, many] of [['arcane_motes', 2], ['arcane_core', 1], ['arcane_burst', 1], ['arcane_impact', 1], ['frost_mist', 1], ['frost_motes', 2], ['frost_core', 1], ['frost_burst', 1], ['frost_ring', 1], ['ward_motes', 2], ['ward_core', 1], ['ward_burst', 1], ['ward_up', 1], ['ward', 1]] as const) expect([n, named(n).length]).toEqual([n, many])
+  expect(named('arcane_core')[0].at[1]).toBeGreaterThan(0.6)
   page.close()
 })

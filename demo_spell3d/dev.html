@@ -114,8 +114,9 @@
         const lines = [`${chosen.scene}  step ${truth.n}`]
         const me = plugins?.wire ? possessed(plugins.wire.rows) : undefined
         const p = me?.data.spell
-        if (p) lines.push(`casting ${p.name ?? '-'}  gone off ${p.gone}  last ${p.last ?? '-'}  wards ${me.data.wards}`, `plays ${me.data.motion} (${me.data.clip})`)
-        for (const r of plugins?.wire?.rows ?? []) if (r.kind === 'post') lines.push(`post at ${r.data.pos}  hits ${r.data.hits}  taken ${r.data.taken}`)
+        if (p) lines.push(`casting ${p.name ?? '-'}  gone off ${p.gone}  last ${p.last?.name ?? '-'}`, `on ${me.data.worn.map(o => `${o.spell} ${o.left.toFixed(1)}`).join(', ') || '-'}`, `plays ${me.data.motion} (${me.data.clip})`)
+        for (const r of plugins?.wire?.rows ?? []) if (r.kind === 'post') lines.push(`post at ${r.data.pos}  hits ${r.data.hits}  taken ${r.data.taken}  on ${r.data.worn.map(o => o.spell).join(', ') || '-'}`)
+          else if (r.kind === 'buddy') lines.push(`buddy at ${r.data.pos.map(v => v.toFixed(1))}  on ${r.data.worn.map(o => `${o.spell} ${o.left.toFixed(1)}`).join(', ') || '-'}`)
         readout.textContent = [...lines, ...errors].join('\n')
         requestAnimationFrame(loop)
       }

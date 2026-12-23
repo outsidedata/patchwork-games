@@ -314,11 +314,13 @@
         "aim": "chasecamera3d",
         "bodies": "hitscan3d",
         "strike": "hitscan3d",
+        "friends": "yard",
         "behaviors": [
           "volley3d"
         ],
         "hand": "motion3d",
         "landed": "volley3d",
+        "worn": "yard",
         "ground": "terrain3d"
       }
     }
@@ -446,14 +448,8 @@
       },
       "lift": 1.6,
       "queued": [],
-      "wards": 0,
-      "spell": {
-        "name": null,
-        "motion": null,
-        "with": {},
-        "gone": 0,
-        "last": null
-      },
+      "worn": [],
+      "spell": { "name": null, "motion": null, "clip": null, "t": 0, "with": {}, "gone": 0, "last": null, "sent": [], "reached": [] },
       "waiting": null
     },
     "post": {
@@ -464,8 +460,10 @@
       ],
       "yaw": 0,
       "hits": 0,
-      "taken": 0
-    }
+      "taken": 0,
+      "worn": []
+    },
+    "buddy": { "stood": false, "as": "xbot", "stick": [0, 0], "fast": false, "queued": [], "yaw": 0, "next": 1, "worn": [] }
   },
   "actors": [
     {
@@ -498,6 +496,7 @@
       ],
       "yaw": 0
     },
+    { "is": "buddy" },
     {
       "is": "post",
       "pos": [

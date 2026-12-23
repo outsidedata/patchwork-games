@@ -6,7 +6,7 @@
 //                        onto it by anim's bake (`bakeRig`), and what it measured of them
 //   xbot.motion3d.baked.json
 //                        each clip's offsets, from its sidecar and `xbot.motion3d.json` (`motion3d.offsets.ts`)
-// `fx/arcane_fire.json` and `fx/frost_ward.json` are demo_rpg3d's effects, and `checker-1024.webp`, the ground's, is
+// `fx/arcane_fire.json` and `fx/frost_ward.json` are the effects the spells are told with, and `checker-1024.webp`, the ground's, is
 // demo_motion3d's bake's.
 import { execFile } from 'node:child_process'
 import path from 'node:path'

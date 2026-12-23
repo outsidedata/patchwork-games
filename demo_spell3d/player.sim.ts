@@ -2,8 +2,8 @@
 // motion3d with the Pro Magic Pack's clips (`assets/xbot.motion3d.json`), and casting the spells of `assets/spells.json` by
 // spell3d. Every seat is sent every `player` row. Its own fields, beside those plugins': `stick` [x, z], the keys' way, right
 // and forward; `fast`, the run key held; `look` `{ yaw, pitch, dist, side }`, chasecamera3d's orbit about it, `lift` metres
-// over its feet; `waiting`, the spell pressed and not yet cast, `{ name, age }`, or null; `wards`, how many wards it has been
-// given; and `stood`, once it stands on its slot's start.
+// over its feet; `waiting`, the spell pressed and not yet cast, `{ name, age }`, or null; `worn`, the spells on it
+// (`plugins/yard`); and `stood`, once it stands on its slot's start.
 //
 // `before` stands it once on the ground at its slot's `start`, facing the start's `yaw`, its look along it, and takes its wand
 // out. While it moves or casts it faces the way the camera looks, so it strafes and a spell leaves the way it is aimed;
@@ -13,7 +13,7 @@
 // The acts are the page's keys: `stick(x, y)` (y down, as a stick reads), `fast(v)` (1 held, 0 let go), `cast(name)`, one of
 // the definition's `keys.spells`, `jump` and `roll`, held in motion3d's input buffer, `look(dyaw, dpitch)` and `zoom(by)`, the
 // wheel's pixels. A seat's message arrives from outside the program, so each refuses arguments of the wrong kind and writes
-// nothing. `given` is spell3d's, called on the caster of a spell cast on itself, and refuses a seat.
+// nothing. `given` is spell3d's, called on whoever a spell for them reaches, and refuses a seat.
 import type { Kind } from '#engine/engine.ts'
 import { nearest, relative } from '#plugins/kinematics3d/kinematics3d.sim.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
@@ -21,6 +21,7 @@ import * as math from '#plugins/math/math.sim.ts'
 import { playKind, rigOf } from '#plugins/motion3d/motion3d.play.ts'
 import { drive, press, queue } from '#plugins/motion3d/motion3d.sim.ts'
 import * as spell3d from '#plugins/spell3d/spell3d.sim.ts'
+import { wear, wearing } from './plugins/yard/yard.sim.ts'
 
 const wrap = (a: number) => a - 2 * Math.PI * Math.ceil((a - Math.PI) / (2 * Math.PI))
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
@@ -53,7 +54,8 @@ export const player: Kind = {
     const turning = d.spell.name !== null || d.stick[0] !== 0 || d.stick[1] !== 0
     d.face = turning ? d.look.yaw : Math.abs(off) > across ? wrap(d.look.yaw - Math.sign(off) * across) : d.yaw
     drive(me, w, dt, d.stick)
-    spell3d.run(me, w)
+    spell3d.run(me, w, dt)
+    wearing(me, dt)
   },
   acts: {
     stick(me, _w, _seat, x: unknown, y: unknown) {
@@ -71,8 +73,8 @@ export const player: Kind = {
     roll(me, w) {
       if (me.data.stood) queue(me, w, 'use')
     },
-    given(me, _w, seat) {
-      if (seat < 0) me.data.wards += 1
+    given(me, w, seat, struck: any) {
+      if (seat < 0) wear(me, w, struck.spell)
     },
     look(me, w, _seat, dyaw: unknown, dpitch: unknown) {
       if (!finite(dyaw, dpitch)) return

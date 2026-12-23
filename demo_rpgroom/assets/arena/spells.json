@@ -3,26 +3,296 @@
     "arcaneBolt": {
       "key": "light",
       "damage": 0,
-      "bolt": {"flight": "arcane", "range": 25, "from": [0, 1.4, 0.6]},
-      "looks": {"cast": {"effect": "arcane_cast", "bone": "RightHand"}, "lands": "arcane_impact"}
+      "bolt": { "flight": "arcane", "range": 25, "from": [0, 1.4, 0.6] },
+      "story": {
+        "cast": {
+          "mgbolt1": {
+            "gather": {
+              "seconds": 0.8,
+              "on": "caster",
+              "cues": [
+                { "effect": "arcane_motes", "at": "LeftHand", "start": 0, "end": 0.6 },
+                { "effect": "arcane_motes", "at": "RightHand", "start": 0 },
+                { "effect": "arcane_core", "at": "RightHand", "start": 0.3 }
+              ]
+            },
+            "release": { "seconds": 0.3, "on": "caster", "cues": [{ "effect": "arcane_burst", "at": "RightHand", "start": 0 }] }
+          },
+          "mgbolt2": {
+            "gather": {
+              "seconds": 0.57,
+              "on": "caster",
+              "cues": [
+                { "effect": "arcane_motes", "at": "LeftHand", "start": 0, "end": 0.37 },
+                { "effect": "arcane_motes", "at": "RightHand", "start": 0 },
+                { "effect": "arcane_core", "at": "RightHand", "start": 0.07 }
+              ]
+            },
+            "release": { "seconds": 0.3, "on": "caster", "cues": [{ "effect": "arcane_burst", "at": "RightHand", "start": 0 }] }
+          },
+          "mgbolt3": {
+            "gather": {
+              "seconds": 0.93,
+              "on": "caster",
+              "cues": [
+                { "effect": "arcane_motes", "at": "LeftHand", "start": 0, "end": 0.73 },
+                { "effect": "arcane_motes", "at": "RightHand", "start": 0 },
+                { "effect": "arcane_core", "at": "RightHand", "start": 0.43 }
+              ]
+            },
+            "release": { "seconds": 0.3, "on": "caster", "cues": [{ "effect": "arcane_burst", "at": "RightHand", "start": 0 }] }
+          },
+          "uajab": {
+            "gather": {
+              "seconds": 0.3,
+              "on": "caster",
+              "cues": [
+                { "effect": "arcane_motes", "at": "RightHand", "start": 0, "end": 0.1 },
+                { "effect": "arcane_motes", "at": "LeftHand", "start": 0 },
+                { "effect": "arcane_core", "at": "LeftHand", "start": 0 }
+              ]
+            },
+            "release": { "seconds": 0.3, "on": "caster", "cues": [{ "effect": "arcane_burst", "at": "LeftHand", "start": 0 }] }
+          },
+          "uacross": {
+            "gather": {
+              "seconds": 1.0,
+              "on": "caster",
+              "cues": [
+                { "effect": "arcane_motes", "at": "LeftHand", "start": 0, "end": 0.8 },
+                { "effect": "arcane_motes", "at": "RightHand", "start": 0 },
+                { "effect": "arcane_core", "at": "RightHand", "start": 0.5 }
+              ]
+            },
+            "release": { "seconds": 0.3, "on": "caster", "cues": [{ "effect": "arcane_burst", "at": "RightHand", "start": 0 }] }
+          },
+          "uahook": {
+            "gather": {
+              "seconds": 0.97,
+              "on": "caster",
+              "cues": [
+                { "effect": "arcane_motes", "at": "LeftHand", "start": 0, "end": 0.77 },
+                { "effect": "arcane_motes", "at": "RightHand", "start": 0 },
+                { "effect": "arcane_core", "at": "RightHand", "start": 0.47 }
+              ]
+            },
+            "release": { "seconds": 0.3, "on": "caster", "cues": [{ "effect": "arcane_burst", "at": "RightHand", "start": 0 }] }
+          }
+        },
+        "arrive": { "seconds": 0.3, "on": "point", "cues": [{ "effect": "arcane_impact", "start": 0 }] }
+      }
     },
     "firebolt": {
       "key": "skill",
       "damage": 0,
-      "bolt": {"flight": "firebolt", "range": 30, "from": [0, 1.4, 0.6]},
-      "looks": {"cast": {"effect": "fire_cast", "bone": "RightHand"}, "lands": "fire_impact"}
+      "bolt": { "flight": "firebolt", "range": 30, "from": [0, 1.4, 0.6] },
+      "story": {
+        "cast": {
+          "mgcast": {
+            "gather": {
+              "seconds": 0.63,
+              "on": "caster",
+              "cues": [
+                { "effect": "fire_flames", "at": "LeftHand", "start": 0, "end": 0.43 },
+                { "effect": "fire_flames", "at": "RightHand", "start": 0 },
+                { "effect": "fire_core", "at": "RightHand", "start": 0.13 }
+              ]
+            },
+            "release": { "seconds": 0.3, "on": "caster", "cues": [{ "effect": "fire_burst", "at": "RightHand", "start": 0 }] }
+          },
+          "uafireball": {
+            "gather": {
+              "seconds": 1.83,
+              "on": "caster",
+              "cues": [
+                { "effect": "fire_flames", "at": "LeftHand", "start": 0, "end": 1.63 },
+                { "effect": "fire_flames", "at": "RightHand", "start": 0 },
+                { "effect": "fire_core", "at": "RightHand", "start": 1.33 }
+              ]
+            },
+            "release": { "seconds": 0.3, "on": "caster", "cues": [{ "effect": "fire_burst", "at": "RightHand", "start": 0 }] }
+          }
+        },
+        "arrive": { "seconds": 0.3, "on": "point", "cues": [{ "effect": "fire_impact", "start": 0 }] },
+        "linger": { "seconds": "worn", "on": "target", "cues": [{ "effect": "burning", "at": "Feet", "start": 0 }] }
+      }
     },
     "frostRing": {
       "key": "heavy",
       "damage": 0,
-      "ring": {"radius": 4},
-      "looks": {"cast": {"effect": "frost_cast", "bone": "RightHand"}, "off": "frost_ring"}
+      "ring": { "radius": 4 },
+      "story": {
+        "cast": {
+          "mgblast": {
+            "gather": {
+              "seconds": 1.13,
+              "on": "caster",
+              "cues": [
+                { "effect": "frost_mist", "at": "Feet", "start": 0 },
+                { "effect": "frost_motes", "at": "LeftHand", "start": 0.1 },
+                { "effect": "frost_motes", "at": "RightHand", "start": 0.1 },
+                { "effect": "frost_core", "at": "BetweenHands", "start": 0.63 }
+              ]
+            },
+            "release": {
+              "seconds": 0.3,
+              "on": "caster",
+              "cues": [
+                { "effect": "frost_burst", "at": "BetweenHands", "start": 0 },
+                { "effect": "frost_ring", "at": "Feet", "start": 0 }
+              ]
+            }
+          },
+          "mgarea": {
+            "gather": {
+              "seconds": 1.27,
+              "on": "caster",
+              "cues": [
+                { "effect": "frost_mist", "at": "Feet", "start": 0 },
+                { "effect": "frost_motes", "at": "LeftHand", "start": 0.1 },
+                { "effect": "frost_motes", "at": "RightHand", "start": 0.1 },
+                { "effect": "frost_core", "at": "BetweenHands", "start": 0.77 }
+              ]
+            },
+            "release": {
+              "seconds": 0.3,
+              "on": "caster",
+              "cues": [
+                { "effect": "frost_burst", "at": "BetweenHands", "start": 0 },
+                { "effect": "frost_ring", "at": "Feet", "start": 0 }
+              ]
+            }
+          },
+          "mgfinisher": {
+            "gather": {
+              "seconds": 2.0,
+              "on": "caster",
+              "cues": [
+                { "effect": "frost_mist", "at": "Feet", "start": 0 },
+                { "effect": "frost_motes", "at": "LeftHand", "start": 0.1 },
+                { "effect": "frost_motes", "at": "RightHand", "start": 0.1 },
+                { "effect": "frost_core", "at": "BetweenHands", "start": 1.5 }
+              ]
+            },
+            "release": {
+              "seconds": 0.3,
+              "on": "caster",
+              "cues": [
+                { "effect": "frost_burst", "at": "BetweenHands", "start": 0 },
+                { "effect": "frost_ring", "at": "Feet", "start": 0 }
+              ]
+            }
+          },
+          "uakick": {
+            "gather": {
+              "seconds": 0.93,
+              "on": "caster",
+              "cues": [
+                { "effect": "frost_mist", "at": "Feet", "start": 0 },
+                { "effect": "frost_motes", "at": "LeftHand", "start": 0.1 },
+                { "effect": "frost_motes", "at": "RightHand", "start": 0.1 },
+                { "effect": "frost_core", "at": "BetweenHands", "start": 0.43 }
+              ]
+            },
+            "release": {
+              "seconds": 0.3,
+              "on": "caster",
+              "cues": [
+                { "effect": "frost_burst", "at": "BetweenHands", "start": 0 },
+                { "effect": "frost_ring", "at": "Feet", "start": 0 }
+              ]
+            }
+          },
+          "uauppercut": {
+            "gather": {
+              "seconds": 0.47,
+              "on": "caster",
+              "cues": [
+                { "effect": "frost_mist", "at": "Feet", "start": 0 },
+                { "effect": "frost_motes", "at": "LeftHand", "start": 0.1 },
+                { "effect": "frost_motes", "at": "RightHand", "start": 0.1 },
+                { "effect": "frost_core", "at": "BetweenHands", "start": 0 }
+              ]
+            },
+            "release": {
+              "seconds": 0.3,
+              "on": "caster",
+              "cues": [
+                { "effect": "frost_burst", "at": "BetweenHands", "start": 0 },
+                { "effect": "frost_ring", "at": "Feet", "start": 0 }
+              ]
+            }
+          },
+          "uahurricane": {
+            "gather": {
+              "seconds": 0.67,
+              "on": "caster",
+              "cues": [
+                { "effect": "frost_mist", "at": "Feet", "start": 0 },
+                { "effect": "frost_motes", "at": "LeftHand", "start": 0.1 },
+                { "effect": "frost_motes", "at": "RightHand", "start": 0.1 },
+                { "effect": "frost_core", "at": "BetweenHands", "start": 0.17 }
+              ]
+            },
+            "release": {
+              "seconds": 0.3,
+              "on": "caster",
+              "cues": [
+                { "effect": "frost_burst", "at": "BetweenHands", "start": 0 },
+                { "effect": "frost_ring", "at": "Feet", "start": 0 }
+              ]
+            }
+          }
+        },
+        "linger": { "seconds": "worn", "on": "target", "cues": [{ "effect": "chilled", "at": "Feet", "start": 0 }] }
+      }
     },
     "ward": {
       "key": "special",
       "damage": 0,
       "self": {},
-      "looks": {"off": "ward_up"}
+      "story": {
+        "cast": {
+          "mgnova": {
+            "gather": {
+              "seconds": 1.8,
+              "on": "caster",
+              "cues": [
+                { "effect": "ward_motes", "at": "LeftHand", "start": 0 },
+                { "effect": "ward_motes", "at": "RightHand", "start": 0 },
+                { "effect": "ward_core", "at": "BetweenHands", "start": 0.9 }
+              ]
+            },
+            "release": { "seconds": 0.3, "on": "caster", "cues": [{ "effect": "ward_burst", "at": "BetweenHands", "start": 0 }] }
+          },
+          "uaflykick": {
+            "gather": {
+              "seconds": 0.27,
+              "on": "caster",
+              "cues": [
+                { "effect": "ward_motes", "at": "LeftHand", "start": 0 },
+                { "effect": "ward_motes", "at": "RightHand", "start": 0 },
+                { "effect": "ward_core", "at": "BetweenHands", "start": 0 }
+              ]
+            },
+            "release": { "seconds": 0.3, "on": "caster", "cues": [{ "effect": "ward_burst", "at": "BetweenHands", "start": 0 }] }
+          },
+          "uammakick": {
+            "gather": {
+              "seconds": 0.57,
+              "on": "caster",
+              "cues": [
+                { "effect": "ward_motes", "at": "LeftHand", "start": 0 },
+                { "effect": "ward_motes", "at": "RightHand", "start": 0 },
+                { "effect": "ward_core", "at": "BetweenHands", "start": 0 }
+              ]
+            },
+            "release": { "seconds": 0.3, "on": "caster", "cues": [{ "effect": "ward_burst", "at": "BetweenHands", "start": 0 }] }
+          }
+        },
+        "arrive": { "seconds": 0.45, "on": "target", "cues": [{ "effect": "ward_up", "at": "Feet", "start": 0 }] },
+        "linger": { "seconds": "worn", "on": "target", "cues": [{ "effect": "ward", "at": "Feet", "start": 0 }] }
+      }
     }
   }
 }
