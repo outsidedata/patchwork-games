@@ -4,7 +4,8 @@
 // copied in. Each place is world3d's (`plugins/world3d/world3d.sim.ts`): the bake writes the scene's
 // `world.world3d.place` and an entry of its catalogue for each of world3d's parts, `<place>.<part>`, every one
 // `preload`ed, in place of the entries of an earlier bake. The light lab's files, in `lightlab/`:
-//   lightlab.art.glb
+//   lightlab.art.<n>.glb, one for each room, `n` its area's number: the light lab is baked in pieces (its root's
+//                 `w3d_pieces`, plugins/world3d/README.md, A place in pieces)
 //                 the library's stronghold solver `lightlab` built into a pro-ng scene, each building cut into
 //                 one solid in Blender (`pro-ng/procedural.py`): the solids, each face in the material its building's
 //                 `material` names for its side, the roofs' coverings, the timber and the kit, each vertex its
