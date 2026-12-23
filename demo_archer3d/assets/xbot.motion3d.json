@@ -1,0 +1,321 @@
+{
+ "rig": "xbot.rig.json",
+ "moves": 0.05,
+ "turns": 30,
+ "down": 0.02,
+ "buffer": {
+  "hold": 0.4,
+  "cancel": {
+   "*": {
+    "*": "85%",
+    "bow.drop": 0
+   }
+  }
+ },
+ "carries": {
+  "bow": {
+   "prop": "bow",
+   "anchor": {
+    "bone": "LeftHand",
+    "at": [
+     0,
+     0.085,
+     0.025
+    ],
+    "turn": [
+     78.39,
+     -14.67,
+     105.31
+    ],
+    "point": "grip"
+   },
+   "limbs": []
+  },
+  "bowdrawn": {
+   "prop": "bow",
+   "anchor": {
+    "bone": "LeftHand",
+    "at": [
+     0,
+     0.085,
+     0.025
+    ],
+    "turn": [
+     78.39,
+     -14.67,
+     105.31
+    ],
+    "point": "grip"
+   },
+   "limbs": [
+    {
+     "bones": [
+      "RightArm",
+      "RightForeArm",
+      "RightHand"
+     ],
+     "target": "hand",
+     "pole": [
+      -1,
+      0.3,
+      -0.3
+     ]
+    }
+   ]
+  }
+ },
+ "activities": {
+  "bow": {
+   "motions": {
+    "land": {
+     "target": "triangles",
+     "clips": [
+      "bwland"
+     ],
+     "when": [
+      "ground",
+      "!pushed"
+     ],
+     "from": [
+      "fall"
+     ],
+     "yields": true
+    },
+    "landrun": {
+     "target": "triangles",
+     "clips": [
+      "bwlandrun"
+     ],
+     "when": [
+      "ground",
+      "pushed"
+     ],
+     "from": [
+      "fall"
+     ],
+     "yields": true
+    },
+    "stop": {
+     "target": "triangles",
+     "clips": [
+      "bwrunstop"
+     ],
+     "when": [
+      "ground",
+      "!pushed",
+      "out",
+      "!drawing"
+     ],
+     "from": [
+      "run"
+     ],
+     "then": "stand",
+     "yields": true
+    },
+    "stand": {
+     "target": "triangles",
+     "clips": [
+      "bwidle"
+     ],
+     "when": [
+      "ground",
+      "!pushed",
+      "out",
+      "!drawing"
+     ]
+    },
+    "awaystand": {
+     "target": "triangles",
+     "clips": [
+      "bwaway"
+     ],
+     "when": [
+      "ground",
+      "!pushed",
+      "!out"
+     ]
+    },
+    "dive": {
+     "target": "triangles",
+     "clips": [
+      "bwdive"
+     ],
+     "press": "dodge",
+     "when": [
+      "ground",
+      "pushed",
+      "fast"
+     ],
+     "from": [
+      "stand",
+      "awaystand",
+      "walk",
+      "run",
+      "stop",
+      "aimwalk",
+      "aimstand",
+      "land",
+      "landrun"
+     ]
+    },
+    "dodge": {
+     "target": "triangles",
+     "clips": [
+      "bwdodgeforward",
+      "bwdodgeleft",
+      "bwdodgeright",
+      "bwdodgeback"
+     ],
+     "press": "dodge",
+     "when": [
+      "ground"
+     ],
+     "from": [
+      "stand",
+      "awaystand",
+      "walk",
+      "run",
+      "stop",
+      "aimwalk",
+      "aimstand",
+      "land",
+      "landrun"
+     ]
+    },
+    "fall": {
+     "target": "triangles",
+     "clips": [
+      "bwfall"
+     ],
+     "when": [
+      "falling"
+     ]
+    },
+    "aimwalk": {
+     "target": "triangles",
+     "clips": [
+      "bwaimwalk",
+      "bwaimwalkleft",
+      "bwaimwalkright",
+      "bwaimwalkback"
+     ],
+     "when": [
+      "ground",
+      "pushed",
+      "drawing"
+     ],
+     "mix": "way"
+    },
+    "aimstand": {
+     "target": "triangles",
+     "clips": [
+      "bwaim"
+     ],
+     "when": [
+      "ground",
+      "!pushed",
+      "drawing"
+     ]
+    },
+    "run": {
+     "target": "triangles",
+     "clips": [
+      "bwrun",
+      "bwrunleft",
+      "bwrunright",
+      "bwrunback"
+     ],
+     "when": [
+      "ground",
+      "pushed",
+      "fast",
+      "!drawing"
+     ],
+     "mix": "way",
+     "gait": "walk"
+    },
+    "walk": {
+     "target": "triangles",
+     "clips": [
+      "bwwalk",
+      "bwwalkleft",
+      "bwwalkright",
+      "bwwalkback"
+     ],
+     "when": [
+      "ground",
+      "pushed",
+      "!fast",
+      "!drawing"
+     ],
+     "mix": "way",
+     "gait": "run"
+    },
+    "equip": {
+     "clips": [
+      "bwdraw"
+     ],
+     "over": "Spine",
+     "press": "bow.out",
+     "then": "ready",
+     "carry": "bow"
+    },
+    "ready": {
+     "clips": [],
+     "over": "Spine",
+     "press": "bow.drop",
+     "from": [
+      "draw",
+      "drawn"
+     ],
+     "carry": "bow"
+    },
+    "draw": {
+     "clips": [
+      "bwnock"
+     ],
+     "over": "Spine",
+     "press": "bow.draw",
+     "then": "drawn",
+     "from": [
+      "ready"
+     ],
+     "carry": "bow"
+    },
+    "drawn": {
+     "clips": [
+      "bwaim"
+     ],
+     "over": "Spine",
+     "from": [
+      "draw"
+     ],
+     "carry": "bowdrawn"
+    },
+    "loose": {
+     "clips": [
+      "bwrecoil"
+     ],
+     "over": "Spine",
+     "press": "bow.loose",
+     "then": "ready",
+     "from": [
+      "drawn"
+     ],
+     "carry": "bow"
+    },
+    "disarm": {
+     "clips": [
+      "bwsheath"
+     ],
+     "over": "Spine",
+     "press": "bow.away",
+     "from": [
+      "ready"
+     ],
+     "carry": "bow"
+    }
+   }
+  }
+ }
+}

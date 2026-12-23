@@ -1,0 +1,636 @@
+{
+  "world": {
+    "defs": "demo_archer3d",
+    "seed": 1,
+    "player": {
+      "deadzone": 0.2,
+      "resolution": 32
+    },
+    "loader": {
+      "assets": {
+        "demo_archer3d": {
+          "type": "json",
+          "url": "/games/demo_archer3d/assets/demo_archer3d.json",
+          "preload": true
+        },
+        "land": {
+          "type": "json",
+          "url": "/games/demo_archer3d/assets/land.json",
+          "preload": true
+        },
+        "checker": {
+          "type": "texture",
+          "url": "/games/demo_archer3d/assets/checker-1024.webp",
+          "preload": true,
+          "wrap": "repeat",
+          "anisotropy": 8
+        },
+        "looks": {
+          "type": "json",
+          "url": "/games/demo_archer3d/assets/main.looks.json",
+          "preload": true
+        },
+        "bow-glb": {
+          "type": "binary",
+          "url": "/games/demo_archer3d/assets/items/bow.glb",
+          "preload": true
+        },
+        "bow-item": {
+          "type": "json",
+          "url": "/games/demo_archer3d/assets/items/bow.item.json",
+          "preload": true
+        },
+        "arrow": {
+          "type": "model",
+          "url": "/games/demo_archer3d/assets/arrow.glb",
+          "preload": true
+        },
+        "archery": {
+          "type": "json",
+          "url": "/games/demo_archer3d/assets/archery.json",
+          "preload": true
+        },
+        "flights": {
+          "type": "json",
+          "url": "/games/demo_archer3d/assets/flights.json",
+          "preload": true
+        },
+        "effects": {
+          "type": "json",
+          "url": "/games/demo_archer3d/assets/effects.json",
+          "preload": true
+        },
+        "xbot-rig": {
+          "type": "rig",
+          "url": "/games/demo_archer3d/assets/xbot.rig.json",
+          "preload": true
+        },
+        "xbot-rig-baked": {
+          "type": "json",
+          "url": "/games/demo_archer3d/assets/xbot.rig.baked.json",
+          "preload": true
+        },
+        "xbot-glb": {
+          "type": "binary",
+          "url": "/games/demo_archer3d/assets/xbot.glb",
+          "preload": true
+        },
+        "xbot-motion3d": {
+          "type": "json",
+          "url": "/games/demo_archer3d/assets/xbot.motion3d.json",
+          "preload": true
+        },
+        "xbot-motion3d-baked": {
+          "type": "json",
+          "url": "/games/demo_archer3d/assets/xbot.motion3d.baked.json",
+          "preload": true
+        }
+      }
+    },
+    "supershader3d": {
+      "looks": "looks"
+    },
+    "terrain3d": {
+      "field": "land",
+      "rings": [
+        {
+          "reach": 64,
+          "seg": 128
+        },
+        {
+          "reach": 320,
+          "seg": 64
+        }
+      ],
+      "shadowReach": 64,
+      "budget": 8,
+      "seabed": false,
+      "preload": true
+    },
+    "shapes3d": {
+      "kinds": {
+        "bale": {
+          "shape": {
+            "cylinder": {
+              "radius": 0.6,
+              "height": 1.5
+            }
+          },
+          "look": {
+            "colour": "#d8b45a",
+            "roughness": 1,
+            "sides": 32
+          }
+        },
+        "stair1": {
+          "shape": {
+            "box": {
+              "size": [
+                2,
+                0.4,
+                0.6
+              ]
+            }
+          },
+          "look": {
+            "colour": "#8a8f96",
+            "roughness": 0.9
+          }
+        },
+        "stair2": {
+          "shape": {
+            "box": {
+              "size": [
+                2,
+                0.8,
+                0.6
+              ]
+            }
+          },
+          "look": {
+            "colour": "#8a8f96",
+            "roughness": 0.9
+          }
+        },
+        "stand": {
+          "shape": {
+            "box": {
+              "size": [
+                3,
+                1.2,
+                3
+              ]
+            }
+          },
+          "look": {
+            "colour": "#8a8f96",
+            "roughness": 0.9
+          }
+        }
+      },
+      "mods": {
+        "height": "terrain3d"
+      }
+    },
+    "solids": {
+      "mods": {
+        "models": "shapes3d"
+      }
+    },
+    "item3d": {
+      "items": {
+        "bow": {
+          "glb": "bow-glb",
+          "file": "bow-item"
+        }
+      }
+    },
+    "kinematics3d": {
+      "kinds": {
+        "xbot": {
+          "triangles": {
+            "radius": 0.3,
+            "height": 1.8,
+            "step": 0.45,
+            "maxSlope": 0.9,
+            "slopeBand": 0.2,
+            "slide": 4,
+            "wade": 0.8,
+            "span": 0.3,
+            "probe": 0.5
+          },
+          "move": {
+            "accel": 12,
+            "turnRate": 12,
+            "still": 0.05
+          },
+          "fall": {
+            "gravity": 20,
+            "airAccel": 2
+          }
+        }
+      },
+      "mods": {
+        "behaviors": [
+          "shapes3d",
+          "terrain3d",
+          "motion3d"
+        ],
+        "solids": [
+          "shapes3d"
+        ],
+        "footprints": [
+          "shapes3d"
+        ],
+        "states": [
+          "motion3d",
+          "range"
+        ]
+      }
+    },
+    "motion3d": {
+      "kinds": {
+        "xbot": {
+          "motion": "xbot-motion3d",
+          "baked": "xbot-motion3d-baked",
+          "rig": "xbot-rig",
+          "measured": "xbot-rig-baked",
+          "model": "xbot",
+          "glb": "xbot-glb",
+          "fade": 0.2,
+          "blend": "cross",
+          "lean": {
+            "most": 0.25,
+            "ease": 0.12
+          },
+          "reads": {
+            "pos": "pos",
+            "yaw": "yaw",
+            "vel": "vel",
+            "grounded": "grounded",
+            "limp": "limp"
+          },
+          "props": [
+            {
+              "item": "bow",
+              "bone": "LeftHand",
+              "at": [
+                0.3258,
+                -0.0199,
+                0.1436
+              ],
+              "turn": [
+                78.39,
+                -14.67,
+                105.31
+              ]
+            }
+          ]
+        }
+      },
+      "anywhere": {
+        "shape": {
+          "box": {
+            "size": [
+              1000000000,
+              1000000000,
+              1000000000
+            ]
+          }
+        },
+        "activities": [
+          "bow"
+        ],
+        "priority": 0,
+        "data": {
+          "motion3d": {
+            "autoChange": true
+          }
+        }
+      },
+      "ease": 0.15,
+      "mods": {
+        "spaces": "shapes3d",
+        "props": "archer3d"
+      }
+    },
+    "hitscan3d": {
+      "kinds": {
+        "bale": {}
+      },
+      "rewind": 0,
+      "mods": {
+        "ground": "terrain3d",
+        "solids": "shapes3d",
+        "behaviors": "shapes3d",
+        "bodies": "range"
+      }
+    },
+    "volley3d": {
+      "patterns": "flights",
+      "hold": 0.5,
+      "mods": {
+        "shoot": "hitscan3d",
+        "bodies": "hitscan3d"
+      }
+    },
+    "archer3d": {
+      "sheet": "archery",
+      "mods": {
+        "body": "motion3d",
+        "carried": "motion3d",
+        "eye": "chasecamera3d",
+        "loose": "volley3d",
+        "rounds": "volley3d"
+      }
+    },
+    "particle3d": {
+      "effects": "effects"
+    },
+    "shipped": {
+      "plugins": [
+        "range"
+      ]
+    },
+    "ui": {
+      "styles": {
+        "key": {
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": 15,
+          "fontWeight": "bold",
+          "fill": 16777215,
+          "stroke": {
+            "color": 0,
+            "width": 3,
+            "join": "round"
+          }
+        },
+        "does": {
+          "fontFamily": "Arial, sans-serif",
+          "fontSize": 15,
+          "fill": 15263976,
+          "stroke": {
+            "color": 0,
+            "width": 3,
+            "join": "round"
+          }
+        }
+      },
+      "panels": {
+        "controls": {
+          "anchor": "top-left",
+          "at": [
+            8,
+            8
+          ],
+          "size": [
+            380,
+            184
+          ]
+        },
+        "reticle": {
+          "anchor": "center",
+          "size": [
+            200,
+            200
+          ],
+          "draw": {
+            "colour": 16777215,
+            "width": 2,
+            "length": 9,
+            "open": 26,
+            "shut": 5
+          }
+        }
+      },
+      "mods": {
+        "behaviors": [
+          "archer3d"
+        ]
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "supershader3d",
+    "terrain3d",
+    "solids",
+    "item3d",
+    "shipped",
+    "volley3d",
+    "archer3d",
+    "motion3d",
+    "particle3d",
+    "environment3d",
+    "render3d",
+    "chasecamera3d",
+    "ui",
+    "stats"
+  ],
+  "seats": 2,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "render3d": {
+      "camera": {
+        "fov": 55,
+        "near": 0.05,
+        "far": 1500,
+        "at": [
+          0,
+          1.7,
+          -3
+        ],
+        "look": [
+          0,
+          1.4,
+          4
+        ]
+      },
+      "pixelRatio": 2,
+      "tone": "neutral",
+      "exposure": 1,
+      "shadows": "soft",
+      "background": "#bcd4e8",
+      "ao": {
+        "on": false,
+        "radius": 0.6,
+        "thickness": 0.5,
+        "falloff": 1,
+        "scale": 1,
+        "intensity": 1,
+        "samples": 16
+      },
+      "bloom": {
+        "strength": 0.25,
+        "radius": 0.4,
+        "threshold": 1.2
+      }
+    },
+    "environment3d": {
+      "sun": {
+        "color": "#fff3e0",
+        "power": 2.6,
+        "at": [
+          -30,
+          60,
+          -40
+        ],
+        "shadow": {
+          "map": 4096,
+          "half": 16,
+          "near": 1,
+          "far": 200,
+          "distance": 100,
+          "bias": -0.0002,
+          "normalBias": 0.02
+        }
+      },
+      "sky": {
+        "color": "#dbe8f5",
+        "ground": "#6b6252",
+        "power": 1.1
+      }
+    },
+    "particle3d": {
+      "next": 1,
+      "live": []
+    },
+    "volley3d": {
+      "next": 1,
+      "live": []
+    },
+    "start": {
+      "slot": 0,
+      "pos": [
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "as": "xbot",
+      "stick": [
+        0,
+        0
+      ],
+      "fast": false,
+      "queued": [],
+      "look": {
+        "yaw": 0,
+        "pitch": 0.05,
+        "dist": 2.6,
+        "side": 0.6
+      },
+      "lift": 1.6,
+      "bow": {
+        "name": "compound"
+      }
+    },
+    "bale": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "hits": 0,
+      "taken": 0
+    },
+    "stair1": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "stair2": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "stand": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "particle3d"
+    },
+    {
+      "is": "volley3d"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "pos": [
+        -1,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "is": "start",
+      "slot": 1,
+      "pos": [
+        1.5,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "is": "bale",
+      "pos": [
+        -1,
+        0,
+        10
+      ]
+    },
+    {
+      "is": "bale",
+      "pos": [
+        1.5,
+        0,
+        25
+      ]
+    },
+    {
+      "is": "bale",
+      "pos": [
+        -6,
+        0,
+        50
+      ]
+    },
+    {
+      "is": "stair1",
+      "pos": [
+        7,
+        0,
+        -1.9
+      ]
+    },
+    {
+      "is": "stair2",
+      "pos": [
+        7,
+        0,
+        -1.3
+      ]
+    },
+    {
+      "is": "stand",
+      "pos": [
+        7,
+        0,
+        0.5
+      ]
+    }
+  ]
+}

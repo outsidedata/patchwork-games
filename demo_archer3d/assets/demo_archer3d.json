@@ -1,0 +1,23 @@
+{
+  "player": {
+    "sens": 0.0022,
+    "camera": { "minPitch": -0.7, "maxPitch": 0.9, "minDist": 1.4, "maxDist": 6, "zoom": 0.0015 },
+    "keys": {
+      "stick": [["a", "ArrowLeft"], ["d", "ArrowRight"], ["w", "ArrowUp"], ["s", "ArrowDown"]],
+      "fast": ["Shift"],
+      "draw": ["Mouse0"],
+      "dodge": [" "],
+      "stow": ["b"]
+    },
+    "controls": { "first": [12, 10], "step": 24, "text": 130, "lines": [
+      { "key": "Click", "text": "Take the mouse" },
+      { "key": "Hold left", "text": "Draw" },
+      { "key": "Let go", "text": "Shoot" },
+      { "key": "W A S D", "text": "Move" },
+      { "key": "Shift", "text": "Run" },
+      { "key": "Space", "text": "Dodge, or dive running" },
+      { "key": "B", "text": "Bow away or out" }
+    ] }
+  },
+  "bale": { "bands": [0.3, 0.7], "band": 0.05, "proud": 0.006, "colour": "#7a4f2a" }
+}
