@@ -151,7 +151,7 @@ The X Bot and its clips are Mixamo's (Adobe), from the library's `characters/xbo
 `yarn vitest run games/demo_motion3d/demo_motion3d.sim.test.ts`: a seat walks into each zone and
 presses use; hangs from the lip, its drawn hands steady through every change of motion and bent onto
 the lip, shimmies to its end and climbs onto the top; drops back down; sits in the chair; shivers in
-the cold room; hangs from the bar and the ceiling and moves along them; climbs the rope, the wall and the ladder, stepping off its top;
+the cold room; hangs from the bar and the ceiling and moves along them; climbs the rope, the wall and the ladder, stepping off its top, the ladder in solved too;
 swings onto the platform; runs along the wall; vaults; teeters at the edge and steps down; climbs the
 stairs, falls into the pool, swims across and climbs out; sits at the desk; lies on the bed; and gets
 into the car, drives it, honks and gets out; chains three lights pressed during the first swing, each
