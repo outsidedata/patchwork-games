@@ -76,7 +76,8 @@ function png(size: number, grey: (x: number, y: number) => number): Buffer {
 
 // The places world3d bakes (`plugins/world3d/world3d.bake.ts`): `solved`, main's stations from the library's
 // `demo_motion3d` solver, on no land of its own (the scene's terrain3d is main's).
-export const PLACES: Place[] = [{ stronghold: 'demo_motion3d', folder: 'solved', scene: 'solved.scene.json' }]
+export const PLACES: Place[] = [{ stronghold: 'demo_motion3d', folder: 'solved', scene: 'solved.scene.json' },
+  { stronghold: 'training_room', folder: 'training_room', scene: 'training_room.scene.json' }]
 export const GAME = { assets: here, url: '/games/demo_motion3d/assets/' }
 const chosen = process.argv[3]
 
