@@ -1,0 +1,64 @@
+{
+ "mass": 0.768,
+ "thrust": 60,
+ "motor": 0.039,
+ "drag": {
+  "rotor": [
+   0.3,
+   0.15,
+   0.3
+  ],
+  "air": 0.022
+ },
+ "turning": [
+  1115,
+  85,
+  937
+ ],
+ "rates": {
+  "pitch": {
+   "center": 180,
+   "max": 700,
+   "expo": 0.5
+  },
+  "yaw": {
+   "center": 180,
+   "max": 700,
+   "expo": 0.5
+  },
+  "roll": {
+   "center": 180,
+   "max": 700,
+   "expo": 0.5
+  }
+ },
+ "radius": 0.15,
+ "bounce": 0.3,
+ "scrape": 0.2,
+ "crash": 6,
+ "camera": 30,
+ "sources": {
+  "mass": "a measured quadrotor, Kaufmann et al. 2022, Table II (https://arxiv.org/pdf/2202.10796)",
+  "thrust": "8 times its weight. Four 2207 2500KV motors measured on 16 V give 1,548 to 1,588 g each, 61 to 62 N in all (T-Motor F60 Pro II and III, https://www.miniquadtestbench.com/motors/)",
+  "motor": "39.1 ms, Agilicious (https://arxiv.org/abs/2307.06100)",
+  "rotor": "measured, Kaufmann et al. 2022, Table II (https://arxiv.org/pdf/2202.10796)",
+  "air": "worked out: with it a drone of Agilicious's weight and thrust tops out at the 131 km/h it was measured at",
+  "turning": "worked out from the thrust on a 220 mm frame and Kaufmann's inertia; yaw is slowest, as it turns by propeller drag alone",
+  "rates": "inside the racing range of Oscar Liang's rates guide (https://oscarliang.com/rates/): centre 150 to 250, most 600 to 800, expo 0.4 to 0.6",
+  "camera": "a racer's first tilt, Unmanned Tech (https://www.unmannedtechshop.co.uk/blogs/knowledge-base/fpv-drone-camera-angle-how-tilt-affects-flight)",
+  "radius": "picked",
+  "bounce": "picked",
+  "scrape": "picked",
+  "crash": "picked"
+ },
+ "eye": [
+  0,
+  0.03307,
+  -0.08054
+ ],
+ "cg": [
+  0,
+  0.032,
+  0
+ ]
+}

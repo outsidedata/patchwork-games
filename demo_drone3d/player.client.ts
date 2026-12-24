@@ -1,5 +1,4 @@
-// The seat's two sticks and its camera, both drone3d's. The drone is not drawn: it is where the picture is
-// taken from.
+// The seat's two sticks and its camera, both drone3d's, which draws the drone too.
 import type { Row } from '#engine/engine.ts'
 import type { Plugins } from '#engine/browser.ts'
 import type { Binds } from '#plugins/player/player.plugin.ts'

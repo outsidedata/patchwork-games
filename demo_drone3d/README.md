@@ -11,8 +11,10 @@ A circuit of twelve gates over hills, flown from the camera of a racing drone wi
 
 The gate to fly next is lit orange. A crash puts the drone back at the last gate it flew through.
 
-- Your own rates: `world.drone3d.kinds.player.rates` in `main.scene.json`, Betaflight's Actual Rates. `camera`
-  beside them is the camera's tilt.
+- Another drone: `dev.html`'s panel, `drone`: the 4S and the 6S 5 inch racers, the 3 inch and the whoop. `view` looks at it
+  from outside. The game starts with the `drone` of the `player` prefab in `main.scene.json`.
+- The drones: `assets/demo_drone3d.items.json`, kit items of the library's `pro-ng/kit/modern/fpv/`. Your own rates and every
+  other number a drone flies by are in its `<drone>.flight.json` there. `yarn bake demo_drone3d` brings them in.
 - The course: the list of gates in `assets/circuit.mjs`, which writes `assets/circuit.actors.json`:
   `node --experimental-strip-types games/demo_drone3d/assets/circuit.mjs`, from the repo's root. The openings are
   MultiGP's 7 by 6 feet.

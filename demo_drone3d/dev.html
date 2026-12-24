@@ -23,6 +23,7 @@
       import { loopback } from '#addons/loopback/loopback.addon.ts'
       import GUI from 'lil-gui'
       import { sim } from './demo_drone3d.sim.ts'
+      import { scene as main } from './main.sim.ts'
       import file from './demo_drone3d.scene.json'
 
       // Every error the page throws or writes, the last five, shown under the readout.
@@ -72,6 +73,26 @@
       gui.add(chosen, 'scene', Object.keys(file.prefabs.scenemanager.scenes)).onChange(s => reload('scene', s))
       const room = () => window.__scenes.get(chosen.scene)
 
+      // The drone being flown, set on the seat's own row, and where it is looked at from: its own camera, or
+      // outside, behind it and over it as far as it is big.
+      const { drones } = room().world.drone3d
+      const me = () => room().rows.find(r => r.kind === 'player')
+      const flown = { drone: main.prefabs.player.drone, view: 'camera' }
+      gui.add(flown, 'drone', Object.keys(drones)).onChange(drone => { me().data.drone = drone })
+      gui.add(flown, 'view', ['camera', 'outside']).onChange(() => page.client.plugins.render3d.release('dev'))
+      const seen = { n: -1, was: undefined, now: undefined }
+      const outside = share => {
+        const row = me(), r3 = page.client?.plugins.render3d
+        if (flown.view !== 'outside' || !row || !r3?.camera || !r3.claim('dev')) return
+        if (seen.n !== room().n) { seen.was = seen.now ?? row.data.pos; seen.now = [...row.data.pos]; seen.n = room().n }
+        const [x, y, z] = seen.was.map((v, i) => v + (seen.now[i] - v) * share)
+        const [a, b, c, d] = row.data.rot, away = drones[row.data.drone].radius * 2.4
+        const yaw = Math.atan2(2 * (a * c + b * d), 1 - 2 * (a * a + b * b))
+        r3.camera.up.set(0, 1, 0)
+        r3.camera.position.set(x + Math.sin(yaw + 0.5) * away, y + away * 0.45, z + Math.cos(yaw + 0.5) * away)
+        r3.camera.lookAt(x, y, z)
+      }
+
       let last = performance.now(), owed = 0
       const loop = async now => {
         owed += Math.min((now - last) / 1000, 0.25)
@@ -80,6 +101,7 @@
         try {
           page.input()
           while (owed >= dt) { truth.step(dt); owed -= dt }
+          outside(owed / dt)
           await page.frame(owed / dt)
         } catch (e) { caught(e) }
         readout.textContent = [`${chosen.scene}  step ${truth.n}`, ...errors].join('\n')

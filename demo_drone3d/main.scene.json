@@ -38,6 +38,51 @@
           "space": "linear",
           "wrap": "repeat",
           "anisotropy": 8
+        },
+        "looks": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/main.looks.json",
+          "preload": true
+        },
+        "racer_5inch_4s-glb": {
+          "type": "binary",
+          "url": "/games/demo_drone3d/assets/items/racer_5inch_4s.glb",
+          "preload": true
+        },
+        "racer_5inch_4s-item": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/items/racer_5inch_4s.item.json",
+          "preload": true
+        },
+        "racer_5inch_6s-glb": {
+          "type": "binary",
+          "url": "/games/demo_drone3d/assets/items/racer_5inch_6s.glb",
+          "preload": true
+        },
+        "racer_5inch_6s-item": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/items/racer_5inch_6s.item.json",
+          "preload": true
+        },
+        "toothpick_3inch-glb": {
+          "type": "binary",
+          "url": "/games/demo_drone3d/assets/items/toothpick_3inch.glb",
+          "preload": true
+        },
+        "toothpick_3inch-item": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/items/toothpick_3inch.item.json",
+          "preload": true
+        },
+        "whoop_75-glb": {
+          "type": "binary",
+          "url": "/games/demo_drone3d/assets/items/whoop_75.glb",
+          "preload": true
+        },
+        "whoop_75-item": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/items/whoop_75.item.json",
+          "preload": true
         }
       }
     },
@@ -47,8 +92,15 @@
     },
     "drone3d": {
       "gravity": 9.81,
-      "kinds": {
-        "player": {
+      "mods": {
+        "meets": [
+          "terrain3d",
+          "shapes3d"
+        ],
+        "items": "item3d"
+      },
+      "drones": {
+        "racer_5inch_4s": {
           "mass": 0.768,
           "thrust": 60,
           "motor": 0.039,
@@ -86,14 +138,168 @@
           "bounce": 0.3,
           "scrape": 0.2,
           "crash": 6,
-          "camera": 30
+          "camera": 30,
+          "eye": [
+            0,
+            0.03307,
+            -0.08054
+          ],
+          "cg": [
+            0,
+            0.032,
+            0
+          ]
+        },
+        "racer_5inch_6s": {
+          "mass": 0.768,
+          "thrust": 78,
+          "motor": 0.03,
+          "drag": {
+            "rotor": [
+              0.3,
+              0.15,
+              0.3
+            ],
+            "air": 0.022
+          },
+          "turning": [
+            1453,
+            111,
+            1221
+          ],
+          "rates": {
+            "pitch": {
+              "center": 180,
+              "max": 700,
+              "expo": 0.5
+            },
+            "yaw": {
+              "center": 180,
+              "max": 700,
+              "expo": 0.5
+            },
+            "roll": {
+              "center": 180,
+              "max": 700,
+              "expo": 0.5
+            }
+          },
+          "radius": 0.15,
+          "bounce": 0.3,
+          "scrape": 0.2,
+          "crash": 6,
+          "camera": 35,
+          "eye": [
+            0,
+            0.03477,
+            -0.07946
+          ],
+          "cg": [
+            0,
+            0.032,
+            0
+          ]
+        },
+        "toothpick_3inch": {
+          "mass": 0.11,
+          "thrust": 8.6,
+          "motor": 0.03,
+          "drag": {
+            "rotor": [
+              0.068,
+              0.034,
+              0.068
+            ],
+            "air": 0.008
+          },
+          "turning": [
+            1853,
+            140,
+            1557
+          ],
+          "rates": {
+            "pitch": {
+              "center": 250,
+              "max": 800,
+              "expo": 0.5
+            },
+            "yaw": {
+              "center": 250,
+              "max": 800,
+              "expo": 0.5
+            },
+            "roll": {
+              "center": 250,
+              "max": 800,
+              "expo": 0.5
+            }
+          },
+          "radius": 0.095,
+          "bounce": 0.35,
+          "scrape": 0.2,
+          "crash": 8,
+          "camera": 30,
+          "eye": [
+            0,
+            0.04483,
+            -0.02962
+          ],
+          "cg": [
+            0,
+            0.017,
+            0
+          ]
+        },
+        "whoop_75": {
+          "mass": 0.0409,
+          "thrust": 1.98,
+          "motor": 0.045,
+          "drag": {
+            "rotor": [
+              0.0245,
+              0.0123,
+              0.0245
+            ],
+            "air": 0.00296
+          },
+          "turning": [
+            1901,
+            141,
+            1598
+          ],
+          "rates": {
+            "pitch": {
+              "center": 250,
+              "max": 1100,
+              "expo": 0.55
+            },
+            "yaw": {
+              "center": 300,
+              "max": 900,
+              "expo": 0.55
+            },
+            "roll": {
+              "center": 250,
+              "max": 1100,
+              "expo": 0.55
+            }
+          },
+          "radius": 0.055,
+          "bounce": 0.55,
+          "scrape": 0.1,
+          "crash": 14,
+          "camera": 20,
+          "eye": [
+            0,
+            0.03895,
+            -0.02547
+          ],
+          "cg": [
+            0,
+            0.014,
+            0
+          ]
         }
-      },
-      "mods": {
-        "meets": [
-          "terrain3d",
-          "shapes3d"
-        ]
       }
     },
     "shapes3d": {
@@ -213,8 +419,31 @@
         "half": 45,
         "near": 1,
         "far": 1600,
-        "bias": -2e-05,
+        "bias": -0.00002,
         "normalBias": 0.04
+      }
+    },
+    "supershader3d": {
+      "looks": "looks"
+    },
+    "item3d": {
+      "items": {
+        "racer_5inch_4s": {
+          "glb": "racer_5inch_4s-glb",
+          "file": "racer_5inch_4s-item"
+        },
+        "racer_5inch_6s": {
+          "glb": "racer_5inch_6s-glb",
+          "file": "racer_5inch_6s-item"
+        },
+        "toothpick_3inch": {
+          "glb": "toothpick_3inch-glb",
+          "file": "toothpick_3inch-item"
+        },
+        "whoop_75": {
+          "glb": "whoop_75-glb",
+          "file": "whoop_75-item"
+        }
       }
     }
   },
@@ -222,7 +451,9 @@
     "loader",
     "scenemanager",
     "player",
+    "supershader3d",
     "terrain3d",
+    "item3d",
     "skydome3d",
     "solids",
     "render3d",
@@ -263,6 +494,7 @@
     },
     "player": {
       "seat": 0,
+      "drone": "racer_5inch_4s",
       "pos": [
         0,
         0,

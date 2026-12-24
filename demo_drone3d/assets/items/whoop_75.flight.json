@@ -1,0 +1,64 @@
+{
+ "mass": 0.0409,
+ "thrust": 1.98,
+ "motor": 0.045,
+ "drag": {
+  "rotor": [
+   0.0245,
+   0.0123,
+   0.0245
+  ],
+  "air": 0.00296
+ },
+ "turning": [
+  1901,
+  141,
+  1598
+ ],
+ "rates": {
+  "pitch": {
+   "center": 250,
+   "max": 1100,
+   "expo": 0.55
+  },
+  "yaw": {
+   "center": 300,
+   "max": 900,
+   "expo": 0.55
+  },
+  "roll": {
+   "center": 250,
+   "max": 1100,
+   "expo": 0.55
+  }
+ },
+ "radius": 0.055,
+ "bounce": 0.55,
+ "scrape": 0.1,
+ "crash": 14,
+ "camera": 20,
+ "sources": {
+  "mass": "the BetaFPV Meteor75 Pro II with its 480 mAh battery (https://oscarliang.com/betafpv-meteor75-pro-ii-analog/)",
+  "thrust": "worked out: a whoop holds itself up at about 45% throttle (https://oscarliang.com/mobula6), and thrust goes as the square of it, 4.9 times its weight",
+  "motor": "picked, over the 4S racer's: one cell drives them",
+  "rotor": "worked out: the 4S racer's, by the thrust that holds it up over its propellers' tip speed",
+  "air": "worked out: with it, it tops out at the 85 km/h estimated for the Meteor75 Pro II (https://oscarliang.com/betafpv-meteor75-pro-ii-analog/)",
+  "turning": "worked out: the 4S racer's, by thrust over weight and over the length of its frame",
+  "rates": "the whoop rates of Oscar Liang's rates guide (https://oscarliang.com/rates/)",
+  "camera": "picked",
+  "radius": "picked",
+  "bounce": "picked: its ducts are its bumpers",
+  "scrape": "picked",
+  "crash": "picked: one took a year of regular wall hits (https://oscarliang.com/mobula6)"
+ },
+ "eye": [
+  0,
+  0.03895,
+  -0.02547
+ ],
+ "cg": [
+  0,
+  0.014,
+  0
+ ]
+}

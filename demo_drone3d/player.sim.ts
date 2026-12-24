@@ -1,5 +1,5 @@
-// The drone a seat flies: drone3d's (`plugins/drone3d/drone3d.sim.ts`), its numbers `world.drone3d.kinds.player`
-// and its two sticks the acts `left` and `right`. Beside a drone's own fields it carries:
+// The drone a seat flies: drone3d's (`plugins/drone3d/drone3d.sim.ts`), the one its `drone` names of
+// `world.drone3d.drones`, and its two sticks the acts `left` and `right`. Beside a drone's own fields it carries:
 //   next   the `order` of the gate to fly next. Flown through, it is the one after it, and after the last the first.
 //   back   where a crash puts it, `{ pos, yaw }`: its slot's start, and then the last gate it flew through.
 //   down   the seconds since it crashed. At its definition's `down` it is put back, hanging still in the air.
@@ -12,9 +12,9 @@ import { through } from './gate.sim.ts'
 // Its motors already hold it up. The drone's nose is −Z, so facing along `yaw` it is turned half way round from it.
 function stand(me: Row, w: W) {
   const { pos, yaw } = me.data.back
-  const { gravity, kinds } = w.world.drone3d
+  const { gravity, drones } = w.world.drone3d
   const half = (yaw + Math.PI) / 2
-  Object.assign(me.data, { pos: [...pos], rot: [0, math.sin(half), 0, math.cos(half)], vel: [0, 0, 0], spin: [0, 0, 0], thrust: thrustOf(kinds[me.kind], gravity, 0), crashed: false, down: 0 })
+  Object.assign(me.data, { pos: [...pos], rot: [0, math.sin(half), 0, math.cos(half)], vel: [0, 0, 0], spin: [0, 0, 0], thrust: thrustOf(drones[me.data.drone], gravity, 0), crashed: false, down: 0 })
 }
 
 export const player: Kind = {

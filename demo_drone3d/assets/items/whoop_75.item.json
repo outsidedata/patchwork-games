@@ -1,0 +1,45 @@
+{
+ "item": "whoop_75",
+ "kind": "modern/fpv/whoop_75",
+ "keys": {
+  "Spinning": true
+ },
+ "materials": [
+  "plastic_black",
+  "plastic_red",
+  "steel_brushed",
+  "fpv_prop_pink",
+  "fpv_shell_white",
+  "fpv_bell_black",
+  "fpv_winding",
+  "fpv_board",
+  "fpv_battery",
+  "fpv_lens"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [
+   {
+    "thing": "whoop_75",
+    "kind": "modern/fpv/whoop_75",
+    "row": 0,
+    "clips": {
+     "spin": {
+      "about": "The four propellers turning, each the other way from its neighbours.",
+      "how": "Always on while the drone flies.",
+      "start": "on",
+      "loop": true,
+      "seconds": 0.13,
+      "animation": "whoop_75 spin"
+     }
+    }
+   }
+  ],
+  "joints": []
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

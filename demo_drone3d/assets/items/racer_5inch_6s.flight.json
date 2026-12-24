@@ -1,0 +1,64 @@
+{
+ "mass": 0.768,
+ "thrust": 78,
+ "motor": 0.03,
+ "drag": {
+  "rotor": [
+   0.3,
+   0.15,
+   0.3
+  ],
+  "air": 0.022
+ },
+ "turning": [
+  1453,
+  111,
+  1221
+ ],
+ "rates": {
+  "pitch": {
+   "center": 180,
+   "max": 700,
+   "expo": 0.5
+  },
+  "yaw": {
+   "center": 180,
+   "max": 700,
+   "expo": 0.5
+  },
+  "roll": {
+   "center": 180,
+   "max": 700,
+   "expo": 0.5
+  }
+ },
+ "radius": 0.15,
+ "bounce": 0.3,
+ "scrape": 0.2,
+ "crash": 6,
+ "camera": 35,
+ "sources": {
+  "mass": "the 4S racer's: both take the same frame, and packs of about the same weight",
+  "thrust": "four 2207 1950KV motors measured on 24 V, 1,992 g each (Five33 Headsup, https://www.miniquadtestbench.com/motors/)",
+  "motor": "picked, under the 4S's 0.039: 6S motors change speed \"more rapidly and consistently\" (https://oscarliang.com/6s-mini-quad-racing-drone)",
+  "rotor": "the 4S racer's, the same propellers",
+  "air": "the 4S racer's, the same frame",
+  "turning": "the 4S racer's, times its thrust over the 4S's",
+  "rates": "inside the racing range of Oscar Liang's rates guide (https://oscarliang.com/rates/)",
+  "camera": "picked, over the 4S racer's: a faster drone flies tipped further",
+  "radius": "picked",
+  "bounce": "picked",
+  "scrape": "picked",
+  "crash": "picked"
+ },
+ "eye": [
+  0,
+  0.03477,
+  -0.07946
+ ],
+ "cg": [
+  0,
+  0.032,
+  0
+ ]
+}

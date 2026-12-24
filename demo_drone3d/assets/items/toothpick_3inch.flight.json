@@ -1,0 +1,64 @@
+{
+ "mass": 0.11,
+ "thrust": 8.6,
+ "motor": 0.03,
+ "drag": {
+  "rotor": [
+   0.068,
+   0.034,
+   0.068
+  ],
+  "air": 0.008
+ },
+ "turning": [
+  1853,
+  140,
+  1557
+ ],
+ "rates": {
+  "pitch": {
+   "center": 250,
+   "max": 800,
+   "expo": 0.5
+  },
+  "yaw": {
+   "center": 250,
+   "max": 800,
+   "expo": 0.5
+  },
+  "roll": {
+   "center": 250,
+   "max": 800,
+   "expo": 0.5
+  }
+ },
+ "radius": 0.095,
+ "bounce": 0.35,
+ "scrape": 0.2,
+ "crash": 8,
+ "camera": 30,
+ "sources": {
+  "mass": "105 to 115 g ready to fly (https://oscarliang.com/3-inch-toothpicks)",
+  "thrust": "8 times its weight, the racing rule of Mini Quad Test Bench (https://www.miniquadtestbench.com/how-to-make-a-miniquad-fast.html); no measured figure was found",
+  "motor": "picked, under the 4S racer's: its propellers are lighter",
+  "rotor": "worked out: the 4S racer's, by the thrust that holds it up over its propellers' tip speed",
+  "air": "worked out: the 4S racer's, by the area of its frame",
+  "turning": "worked out: the 4S racer's, by thrust over weight and over the length of its frame",
+  "rates": "the top of the racing range of Oscar Liang's rates guide (https://oscarliang.com/rates/)",
+  "camera": "picked",
+  "radius": "picked",
+  "bounce": "picked",
+  "scrape": "picked",
+  "crash": "picked"
+ },
+ "eye": [
+  0,
+  0.04483,
+  -0.02962
+ ],
+ "cg": [
+  0,
+  0.017,
+  0
+ ]
+}
