@@ -1,0 +1,359 @@
+{
+  "world": {
+    "defs": "demo_drone3d",
+    "loader": {
+      "assets": {
+        "demo_drone3d": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/demo_drone3d.json",
+          "preload": true
+        },
+        "hills": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/hills.json",
+          "preload": true
+        },
+        "grass": {
+          "type": "texture",
+          "url": "/games/demo_drone3d/assets/ground/grass-color-1024.webp",
+          "wrap": "repeat",
+          "anisotropy": 8
+        },
+        "grassNormal": {
+          "type": "texture",
+          "url": "/games/demo_drone3d/assets/ground/grass-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat",
+          "anisotropy": 8
+        },
+        "rock": {
+          "type": "texture",
+          "url": "/games/demo_drone3d/assets/ground/rock-color-1024.webp",
+          "wrap": "repeat",
+          "anisotropy": 8
+        },
+        "rockNormal": {
+          "type": "texture",
+          "url": "/games/demo_drone3d/assets/ground/rock-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat",
+          "anisotropy": 8
+        }
+      }
+    },
+    "player": {
+      "deadzone": 0.05,
+      "resolution": 500
+    },
+    "drone3d": {
+      "gravity": 9.81,
+      "kinds": {
+        "player": {
+          "mass": 0.768,
+          "thrust": 60,
+          "motor": 0.039,
+          "drag": {
+            "rotor": [
+              0.3,
+              0.15,
+              0.3
+            ],
+            "air": 0.022
+          },
+          "turning": [
+            1115,
+            85,
+            937
+          ],
+          "rates": {
+            "pitch": {
+              "center": 180,
+              "max": 700,
+              "expo": 0.5
+            },
+            "yaw": {
+              "center": 180,
+              "max": 700,
+              "expo": 0.5
+            },
+            "roll": {
+              "center": 180,
+              "max": 700,
+              "expo": 0.5
+            }
+          },
+          "radius": 0.15,
+          "bounce": 0.3,
+          "scrape": 0.2,
+          "crash": 6,
+          "camera": 30
+        }
+      },
+      "mods": {
+        "meets": [
+          "terrain3d",
+          "shapes3d"
+        ]
+      }
+    },
+    "shapes3d": {
+      "kinds": {
+        "post": {
+          "shape": {
+            "box": {
+              "size": [
+                0.3,
+                14,
+                0.3
+              ]
+            }
+          },
+          "look": {
+            "colour": "#e8edf2",
+            "roughness": 0.6
+          }
+        },
+        "bar": {
+          "shape": {
+            "box": {
+              "size": [
+                2.73,
+                0.3,
+                0.3
+              ]
+            }
+          },
+          "look": {
+            "colour": "#2f6fd0",
+            "roughness": 0.6
+          }
+        },
+        "flag": {
+          "shape": {
+            "cylinder": {
+              "radius": 0.06,
+              "height": 5
+            }
+          },
+          "look": {
+            "colour": "#e02f3c",
+            "roughness": 0.6,
+            "sides": 10
+          }
+        }
+      }
+    },
+    "solids": {
+      "mods": {
+        "models": "shapes3d"
+      }
+    },
+    "terrain3d": {
+      "field": "hills",
+      "rings": [
+        {
+          "reach": 128,
+          "seg": 128
+        },
+        {
+          "reach": 512,
+          "seg": 128
+        },
+        {
+          "reach": 2048,
+          "seg": 128
+        }
+      ],
+      "shadowReach": 128,
+      "budget": 8,
+      "preload": true,
+      "seabed": false
+    },
+    "skydome3d": {
+      "day": 1200,
+      "look": {
+        "dayZenith": "#2a63b8",
+        "nightZenith": "#03050e",
+        "dayHorizon": "#e6d6bd",
+        "nightHorizon": "#0d0e1a",
+        "setZenith": "#47386b",
+        "setHorizon": "#fa7a38",
+        "sunHigh": "#fff4dc",
+        "sunLow": "#ff6b29",
+        "moon": "#8cadff",
+        "ground": "#2a1e12",
+        "exposure": 1.05,
+        "nightOpen": 0.35,
+        "sunIntensity": 2.6,
+        "moonIntensity": 0.35,
+        "hemiDay": 0.6,
+        "hemiNight": 0.12,
+        "stars": 1,
+        "haze": 0.0005,
+        "mist": 0.01,
+        "starSize": 0.15,
+        "twinkle": 0.4,
+        "twinkles": 900,
+        "twinkleSpread": 5,
+        "sunShrink": [
+          0.05,
+          0.4
+        ],
+        "sunEdge": 0.85,
+        "moonEdge": 0.9,
+        "moonSize": 0.0045,
+        "radius": 8000,
+        "overcast": 0.2,
+        "envSun": 0.02,
+        "envMix": 0.05,
+        "envIntensity": 0.25
+      },
+      "shadow": {
+        "map": 2048,
+        "half": 45,
+        "near": 1,
+        "far": 1600,
+        "bias": -2e-05,
+        "normalBias": 0.04
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "terrain3d",
+    "skydome3d",
+    "solids",
+    "render3d",
+    "drone3d",
+    "stats"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "render3d": {
+      "camera": {
+        "fov": 83,
+        "near": 0.05,
+        "far": 9000,
+        "at": [
+          0,
+          30,
+          0
+        ],
+        "look": [
+          0,
+          30,
+          10
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "shadows": "soft"
+    },
+    "player": {
+      "seat": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "spin": [
+        0,
+        0,
+        0
+      ],
+      "thrust": 0,
+      "throttle": 0,
+      "yaw": 0,
+      "pitch": 0,
+      "roll": 0,
+      "crashed": false,
+      "next": 0,
+      "back": null,
+      "down": 0
+    },
+    "start": {
+      "slot": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "skydome3d": {
+      "t": 420,
+      "rate": 0,
+      "doy": 172,
+      "lat": 30,
+      "phase": 0.72
+    },
+    "gate": {
+      "order": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "post": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "bar": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "flag": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "skydome3d"
+    }
+  ],
+  "actorsFile": "assets/circuit.actors.json"
+}

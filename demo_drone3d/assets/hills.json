@@ -1,0 +1,23 @@
+{
+  "program": {
+    "world": 1200, "hscale": 32, "sea": 0.5, "flood": false, "out": "hills",
+    "nodes": [
+      { "id": "roll", "op": "noise", "kind": "simplex", "freq": 5, "seed": 5 },
+      { "id": "bumps", "op": "noise", "kind": "simplex", "freq": 40, "seed": 9 },
+      { "id": "hills", "op": "combine", "mode": "lerp", "a": "roll", "b": "bumps", "t": 0.05 }
+    ]
+  },
+  "analysis": { "slopeStep": 1.5, "curveStep": 4, "positionRadius": 18, "occlusionRadius": 30, "occlusionSteps": 5, "cliffProbe": 12, "cliffSlope": 0.5, "cliffDrop": 7, "flatAngle": 0.03, "records": 50000 },
+  "ground": {
+    "compose": "stack",
+    "heightBlend": { "amount": 2, "depth": 0.1 },
+    "far": { "amount": 0.7, "scale": 7.3 },
+    "roughness": 0.95,
+    "layers": [
+      { "name": "grass", "map": "grass", "normal": "grassNormal", "scale": 6, "warp": [{ "freq": 0.02, "amp": 6, "stretch": [1, 1, 1], "rotate": 0 }] },
+      { "name": "rock", "map": "rock", "normal": "rockNormal", "scale": 14, "tri": true, "sharp": 12, "where": [{ "q": "slope", "lo": 0.08, "hi": 0.16 }], "noise": { "freq": 0.12, "amp": 0.8 }, "edge": 0.35 }
+    ]
+  },
+  "surfaces": {},
+  "layers": []
+}
