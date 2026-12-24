@@ -8,7 +8,7 @@ the place `lightlab.art` of world3d's (`plugins/world3d`), every file of it unde
 crowded room, its dog and its bird on the open ground, and its bugs, butterflies on the open ground and flies in the
 hearth room, are its solver's, spawned by world3d (`bear.sim.ts`, `dog.sim.ts`, `bird.sim.ts`, `bug.sim.ts`), and its
 people are the place's crowd (`person.sim.ts`). Its dark room is red and dark while you are in it, by the look its own
-solver gives it; a room that gives none takes the place's. Its definitions are `assets/demo_world3d.json`.
+solver gives it; a room that gives none takes the place's. It has physics, because its solver says so. Its definitions are `assets/demo_world3d.json`.
 
 ## Playing
 

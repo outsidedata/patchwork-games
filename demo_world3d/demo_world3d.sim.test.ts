@@ -101,3 +101,21 @@ test("in the light lab, the bear, the dog and the bird each go at the speed of t
   expect(landed).toBe(true)
   expect(walked).toBe(true)
 }, 240000)
+
+// The light lab has physics because its solver says so (`w3d_physics`): main's scene file says nothing of it. Balls let go
+// in it come to rest on the land, on the sun room's floor and on its wall's top, and one rolled at that wall is stopped.
+test("the light lab has physics from its solver's hint alone, and it and its land are solid", async () => {
+  const { truth, room } = await main()
+  const w = room as unknown as W
+  const R = 0.2
+  w.world.box3d.kinds.wheel = { type: 'dynamic', angularDamping: 2, linearDamping: 0.2, shapes: [{ sphere: { center: [0, 0, 0], radius: R } }] }
+  const ball = (pos: number[], vel = [0, 0, 0]) => w.spawn('wheel', { pos, rot: [0, 0, 0, 1], vel, spin: [0, 0, 0], awake: true })
+  const land = ball([7, 3, -1]), floor = ball([7.29, 1.5, -6.975]), wall = ball([10.43, 4, -9.475]), rolled = ball([7.29, 1, -6.975], [6, 0, 0])
+  let far = 0
+  for (let i = 0; i < 6 / DT; i++) { truth.step(DT); far = Math.max(far, rolled.data.pos[0]) }
+  expect(land.data.pos[1]).toBeCloseTo(R, 1)
+  expect(floor.data.pos[1]).toBeCloseTo(R + 0.02, 1)
+  expect(wall.data.pos[1]).toBeCloseTo(3.2 + R, 1)
+  expect(far).toBeGreaterThan(9)
+  expect(far).toBeLessThan(10.1)
+}, 60000)
