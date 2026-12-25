@@ -23,11 +23,9 @@
       import { loopback } from '#addons/loopback/loopback.addon.ts'
       import GUI from 'lil-gui'
       import { sim } from './demo_drone3d.sim.ts'
-      import { scene as main } from './main.sim.ts'
       import file from './demo_drone3d.scene.json'
-      import { MODES } from '#plugins/drone3d/drone3d.controller.ts'
       import { built } from '#plugins/drone3d/drone3d.build.ts'
-      import parts from '#plugins/drone3d/drone3d.parts.json'
+      import { panel as dronePanel } from '#plugins/drone3d/drone3d.panel.ts'
 
       // Every error the page throws or writes, the last five, shown under the readout.
       const errors = []
@@ -76,47 +74,13 @@
       gui.add(chosen, 'scene', Object.keys(file.prefabs.scenemanager.scenes)).onChange(s => reload('scene', s))
       const room = () => window.__scenes.get(chosen.scene)
 
-      // The drone being flown, set on the seat's own row, and where it is looked at from: its own camera, or
-      // outside, behind it and over it as far as it is big.
+      // The drone being flown: drone3d's own panel, and where the drone is looked at from, its own camera, or outside, behind it
+      // and over it as far as it is big.
       const flying = room().world.drone3d, { drones } = flying
       const me = () => room().rows.find(r => r.kind === 'player')
-      const flown = { drone: main.prefabs.player.drone, view: 'camera' }
-      gui.add(flown, 'drone', Object.keys(drones)).onChange(drone => { Object.assign(me().data, { drone, flight: null }); show() })
+      const flown = { view: 'camera' }
       gui.add(flown, 'view', ['camera', 'outside']).onChange(() => page.client.plugins.render3d.release('dev'))
-
-      // The modeling, and with the realistic one: how the sticks fly the drone, its parts, its tune and the air. All of it is
-      // written in the truth's world, and is this page's only.
-      gui.add(flying, 'modeling', ['simple', 'realistic']).onChange(() => { me().data.flight = null })
-      const real = gui.addFolder('realistic modeling')
-      real.add({ get mode() { return me()?.data.mode ?? 'acro' }, set mode(m) { me().data.mode = m } }, 'mode', Object.keys(MODES)).listen()
-      real.add({ battery: () => { me().data.flight = null } }, 'battery').name('a full battery')
-      const wind = real.addFolder('air').close()
-      wind.add(flying.air.wind, '0', -15, 15, 0.5).name('wind x (m/s)')
-      wind.add(flying.air.wind, '1', -15, 15, 0.5).name('wind z (m/s)')
-      wind.add(flying.air, 'gusts', 0, 10, 0.5)
-      wind.add(flying.air, 'turbulence', 0, 3, 0.05)
-      wind.add(flying.air, 'propwash', 0, 3, 0.05)
-      wind.add(flying.air, 'temperature', -20, 40, 1).name('temperature (°C)')
-      let its = []
-      const show = () => {
-        its.forEach(f => f.destroy())
-        const drone = drones[flown.drone]
-        // `place` is where in the build the number is.
-        const knob = (folder, name, place, ...range) => folder.add(place.slice(0, -1).reduce((o, k) => o[k], drone.build), place.at(-1), ...range).name(name)
-        const build = real.addFolder('parts'), tune = real.addFolder('tune').close()
-        for (const [part, kind] of [['frame', 'frames'], ['motor', 'motors'], ['prop', 'props'], ['battery', 'batteries'], ['esc', 'escs']]) {
-          build.add(drone.build, part, Object.keys({ ...parts[kind], ...flying.parts?.[kind] })).onChange(() => { me().data.flight = null })
-        }
-        knob(build, 'carries (kg)', ['carries'], 0, 0.3, 0.001)
-        for (const axis of ['pitch', 'roll', 'yaw']) for (const [gain, most] of [['p', 150], ['i', 200], ['d', 100], ['f', 300]]) knob(tune, `${axis} ${gain}`, ['tune', axis, gain], 0, most, 1)
-        for (const [name, least, most, step] of [['relax', 1, 50, 1], ['antigravity', 0, 250, 1], ['linear', 0, 150, 1], ['sag', 0, 150, 1], ['idle', 0, 20, 0.5], ['limit', 25, 100, 1], ['turtle', 10, 100, 1]]) knob(tune, name, ['tune', name], least, most, step)
-        knob(tune, 'tpa rate', ['tune', 'tpa', 'rate'], 0, 100, 1)
-        for (const [name, least, most] of [['gyro', 50, 500], ['dterm', 30, 250], ['stick', 10, 100]]) knob(tune, `${name} (Hz)`, ['tune', 'filters', name], least, most, 5)
-        knob(tune, 'rpm filter', ['tune', 'filters', 'rpm'])
-        knob(tune, 'angle limit', ['tune', 'angle', 'limit'], 10, 85, 1)
-        its = [build, tune]
-      }
-      show()
+      const drone = dronePanel(gui)
 
       // Its battery and each of its motors, for the readout.
       const read = () => {
@@ -150,6 +114,7 @@
         try {
           page.input()
           while (owed >= dt) { truth.step(dt); owed -= dt }
+          drone(page.client?.plugins, window.__scenes.get(page.name))
           outside(owed / dt)
           await page.frame(owed / dt)
         } catch (e) { caught(e) }

@@ -15,9 +15,10 @@ and on a full battery, and so does coming down on an empty one.
 
 - It flies with drone3d's realistic modeling. `"modeling": "simple"` in `main.scene.json`, or `modeling` on `dev.html`'s panel, turns it
   off. The wind is `air` beside it.
-- `dev.html`'s panel changes the drone's motors, propellers, battery and the rest while it flies, its mode, its tune and the air, and the
-  readout shows its battery and each motor.
-- The OSD (`"osd": true` in `drone3d`) and the bad signal (`signal` in `postprocess3d`) are in `main.scene.json`.
+- `dev.html` has drone3d's own panel, which changes everything about the drone while it flies: its parts, rates, tune and mode, the air,
+  the camera's angle and field of view, the OSD and the signal. The readout shows its battery and each motor.
+- The OSD (`"osd": true`) and the bad signal (`signal`) are `drone3d`'s in `main.scene.json`. The pilot stands at the start, and the
+  picture gets worse the farther the drone flies from there.
 - Another drone: `dev.html`'s panel, `drone`: the 4S and the 6S 5 inch racers, the 3 inch and the whoop. `view` looks at it
   from outside. The game starts with the `drone` of the `player` prefab in `main.scene.json`.
 - The drones: `assets/demo_drone3d.items.json`, kit items of the library's `pro-ng/kit/modern/fpv/`. Your own rates, a

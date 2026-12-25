@@ -98,16 +98,8 @@
       },
       "effects": [
         {
-          "on": true,
-          "signal": {
-            "snow": 0.7,
-            "tear": 0.06,
-            "bleed": 0.012,
-            "weak": 0.2,
-            "every": 6,
-            "spell": 1.5,
-            "chop": 0.12
-          }
+          "on": false,
+          "signal": {}
         }
       ]
     },
@@ -125,6 +117,16 @@
       },
       "gravity": 9.81,
       "osd": true,
+      "signal": {
+        "on": true,
+        "reach": 250,
+        "snow": 0.7,
+        "tear": 0.06,
+        "bleed": 0.012,
+        "chop": 0.12,
+        "every": 6,
+        "spell": 1.5
+      },
       "mods": {
         "meets": [
           "terrain3d",
