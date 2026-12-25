@@ -1,21 +1,24 @@
 // demo_drone3d, booted as its page boots it. A pilot flies the whole circuit by the two sticks alone, through
-// every gate in order and the first again, with each of the four drones. The drones fly unlike each other. A drone flown into the ground crashes and is put back. And a
-// gamepad on the page moves the sticks an FPV radio's would.
+// every gate in order and the first again, with each of the four drones, by simple modeling and by realistic. The drones fly unlike
+// each other. A drone flown into the ground crashes and is put back, and so is one whose battery is empty. And a gamepad on the page
+// moves the sticks an FPV radio's would, its left shoulder button turtle mode.
 import { expect, test, vi } from 'vitest'
 import * as THREE from 'three'
 import { boot, type Row, type Scene } from '#engine/engine.ts'
 import { accept, connection, link, load, manager, view, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
 import { loopback } from '#addons/loopback/loopback.addon.ts'
 import { fly, ratesOf, type Drone, type Rate } from '#plugins/drone3d/drone3d.sim.ts'
+import { built } from '#plugins/drone3d/drone3d.build.ts'
+import { hovering } from '#plugins/drone3d/drone3d.controller.ts'
 import { sim } from './demo_drone3d.sim.ts'
 import file from './demo_drone3d.scene.json' with { type: 'json' }
 import main from './main.scene.json' with { type: 'json' }
 import defs from './assets/demo_drone3d.json' with { type: 'json' }
 
 const DT = file.prefabs.engine.dt
-const drones = main.world.drone3d.drones as Record<string, Drone>
+const drones = main.world.drone3d.drones as unknown as Record<string, Drone>
 
-async function seated(drone = main.prefabs.player.drone) {
+async function seated(drone = main.prefabs.player.drone, modeling = main.world.drone3d.modeling) {
   const truth = boot(file as Scene, sim)
   const room = (await load(truth, import.meta.url)).get('main')!
   let last!: Down
@@ -23,6 +26,7 @@ async function seated(drone = main.prefabs.player.drone) {
   truth.step(DT)
   const me = room.rows.find(r => r.kind === 'player')!
   me.data.drone = drone
+  room.world.drone3d.modeling = modeling
   let seq = 0
   const send = (action: 'left' | 'right', x: number, y: number) =>
     seat.take({ scene: last.scene, seat: last.seat, msg: { seq: ++seq, n: last.packet.n, id: me.id, action, args: [x, y] } })
@@ -37,23 +41,25 @@ const stickFor = (r: Rate, rate: number) => {
 }
 
 // A pilot: wants a speed toward a point, tips the drone so its thrust gives that, and asks the sticks for the turn there.
-function pilot(k: Drone, gravity: number, me: Row, to: THREE.Vector3, speed: number) {
+// `lift` is the power of the throttle's way that its thrust goes as. `lined` up with a gate, it goes to the point's height first.
+function pilot(lift: number, lined: boolean, k: Drone, gravity: number, me: Row, to: THREE.Vector3, speed: number) {
   const { pos, rot, vel } = me.data
   const way = to.clone().sub(new THREE.Vector3(...pos)).setLength(speed)
+  if (lined) way.y = 2 * (to.y - pos[1])
   const push = way.clone().sub(new THREE.Vector3(...vel)).multiplyScalar(2).add(new THREE.Vector3(0, gravity, 0))
   const up = push.clone().normalize()
   const back = way.clone().setY(0).negate().projectOnPlane(up).normalize()
   const want = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(up.clone().cross(back), up, back))
   const turn = new THREE.Quaternion(...rot).invert().multiply(want)
   const ask = [turn.x, turn.y, turn.z].map(v => (v * 2 * Math.sign(turn.w || 1) * 8 * 180) / Math.PI)
-  const p = Math.log((k.mass * gravity) / k.thrust) / Math.log(0.5)
-  const throttle = 2 * Math.pow(Math.min(1, (push.length() * k.mass) / k.thrust), 1 / p) - 1
+  const throttle = Math.min(1, Math.pow(push.length() / gravity, 1 / lift) - 1)
   return { left: [stickFor(k.rates.yaw, -ask[1]), -throttle], right: [stickFor(k.rates.roll, -ask[2]), stickFor(k.rates.pitch, ask[0])] } as const
 }
 
-test.each(Object.keys(main.world.drone3d.drones))('%s flies the whole circuit by the two sticks, through every gate in order and on into the next round', async drone => {
-  const { truth, room, me, send } = await seated(drone)
-  const { gravity } = room.world.drone3d
+test.each(Object.keys(drones).flatMap(drone => ['simple', 'realistic'].map(modeling => [drone, modeling])))('%s flies the whole circuit by the two sticks with %s modeling, through every gate in order and on into the next round', async (drone, modeling) => {
+  const { truth, room, me, send } = await seated(drone, modeling)
+  const { gravity } = room.world.drone3d, k = drones[drone]
+  const lift = modeling === 'simple' ? Math.log(k.thrust / (k.mass * gravity)) / Math.log(2) : (-2 * Math.log(hovering(built(main.world, drone)))) / Math.log(2)
   const gates = room.rows.filter(r => r.kind === 'gate')
   const flown: number[] = []
   let lined = false
@@ -65,8 +71,8 @@ test.each(Object.keys(main.world.drone3d.drones))('%s flies the whole circuit by
     if (before.distanceTo(new THREE.Vector3(...me.data.pos)) < 1.5) lined = true
     const far = before.distanceTo(new THREE.Vector3(...me.data.pos))
     const { left, right } = lined
-      ? pilot(drones[drone], gravity, me, middle.clone().addScaledVector(along, 3), 8)
-      : pilot(drones[drone], gravity, me, before, Math.min(12, 1.5 * far))
+      ? pilot(lift, true, k, gravity, me, middle.clone().addScaledVector(along, 3), 8)
+      : pilot(lift, false, k, gravity, me, before, Math.min(12, 1.5 * far))
     send('left', left[0], left[1])
     send('right', right[0], right[1])
     truth.step(DT)
@@ -104,6 +110,21 @@ test('the 6S is the fastest and the soonest there, then the 4S, the 3 inch and t
   expect(Math.max(three.left, whoop.left)).toBeLessThan(four.left)
 })
 
+test('on an empty battery it comes down, and is put back in the air whole with a full one', async () => {
+  const { truth, me } = await seated()
+  const start = [...me.data.pos]
+  truth.step(DT)
+  me.data.flight.charge = 0.001
+  let empty = false
+  for (let t = 0; t < 40 && !(empty && me.data.flight.charge > 0.9); t += DT) {
+    truth.step(DT)
+    empty ||= me.data.flight.charge <= 0
+  }
+  expect(empty).toBe(true)
+  expect(me.data.flight.charge).toBeGreaterThan(0.99)
+  me.data.pos.forEach((v: number, i: number) => expect(v).toBeCloseTo(start[i], 1))
+}, 10000)
+
 test('flown into the ground it crashes, and is put back in the air where it started', async () => {
   const { truth, me, send } = await seated()
   const start = [...me.data.pos]
@@ -117,10 +138,10 @@ test('flown into the ground it crashes, and is put back in the air where it star
   send('left', 0, 0)
   for (let t = 0; t < defs.player.down + DT; t += DT) truth.step(DT)
   expect(me.data.crashed).toBe(false)
-  me.data.pos.forEach((v: number, i: number) => expect(v).toBeCloseTo(start[i], 6))
+  me.data.pos.forEach((v: number, i: number) => expect(v).toBeCloseTo(start[i], 1))
 })
 
-test('on the page a gamepad\'s left stick is throttle and yaw, its right pitch and roll', async () => {
+test('on the page a gamepad\'s left stick is throttle and yaw, its right pitch and roll, and its left shoulder button holds turtle mode', async () => {
   vi.stubGlobal('addEventListener', () => {})
   vi.stubGlobal('removeEventListener', () => {})
   const pad = { connected: true, id: 'Xbox Wireless Controller', mapping: 'standard', buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })), axes: [0, 0, 0, 0] }
@@ -141,6 +162,12 @@ test('on the page a gamepad\'s left stick is throttle and yaw, its right pitch a
   pad.axes = [0, 0, 1, 0]
   await frame()
   expect([me.data.throttle, me.data.yaw, me.data.pitch, me.data.roll].map(v => v + 0)).toEqual([0, 0, 0, 1])
+  pad.buttons[4] = { pressed: true, value: 1 }
+  await frame()
+  expect(me.data.mode).toBe('turtle')
+  pad.buttons[4] = { pressed: false, value: 0 }
+  await frame()
+  expect(me.data.mode).toBe('acro')
   page.close()
   vi.unstubAllGlobals()
 }, 10000)

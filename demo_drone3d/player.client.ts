@@ -1,14 +1,20 @@
-// The seat's two sticks and its camera, both drone3d's, which draws the drone too.
+// The seat's two sticks and its camera, both drone3d's, which draws the drone too. The left shoulder button, held, is turtle mode,
+// which flips a drone on its back over by the right stick.
 import type { Row } from '#engine/engine.ts'
 import type { Plugins } from '#engine/browser.ts'
-import type { Binds } from '#plugins/player/player.plugin.ts'
+import { possessed, type Binds } from '#plugins/player/player.plugin.ts'
 
 let ours = false
+let flown = '' // the mode it was in when the button went down
 
 export function setup(row: Row, plugins: Plugins) {
   ours = row.data.mine === true
   if (!ours) return
-  plugins.player.bind({ stick: plugins.drone3d.sticks } satisfies Binds)
+  const turtle = (held: number): [string, string] => {
+    if (held) flown = possessed(plugins.wire.rows)!.data.mode
+    return ['mode', held ? 'turtle' : flown]
+  }
+  plugins.player.bind({ stick: plugins.drone3d.sticks, hold: [{ keys: ['Pad4'], send: turtle }] } satisfies Binds)
   plugins.drone3d.follow(row.id)
 }
 

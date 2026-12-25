@@ -112,6 +112,17 @@
       ]
     },
     "drone3d": {
+      "modeling": "realistic",
+      "air": {
+        "temperature": 20,
+        "wind": [
+          1.5,
+          0
+        ],
+        "gusts": 1,
+        "turbulence": 0.15,
+        "propwash": 1
+      },
       "gravity": 9.81,
       "osd": true,
       "mods": {
@@ -161,6 +172,91 @@
           "scrape": 0.2,
           "crash": 6,
           "camera": 30,
+          "build": {
+            "frame": "racer_5inch",
+            "motor": "2207_2550",
+            "prop": "5.1x4.3x3",
+            "battery": "lipo_4s_1500",
+            "esc": "45a",
+            "carries": 0.06,
+            "watts": 8,
+            "throttle": {
+              "hover": 0.5
+            },
+            "rates": {
+              "type": "actual",
+              "pitch": {
+                "center": 180,
+                "max": 700,
+                "expo": 0.5
+              },
+              "yaw": {
+                "center": 180,
+                "max": 700,
+                "expo": 0.5
+              },
+              "roll": {
+                "center": 180,
+                "max": 700,
+                "expo": 0.5
+              }
+            },
+            "tune": {
+              "pitch": {
+                "p": 47,
+                "i": 84,
+                "d": 34,
+                "f": 125
+              },
+              "yaw": {
+                "p": 45,
+                "i": 80,
+                "d": 0,
+                "f": 120
+              },
+              "roll": {
+                "p": 45,
+                "i": 80,
+                "d": 30,
+                "f": 120
+              },
+              "relax": 15,
+              "antigravity": 80,
+              "tpa": {
+                "rate": 65,
+                "breakpoint": 1350
+              },
+              "linear": 0,
+              "sag": 0,
+              "idle": 5.5,
+              "limit": 100,
+              "filters": {
+                "gyro": 250,
+                "dterm": 75,
+                "stick": 30,
+                "rpm": true
+              },
+              "angle": {
+                "strength": 50,
+                "limit": 60
+              },
+              "horizon": 75,
+              "trainer": 20,
+              "hold": {
+                "climb": 5,
+                "deadband": 20
+              },
+              "rescue": {
+                "height": 30,
+                "speed": 10
+              },
+              "launch": {
+                "throttle": 20,
+                "angle": 45
+              },
+              "turtle": 42
+            }
+          },
           "eye": [
             0,
             0.03307,
@@ -211,6 +307,91 @@
           "scrape": 0.2,
           "crash": 6,
           "camera": 35,
+          "build": {
+            "frame": "racer_5inch",
+            "motor": "2207_1950",
+            "prop": "5.1x4.3x3",
+            "battery": "lipo_6s_1100",
+            "esc": "45a",
+            "carries": 0.06,
+            "watts": 8,
+            "throttle": {
+              "hover": 0.5
+            },
+            "rates": {
+              "type": "actual",
+              "pitch": {
+                "center": 180,
+                "max": 700,
+                "expo": 0.5
+              },
+              "yaw": {
+                "center": 180,
+                "max": 700,
+                "expo": 0.5
+              },
+              "roll": {
+                "center": 180,
+                "max": 700,
+                "expo": 0.5
+              }
+            },
+            "tune": {
+              "pitch": {
+                "p": 47,
+                "i": 84,
+                "d": 34,
+                "f": 125
+              },
+              "yaw": {
+                "p": 45,
+                "i": 80,
+                "d": 0,
+                "f": 120
+              },
+              "roll": {
+                "p": 45,
+                "i": 80,
+                "d": 30,
+                "f": 120
+              },
+              "relax": 15,
+              "antigravity": 80,
+              "tpa": {
+                "rate": 65,
+                "breakpoint": 1350
+              },
+              "linear": 0,
+              "sag": 0,
+              "idle": 5.5,
+              "limit": 100,
+              "filters": {
+                "gyro": 250,
+                "dterm": 75,
+                "stick": 30,
+                "rpm": true
+              },
+              "angle": {
+                "strength": 50,
+                "limit": 60
+              },
+              "horizon": 75,
+              "trainer": 20,
+              "hold": {
+                "climb": 5,
+                "deadband": 20
+              },
+              "rescue": {
+                "height": 30,
+                "speed": 10
+              },
+              "launch": {
+                "throttle": 20,
+                "angle": 45
+              },
+              "turtle": 36
+            }
+          },
           "eye": [
             0,
             0.03477,
@@ -261,6 +442,91 @@
           "scrape": 0.2,
           "crash": 8,
           "camera": 30,
+          "build": {
+            "frame": "toothpick_3inch",
+            "motor": "1204_5000",
+            "prop": "3x1.8x2",
+            "battery": "lipo_4s_450",
+            "esc": "12a",
+            "carries": 0.012,
+            "watts": 4,
+            "throttle": {
+              "hover": 0.5
+            },
+            "rates": {
+              "type": "actual",
+              "pitch": {
+                "center": 250,
+                "max": 800,
+                "expo": 0.5
+              },
+              "yaw": {
+                "center": 250,
+                "max": 800,
+                "expo": 0.5
+              },
+              "roll": {
+                "center": 250,
+                "max": 800,
+                "expo": 0.5
+              }
+            },
+            "tune": {
+              "pitch": {
+                "p": 47,
+                "i": 84,
+                "d": 34,
+                "f": 125
+              },
+              "yaw": {
+                "p": 45,
+                "i": 80,
+                "d": 0,
+                "f": 120
+              },
+              "roll": {
+                "p": 45,
+                "i": 80,
+                "d": 30,
+                "f": 120
+              },
+              "relax": 15,
+              "antigravity": 80,
+              "tpa": {
+                "rate": 65,
+                "breakpoint": 1350
+              },
+              "linear": 0,
+              "sag": 0,
+              "idle": 3,
+              "limit": 100,
+              "filters": {
+                "gyro": 250,
+                "dterm": 75,
+                "stick": 30,
+                "rpm": true
+              },
+              "angle": {
+                "strength": 50,
+                "limit": 60
+              },
+              "horizon": 75,
+              "trainer": 20,
+              "hold": {
+                "climb": 5,
+                "deadband": 20
+              },
+              "rescue": {
+                "height": 30,
+                "speed": 10
+              },
+              "launch": {
+                "throttle": 20,
+                "angle": 25
+              },
+              "turtle": 34
+            }
+          },
           "eye": [
             0,
             0.04483,
@@ -311,6 +577,91 @@
           "scrape": 0.1,
           "crash": 14,
           "camera": 20,
+          "build": {
+            "frame": "whoop_75",
+            "motor": "1102_22000",
+            "prop": "1.77x1.4x3",
+            "battery": "lihv_1s_480",
+            "esc": "12a",
+            "carries": 0.0045,
+            "watts": 2.5,
+            "throttle": {
+              "hover": 0.5
+            },
+            "rates": {
+              "type": "actual",
+              "pitch": {
+                "center": 250,
+                "max": 1100,
+                "expo": 0.55
+              },
+              "yaw": {
+                "center": 300,
+                "max": 900,
+                "expo": 0.55
+              },
+              "roll": {
+                "center": 250,
+                "max": 1100,
+                "expo": 0.55
+              }
+            },
+            "tune": {
+              "pitch": {
+                "p": 47,
+                "i": 84,
+                "d": 34,
+                "f": 125
+              },
+              "yaw": {
+                "p": 45,
+                "i": 80,
+                "d": 0,
+                "f": 120
+              },
+              "roll": {
+                "p": 45,
+                "i": 80,
+                "d": 30,
+                "f": 120
+              },
+              "relax": 15,
+              "antigravity": 80,
+              "tpa": {
+                "rate": 65,
+                "breakpoint": 1350
+              },
+              "linear": 0,
+              "sag": 0,
+              "idle": 5.5,
+              "limit": 100,
+              "filters": {
+                "gyro": 250,
+                "dterm": 75,
+                "stick": 30,
+                "rpm": true
+              },
+              "angle": {
+                "strength": 50,
+                "limit": 60
+              },
+              "horizon": 75,
+              "trainer": 20,
+              "hold": {
+                "climb": 5,
+                "deadband": 20
+              },
+              "rescue": {
+                "height": 30,
+                "speed": 10
+              },
+              "launch": {
+                "throttle": 20,
+                "angle": 45
+              },
+              "turtle": 42
+            }
+          },
           "eye": [
             0,
             0.03895,
@@ -547,7 +898,9 @@
       "crashed": false,
       "next": 0,
       "back": null,
-      "down": 0
+      "down": 0,
+      "mode": "acro",
+      "flight": null
     },
     "start": {
       "slot": 0,

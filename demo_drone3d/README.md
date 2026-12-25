@@ -8,14 +8,20 @@ A circuit of twelve gates over hills, flown from the camera of a racing drone wi
 
 - Left stick: throttle up and down, yaw across. At rest it holds the drone's height when the drone is level.
 - Right stick: pitch up and down, roll across.
+- Left shoulder button, held: turtle mode. On its back, push the right stick and the drone flips over.
 
-The gate to fly next is lit orange. A crash puts the drone back at the last gate it flew through.
+The gate to fly next is lit orange. A crash puts the drone back at the last gate it flew through, whole
+and on a full battery, and so does coming down on an empty one.
 
+- It flies with drone3d's realistic modeling. `"modeling": "simple"` in `main.scene.json`, or `modeling` on `dev.html`'s panel, turns it
+  off. The wind is `air` beside it.
+- `dev.html`'s panel changes the drone's motors, propellers, battery and the rest while it flies, its mode, its tune and the air, and the
+  readout shows its battery and each motor.
 - The OSD (`"osd": true` in `drone3d`) and the bad signal (`signal` in `postprocess3d`) are in `main.scene.json`.
 - Another drone: `dev.html`'s panel, `drone`: the 4S and the 6S 5 inch racers, the 3 inch and the whoop. `view` looks at it
   from outside. The game starts with the `drone` of the `player` prefab in `main.scene.json`.
-- The drones: `assets/demo_drone3d.items.json`, kit items of the library's `pro-ng/kit/modern/fpv/`. Your own rates and every
-  other number a drone flies by are in its `<drone>.flight.json` there. `yarn bake demo_drone3d` brings them in.
+- The drones: `assets/demo_drone3d.items.json`, kit items of the library's `pro-ng/kit/modern/fpv/`. Your own rates, a
+  drone's parts and every other number it flies by are in its `<drone>.flight.json` there. `yarn bake demo_drone3d` brings them in.
 - The course: the list of gates in `assets/circuit.mjs`, which writes `assets/circuit.actors.json`:
   `node --experimental-strip-types games/demo_drone3d/assets/circuit.mjs`, from the repo's root. The openings are
   MultiGP's 7 by 6 feet.

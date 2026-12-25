@@ -37,6 +37,91 @@
  "scrape": 0.1,
  "crash": 14,
  "camera": 20,
+ "build": {
+  "frame": "whoop_75",
+  "motor": "1102_22000",
+  "prop": "1.77x1.4x3",
+  "battery": "lihv_1s_480",
+  "esc": "12a",
+  "carries": 0.0045,
+  "watts": 2.5,
+  "throttle": {
+   "hover": 0.5
+  },
+  "rates": {
+   "type": "actual",
+   "pitch": {
+    "center": 250,
+    "max": 1100,
+    "expo": 0.55
+   },
+   "yaw": {
+    "center": 300,
+    "max": 900,
+    "expo": 0.55
+   },
+   "roll": {
+    "center": 250,
+    "max": 1100,
+    "expo": 0.55
+   }
+  },
+  "tune": {
+   "pitch": {
+    "p": 47,
+    "i": 84,
+    "d": 34,
+    "f": 125
+   },
+   "yaw": {
+    "p": 45,
+    "i": 80,
+    "d": 0,
+    "f": 120
+   },
+   "roll": {
+    "p": 45,
+    "i": 80,
+    "d": 30,
+    "f": 120
+   },
+   "relax": 15,
+   "antigravity": 80,
+   "tpa": {
+    "rate": 65,
+    "breakpoint": 1350
+   },
+   "linear": 0,
+   "sag": 0,
+   "idle": 5.5,
+   "limit": 100,
+   "filters": {
+    "gyro": 250,
+    "dterm": 75,
+    "stick": 30,
+    "rpm": true
+   },
+   "angle": {
+    "strength": 50,
+    "limit": 60
+   },
+   "horizon": 75,
+   "trainer": 20,
+   "hold": {
+    "climb": 5,
+    "deadband": 20
+   },
+   "rescue": {
+    "height": 30,
+    "speed": 10
+   },
+   "launch": {
+    "throttle": 20,
+    "angle": 45
+   },
+   "turtle": 42
+  }
+ },
  "sources": {
   "mass": "the BetaFPV Meteor75 Pro II with its 480 mAh battery (https://oscarliang.com/betafpv-meteor75-pro-ii-analog/)",
   "thrust": "worked out: a whoop holds itself up at about 45% throttle (https://oscarliang.com/mobula6), and thrust goes as the square of it, 4.9 times its weight",
@@ -49,7 +134,12 @@
   "radius": "picked",
   "bounce": "picked: its ducts are its bumpers",
   "scrape": "picked",
-  "crash": "picked: one took a year of regular wall hits (https://oscarliang.com/mobula6)"
+  "crash": "picked: one took a year of regular wall hits (https://oscarliang.com/mobula6)",
+  "build": "the BetaFPV Meteor75 Pro II's, which it is made after: 1102 22000KV, 45 mm propellers of three blades, a 1S 480 (https://oscarliang.com/betafpv-meteor75-pro-ii-analog/)",
+  "carries": "worked out, so that it weighs what its class does",
+  "watts": "a guess at its camera and video",
+  "hover": "the middle, where a gamepad's stick springs back to",
+  "tune": "Betaflight's defaults (https://github.com/betaflight/betaflight/blob/master/src/main/flight/pid.h); its stick, horizon, trainer, hold, rescue and launch: picked inside its ranges; turtle: picked, just over what flips it"
  },
  "eye": [
   0,
