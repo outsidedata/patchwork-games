@@ -90,8 +90,30 @@
       "deadzone": 0.05,
       "resolution": 500
     },
+    "postprocess3d": {
+      "mods": {
+        "behaviors": [
+          "drone3d"
+        ]
+      },
+      "effects": [
+        {
+          "on": true,
+          "signal": {
+            "snow": 0.7,
+            "tear": 0.06,
+            "bleed": 0.012,
+            "weak": 0.2,
+            "every": 6,
+            "spell": 1.5,
+            "chop": 0.12
+          }
+        }
+      ]
+    },
     "drone3d": {
       "gravity": 9.81,
+      "osd": true,
       "mods": {
         "meets": [
           "terrain3d",
@@ -457,6 +479,7 @@
     "skydome3d",
     "solids",
     "render3d",
+    "postprocess3d",
     "drone3d",
     "stats"
   ],

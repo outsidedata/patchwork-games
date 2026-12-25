@@ -11,6 +11,7 @@ A circuit of twelve gates over hills, flown from the camera of a racing drone wi
 
 The gate to fly next is lit orange. A crash puts the drone back at the last gate it flew through.
 
+- The OSD (`"osd": true` in `drone3d`) and the bad signal (`signal` in `postprocess3d`) are in `main.scene.json`.
 - Another drone: `dev.html`'s panel, `drone`: the 4S and the 6S 5 inch racers, the 3 inch and the whoop. `view` looks at it
   from outside. The game starts with the `drone` of the `player` prefab in `main.scene.json`.
 - The drones: `assets/demo_drone3d.items.json`, kit items of the library's `pro-ng/kit/modern/fpv/`. Your own rates and every
