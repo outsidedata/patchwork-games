@@ -18,11 +18,15 @@
         "Shift"
       ],
       "drag": "Mouse1",
-      "grab": "Mouse2",
-      "punt": "Mouse0",
-      "grab2": "e",
-      "punt2": "f",
-      "go": "g"
+      "go": "g",
+      "pull": [
+        "Mouse2",
+        "e"
+      ],
+      "launch": [
+        "Mouse0",
+        "f"
+      ]
     },
     "go": "main",
     "walk": {
@@ -50,19 +54,15 @@
         "block",
         "safe"
       ],
-      "reach": 9,
       "lift": 1500,
-      "launch": 22,
-      "punt": {
-        "reach": 12,
-        "impulse": 1500
-      },
+      "launch": 30,
       "hold": {
-        "dist": 2.2,
-        "pull": 14,
-        "most": 30,
-        "calm": 0.2,
-        "drop": 2.5
+        "gap": 1.5,
+        "low": 0.05,
+        "rate": 16,
+        "most": 40,
+        "slack": 1.2,
+        "jam": 0.5
       },
       "flash": 0.25,
       "model": "g95",
@@ -88,6 +88,28 @@
         "aim": "#ffb347",
         "hold": "#ff7a1a",
         "refused": "#ff3b3b"
+      },
+      "wide": 0.25,
+      "catch": 3.2,
+      "pull": {
+        "reach": 25,
+        "slow": 4,
+        "fast": 16,
+        "grip": 7,
+        "lose": 0.6
+      },
+      "blast": {
+        "reach": 14,
+        "speed": 17,
+        "most": 6000
+      },
+      "bolt": {
+        "count": 3,
+        "joints": 14,
+        "wide": 0.007,
+        "jag": 0.05,
+        "skin": 0.4,
+        "colour": "#ffb25a"
       }
     }
   },

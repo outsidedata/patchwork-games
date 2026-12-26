@@ -15,6 +15,8 @@ import { def } from '#plugins/loader/loader.sim.ts'
 let ours = false
 // The gravity gun's model in the overlay, the reticle over the world, and the overlay's lights.
 let gun: any, asked = false, reticle: any, lights: any
+// The g95's muzzle in its own space, and the lightning from it.
+let muzzle: any, bolts: any[] = []
 const DEG = Math.PI / 180
 
 export function setup(row: Row, plugins: Plugins) {
@@ -25,12 +27,10 @@ export function setup(row: Row, plugins: Plugins) {
   // chasecamera3d looks along (sin yaw, cos yaw), so a larger yaw turns the view left: right on the
   // mouse is less yaw. A larger pitch lifts the camera over the eye and looks down.
   const look = (dx: number, dy: number): Input => ['look', -dx * k.sens, dy * k.sens]
-  // Each act the definition's `keys` names a key for; a scene without a gun has no grab or punt.
+  // Each act the definition's `keys` names a key for; a scene without a gun has no pull or launch.
   const press: Record<string, Input> = {}
-  for (const act of ['fire', 'blast', 'go', 'grab', 'punt']) if (keys[act]) press[keys[act]] = [act]
-  if (keys.grab2) press[keys.grab2] = ['grab']
-  if (keys.punt2) press[keys.punt2] = ['punt']
-  const hold = (['up', 'down', 'fast'] as const).filter(a => keys[a]).map(a => ({ keys: keys[a], send: (v: number): Input => [a, v] }))
+  for (const act of ['fire', 'blast', 'go', 'launch']) for (const key of [keys[act] ?? []].flat()) press[key] = [act]
+  const hold = (['up', 'down', 'fast', 'pull'] as const).filter(a => keys[a]).map(a => ({ keys: keys[a], send: (v: number): Input => [a, v] }))
   plugins.player.bind({
     stick: [{ keys: keys.stick, send: (x, y) => ['stick', x, y] }],
     hold,
@@ -61,6 +61,16 @@ function model(plugins: Plugins, name: string) {
     if (!o.isMesh) return
     for (const m of Array.isArray(o.material) ? o.material : [o.material]) plugins.render3d.dress(m)
   })
+  // the muzzle: the middle of the model's foremost vertices, which look along -z
+  const T = plugins.render3d.THREE
+  gun.updateMatrixWorld(true)
+  const points: any[] = []
+  gun.traverse((o: any) => {
+    const at = o.isMesh && o.geometry.attributes.position
+    for (let i = 0; at && i < at.count; i++) points.push(new T.Vector3().fromBufferAttribute(at, i).applyMatrix4(o.matrixWorld))
+  })
+  const front = points.reduce((z, q) => Math.min(z, q.z), Infinity)
+  muzzle = new T.Box3().setFromPoints(points.filter(q => q.z < front + 0.005)).getCenter(new T.Vector3())
   plugins.render3d.overlay.scene.add(gun)
   return gun
 }
@@ -92,14 +102,14 @@ function light(plugins: Plugins) {
 }
 
 // The gun's look: the reticle in the middle of the view, in the definition's `reticle.idle` colour,
-// `aim` while a body it can grab is under it, `hold` while it holds one, `refused` for `flash`
-// seconds after a body too heavy refused it; and the g95 at `view.at` from the camera, turned by
-// `view.turn` degrees, kicked back `view.kick` metres for `flash` seconds after a punt or a throw.
+// `aim` while a body it can pull is under it, `hold` while it drags or carries one, `refused` while
+// one too heavy is under it; and the g95 at `view.at` from the camera, turned by
+// `view.turn` degrees, kicked back `view.kick` metres for `flash` seconds after a blast or a launch, and the lightning.
 function aimGun(row: Row, plugins: Plugins, g: any) {
   const T = plugins.render3d.THREE
   const camera = plugins.render3d.camera
   if (!camera) return
-  const d = row.data
+  const s = row.data.gun
   const r = g.reticle
   if (!reticle) {
     reticle = new T.Mesh(new T.RingGeometry(r.size * 0.6, r.size, 24), new T.MeshBasicMaterial({ color: r.idle, depthTest: false, transparent: true }))
@@ -109,8 +119,8 @@ function aimGun(row: Row, plugins: Plugins, g: any) {
   camera.updateMatrixWorld(true)
   reticle.position.copy(new T.Vector3(0, 0, -1).applyMatrix4(camera.matrixWorld))
   reticle.quaternion.copy(camera.quaternion)
-  const fresh = d.flash && d.flash.age < g.flash
-  const colour = d.holding >= 0 ? r.hold : fresh && d.flash.what === 'refused' ? r.refused : d.aim ? r.aim : r.idle
+  const fresh = s.flash && s.flash.age < g.flash
+  const colour = s.mode !== 'idle' ? r.hold : s.aim === 'heavy' ? r.refused : s.aim === 'take' ? r.aim : r.idle
   reticle.material.color.set(colour)
 
   const m = model(plugins, g.model)
@@ -123,10 +133,51 @@ function aimGun(row: Row, plugins: Plugins, g: any) {
     overlay.far = v.far
     overlay.updateProjectionMatrix()
   }
-  const kicked = fresh && (d.flash.what === 'punt' || d.flash.what === 'launch') ? v.kick * (1 - d.flash.age / g.flash) : 0
+  const kicked = fresh && (s.flash.what === 'blast' || s.flash.what === 'launch') ? v.kick * (1 - s.flash.age / g.flash) : 0
   m.position.copy(camera.localToWorld(new T.Vector3(v.at[0], v.at[1], v.at[2] + kicked)))
   m.quaternion.copy(camera.quaternion).multiply(new T.Quaternion().setFromEuler(new T.Euler(v.turn[0] * DEG, v.turn[1] * DEG, v.turn[2] * DEG)))
   m.scale.setScalar(v.scale)
+  m.updateMatrixWorld(true)
+  lightning(row, plugins, g, m.localToWorld(muzzle.clone()), fresh)
+}
+
+// Lightning in the world from the muzzle: to the body the gun drags or carries, and for `flash` seconds
+// to the point a blast or a launch struck. Each of `bolt.count` bolts is a jagged ribbon facing the eye,
+// new every frame, `bolt.joints` joints long, `bolt.wide` metres wide and strayed by up to `bolt.jag` of its length.
+function lightning(row: Row, plugins: Plugins, g: any, from: any, fresh: boolean) {
+  const T = plugins.render3d.THREE, s = row.data.gun, k = g.bolt
+  if (!bolts.length) {
+    for (let i = 0; i < k.count; i++) {
+      const shape = new T.BufferGeometry()
+      shape.setAttribute('position', new T.BufferAttribute(new Float32Array((k.joints + 1) * 6), 3))
+      shape.setIndex(Array.from({ length: k.joints }, (_, j) => [2 * j, 2 * j + 1, 2 * j + 2, 2 * j + 1, 2 * j + 3, 2 * j + 2]).flat())
+      const o = new T.Mesh(shape, new T.MeshBasicMaterial({ color: k.colour, side: T.DoubleSide, transparent: true, depthWrite: false }))
+      o.frustumCulled = false
+      plugins.render3d.scene.add(o)
+      bolts.push(o)
+    }
+  }
+  const body = s.mode === 'idle' ? undefined : plugins.wire.rows.find(r => r.id === s.id)
+  const struck = fresh && (s.flash.what === 'blast' || s.flash.what === 'launch') ? s.flash.at : undefined
+  const end = body?.data.pos ?? struck
+  const eye = plugins.render3d.camera.position
+  for (const o of bolts) {
+    o.visible = !!end
+    if (!end) continue
+    const way = new T.Vector3().fromArray(end).sub(from)
+    // short of a body's middle, so the bolt is seen to meet its near side
+    if (body) way.setLength(Math.max(0.1, way.length() - k.skin))
+    const side = way.clone().cross(eye.clone().sub(from)).normalize(), up = side.clone().cross(way).normalize()
+    const at = o.geometry.attributes.position, p = new T.Vector3()
+    for (let i = 0; i <= k.joints; i++) {
+      const stray = Math.sin(Math.PI * i / k.joints) * k.jag * way.length()
+      p.copy(from).addScaledVector(way, i / k.joints)
+        .addScaledVector(side, (Math.random() * 2 - 1) * stray).addScaledVector(up, (Math.random() * 2 - 1) * stray)
+      at.setXYZ(2 * i, p.x + side.x * k.wide / 2, p.y + side.y * k.wide / 2, p.z + side.z * k.wide / 2)
+      at.setXYZ(2 * i + 1, p.x - side.x * k.wide / 2, p.y - side.y * k.wide / 2, p.z - side.z * k.wide / 2)
+    }
+    at.needsUpdate = true
+  }
 }
 
 export function remove(plugins: Plugins) {
@@ -135,6 +186,11 @@ export function remove(plugins: Plugins) {
     reticle.geometry.dispose()
     reticle.material.dispose()
   }
+  for (const o of bolts) {
+    plugins.render3d.scene.remove(o)
+    o.geometry.dispose()
+    o.material.dispose()
+  }
   if (gun) plugins.render3d.overlay.scene.remove(gun)
   if (lights) plugins.render3d.overlay.scene.remove(lights.sun, lights.sun.target, lights.sky)
   if (ours) plugins.player.unbind()
@@ -142,4 +198,6 @@ export function remove(plugins: Plugins) {
   asked = false
   reticle = undefined
   lights = undefined
+  muzzle = undefined
+  bolts = []
 }
