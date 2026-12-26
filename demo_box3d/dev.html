@@ -20,12 +20,13 @@
       // `window.__page` for the profilers (benchmarking-a-game). The frame rate is three's stats panel,
       // the stats plugin, at the top left.
       //
-      // The keys are the testbed's own (devBinds, below), so no click takes the pointer and the panel is
-      // clicked freely: W and S fly forward and back, A and D turn left and right, E and Q tilt up and
-      // down, Shift climbs and Control sinks, the wheel, turned anywhere but over the panel, paces, and
-      // the player's own `fire` and `blast` keys (`assets/demo_box3d.json`) fire a ball from the eye and
-      // set off an explosion where it looks; its `go` key goes to the other scene, and in grav R grabs
-      // and drops with the gravity gun and T punts and throws.
+      // In grav the keys and the mouse are the scene's own (`assets/grav.json`): a click takes the pointer,
+      // the mouse aims the gravity gun, its right button grabs and drops and its left throws and shoves.
+      // In main the keys are the testbed's own (devBinds, below), so no click takes the pointer: W and S
+      // fly forward and back, A and D turn left and right, E and Q tilt up and down, Shift climbs and
+      // Control sinks, the wheel, turned anywhere but over the panel, paces, and the player's own `fire`
+      // and `blast` keys (`assets/demo_box3d.json`) fire a ball from the eye and set off an explosion
+      // where it looks; its `go` key goes to grav.
       //
       // The panel tweaks a copy of the scene's `world.box3d`, laid into the truth's world and the page's
       // a quarter second after the last change, each part the way box3d takes it:
@@ -78,7 +79,7 @@
       const truth = boot(file, sim)
       window.__scenes = await load(truth, import.meta.url)
       let client
-      // The testbed's own keys, bound in place of whatever the seat's look binds.
+      // The testbed's own keys, bound in main in place of what the seat's look binds.
       const TURN = 1.4, TILT = 0.9 // radians a second
       let turned = performance.now()
       const devBinds = {
@@ -87,7 +88,7 @@
           { keys: ['Shift'], send: v => ['up', v] },
           { keys: ['Control'], send: v => ['down', v] },
         ],
-        press: { [defs.player.keys.fire]: ['fire'], [defs.player.keys.blast]: ['blast'], [defs.player.keys.go]: ['go'], r: ['grab'], t: ['punt'] },
+        press: { [defs.player.keys.fire]: ['fire'], [defs.player.keys.blast]: ['blast'], [defs.player.keys.go]: ['go'] },
         every: held => {
           const now = performance.now(), dt = Math.min((now - turned) / 1000, 0.1)
           turned = now
@@ -99,7 +100,7 @@
       const page = view(link(loopback(accept(manager(truth)))), file, import.meta.url, (me, scene) => {
         client = me
         const player = me.plugins.player
-        if (player) { const bind = player.bind.bind(player); player.bind = () => bind(devBinds) }
+        if (player) { const bind = player.bind.bind(player); player.bind = table => bind(page.name === 'grav' ? table : devBinds) }
         for (const surface of [me.plugins.render3d ?? me.plugins.render2d, me.plugins.ui]) {
           if (!surface) continue
           const canvas = document.createElement('canvas')
@@ -115,10 +116,17 @@
       const room = () => window.__scenes.get(chosen.scene)
 
       // The panel: the scene, chosen from the manager's table, the page loaded again on it. Keys typed
-      // into it and the wheel turned over it reach neither this page nor the eye, so the wheel scrolls
-      // the panel.
+      // into it, clicks on it and the wheel turned over it reach neither this page nor the eye, so the
+      // wheel scrolls the panel, and after a click the focus goes back to the page unless it went into a
+      // number to type or a list to pick from.
       const gui = new GUI({ title: 'demo_box3d dev' })
-      for (const type of ['keydown', 'keyup', 'wheel']) gui.domElement.addEventListener(type, e => e.stopPropagation())
+      for (const type of ['keydown', 'keyup', 'click', 'mousedown', 'contextmenu', 'wheel'])
+        gui.domElement.addEventListener(type, e => e.stopPropagation())
+      gui.domElement.addEventListener('pointerup', () => requestAnimationFrame(() => {
+        const at = document.activeElement
+        if (gui.domElement.contains(at) && at.tagName !== 'SELECT' && !(at.tagName === 'INPUT' && (at.type === 'text' || at.type === 'number'))) at.blur()
+      }))
+      addEventListener('change', e => { if (gui.domElement.contains(e.target)) e.target.blur() })
       const chosen = { scene: file.prefabs.scenemanager.entry }
       const reload = (key, value) => {
         const url = new URL(location.href)
