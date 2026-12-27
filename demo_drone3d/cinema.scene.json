@@ -1,0 +1,486 @@
+{
+  "world": {
+    "defs": "demo_drone3d",
+    "loader": {
+      "assets": {
+        "demo_drone3d": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/demo_drone3d.json",
+          "preload": true
+        },
+        "hills": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/hills.json",
+          "preload": true
+        },
+        "grass": {
+          "type": "texture",
+          "url": "/games/demo_drone3d/assets/ground/grass-color-1024.webp",
+          "wrap": "repeat",
+          "anisotropy": 8
+        },
+        "grassNormal": {
+          "type": "texture",
+          "url": "/games/demo_drone3d/assets/ground/grass-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat",
+          "anisotropy": 8
+        },
+        "rock": {
+          "type": "texture",
+          "url": "/games/demo_drone3d/assets/ground/rock-color-1024.webp",
+          "wrap": "repeat",
+          "anisotropy": 8
+        },
+        "rockNormal": {
+          "type": "texture",
+          "url": "/games/demo_drone3d/assets/ground/rock-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat",
+          "anisotropy": 8
+        },
+        "looks": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/cinema.looks.json",
+          "preload": true
+        },
+        "cinema_drone-glb": {
+          "type": "binary",
+          "url": "/games/demo_drone3d/assets/items/cinema_drone.glb",
+          "preload": true
+        },
+        "cinema_drone-item": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/items/cinema_drone.item.json",
+          "preload": true
+        }
+      }
+    },
+    "player": {
+      "deadzone": 0.05,
+      "resolution": 500
+    },
+    "drone3d": {
+      "modeling": "realistic",
+      "air": {
+        "temperature": 20,
+        "wind": [
+          0,
+          0
+        ],
+        "gusts": 0,
+        "turbulence": 0,
+        "propwash": 0
+      },
+      "gravity": 9.81,
+      "mods": {
+        "meets": [
+          "terrain3d"
+        ],
+        "items": "item3d"
+      },
+      "drones": {
+        "cinema_drone": {
+          "mass": 3.4,
+          "thrust": 80,
+          "motor": 0.08,
+          "drag": {
+            "rotor": [
+              0.5,
+              0.3,
+              0.5
+            ],
+            "air": 0.02
+          },
+          "turning": [
+            60,
+            8,
+            60
+          ],
+          "rates": {
+            "pitch": {
+              "center": 120,
+              "max": 120,
+              "expo": 0
+            },
+            "yaw": {
+              "center": 60,
+              "max": 60,
+              "expo": 0
+            },
+            "roll": {
+              "center": 120,
+              "max": 120,
+              "expo": 0
+            }
+          },
+          "radius": 0.45,
+          "bounce": 0.1,
+          "scrape": 0.2,
+          "crash": 6,
+          "camera": 0,
+          "build": {
+            "frame": "cinema_drone",
+            "motor": "3512_490",
+            "prop": "16x7x2",
+            "battery": "lipo_6s_8560",
+            "esc": "45a",
+            "carries": 0.9,
+            "watts": 20,
+            "throttle": {
+              "hover": 0.5
+            },
+            "rates": {
+              "type": "actual",
+              "pitch": {
+                "center": 120,
+                "max": 120,
+                "expo": 0
+              },
+              "yaw": {
+                "center": 60,
+                "max": 60,
+                "expo": 0
+              },
+              "roll": {
+                "center": 120,
+                "max": 120,
+                "expo": 0
+              }
+            },
+            "tune": {
+              "pitch": {
+                "p": 47,
+                "i": 84,
+                "d": 34,
+                "f": 0
+              },
+              "yaw": {
+                "p": 45,
+                "i": 80,
+                "d": 0,
+                "f": 0
+              },
+              "roll": {
+                "p": 45,
+                "i": 80,
+                "d": 30,
+                "f": 0
+              },
+              "relax": 15,
+              "antigravity": 80,
+              "tpa": {
+                "rate": 65,
+                "breakpoint": 1350
+              },
+              "linear": 0,
+              "sag": 0,
+              "idle": 5.5,
+              "limit": 100,
+              "filters": {
+                "gyro": 100,
+                "dterm": 50,
+                "stick": 5,
+                "rpm": true
+              },
+              "angle": {
+                "strength": 50,
+                "limit": 26
+              },
+              "horizon": 75,
+              "trainer": 20,
+              "hold": {
+                "climb": 4,
+                "deadband": 5
+              },
+              "rescue": {
+                "height": 30,
+                "speed": 10
+              },
+              "launch": {
+                "throttle": 20,
+                "angle": 45
+              },
+              "turtle": 42
+            }
+          },
+          "eye": [
+            0,
+            0.09,
+            -0.16
+          ],
+          "cg": [
+            0,
+            0.28,
+            0
+          ],
+          "gimbal": {
+            "rate": 90,
+            "at": [
+              0,
+              0.0878,
+              -0.085
+            ],
+            "lens": 0.08
+          }
+        }
+      },
+      "parts": {
+        "frames": {
+          "cinema_drone": {
+            "reach": 0.36,
+            "size": [
+              0.13,
+              0.12,
+              0.32
+            ],
+            "mass": 0.75,
+            "prop": 0.16,
+            "pack": 0,
+            "drag": [
+              0.012,
+              0.06,
+              0.012
+            ],
+            "duct": 0,
+            "tough": 1
+          }
+        },
+        "motors": {
+          "3512_490": {
+            "stator": "3512",
+            "kv": 490,
+            "ohms": 0.045,
+            "idle": {
+              "amps": 0.7,
+              "volts": 10
+            },
+            "amps": 30,
+            "magnets": 14,
+            "mass": 0.105
+          }
+        },
+        "props": {
+          "16x7x2": {
+            "diameter": 16,
+            "pitch": 7,
+            "blades": 2,
+            "width": 0.027,
+            "stiff": 1,
+            "mass": 0.022
+          }
+        },
+        "batteries": {
+          "lipo_6s_8560": {
+            "kind": "lihv",
+            "cells": 6,
+            "capacity": 8.56,
+            "ohms": 0.00064,
+            "mass": 1.03
+          }
+        }
+      }
+    },
+    "terrain3d": {
+      "field": "hills",
+      "rings": [
+        {
+          "reach": 128,
+          "seg": 128
+        },
+        {
+          "reach": 512,
+          "seg": 128
+        },
+        {
+          "reach": 2048,
+          "seg": 128
+        }
+      ],
+      "shadowReach": 128,
+      "budget": 8,
+      "preload": true,
+      "seabed": false
+    },
+    "skydome3d": {
+      "day": 1200,
+      "look": {
+        "dayZenith": "#2a63b8",
+        "nightZenith": "#03050e",
+        "dayHorizon": "#e6d6bd",
+        "nightHorizon": "#0d0e1a",
+        "setZenith": "#47386b",
+        "setHorizon": "#fa7a38",
+        "sunHigh": "#fff4dc",
+        "sunLow": "#ff6b29",
+        "moon": "#8cadff",
+        "ground": "#2a1e12",
+        "exposure": 1.05,
+        "nightOpen": 0.35,
+        "sunIntensity": 2.6,
+        "moonIntensity": 0.35,
+        "hemiDay": 0.6,
+        "hemiNight": 0.12,
+        "stars": 1,
+        "haze": 0.0005,
+        "mist": 0.01,
+        "starSize": 0.15,
+        "twinkle": 0.4,
+        "twinkles": 900,
+        "twinkleSpread": 5,
+        "sunShrink": [
+          0.05,
+          0.4
+        ],
+        "sunEdge": 0.85,
+        "moonEdge": 0.9,
+        "moonSize": 0.0045,
+        "radius": 8000,
+        "overcast": 0.2,
+        "envSun": 0.02,
+        "envMix": 0.05,
+        "envIntensity": 0.25
+      },
+      "shadow": {
+        "map": 2048,
+        "half": 45,
+        "near": 1,
+        "far": 1600,
+        "bias": -2e-05,
+        "normalBias": 0.04
+      }
+    },
+    "supershader3d": {
+      "looks": "looks"
+    },
+    "item3d": {
+      "items": {
+        "cinema_drone": {
+          "glb": "cinema_drone-glb",
+          "file": "cinema_drone-item"
+        }
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "supershader3d",
+    "terrain3d",
+    "item3d",
+    "skydome3d",
+    "render3d",
+    "drone3d"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "render3d": {
+      "camera": {
+        "fov": 36,
+        "near": 0.05,
+        "far": 9000,
+        "at": [
+          0,
+          30,
+          0
+        ],
+        "look": [
+          0,
+          30,
+          10
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "shadows": "soft"
+    },
+    "player": {
+      "seat": 0,
+      "drone": "cinema_drone",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "spin": [
+        0,
+        0,
+        0
+      ],
+      "thrust": 0,
+      "throttle": 0,
+      "yaw": 0,
+      "pitch": 0,
+      "roll": 0,
+      "crashed": false,
+      "back": null,
+      "down": 0,
+      "mode": "cinema",
+      "flight": null,
+      "look": [
+        0,
+        0
+      ],
+      "aim": null
+    },
+    "start": {
+      "slot": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "skydome3d": {
+      "t": 420,
+      "rate": 0,
+      "doy": 172,
+      "lat": 30,
+      "phase": 0.72
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "skydome3d"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "pos": [
+        -14.779,
+        26,
+        -2.564
+      ],
+      "yaw": 1.399
+    }
+  ]
+}

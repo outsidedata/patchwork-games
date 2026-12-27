@@ -5,6 +5,9 @@
 //   main.looks.json, looks/     the materials the drones are drawn in, by the `looks` tool
 //   ../main.scene.json     each drone in the catalogue, in `world.item3d.items` and, its profile less its sources, in
 //                          `world.drone3d.drones`
+// `yarn bake demo_drone3d cinema` makes the scene `cinema`'s drone instead, and nothing of the race's:
+//   items/cinema_drone.*   the drone of `cinema.items.json`, the library's `pro-ng/kit/modern/cinema_drone/`
+//   cinema.looks.json, looks/   the materials it is drawn in
 // A drone's numbers are changed in its `<drone>.flight.json` in the library, and baked again.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -14,6 +17,11 @@ const here = import.meta.dirname
 const URL = '/games/demo_drone3d/assets/'
 
 export default async ({ items, looks }: Tools) => {
+  if (process.argv[3] === 'cinema') {
+    const { materials } = await items({ sheet: path.join(here, 'cinema.items.json'), out: path.join(here, 'items') })
+    await looks({ materials, out: path.join(here, 'cinema.looks.json'), pictures: path.join(here, 'looks') })
+    return
+  }
   const built = await items({ sheet: path.join(here, 'demo_drone3d.items.json'), out: path.join(here, 'items') })
   const made = await looks({ materials: built.materials, out: path.join(here, 'main.looks.json'), pictures: path.join(here, 'looks') })
   const file = path.join(here, '..', 'main.scene.json')

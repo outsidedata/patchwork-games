@@ -1,0 +1,636 @@
+{
+ "item": "cinema_drone",
+ "kind": "modern/cinema_drone/cinema_drone",
+ "keys": {
+  "Raise": 28,
+  "BladeFold": 0,
+  "Camera": "cinema",
+  "Charge": 4,
+  "Lit": true,
+  "Spinning": true,
+  "Panning": false
+ },
+ "materials": [
+  "cinedrone_shell",
+  "cinedrone_black",
+  "cinedrone_gloss",
+  "cinedrone_carbon",
+  "cinedrone_alloy",
+  "cinedrone_steel",
+  "cinedrone_bell",
+  "cinedrone_winding",
+  "cinedrone_prop",
+  "cinedrone_rubber",
+  "cinedrone_lens",
+  "cinedrone_red",
+  "cinedrone_green",
+  "cinedrone_led"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [
+   {
+    "thing": "cinema_drone",
+    "kind": "modern/cinema_drone/cinema_drone",
+    "row": 0,
+    "clips": {
+     "raise": {
+      "about": "Both arms folding up from landed to flying, the motors and the legs staying upright, until the legs are clear of the camera's view.",
+      "how": "Played just after it lifts off.",
+      "start": "off",
+      "loop": false,
+      "seconds": 3,
+      "animation": "cinema_drone raise"
+     },
+     "lower": {
+      "about": "Both arms folding down from flying to landed, the legs coming under the body.",
+      "how": "Played just before it lands.",
+      "start": "off",
+      "loop": false,
+      "seconds": 3,
+      "animation": "cinema_drone lower"
+     },
+     "spin": {
+      "about": "The four propellers turning, each the other way from its neighbours.",
+      "how": "On while it flies.",
+      "start": "on",
+      "loop": true,
+      "seconds": 0.13,
+      "animation": "cinema_drone spin"
+     },
+     "fold blades": {
+      "about": "Every propeller's blades laid back along the crossbar.",
+      "how": "Played as it is packed away.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.6,
+      "animation": "cinema_drone fold blades"
+     },
+     "unfold blades": {
+      "about": "Every propeller's blades swung out ready to fly.",
+      "how": "Played before the motors start.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.6,
+      "animation": "cinema_drone unfold blades"
+     },
+     "look round": {
+      "about": "The camera turning all the way round under the nose, a full 360 degrees.",
+      "how": "Played while it hovers with its arms up; a game that aims the camera poses its joints instead.",
+      "start": "off",
+      "loop": true,
+      "seconds": 8,
+      "animation": "cinema_drone look round"
+     }
+    }
+   },
+   {
+    "thing": "cinema_drone/right arm",
+    "kind": "modern/cinema_drone/boom_arm",
+    "row": 2,
+    "clips": {
+     "raise": {
+      "about": "The arm folding up from landed to flying, its motors and legs staying upright.",
+      "how": "Played just after the drone lifts off.",
+      "start": "off",
+      "loop": false,
+      "seconds": 3,
+      "animation": "cinema_drone/right arm raise"
+     },
+     "lower": {
+      "about": "The arm folding down from flying to landed, its legs coming under the body.",
+      "how": "Played just before the drone lands.",
+      "start": "off",
+      "loop": false,
+      "seconds": 3,
+      "animation": "cinema_drone/right arm lower"
+     },
+     "spin": {
+      "about": "Both motors turning, each the other way.",
+      "how": "On while the drone flies.",
+      "start": "off",
+      "loop": true,
+      "seconds": 0.13,
+      "animation": "cinema_drone/right arm spin"
+     }
+    }
+   },
+   {
+    "thing": "cinema_drone/right arm/front pod",
+    "kind": "modern/cinema_drone/rotor_pod",
+    "row": 3,
+    "clips": {
+     "spin": {
+      "about": "The motor's bell and its propeller turning.",
+      "how": "On while the drone flies.",
+      "start": "off",
+      "loop": true,
+      "seconds": 0.13,
+      "animation": "cinema_drone/right arm/front pod spin"
+     }
+    }
+   },
+   {
+    "thing": "cinema_drone/right arm/front pod/propeller",
+    "kind": "modern/cinema_drone/propeller",
+    "row": 4,
+    "clips": {
+     "fold": {
+      "about": "Both blades swinging back on their pins until they lie side by side.",
+      "how": "Played as the drone is packed away.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.6,
+      "animation": "cinema_drone/right arm/front pod/propeller fold"
+     },
+     "unfold": {
+      "about": "Both blades swinging out on their pins until they stand in one line.",
+      "how": "Played before the motors start.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.6,
+      "animation": "cinema_drone/right arm/front pod/propeller unfold"
+     }
+    }
+   },
+   {
+    "thing": "cinema_drone/right arm/back pod",
+    "kind": "modern/cinema_drone/rotor_pod",
+    "row": 5,
+    "clips": {
+     "spin": {
+      "about": "The motor's bell and its propeller turning.",
+      "how": "On while the drone flies.",
+      "start": "off",
+      "loop": true,
+      "seconds": 0.13,
+      "animation": "cinema_drone/right arm/back pod spin"
+     }
+    }
+   },
+   {
+    "thing": "cinema_drone/right arm/back pod/propeller",
+    "kind": "modern/cinema_drone/propeller",
+    "row": 6,
+    "clips": {
+     "fold": {
+      "about": "Both blades swinging back on their pins until they lie side by side.",
+      "how": "Played as the drone is packed away.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.6,
+      "animation": "cinema_drone/right arm/back pod/propeller fold"
+     },
+     "unfold": {
+      "about": "Both blades swinging out on their pins until they stand in one line.",
+      "how": "Played before the motors start.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.6,
+      "animation": "cinema_drone/right arm/back pod/propeller unfold"
+     }
+    }
+   },
+   {
+    "thing": "cinema_drone/left arm",
+    "kind": "modern/cinema_drone/boom_arm",
+    "row": 8,
+    "clips": {
+     "raise": {
+      "about": "The arm folding up from landed to flying, its motors and legs staying upright.",
+      "how": "Played just after the drone lifts off.",
+      "start": "off",
+      "loop": false,
+      "seconds": 3,
+      "animation": "cinema_drone/left arm raise"
+     },
+     "lower": {
+      "about": "The arm folding down from flying to landed, its legs coming under the body.",
+      "how": "Played just before the drone lands.",
+      "start": "off",
+      "loop": false,
+      "seconds": 3,
+      "animation": "cinema_drone/left arm lower"
+     },
+     "spin": {
+      "about": "Both motors turning, each the other way.",
+      "how": "On while the drone flies.",
+      "start": "off",
+      "loop": true,
+      "seconds": 0.13,
+      "animation": "cinema_drone/left arm spin"
+     }
+    }
+   },
+   {
+    "thing": "cinema_drone/left arm/front pod",
+    "kind": "modern/cinema_drone/rotor_pod",
+    "row": 9,
+    "clips": {
+     "spin": {
+      "about": "The motor's bell and its propeller turning.",
+      "how": "On while the drone flies.",
+      "start": "off",
+      "loop": true,
+      "seconds": 0.13,
+      "animation": "cinema_drone/left arm/front pod spin"
+     }
+    }
+   },
+   {
+    "thing": "cinema_drone/left arm/front pod/propeller",
+    "kind": "modern/cinema_drone/propeller",
+    "row": 10,
+    "clips": {
+     "fold": {
+      "about": "Both blades swinging back on their pins until they lie side by side.",
+      "how": "Played as the drone is packed away.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.6,
+      "animation": "cinema_drone/left arm/front pod/propeller fold"
+     },
+     "unfold": {
+      "about": "Both blades swinging out on their pins until they stand in one line.",
+      "how": "Played before the motors start.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.6,
+      "animation": "cinema_drone/left arm/front pod/propeller unfold"
+     }
+    }
+   },
+   {
+    "thing": "cinema_drone/left arm/back pod",
+    "kind": "modern/cinema_drone/rotor_pod",
+    "row": 11,
+    "clips": {
+     "spin": {
+      "about": "The motor's bell and its propeller turning.",
+      "how": "On while the drone flies.",
+      "start": "off",
+      "loop": true,
+      "seconds": 0.13,
+      "animation": "cinema_drone/left arm/back pod spin"
+     }
+    }
+   },
+   {
+    "thing": "cinema_drone/left arm/back pod/propeller",
+    "kind": "modern/cinema_drone/propeller",
+    "row": 12,
+    "clips": {
+     "fold": {
+      "about": "Both blades swinging back on their pins until they lie side by side.",
+      "how": "Played as the drone is packed away.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.6,
+      "animation": "cinema_drone/left arm/back pod/propeller fold"
+     },
+     "unfold": {
+      "about": "Both blades swinging out on their pins until they stand in one line.",
+      "how": "Played before the motors start.",
+      "start": "off",
+      "loop": false,
+      "seconds": 1.6,
+      "animation": "cinema_drone/left arm/back pod/propeller unfold"
+     }
+    }
+   },
+   {
+    "thing": "cinema_drone/camera",
+    "kind": "modern/cinema_drone/gimbal_cinema",
+    "row": 14,
+    "clips": {
+     "look round": {
+      "about": "The camera turning all the way round on its gimbal, a full 360 degrees, level.",
+      "how": "Played while the drone hovers; a game that aims the camera poses its joints instead.",
+      "start": "off",
+      "loop": true,
+      "seconds": 8,
+      "animation": "cinema_drone/camera look round"
+     }
+    }
+   }
+  ],
+  "joints": [
+   {
+    "thing": "cinema_drone/right arm",
+    "bone": "boom",
+    "joint": 1,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -50,
+     0
+    ]
+   },
+   {
+    "thing": "cinema_drone/right arm",
+    "bone": "strut",
+    "joint": 2,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -50,
+     0
+    ],
+    "couple": {
+     "joint": 1,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "cinema_drone/right arm",
+    "bone": "crossbar",
+    "joint": 3,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     50
+    ],
+    "couple": {
+     "joint": 1,
+     "ratio": -1
+    }
+   },
+   {
+    "thing": "cinema_drone/right arm/front pod/propeller",
+    "bone": "blade 1",
+    "joint": 5,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -90,
+     0
+    ]
+   },
+   {
+    "thing": "cinema_drone/right arm/front pod/propeller",
+    "bone": "blade 2",
+    "joint": 6,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "thing": "cinema_drone/right arm/back pod/propeller",
+    "bone": "blade 1",
+    "joint": 8,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -90,
+     0
+    ]
+   },
+   {
+    "thing": "cinema_drone/right arm/back pod/propeller",
+    "bone": "blade 2",
+    "joint": 9,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "thing": "cinema_drone/left arm",
+    "bone": "boom",
+    "joint": 10,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -50,
+     0
+    ]
+   },
+   {
+    "thing": "cinema_drone/left arm",
+    "bone": "strut",
+    "joint": 11,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -50,
+     0
+    ],
+    "couple": {
+     "joint": 10,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "cinema_drone/left arm",
+    "bone": "crossbar",
+    "joint": 12,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     0,
+     50
+    ],
+    "couple": {
+     "joint": 10,
+     "ratio": -1
+    }
+   },
+   {
+    "thing": "cinema_drone/left arm/front pod/propeller",
+    "bone": "blade 1",
+    "joint": 14,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -90,
+     0
+    ]
+   },
+   {
+    "thing": "cinema_drone/left arm/front pod/propeller",
+    "bone": "blade 2",
+    "joint": 15,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "thing": "cinema_drone/left arm/back pod/propeller",
+    "bone": "blade 1",
+    "joint": 17,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -90,
+     0
+    ]
+   },
+   {
+    "thing": "cinema_drone/left arm/back pod/propeller",
+    "bone": "blade 2",
+    "joint": 18,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "thing": "cinema_drone/camera",
+    "bone": "pan",
+    "joint": 19,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -360,
+     360
+    ]
+   },
+   {
+    "thing": "cinema_drone/camera",
+    "bone": "roll",
+    "joint": 20,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "thing": "cinema_drone/camera",
+    "bone": "tilt",
+    "joint": 21,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -100,
+     40
+    ]
+   }
+  ]
+ },
+ "spawns": [
+  {
+   "effect": "modern/cinema_drone/rotor_pod/status red",
+   "at": [
+    0.2783,
+    0.2998,
+    -0.2615
+   ],
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "node": "cinema_drone/right arm crossbar"
+  },
+  {
+   "effect": "modern/cinema_drone/rotor_pod/status green",
+   "at": [
+    0.2783,
+    0.2998,
+    0.2615
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "node": "cinema_drone/right arm crossbar"
+  },
+  {
+   "effect": "modern/cinema_drone/rotor_pod/status red",
+   "at": [
+    -0.2783,
+    0.2998,
+    -0.2615
+   ],
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "node": "cinema_drone/left arm crossbar"
+  },
+  {
+   "effect": "modern/cinema_drone/rotor_pod/status green",
+   "at": [
+    -0.2783,
+    0.2998,
+    0.2615
+   ],
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "node": "cinema_drone/left arm crossbar"
+  }
+ ],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

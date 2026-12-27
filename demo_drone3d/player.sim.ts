@@ -1,6 +1,7 @@
 // The drone a seat flies: drone3d's (`plugins/drone3d/drone3d.sim.ts`), the one its `drone` names of
 // `world.drone3d.drones`, and its two sticks the acts `left` and `right`. Beside a drone's own fields it carries:
-//   next   the `order` of the gate to fly next. Flown through, it is the one after it, and after the last the first.
+//   next   the `order` of the gate to fly next. Flown through, it is the one after it, and after the last the first. The scene
+//          `cinema` has no gates.
 //   mode   how its sticks fly it, `flight` its battery, motors and controller, with realistic modeling: drone3d's.
 //   back   where a crash puts it, `{ pos, yaw }`: its slot's start, and then the last gate it flew through.
 //   down   the seconds since it crashed, or came down on an empty battery. At its definition's `down` it is put back, hanging
@@ -34,8 +35,8 @@ export const player: Kind = {
   tick(me, dt, w) {
     const was = me.data.pos
     fly(me, w, dt)
-    const gate = w.find('gate', g => g.data.order === me.data.next)
-    if (me.data.crashed || !through(gate, def(w, 'gate').size, was, me.data.pos)) return
+    const gate = w.all('gate').find(g => g.data.order === me.data.next)
+    if (!gate || me.data.crashed || !through(gate, def(w, 'gate').size, was, me.data.pos)) return
     me.data.back = { pos: gate.data.pos, yaw: gate.data.yaw }
     me.data.next = (me.data.next + 1) % w.all('gate').length
   },
