@@ -44,10 +44,96 @@
         "name": "checker",
         "map": "heights-checker",
         "scale": 20
+      },
+      {
+        "name": "mud",
+        "map": "dry-ground-color-1024",
+        "normal": "dry-ground-normal-1024",
+        "scale": 24,
+        "where": [
+          {
+            "q": "surface:mud",
+            "lo": 0,
+            "hi": 1
+          }
+        ],
+        "edge": 1
+      },
+      {
+        "name": "meadow",
+        "map": "meadow-color-1024",
+        "normal": "meadow-normal-1024",
+        "scale": 30,
+        "where": [
+          {
+            "q": "surface:meadow",
+            "lo": 0,
+            "hi": 0.25
+          }
+        ],
+        "edge": 0.05
+      },
+      {
+        "name": "rock",
+        "map": "rock-color-1024",
+        "normal": "rock-normal-1024",
+        "scale": 30,
+        "where": [
+          {
+            "q": "surface:rock",
+            "lo": 0,
+            "hi": 0.25
+          }
+        ],
+        "edge": 0.05
+      },
+      {
+        "name": "snow",
+        "map": "snow-color-1024",
+        "normal": "snow-normal-1024",
+        "scale": 30,
+        "where": [
+          {
+            "q": "surface:snow",
+            "lo": 0,
+            "hi": 0.25
+          }
+        ],
+        "edge": 0.05
+      },
+      {
+        "name": "trail",
+        "map": "cracked-mud-color-1024",
+        "normal": "cracked-mud-normal-1024",
+        "scale": 12,
+        "where": [
+          {
+            "q": "surface:trail",
+            "lo": 0,
+            "hi": 0.25
+          }
+        ],
+        "edge": 0.05
       }
     ]
   },
-  "surfaces": {},
+  "surfaces": {
+    "trail": {
+      "cover": 0
+    },
+    "meadow": {
+      "cover": 1
+    },
+    "rock": {
+      "cover": 1
+    },
+    "snow": {
+      "cover": 1
+    },
+    "mud": {
+      "cover": 1
+    }
+  },
   "heightmaps": [
     {
       "map": "heights-mound",
@@ -87,6 +173,29 @@
       ],
       "size": 140,
       "scale": 30
+    },
+    {
+      "map": "heights-hill",
+      "at": [
+        -360,
+        110
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "size": 460,
+      "scale": 105,
+      "paint": {
+        "map": "heights-hill-paint",
+        "colours": {
+          "#6b4a2b": "trail",
+          "#4f8a3a": "meadow",
+          "#7a7c84": "rock",
+          "#f0f4fa": "snow",
+          "#966034": "mud"
+        }
+      }
     }
   ],
   "layers": []
