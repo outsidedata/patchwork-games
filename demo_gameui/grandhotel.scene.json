@@ -1,0 +1,109 @@
+{
+  "world": {
+    "defs": "demo_gameui",
+    "loader": {
+      "assets": {
+        "demo_gameui": { "type": "json", "url": "/games/demo_gameui/assets/demo_gameui.json", "preload": true },
+        "hotel-display": { "type": "font", "url": "/games/demo_gameui/assets/fonts/hotel-display.ttf" },
+        "hotel-italic": { "type": "font", "url": "/games/demo_gameui/assets/fonts/hotel-italic.ttf" },
+        "hotel-text": { "type": "font", "url": "/games/demo_gameui/assets/fonts/hotel-text.ttf" },
+        "lobby": { "type": "texture", "url": "/games/demo_gameui/assets/photos/lobby.webp", "for": "ui", "preload": true },
+        "meridian-outside": { "type": "texture", "url": "/games/demo_gameui/assets/photos/meridian-outside.webp", "for": "ui", "preload": true },
+        "meridian-inside": { "type": "texture", "url": "/games/demo_gameui/assets/photos/meridian-inside.webp", "for": "ui", "preload": true },
+        "harbour-outside": { "type": "texture", "url": "/games/demo_gameui/assets/photos/harbour-outside.webp", "for": "ui", "preload": true },
+        "harbour-inside": { "type": "texture", "url": "/games/demo_gameui/assets/photos/harbour-inside.webp", "for": "ui", "preload": true },
+        "belvedere-outside": { "type": "texture", "url": "/games/demo_gameui/assets/photos/belvedere-outside.webp", "for": "ui", "preload": true },
+        "belvedere-inside": { "type": "texture", "url": "/games/demo_gameui/assets/photos/belvedere-inside.webp", "for": "ui", "preload": true }
+      }
+    },
+    "shipped": { "plugins": ["hotelkit"] },
+    "ui": {
+      "panels": {
+        "hotelmenu": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true },
+        "hotelrooms": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true, "layer": 1 }
+      },
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "press": ["Enter", " "], "back": "Escape" },
+      "styles": {
+        "hotel.skin": {
+          "cut": 10, "inset": 4, "line": 1.5, "drop": -1,
+          "diamond": { "at": 17, "size": 5 },
+          "under": { "inset": 34, "up": 8, "width": 1.5 },
+          "hold": 0.12, "shrink": 0.96,
+          "frame": [
+            { "by": 11, "colour": "#c79a3e" },
+            { "by": 5, "colour": "#07261c" },
+            { "by": 3, "colour": "#c79a3e" }
+          ]
+        },
+        "hotel.room": {
+          "wall": "#f2c4c4",
+          "panel": { "fill": "#0e3b2c", "boxes": [[16, 304], [336, 608], [960, 304]], "gap": 12, "line": { "width": 1, "color": "#c79a3e", "alpha": 0.35 }, "rule": { "height": 5, "fill": "#c79a3e" } }
+        },
+        "hotel.tag": {
+          "size": [134, 44], "cut": 8, "inset": 4, "cord": 26, "pin": 5, "drop": -1,
+          "fill": "#c79a3e", "line": { "width": 1, "color": "#07261c" }, "string": { "width": 2, "color": "#07261c" },
+          "text": { "fontFamily": "hotel-italic", "fontSize": 22, "fill": "#07261c", "padding": 6 }
+        },
+        "hotel.name": { "fontFamily": "hotel-display", "fontSize": 120, "fill": "#07261c", "padding": 12 },
+        "hotel.hotel": { "fontFamily": "hotel-display", "fontSize": 44, "fill": "#fbe8e4", "padding": 8 },
+        "hotel.head": { "fontFamily": "hotel-italic", "fontSize": 26, "fill": "#07261c", "padding": 8 },
+        "hotel.head.light": { "fontFamily": "hotel-italic", "fontSize": 26, "fill": "#fbe8e4", "padding": 8 },
+        "hotel.line": { "fontFamily": "hotel-text", "fontSize": 18, "fill": "#fbe8e4", "padding": 4 },
+        "hotel.bank": { "gap": 16 },
+        "hotel.button.main": {
+          "size": [280, 60],
+          "rest": { "fill": "#c79a3e", "line": "#07261c", "ink": "#07261c" },
+          "on": { "fill": "#e9cb82", "line": "#07261c", "ink": "#07261c" },
+          "pressed": { "fill": "#a87e2b", "line": "#07261c", "ink": "#07261c" },
+          "chosen": { "fill": "#fbe8e4", "line": "#c79a3e", "ink": "#07261c" },
+          "text": { "fontFamily": "hotel-italic", "fontSize": 24, "padding": 8 }
+        },
+        "hotel.button.second": {
+          "size": [220, 60],
+          "rest": { "fill": "#0e3b2c", "line": "#c79a3e", "ink": "#fbe8e4" },
+          "on": { "fill": "#0e3b2c", "line": "#e9cb82", "ink": "#fbe8e4" },
+          "pressed": { "fill": "#07261c", "line": "#c79a3e", "ink": "#fbe8e4" },
+          "chosen": { "fill": "#fbe8e4", "line": "#c79a3e", "ink": "#07261c" },
+          "text": { "fontFamily": "hotel-italic", "fontSize": 24, "padding": 8 }
+        },
+        "hotel.button.choice": {
+          "size": [140, 48],
+          "rest": { "fill": "#0e3b2c", "line": "#c79a3e", "ink": "#fbe8e4" },
+          "on": { "fill": "#0e3b2c", "line": "#e9cb82", "ink": "#fbe8e4" },
+          "pressed": { "fill": "#07261c", "line": "#c79a3e", "ink": "#fbe8e4" },
+          "chosen": { "fill": "#fbe8e4", "line": "#c79a3e", "ink": "#07261c" },
+          "text": { "fontFamily": "hotel-italic", "fontSize": 24, "padding": 8 }
+        },
+        "hotel.button.plaque": {
+          "size": [220, 48],
+          "rest": { "fill": "#0e3b2c", "line": "#c79a3e", "ink": "#fbe8e4" },
+          "on": { "fill": "#0e3b2c", "line": "#e9cb82", "ink": "#fbe8e4" },
+          "pressed": { "fill": "#07261c", "line": "#c79a3e", "ink": "#fbe8e4" },
+          "text": { "fontFamily": "hotel-italic", "fontSize": 24, "padding": 8 }
+        },
+        "hotel.button.quiet": {
+          "size": [120, 44],
+          "rest": { "ink": "#07261c" },
+          "on": { "ink": "#07261c" },
+          "pressed": { "ink": "#8a6414" },
+          "text": { "fontFamily": "hotel-italic", "fontSize": 24, "padding": 8 }
+        }
+      }
+    }
+  },
+  "plugins": ["loader", "scenemanager", "store", "ui", "shipped"],
+  "prefabs": {
+    "engine": { "dt": 0.016666666666666666, "width": 1280, "height": 720 },
+    "scenemanager": { "out": {} },
+    "loader": {},
+    "store": { "hotel.guests": 0, "hotel.order": [1, 0, 2], "hotel.picked": -1 },
+    "hotelmenu": {},
+    "hotelrooms": {}
+  },
+  "actors": [
+    { "is": "scenemanager" },
+    { "is": "loader" },
+    { "is": "hotelmenu" },
+    { "is": "hotelrooms" }
+  ]
+}

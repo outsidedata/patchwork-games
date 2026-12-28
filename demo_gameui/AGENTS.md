@@ -5,7 +5,9 @@ plugin (`plugins/ui/ui.plugin.ts`). Every file here shows one convention, done t
 it done. When you build UI for a game, find the convention below, open its file, and copy its
 shape.
 
-Open it: `yarn vite`, then `localhost:5173/games/demo_gameui/index.html`.
+Open it: `yarn dev`, then `localhost:5173/games/demo_gameui/index.html`. That is the scene `main`, a card to a
+convention. Two more scenes, `stagerally` and `grandhotel`, are finished designs to copy a look from (The two
+designs), and `dev.html?scene=<scene>` opens each.
 
 ## What you are looking at
 
@@ -36,9 +38,85 @@ Open it: `yarn vite`, then `localhost:5173/games/demo_gameui/index.html`.
 | One look shared by every panel (a plugin of the game's own) | `plugins/cards/cards.plugin.ts` | all |
 | Scenery under the UI that knows nothing of it | `plugins/helix/helix.plugin.ts` | — |
 
-The panels, keys and styles are `world.ui` in `main.scene.json`. Every place, word and number a
-look uses is that kind's entry in `assets/demo_gameui.json`. The pictures and the font are made by
-`assets/art.py`.
+The panels, keys and styles of `main` are `world.ui` in `main.scene.json`. Every place, word and number a
+look uses is that kind's entry in `assets/demo_gameui.json`. The gem and the pixel font are made
+by `assets/art.py`, the photographs by `assets/photos.py` and the two designs' typefaces by `assets/fonts.py`.
+
+## The two designs
+
+`main` shows how each convention is done. The other two scenes show what a finished interface looks like:
+each is the menu a game opens on and the screen where a map is picked, in a design of its own, with no game
+behind it. When a game's menus need a look, start from one of these.
+
+| | `stagerally` | `grandhotel` |
+| --- | --- | --- |
+| Open it | `/games/demo_gameui/dev.html?scene=stagerally` | `/games/demo_gameui/dev.html?scene=grandhotel` |
+| What it is | a rally driving game | a mystery game set in old hotels |
+| Skin | flat plates, all leaning the same way | tags with cut corners, arches, a green panelled band |
+| Colour | yellow, black, white, and blue for the main button alone | pink wall, bottle green, brass, blush for what is chosen |
+| Type | Archivo, its widest and heaviest italic, and its narrow cut for facts | Bodoni Moda, a cut for large sizes, an italic and a cut for small sizes |
+| Photographs | landscapes that fill the screen | buildings and rooms in arched frames |
+
+Where each part is:
+
+| Part | `stagerally` | `grandhotel` |
+| --- | --- | --- |
+| Colours, type and button kinds | `world.ui.styles` in `stagerally.scene.json` | `world.ui.styles` in `grandhotel.scene.json` |
+| Drawing a button, with its looks at rest, on it, pressed and chosen | `button` in `plugins/rallykit/rallykit.plugin.ts` | `button` in `plugins/hotelkit/hotelkit.plugin.ts` |
+| A bank of buttons | `bank` in the same file; the cars in `rallymenu.client.ts`, the stages in `rallystages.client.ts` | `bank` in the same file; the guests in `hotelmenu.client.ts` |
+| The menu, with the game's name as the picture | `rallymenu.client.ts` | `hotelmenu.client.ts` |
+| Picking a map | `rallystages.client.ts`: one fills the screen, a bank changes it | `hotelrooms.client.ts`: three side by side, the middle one in hand |
+| The button that picks the map | `drive` in `rallystages.client.ts` | `checkin` in `hotelrooms.client.ts` |
+| A picture with one button that names it | `last` in `rallymenu.client.ts` | `plaque` in `hotelrooms.client.ts` |
+| A picture with two buttons | `drive` and `notes` in `rallystages.client.ts` | `checkin` and `look` in `hotelrooms.client.ts` |
+| A panel behind words | `plate` in the kit | `room` in the kit |
+| A photograph in a shape, and one changing into the next | `photo` and `backdrop` in the kit | `arch` in the kit |
+| A mark on the thing that was picked | `ticked` on a button of the kit | `tag` in the kit |
+| Every word and place | `rallymenu` and `rallystages` in `assets/demo_gameui.json` | `hotelmenu` and `hotelrooms` in `assets/demo_gameui.json` |
+
+### The buttons
+
+Every button on a screen is one of its design's kinds, a `<design>.button.<kind>` style. A screen never makes a
+size, a colour or a typeface of its own.
+
+| Kind | For | `stagerally` | `grandhotel` |
+| --- | --- | --- | --- |
+| `main` | the one thing the screen is for | 400 x 64, blue | 280 x 60, brass |
+| `second` | the other thing to do here | 260 x 64, black | 220 x 60, green with a brass line |
+| `choice` | one of a few, in a row | 150 x 52, black | 140 x 48, green with a brass line |
+| `stage` | one map in a bank of them | 300 x 60, black, with its number | |
+| `plaque` | the name under a picture | | 220 x 48, green with a brass line |
+| `quiet` | going back | 120 x 44, white | 120 x 44, words alone |
+
+| Look | `stagerally` | `grandhotel` |
+| --- | --- | --- |
+| At rest | its own colour | its own colour |
+| The player is on it | stands up, in a white edge, over a black plate | brighter, with a diamond either side of the words; `quiet` is underlined |
+| Pressed | goes down onto the plate | darker, and a little smaller |
+| Chosen | yellow, or white on the yellow slab, with a tick on what was picked | blush |
+
+- **One `main` to a screen**, in a colour nothing else on the screen has. It is shown first, so it has the
+  focus when the screen comes up.
+- **A button says what it does or names its thing**: "Drive Frost Fjord", "Check in", "Harbour House". It
+  never says "OK" or "Select".
+- **A bank is buttons of one kind with one gap**, placed by the kit's `bank`, so the gap is written once.
+- **Nothing in a bank moves** when the player goes through it. A button changes its look, never its place.
+- **The arrows reach every button.** The ui moves the focus to the nearest button within 45 degrees of the
+  arrow, so a long bank stands across the screen from the main button, never in a row far under it.
+
+### Copying a design into a game
+
+1. Copy the kit's folder into the game's `plugins/`, list it in `world.shipped.plugins`, and list `shipped`
+   after `ui` in `plugins`.
+2. Copy the design's styles, `rally.*` or `hotel.*`, into the game's `world.ui.styles`.
+3. Copy the design's fonts from `assets/fonts/`, with their `OFL-` licence, and give each its `font` entry in
+   the catalogue under the same name, since the styles name them.
+4. Copy the `<kind>.client.ts` and `<kind>.sim.ts` of the screen wanted, its definition, its panel and the
+   `store` keys it reads. A screen's words and places are all in its definition.
+5. Change the colours, the photographs and the words to the game's. Keep the kinds of button and what each
+   is for.
+6. Where the look writes the picked map to the store, call the game's own act or
+   `plugins.scenemanager.go` as well.
 
 ## The rules every file here follows
 
@@ -100,6 +178,6 @@ setter for the focus: the pointer, the focus keys and a modal coming up move it.
 `backdrop`, `key`, `group`, `screen`. `world.ui.keys`: `up`, `down`, `left`, `right`, `press`,
 `back`, each a key or a list, gamepad keys (`Pad0`…) among them.
 
-Not there yet: text entry, sliders, toggles, scroll lists, tooltips, a layout engine, a pressed or
-disabled button state. Build them from `Graphics` and `Text` in a look, or add them to
+Not there yet: text entry, sliders, toggles, scroll lists, tooltips, a layout engine, and a pressed, chosen or
+disabled look of `ui.button`. The two designs' kits draw buttons with a pressed and a chosen look. Build the rest from `Graphics` and `Text` in a look, or add them to
 `plugins/ui` in core with its tests.

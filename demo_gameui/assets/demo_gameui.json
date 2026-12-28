@@ -187,5 +187,76 @@
     "head": { "at": [180, 74], "anchor": [0.5, 0.5], "text": "Paused" },
     "note": { "at": [180, 106], "anchor": [0.5, 0.5], "text": "The server holds this screen: every rule stops." },
     "resume": { "at": [116, 136], "text": "Resume" }
+  },
+  "rallymenu": {
+    "photo": "rally-menu",
+    "slab": [0, 0, 700, 0, 547, 720, 0, 720],
+    "name": [
+      { "at": [56, 36], "text": "Stage" },
+      { "at": [30, 162], "text": "Rally" }
+    ],
+    "cars": { "at": [52, 424], "names": ["Front drive", "Rear drive", "Four-wheel"] },
+    "go": { "at": [32, 504], "text": "Pick a stage" },
+    "notes": [
+      { "at": [64, 604], "text": "Arrow keys move, Enter presses" }
+    ],
+    "last": {
+      "at": [806, 330],
+      "size": [380, 232],
+      "edge": 6,
+      "caption": { "at": [866, 314], "text": "Last stage you looked at", "plate": { "at": [836, 306], "size": [250, 38] } },
+      "button": { "at": [786, 534] }
+    }
+  },
+  "rallystages": {
+    "change": { "seconds": 0.45, "slowing": 3 },
+    "drive": { "at": [48, 620], "text": "Drive {stage}", "picked": "Picked" },
+    "notes": { "at": [458, 620], "text": "Stage notes" },
+    "back": { "at": [48, 36], "text": "Back" },
+    "bank": { "at": [940, 150] },
+    "name": { "at": [112, 472], "plate": { "at": [74, 468], "height": 96 } },
+    "facts": { "at": [92, 574], "plate": { "at": [64, 564], "size": [400, 44] } },
+    "told": { "at": [138, 358], "plate": { "at": [96, 344], "size": [440, 112] } },
+    "stages": [
+      { "name": "Red Canyon", "picture": "red-canyon", "plate": 598, "facts": "Dry tarmac, 9.8 km, 14 bends", "notes": "Smooth and wide until the yellow sign. After it the road drops to the left behind the rock, and you can't see how far." },
+      { "name": "High Green", "picture": "high-green", "plate": 557, "facts": "Gravel, 12.4 km, 21 bends", "notes": "One long climb along the ridge. The outside of every bend is loose, and there is no wall between you and the lakes." },
+      { "name": "Frost Fjord", "picture": "frost-fjord", "plate": 542, "facts": "Snow over tarmac, 14.2 km, 8 bends", "notes": "The road looks clear and isn't. Brake before the shade under the hill, because the ice there stays all day." },
+      { "name": "Hunter's Wood", "picture": "hunters-wood", "plate": 714, "facts": "Tarmac, 7.1 km, 33 bends", "notes": "Thirty-three bends, and trees up to the edge of all of them. Learn the first six and the rest repeat them." },
+      { "name": "Lantern Coast", "picture": "lantern-coast", "plate": 699, "facts": "Tarmac at dusk, 10.6 km, 19 bends", "notes": "The sea is on your right the whole way. The two bends at the point turn back on themselves, one straight after the other." }
+    ]
+  },
+  "hotelmenu": {
+    "photo": "lobby",
+    "foot": 540,
+    "arch": { "at": [470, 44], "size": [340, 440] },
+    "words": [
+      { "at": [436, 290], "anchor": [1, 0.5], "style": "hotel.name", "text": "Grand" },
+      { "at": [844, 290], "anchor": [0, 0.5], "style": "hotel.name", "text": "Hotel" },
+      { "at": [640, 582], "anchor": [0.5, 0.5], "style": "hotel.head.light", "text": "How many guests?" },
+      { "at": [640, 682], "anchor": [0.5, 0.5], "style": "hotel.line", "text": "Arrow keys move, Enter presses" }
+    ],
+    "go": { "at": [500, 454], "text": "Choose a hotel" },
+    "guests": { "at": [414, 606], "names": ["One", "Two", "Three"] }
+  },
+  "hotelrooms": {
+    "foot": 516,
+    "change": 0.35,
+    "arches": [
+      { "at": [150, 168], "size": [220, 284], "plaque": [150, 428] },
+      { "at": [490, 88], "size": [300, 384] },
+      { "at": [910, 168], "size": [220, 284], "plaque": [910, 428] }
+    ],
+    "head": { "at": [640, 42], "anchor": [0.5, 0.5], "text": "Where will you stay?" },
+    "name": { "at": [640, 563], "anchor": [0.5, 0.5] },
+    "line": { "at": [640, 602], "anchor": [0.5, 0.5] },
+    "checkin": { "at": [382, 630], "text": "Check in", "picked": "Checked in" },
+    "look": { "at": [678, 630], "text": "Look inside" },
+    "back": { "at": [40, 32], "text": "Back" },
+    "tag": { "text": "Room {room}", "swing": 0.7, "turns": 1.3, "settle": 2.2 },
+    "hotels": [
+      { "name": "The Meridian", "line": "Nine floors on the corner. The lift stops at eight.", "outside": "meridian-outside", "inside": "meridian-inside", "room": "904" },
+      { "name": "Harbour House", "line": "The clock in the tower has said ten past four since spring.", "outside": "harbour-outside", "inside": "harbour-inside", "room": "7" },
+      { "name": "The Belvedere", "line": "Dinner is at eight, and there is always one place too many.", "outside": "belvedere-outside", "inside": "belvedere-inside", "room": "312" }
+    ]
   }
 }

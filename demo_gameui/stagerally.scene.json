@@ -1,0 +1,93 @@
+{
+  "world": {
+    "defs": "demo_gameui",
+    "loader": {
+      "assets": {
+        "demo_gameui": { "type": "json", "url": "/games/demo_gameui/assets/demo_gameui.json", "preload": true },
+        "rally-wide": { "type": "font", "url": "/games/demo_gameui/assets/fonts/rally-wide.ttf" },
+        "rally-narrow": { "type": "font", "url": "/games/demo_gameui/assets/fonts/rally-narrow.ttf" },
+        "rally-menu": { "type": "texture", "url": "/games/demo_gameui/assets/photos/rally-menu.webp", "for": "ui", "preload": true },
+        "red-canyon": { "type": "texture", "url": "/games/demo_gameui/assets/photos/red-canyon.webp", "for": "ui", "preload": true },
+        "high-green": { "type": "texture", "url": "/games/demo_gameui/assets/photos/high-green.webp", "for": "ui", "preload": true },
+        "frost-fjord": { "type": "texture", "url": "/games/demo_gameui/assets/photos/frost-fjord.webp", "for": "ui", "preload": true },
+        "hunters-wood": { "type": "texture", "url": "/games/demo_gameui/assets/photos/hunters-wood.webp", "for": "ui", "preload": true },
+        "lantern-coast": { "type": "texture", "url": "/games/demo_gameui/assets/photos/lantern-coast.webp", "for": "ui", "preload": true }
+      }
+    },
+    "shipped": { "plugins": ["rallykit"] },
+    "ui": {
+      "panels": {
+        "rallymenu": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true },
+        "rallystages": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true, "layer": 1 }
+      },
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "press": ["Enter", " "], "back": "Escape" },
+      "styles": {
+        "rally.skin": {
+          "lean": 0.2125,
+          "on": { "edge": 4, "colour": "#ffffff", "under": "#000000", "lift": 4, "drop": 5 },
+          "hold": 0.12,
+          "tick": { "inset": 34, "size": 11, "width": 5 }
+        },
+        "rally.slab": { "fill": "#ffd500" },
+        "rally.plate.bright": { "fill": "#ffd500" },
+        "rally.plate.dark": { "fill": "#000000" },
+        "rally.name": { "fontFamily": "rally-wide", "fontSize": 132, "fill": "#000000", "letterSpacing": -5, "padding": 24 },
+        "rally.stage": { "fontFamily": "rally-wide", "fontSize": 72, "fill": "#000000", "letterSpacing": -2, "padding": 16 },
+        "rally.fact": { "fontFamily": "rally-narrow", "fontSize": 20, "fill": "#ffffff", "padding": 4 },
+        "rally.fact.dark": { "fontFamily": "rally-narrow", "fontSize": 20, "fill": "#000000", "padding": 4 },
+        "rally.told": { "fontFamily": "rally-narrow", "fontSize": 20, "fill": "#ffffff", "lineHeight": 27, "wordWrap": true, "wordWrapWidth": 360, "padding": 4 },
+        "rally.bank": { "gap": 10 },
+        "rally.button.main": {
+          "size": [400, 64], "inset": 26,
+          "rest": { "fill": "#1746ff", "ink": "#ffffff" },
+          "chosen": { "fill": "#ffd500", "ink": "#000000" },
+          "text": { "fontFamily": "rally-wide", "fontSize": 24, "padding": 8 }
+        },
+        "rally.button.second": {
+          "size": [260, 64], "inset": 24,
+          "rest": { "fill": "#000000", "ink": "#ffffff" },
+          "chosen": { "fill": "#ffd500", "ink": "#000000" },
+          "text": { "fontFamily": "rally-wide", "fontSize": 20, "padding": 8 }
+        },
+        "rally.button.choice": {
+          "size": [150, 52], "inset": 16,
+          "rest": { "fill": "#000000", "ink": "#ffffff" },
+          "chosen": { "fill": "#ffffff", "ink": "#000000" },
+          "text": { "fontFamily": "rally-narrow", "fontSize": 22, "padding": 4 }
+        },
+        "rally.button.stage": {
+          "size": [300, 60], "inset": 70,
+          "rest": { "fill": "#000000", "ink": "#ffffff" },
+          "chosen": { "fill": "#ffd500", "ink": "#000000" },
+          "text": { "fontFamily": "rally-wide", "fontSize": 18, "padding": 8 },
+          "number": {
+            "width": 54,
+            "rest": { "fill": "#ffd500", "ink": "#000000" },
+            "chosen": { "fill": "#000000", "ink": "#ffd500" },
+            "text": { "fontFamily": "rally-wide", "fontSize": 24, "padding": 8 }
+          }
+        },
+        "rally.button.quiet": {
+          "size": [120, 44], "inset": 26,
+          "rest": { "fill": "#ffffff", "ink": "#000000" },
+          "text": { "fontFamily": "rally-wide", "fontSize": 18, "padding": 8 }
+        }
+      }
+    }
+  },
+  "plugins": ["loader", "scenemanager", "store", "ui", "shipped"],
+  "prefabs": {
+    "engine": { "dt": 0.016666666666666666, "width": 1280, "height": 720 },
+    "scenemanager": { "out": {} },
+    "loader": {},
+    "store": { "rally.car": 2, "rally.stage": 2, "rally.picked": -1 },
+    "rallymenu": {},
+    "rallystages": {}
+  },
+  "actors": [
+    { "is": "scenemanager" },
+    { "is": "loader" },
+    { "is": "rallymenu" },
+    { "is": "rallystages" }
+  ]
+}

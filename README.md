@@ -30,7 +30,8 @@ what it needs).
 - **demo_box3d**: box3d's bodies and joints in an arena: piles to knock over, every shape, a hinged
   door, a pendulum, a sprung plank and a welded chain, with a ball to fire and an explosion.
 - **demo_gamepads**: what the player plugin reads of every gamepad, drawn live.
-- **demo_gameui**: the conventions of the `ui` plugin, each shown by a kind of its own.
+- **demo_gameui**: the conventions of the `ui` plugin, each shown by a kind of its own, and two finished
+  designs to copy, a rally game's and a hotel mystery's, each a menu and a screen where a map is picked.
 - **demo_motion3d**: an X Bot on motion3d over a checkerboard yard: zones where the use key plays
   each zone's clip, a wall's lip to hang from, shimmy along, climb up or drop from, and a chair to
   sit in.
