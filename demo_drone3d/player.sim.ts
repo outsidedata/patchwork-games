@@ -1,23 +1,25 @@
 // The drone a seat flies: drone3d's (`plugins/drone3d/drone3d.sim.ts`), the one its `drone` names of
-// `world.drone3d.drones`, and its two sticks the acts `left` and `right`. Beside a drone's own fields it carries:
+// `world.drone3d.drones` or `planes`, and its two sticks the acts `left` and `right`. Beside a drone's own fields it carries:
 //   next   the `order` of the gate to fly next. Flown through, it is the one after it, and after the last the first. The scene
-//          `cinema` has no gates.
+//          `cinema` has no gates, nor has `plane`.
 //   mode   how its sticks fly it, `flight` its battery, motors and controller, with realistic modeling: drone3d's.
 //   back   where a crash puts it, `{ pos, yaw }`: its slot's start, and then the last gate it flew through.
 //   down   the seconds since it crashed, or came down on an empty battery. At its definition's `down` it is put back, hanging
-//          still in the air, whole and on a full battery.
+//          still in the air, whole and on a full battery, or, a plane, flying level at its `cruise`.
 import type { Kind, Row, W } from '#engine/engine.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
 import * as math from '#plugins/math/math.sim.ts'
 import { fly, sticks, thrustOf } from '#plugins/drone3d/drone3d.sim.ts'
+import { launched } from '#plugins/drone3d/drone3d.plane.ts'
 import { through } from './gate.sim.ts'
 
 // Its motors already hold it up. The drone's nose is −Z, so facing along `yaw` it is turned half way round from it.
 function stand(me: Row, w: W) {
   const { pos, yaw } = me.data.back
-  const { gravity, drones } = w.world.drone3d
+  const { gravity, drones, planes } = w.world.drone3d, plane = planes?.[me.data.drone]
   const half = (yaw + Math.PI) / 2
-  Object.assign(me.data, { pos: [...pos], rot: [0, math.sin(half), 0, math.cos(half)], vel: [0, 0, 0], spin: [0, 0, 0], thrust: thrustOf(drones[me.data.drone], gravity, 0), crashed: false, down: 0, flight: null })
+  const start = plane ? launched(plane, gravity, yaw) : { rot: [0, math.sin(half), 0, math.cos(half)], vel: [0, 0, 0], thrust: thrustOf(drones[me.data.drone], gravity, 0) }
+  Object.assign(me.data, { pos: [...pos], ...start, spin: [0, 0, 0], crashed: false, down: 0, flight: null })
 }
 
 export const player: Kind = {

@@ -21,6 +21,9 @@ and on a full battery, and so does coming down on an empty one.
   picture gets worse the farther the drone flies from there.
 - Another drone: `dev.html`'s panel, `drone`: the 4S and the 6S 5 inch racers, the 3 inch and the whoop. `view` looks at it
   from outside. The game starts with the `drone` of the `player` prefab in `main.scene.json`.
+- FPV planes: `dev.html?scene=plane`, over the same hills with no gates. The AR Wing Pro, a flying wing, starts in the air at its cruise
+  speed, and so it does after a crash. The panel's `drone` picks the Bixler 2, which has a rudder on the left stick. Their numbers are
+  `planes` in `plane.scene.json`, and [drone3d's README](../../plugins/drone3d/README.md#planes) says where each is from.
 - The drones: `assets/demo_drone3d.items.json`, kit items of the library's `pro-ng/kit/modern/fpv/`. Your own rates, a
   drone's parts and every other number it flies by are in its `<drone>.flight.json` there. `yarn bake demo_drone3d` brings them in.
 - The course: the list of gates in `assets/circuit.mjs`, which writes `assets/circuit.actors.json`:
