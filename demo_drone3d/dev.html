@@ -76,7 +76,7 @@
 
       // The drone being flown: drone3d's own panel, and where the drone is looked at from, its own camera, or outside, behind it
       // and over it as far as it is big.
-      const flying = room().world.drone3d, { drones } = flying
+      const flying = room().world.drone3d, crafts = { ...flying.drones, ...flying.planes }
       const me = () => room().rows.find(r => r.kind === 'player')
       const flown = { view: 'camera' }
       gui.add(flown, 'view', ['camera', 'outside']).onChange(() => page.client.plugins.render3d.release('dev'))
@@ -99,7 +99,7 @@
         if (flown.view !== 'outside' || !row || !r3?.camera || !r3.claim('dev')) return
         if (seen.n !== room().n) { seen.was = seen.now ?? row.data.pos; seen.now = [...row.data.pos]; seen.n = room().n }
         const [x, y, z] = seen.was.map((v, i) => v + (seen.now[i] - v) * share)
-        const [a, b, c, d] = row.data.rot, away = drones[row.data.drone].radius * 2.4
+        const [a, b, c, d] = row.data.rot, away = crafts[row.data.drone].radius * 2.4
         const yaw = Math.atan2(2 * (a * c + b * d), 1 - 2 * (a * a + b * b))
         r3.camera.up.set(0, 1, 0)
         r3.camera.position.set(x + Math.sin(yaw + 0.5) * away, y + away * 0.45, z + Math.cos(yaw + 0.5) * away)
