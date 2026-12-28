@@ -320,46 +320,6 @@
           "url": "/games/demo_world3d/assets/items/housefly_perch.item.json",
           "preload": true
         },
-        "common_juniper-glb": {
-          "type": "binary",
-          "url": "/games/demo_world3d/assets/items/common_juniper.glb",
-          "preload": true
-        },
-        "common_juniper-item": {
-          "type": "json",
-          "url": "/games/demo_world3d/assets/items/common_juniper.item.json",
-          "preload": true
-        },
-        "pinyon-glb": {
-          "type": "binary",
-          "url": "/games/demo_world3d/assets/items/pinyon.glb",
-          "preload": true
-        },
-        "pinyon-item": {
-          "type": "json",
-          "url": "/games/demo_world3d/assets/items/pinyon.item.json",
-          "preload": true
-        },
-        "sagebrush-glb": {
-          "type": "binary",
-          "url": "/games/demo_world3d/assets/items/sagebrush.glb",
-          "preload": true
-        },
-        "sagebrush-item": {
-          "type": "json",
-          "url": "/games/demo_world3d/assets/items/sagebrush.item.json",
-          "preload": true
-        },
-        "rabbitbrush-glb": {
-          "type": "binary",
-          "url": "/games/demo_world3d/assets/items/rabbitbrush.glb",
-          "preload": true
-        },
-        "rabbitbrush-item": {
-          "type": "json",
-          "url": "/games/demo_world3d/assets/items/rabbitbrush.item.json",
-          "preload": true
-        },
         "brown_bear-table": {
           "type": "json",
           "url": "/games/demo_world3d/assets/items/brown_bear.table.json",
@@ -373,6 +333,51 @@
         "crow-table": {
           "type": "json",
           "url": "/games/demo_world3d/assets/items/crow.table.json",
+          "preload": true
+        },
+        "lightlab.art.lod3d": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/lightlab/lightlab.art.lod3d.json",
+          "preload": true
+        },
+        "lightlab.art.common_juniper-glb": {
+          "type": "binary",
+          "url": "/games/demo_world3d/assets/lightlab/lod3d/common_juniper.glb",
+          "preload": true
+        },
+        "lightlab.art.common_juniper-item": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/lightlab/lod3d/common_juniper.item.json",
+          "preload": true
+        },
+        "lightlab.art.pinyon-glb": {
+          "type": "binary",
+          "url": "/games/demo_world3d/assets/lightlab/lod3d/pinyon.glb",
+          "preload": true
+        },
+        "lightlab.art.pinyon-item": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/lightlab/lod3d/pinyon.item.json",
+          "preload": true
+        },
+        "lightlab.art.sagebrush-glb": {
+          "type": "binary",
+          "url": "/games/demo_world3d/assets/lightlab/lod3d/sagebrush.glb",
+          "preload": true
+        },
+        "lightlab.art.sagebrush-item": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/lightlab/lod3d/sagebrush.item.json",
+          "preload": true
+        },
+        "lightlab.art.rabbitbrush-glb": {
+          "type": "binary",
+          "url": "/games/demo_world3d/assets/lightlab/lod3d/rabbitbrush.glb",
+          "preload": true
+        },
+        "lightlab.art.rabbitbrush-item": {
+          "type": "json",
+          "url": "/games/demo_world3d/assets/lightlab/lod3d/rabbitbrush.item.json",
           "preload": true
         },
         "lightlab.art.lightmap": {
@@ -560,114 +565,6 @@
       "mods": {
         "models": "shapes3d"
       }
-    },
-    "instances3d": {
-      "cutout": 0.45,
-      "coverage": 0.25
-    },
-    "lod3d": {
-      "mods": {
-        "surfaces": [
-          "terrain3d"
-        ],
-        "seen": [
-          "terrain3d"
-        ],
-        "behaviors": [
-          "terrain3d",
-          "instances3d",
-          "item3d"
-        ],
-        "hollows": [
-          "world3d"
-        ]
-      },
-      "budget": 2,
-      "remember": 100000,
-      "layers": {
-        "desert": {
-          "use": [
-            "trees",
-            "shrubs"
-          ]
-        },
-        "trees": {
-          "on": [
-            "land"
-          ],
-          "rows": {
-            "common_juniper": {
-              "weight": 2
-            },
-            "pinyon": {}
-          },
-          "cell": 40,
-          "seed": 71,
-          "spacing": 14,
-          "density": 0.35,
-          "rules": [
-            {
-              "q": "up",
-              "lo": 0.8,
-              "hi": 0.95
-            }
-          ],
-          "clearing": 120,
-          "size": [
-            0.8,
-            0.5
-          ],
-          "lean": 0,
-          "sink": [
-            0.02,
-            0.03
-          ],
-          "item": {
-            "shells": 1,
-            "card": 0
-          }
-        },
-        "shrubs": {
-          "on": [
-            "trees"
-          ],
-          "rows": {
-            "sagebrush": {
-              "weight": 3
-            },
-            "rabbitbrush": {}
-          },
-          "cell": 40,
-          "seed": 72,
-          "count": 5,
-          "ring": [
-            0.6,
-            1.8
-          ],
-          "jitter": 0.7,
-          "density": 0.8,
-          "size": [
-            0.7,
-            0.6
-          ],
-          "lean": 0.3,
-          "sink": [
-            0.02,
-            0.03
-          ],
-          "item": {
-            "shells": 1,
-            "card": 0
-          }
-        }
-      },
-      "rings": [
-        300,
-        1400,
-        9000
-      ],
-      "widest": 4.7955,
-      "hollows": 16
     },
     "walker": {
       "kinds": {
@@ -1016,22 +913,6 @@
         "housefly_perch": {
           "glb": "housefly_perch-glb",
           "file": "housefly_perch-item"
-        },
-        "common_juniper": {
-          "glb": "common_juniper-glb",
-          "file": "common_juniper-item"
-        },
-        "pinyon": {
-          "glb": "pinyon-glb",
-          "file": "pinyon-item"
-        },
-        "sagebrush": {
-          "glb": "sagebrush-glb",
-          "file": "sagebrush-item"
-        },
-        "rabbitbrush": {
-          "glb": "rabbitbrush-glb",
-          "file": "rabbitbrush-item"
         }
       }
     },
@@ -1136,8 +1017,6 @@
     "animal3d",
     "npc3d",
     "nav3d",
-    "instances3d",
-    "lod3d",
     "solids",
     "skydome3d",
     "particle3d",

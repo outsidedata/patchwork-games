@@ -8,7 +8,9 @@ the place `lightlab.art` of world3d's (`plugins/world3d`), every file of it unde
 crowded room, its dog and its bird on the open ground, and its bugs, butterflies on the open ground and flies in the
 hearth room, are its solver's, spawned by world3d (`bear.sim.ts`, `dog.sim.ts`, `bird.sim.ts`, `bug.sim.ts`), and its
 people are the place's crowd (`person.sim.ts`). Its dark room is red and dark while you are in it, by the look its own
-solver gives it; a room that gives none takes the place's. It has physics, because its solver says so. Its definitions are `assets/demo_world3d.json`.
+solver gives it; a room that gives none takes the place's. It has physics, because its solver says so. The junipers, pinyons and shrubs on the land round it are its
+solver's too (`lightlab.lod3d.json` in the solver's folder): the scene gives no lod3d settings, and any it gave would
+stand over the solver's. Its definitions are `assets/demo_world3d.json`.
 
 ## Playing
 
@@ -67,6 +69,8 @@ true`. The bake hands it to the place's build, and you start on the place that c
 `world.world3d.place` and its catalogue, and bakes the bodies with every clip of the rig, writing the table anim plays
 by back into the rig. `yarn bake demo_world3d main` bakes the place alone, no bodies;
 `node --experimental-strip-types games/demo_world3d/assets/lightlab.bake.ts` does the same by hand.
+
+The plants' flat pictures are shot by the library's kit runtime, so `yarn pro-ng:runtime` must be running there.
 
 ## Tests
 

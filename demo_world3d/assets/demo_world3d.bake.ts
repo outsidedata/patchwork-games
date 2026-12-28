@@ -54,6 +54,9 @@
 //   lightlab.art.hollows.json
 //                 the boxes lod3d draws no grass, trees or stones in: one round each building standing at elevation 0,
 //                 which procedural.py writes beside the glb, handed to lod3d by world3d (`world3d.lod3d.ts`)
+//   lightlab.art.lod3d.json, lod3d/<item>.glb, lod3d/<item>.item.json
+//                 the trees and shrubs round the lab: the solver's own LOD3D settings (`lightlab.lod3d.json`), copied, and
+//                 the kit items they name, built; world3d lays them under the scene
 //   lightlab.field.json
 //                 terrain3d's field, written by hand but for its `layers`, which the bake sets to the place's layer
 //   ground/grass-color-2048.webp, ground/grass-normal-2048.webp
