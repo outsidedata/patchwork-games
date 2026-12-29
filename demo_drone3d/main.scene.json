@@ -116,6 +116,21 @@
         "propwash": 1
       },
       "gravity": 9.81,
+      "autopilot": {
+        "reserve": 0.5,
+        "step": 0.25,
+        "correct": {
+          "place": 70,
+          "speed": 12,
+          "tilt": 16,
+          "turn": 4
+        },
+        "tunnel": {
+          "speed": 5,
+          "sticks": 7,
+          "settle": 0.3
+        }
+      },
       "osd": true,
       "signal": {
         "on": true,
