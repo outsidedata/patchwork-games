@@ -1,0 +1,1103 @@
+{
+  "world": {
+    "defs": "demo_drone3d",
+    "loader": {
+      "assets": {
+        "demo_drone3d": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/demo_drone3d.json",
+          "preload": true
+        },
+        "grass": {
+          "type": "texture",
+          "url": "/games/demo_drone3d/assets/ground/grass-color-1024.webp",
+          "wrap": "repeat",
+          "anisotropy": 8
+        },
+        "grassNormal": {
+          "type": "texture",
+          "url": "/games/demo_drone3d/assets/ground/grass-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat",
+          "anisotropy": 8
+        },
+        "racer_5inch_4s-glb": {
+          "type": "binary",
+          "url": "/games/demo_drone3d/assets/items/racer_5inch_4s.glb",
+          "preload": true
+        },
+        "racer_5inch_4s-item": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/items/racer_5inch_4s.item.json",
+          "preload": true
+        },
+        "racer_5inch_6s-glb": {
+          "type": "binary",
+          "url": "/games/demo_drone3d/assets/items/racer_5inch_6s.glb",
+          "preload": true
+        },
+        "racer_5inch_6s-item": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/items/racer_5inch_6s.item.json",
+          "preload": true
+        },
+        "toothpick_3inch-glb": {
+          "type": "binary",
+          "url": "/games/demo_drone3d/assets/items/toothpick_3inch.glb",
+          "preload": true
+        },
+        "toothpick_3inch-item": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/items/toothpick_3inch.item.json",
+          "preload": true
+        },
+        "whoop_75-glb": {
+          "type": "binary",
+          "url": "/games/demo_drone3d/assets/items/whoop_75.glb",
+          "preload": true
+        },
+        "whoop_75-item": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/items/whoop_75.item.json",
+          "preload": true
+        },
+        "bunker.art.glb": {
+          "type": "binary",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.glb",
+          "preload": true
+        },
+        "bunker.art.looks": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.looks.json",
+          "preload": true
+        },
+        "bunker.art.clips": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.clips.json",
+          "preload": true
+        },
+        "bunker.art.shapes3d": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.shapes3d.json",
+          "preload": true
+        },
+        "bunker.art.nav": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.nav.json",
+          "preload": true
+        },
+        "bunker.art.hollows": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.hollows.json",
+          "preload": true
+        },
+        "bunker.art.effects": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.effects.json",
+          "preload": true
+        },
+        "bunker.art.crowd": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.crowd.json",
+          "preload": true
+        },
+        "bunker.art.hairs": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.hairs.json",
+          "preload": true
+        },
+        "bunker.art.interactions": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.interactions.json",
+          "preload": true
+        },
+        "bunker.art.spaces": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.spaces.json",
+          "preload": true
+        },
+        "bunker.art.pictures": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.pictures.json",
+          "preload": true
+        },
+        "bunker.art.decals": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.decals.json",
+          "preload": true
+        },
+        "bunker.art.rooms": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.rooms.json",
+          "preload": true
+        },
+        "bunker.art.world": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.world.json",
+          "preload": true
+        },
+        "bunker.art.areas": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.areas.json",
+          "preload": true
+        },
+        "pilot-rig": {
+          "type": "rig",
+          "url": "/games/demo_drone3d/assets/pilot.rig.json",
+          "preload": true
+        },
+        "pilot-rig-baked": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/pilot.rig.baked.json",
+          "preload": true
+        },
+        "goggles-glb": {
+          "type": "binary",
+          "url": "/games/demo_drone3d/assets/items/goggles.glb",
+          "preload": true
+        },
+        "goggles-item": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/items/goggles.item.json",
+          "preload": true
+        },
+        "radio-glb": {
+          "type": "binary",
+          "url": "/games/demo_drone3d/assets/items/radio.glb",
+          "preload": true
+        },
+        "radio-item": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/items/radio.item.json",
+          "preload": true
+        },
+        "bunker.art.terrain3d": {
+          "type": "json",
+          "url": "/games/demo_drone3d/assets/bunker/bunker.art.terrain3d.json",
+          "preload": true
+        },
+        "bunker.art_pictures": {
+          "type": "texture",
+          "url": "/games/demo_drone3d/assets/bunker/looks/bunker.art.pictures.ktx2",
+          "preload": true
+        }
+      }
+    },
+    "player": {
+      "deadzone": 0.05,
+      "resolution": 500
+    },
+    "postprocess3d": {
+      "mods": {
+        "behaviors": [
+          "drone3d"
+        ]
+      },
+      "effects": [
+        {
+          "on": false,
+          "signal": {}
+        }
+      ]
+    },
+    "drone3d": {
+      "modeling": "realistic",
+      "air": {
+        "temperature": 20,
+        "wind": [
+          1.5,
+          0
+        ],
+        "gusts": 1,
+        "turbulence": 0.15,
+        "propwash": 1
+      },
+      "gravity": 9.81,
+      "osd": true,
+      "signal": {
+        "on": true,
+        "reach": 1500,
+        "snow": 0.7,
+        "tear": 0.06,
+        "bleed": 0.012,
+        "chop": 0.12,
+        "every": 6,
+        "spell": 1.5
+      },
+      "mods": {
+        "meets": [
+          "terrain3d",
+          "shapes3d"
+        ],
+        "items": "item3d"
+      },
+      "drones": {
+        "racer_5inch_4s": {
+          "mass": 0.768,
+          "thrust": 60,
+          "motor": 0.039,
+          "drag": {
+            "rotor": [
+              0.3,
+              0.15,
+              0.3
+            ],
+            "air": 0.022
+          },
+          "turning": [
+            1115,
+            85,
+            937
+          ],
+          "rates": {
+            "pitch": {
+              "center": 180,
+              "max": 700,
+              "expo": 0.5
+            },
+            "yaw": {
+              "center": 180,
+              "max": 700,
+              "expo": 0.5
+            },
+            "roll": {
+              "center": 180,
+              "max": 700,
+              "expo": 0.5
+            }
+          },
+          "radius": 0.15,
+          "bounce": 0.3,
+          "scrape": 0.2,
+          "crash": 6,
+          "camera": 30,
+          "build": {
+            "frame": "racer_5inch",
+            "motor": "2207_2550",
+            "prop": "5.1x4.3x3",
+            "battery": "lipo_4s_1500",
+            "esc": "45a",
+            "carries": 0.06,
+            "watts": 8,
+            "throttle": {
+              "hover": 0.5
+            },
+            "rates": {
+              "type": "actual",
+              "pitch": {
+                "center": 180,
+                "max": 700,
+                "expo": 0.5
+              },
+              "yaw": {
+                "center": 180,
+                "max": 700,
+                "expo": 0.5
+              },
+              "roll": {
+                "center": 180,
+                "max": 700,
+                "expo": 0.5
+              }
+            },
+            "tune": {
+              "pitch": {
+                "p": 47,
+                "i": 84,
+                "d": 34,
+                "f": 125
+              },
+              "yaw": {
+                "p": 45,
+                "i": 80,
+                "d": 0,
+                "f": 120
+              },
+              "roll": {
+                "p": 45,
+                "i": 80,
+                "d": 30,
+                "f": 120
+              },
+              "relax": 15,
+              "antigravity": 80,
+              "tpa": {
+                "rate": 65,
+                "breakpoint": 1350
+              },
+              "linear": 0,
+              "sag": 0,
+              "idle": 5.5,
+              "limit": 100,
+              "filters": {
+                "gyro": 250,
+                "dterm": 75,
+                "stick": 30,
+                "rpm": true
+              },
+              "angle": {
+                "strength": 50,
+                "limit": 60
+              },
+              "horizon": 75,
+              "trainer": 20,
+              "hold": {
+                "climb": 5,
+                "deadband": 20
+              },
+              "rescue": {
+                "height": 30,
+                "speed": 10
+              },
+              "launch": {
+                "throttle": 20,
+                "angle": 45
+              },
+              "turtle": 42
+            }
+          },
+          "eye": [
+            0,
+            0.03307,
+            -0.08054
+          ],
+          "cg": [
+            0,
+            0.032,
+            0
+          ]
+        },
+        "racer_5inch_6s": {
+          "mass": 0.768,
+          "thrust": 78,
+          "motor": 0.03,
+          "drag": {
+            "rotor": [
+              0.3,
+              0.15,
+              0.3
+            ],
+            "air": 0.022
+          },
+          "turning": [
+            1453,
+            111,
+            1221
+          ],
+          "rates": {
+            "pitch": {
+              "center": 180,
+              "max": 700,
+              "expo": 0.5
+            },
+            "yaw": {
+              "center": 180,
+              "max": 700,
+              "expo": 0.5
+            },
+            "roll": {
+              "center": 180,
+              "max": 700,
+              "expo": 0.5
+            }
+          },
+          "radius": 0.15,
+          "bounce": 0.3,
+          "scrape": 0.2,
+          "crash": 6,
+          "camera": 35,
+          "build": {
+            "frame": "racer_5inch",
+            "motor": "2207_1950",
+            "prop": "5.1x4.3x3",
+            "battery": "lipo_6s_1100",
+            "esc": "45a",
+            "carries": 0.06,
+            "watts": 8,
+            "throttle": {
+              "hover": 0.5
+            },
+            "rates": {
+              "type": "actual",
+              "pitch": {
+                "center": 180,
+                "max": 700,
+                "expo": 0.5
+              },
+              "yaw": {
+                "center": 180,
+                "max": 700,
+                "expo": 0.5
+              },
+              "roll": {
+                "center": 180,
+                "max": 700,
+                "expo": 0.5
+              }
+            },
+            "tune": {
+              "pitch": {
+                "p": 47,
+                "i": 84,
+                "d": 34,
+                "f": 125
+              },
+              "yaw": {
+                "p": 45,
+                "i": 80,
+                "d": 0,
+                "f": 120
+              },
+              "roll": {
+                "p": 45,
+                "i": 80,
+                "d": 30,
+                "f": 120
+              },
+              "relax": 15,
+              "antigravity": 80,
+              "tpa": {
+                "rate": 65,
+                "breakpoint": 1350
+              },
+              "linear": 0,
+              "sag": 0,
+              "idle": 5.5,
+              "limit": 100,
+              "filters": {
+                "gyro": 250,
+                "dterm": 75,
+                "stick": 30,
+                "rpm": true
+              },
+              "angle": {
+                "strength": 50,
+                "limit": 60
+              },
+              "horizon": 75,
+              "trainer": 20,
+              "hold": {
+                "climb": 5,
+                "deadband": 20
+              },
+              "rescue": {
+                "height": 30,
+                "speed": 10
+              },
+              "launch": {
+                "throttle": 20,
+                "angle": 45
+              },
+              "turtle": 36
+            }
+          },
+          "eye": [
+            0,
+            0.03477,
+            -0.07946
+          ],
+          "cg": [
+            0,
+            0.032,
+            0
+          ]
+        },
+        "toothpick_3inch": {
+          "mass": 0.11,
+          "thrust": 8.6,
+          "motor": 0.03,
+          "drag": {
+            "rotor": [
+              0.068,
+              0.034,
+              0.068
+            ],
+            "air": 0.008
+          },
+          "turning": [
+            1853,
+            140,
+            1557
+          ],
+          "rates": {
+            "pitch": {
+              "center": 250,
+              "max": 800,
+              "expo": 0.5
+            },
+            "yaw": {
+              "center": 250,
+              "max": 800,
+              "expo": 0.5
+            },
+            "roll": {
+              "center": 250,
+              "max": 800,
+              "expo": 0.5
+            }
+          },
+          "radius": 0.095,
+          "bounce": 0.35,
+          "scrape": 0.2,
+          "crash": 8,
+          "camera": 30,
+          "build": {
+            "frame": "toothpick_3inch",
+            "motor": "1204_5000",
+            "prop": "3x1.8x2",
+            "battery": "lipo_4s_450",
+            "esc": "12a",
+            "carries": 0.012,
+            "watts": 4,
+            "throttle": {
+              "hover": 0.5
+            },
+            "rates": {
+              "type": "actual",
+              "pitch": {
+                "center": 250,
+                "max": 800,
+                "expo": 0.5
+              },
+              "yaw": {
+                "center": 250,
+                "max": 800,
+                "expo": 0.5
+              },
+              "roll": {
+                "center": 250,
+                "max": 800,
+                "expo": 0.5
+              }
+            },
+            "tune": {
+              "pitch": {
+                "p": 47,
+                "i": 84,
+                "d": 34,
+                "f": 125
+              },
+              "yaw": {
+                "p": 45,
+                "i": 80,
+                "d": 0,
+                "f": 120
+              },
+              "roll": {
+                "p": 45,
+                "i": 80,
+                "d": 30,
+                "f": 120
+              },
+              "relax": 15,
+              "antigravity": 80,
+              "tpa": {
+                "rate": 65,
+                "breakpoint": 1350
+              },
+              "linear": 0,
+              "sag": 0,
+              "idle": 3,
+              "limit": 100,
+              "filters": {
+                "gyro": 250,
+                "dterm": 75,
+                "stick": 30,
+                "rpm": true
+              },
+              "angle": {
+                "strength": 50,
+                "limit": 60
+              },
+              "horizon": 75,
+              "trainer": 20,
+              "hold": {
+                "climb": 5,
+                "deadband": 20
+              },
+              "rescue": {
+                "height": 30,
+                "speed": 10
+              },
+              "launch": {
+                "throttle": 20,
+                "angle": 25
+              },
+              "turtle": 34
+            }
+          },
+          "eye": [
+            0,
+            0.04483,
+            -0.02962
+          ],
+          "cg": [
+            0,
+            0.017,
+            0
+          ]
+        },
+        "whoop_75": {
+          "mass": 0.0409,
+          "thrust": 1.98,
+          "motor": 0.045,
+          "drag": {
+            "rotor": [
+              0.0245,
+              0.0123,
+              0.0245
+            ],
+            "air": 0.00296
+          },
+          "turning": [
+            1901,
+            141,
+            1598
+          ],
+          "rates": {
+            "pitch": {
+              "center": 250,
+              "max": 1100,
+              "expo": 0.55
+            },
+            "yaw": {
+              "center": 300,
+              "max": 900,
+              "expo": 0.55
+            },
+            "roll": {
+              "center": 250,
+              "max": 1100,
+              "expo": 0.55
+            }
+          },
+          "radius": 0.055,
+          "bounce": 0.55,
+          "scrape": 0.1,
+          "crash": 14,
+          "camera": 20,
+          "build": {
+            "frame": "whoop_75",
+            "motor": "1102_22000",
+            "prop": "1.77x1.4x3",
+            "battery": "lihv_1s_480",
+            "esc": "12a",
+            "carries": 0.0045,
+            "watts": 2.5,
+            "throttle": {
+              "hover": 0.5
+            },
+            "rates": {
+              "type": "actual",
+              "pitch": {
+                "center": 250,
+                "max": 1100,
+                "expo": 0.55
+              },
+              "yaw": {
+                "center": 300,
+                "max": 900,
+                "expo": 0.55
+              },
+              "roll": {
+                "center": 250,
+                "max": 1100,
+                "expo": 0.55
+              }
+            },
+            "tune": {
+              "pitch": {
+                "p": 47,
+                "i": 84,
+                "d": 34,
+                "f": 125
+              },
+              "yaw": {
+                "p": 45,
+                "i": 80,
+                "d": 0,
+                "f": 120
+              },
+              "roll": {
+                "p": 45,
+                "i": 80,
+                "d": 30,
+                "f": 120
+              },
+              "relax": 15,
+              "antigravity": 80,
+              "tpa": {
+                "rate": 65,
+                "breakpoint": 1350
+              },
+              "linear": 0,
+              "sag": 0,
+              "idle": 5.5,
+              "limit": 100,
+              "filters": {
+                "gyro": 250,
+                "dterm": 75,
+                "stick": 30,
+                "rpm": true
+              },
+              "angle": {
+                "strength": 50,
+                "limit": 60
+              },
+              "horizon": 75,
+              "trainer": 20,
+              "hold": {
+                "climb": 5,
+                "deadband": 20
+              },
+              "rescue": {
+                "height": 30,
+                "speed": 10
+              },
+              "launch": {
+                "throttle": 20,
+                "angle": 45
+              },
+              "turtle": 42
+            }
+          },
+          "eye": [
+            0,
+            0.03895,
+            -0.02547
+          ],
+          "cg": [
+            0,
+            0.014,
+            0
+          ]
+        }
+      },
+      "planes": {
+        "ar_wing_pro": {
+          "mass": 1.13,
+          "thrust": 13.5,
+          "motor": 0.1,
+          "pitchSpeed": 48.4,
+          "cruise": 20.8,
+          "wing": {
+            "area": 0.18,
+            "lift": 4,
+            "stall": 17.5
+          },
+          "drag": {
+            "body": 0.0236,
+            "lift": 0.108,
+            "side": 0.23
+          },
+          "rates": {
+            "pitch": {
+              "center": 60,
+              "max": 100,
+              "expo": 0
+            },
+            "yaw": {
+              "center": 0,
+              "max": 0,
+              "expo": 0
+            },
+            "roll": {
+              "center": 200,
+              "max": 360,
+              "expo": 0.3
+            }
+          },
+          "turning": [
+            12,
+            8,
+            42
+          ],
+          "steady": 4,
+          "radius": 0.2,
+          "bounce": 0.1,
+          "scrape": 0.008,
+          "crash": 5,
+          "camera": 0,
+          "eye": [
+            0,
+            0.03,
+            -0.2
+          ],
+          "cg": [
+            0,
+            0,
+            0
+          ]
+        },
+        "bixler_2": {
+          "mass": 1.45,
+          "thrust": 8.44,
+          "motor": 0.1,
+          "pitchSpeed": 30,
+          "cruise": 12.5,
+          "wing": {
+            "area": 0.265,
+            "lift": 4.95,
+            "stall": 13.7
+          },
+          "drag": {
+            "body": 0.063,
+            "lift": 0.048,
+            "side": 0.98
+          },
+          "rates": {
+            "pitch": {
+              "center": 60,
+              "max": 110,
+              "expo": 0
+            },
+            "yaw": {
+              "center": 40,
+              "max": 70,
+              "expo": 0
+            },
+            "roll": {
+              "center": 150,
+              "max": 300,
+              "expo": 0.3
+            }
+          },
+          "turning": [
+            10,
+            6,
+            25
+          ],
+          "steady": 4,
+          "radius": 0.2,
+          "bounce": 0.1,
+          "scrape": 0.008,
+          "crash": 5,
+          "camera": 0,
+          "eye": [
+            0,
+            0.03,
+            -0.2
+          ],
+          "cg": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "item3d": {
+      "items": {
+        "racer_5inch_4s": {
+          "glb": "racer_5inch_4s-glb",
+          "file": "racer_5inch_4s-item"
+        },
+        "racer_5inch_6s": {
+          "glb": "racer_5inch_6s-glb",
+          "file": "racer_5inch_6s-item"
+        },
+        "toothpick_3inch": {
+          "glb": "toothpick_3inch-glb",
+          "file": "toothpick_3inch-item"
+        },
+        "whoop_75": {
+          "glb": "whoop_75-glb",
+          "file": "whoop_75-item"
+        },
+        "goggles": {
+          "glb": "goggles-glb",
+          "file": "goggles-item"
+        },
+        "radio": {
+          "glb": "radio-glb",
+          "file": "radio-item"
+        }
+      }
+    },
+    "world3d": {
+      "place": "bunker.art"
+    },
+    "anim": {
+      "still": 0.05,
+      "shift": 0.75,
+      "leap": 0.5,
+      "landFall": 7.5,
+      "moves": 0.05,
+      "turns": 30,
+      "kinds": {
+        "pilot": {
+          "rig": "pilot-rig",
+          "measured": "pilot-rig-baked",
+          "model": "pilot",
+          "fade": 0.25,
+          "reads": {
+            "pos": "pos",
+            "yaw": "yaw",
+            "vel": "vel",
+            "grounded": "grounded",
+            "limp": "limp"
+          },
+          "props": [
+            {
+              "item": "goggles",
+              "bone": "Head",
+              "at": [
+                0,
+                -1.6008,
+                0.0034
+              ],
+              "turn": [
+                0,
+                180,
+                0
+              ]
+            },
+            {
+              "item": "radio",
+              "bone": "RightHand",
+              "at": [
+                -0.0641,
+                0.0324,
+                0.1267
+              ],
+              "turn": [
+                -128.1,
+                -54.52,
+                -124.48
+              ]
+            }
+          ]
+        }
+      },
+      "mods": {
+        "props": "item3d"
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "supershader3d",
+    "item3d",
+    "anim",
+    "world3d",
+    "render3d",
+    "postprocess3d",
+    "drone3d"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "render3d": {
+      "camera": {
+        "fov": 83,
+        "near": 0.05,
+        "far": 9000,
+        "at": [
+          0,
+          30,
+          0
+        ],
+        "look": [
+          0,
+          30,
+          10
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "shadows": "soft"
+    },
+    "player": {
+      "seat": 0,
+      "drone": "racer_5inch_4s",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "spin": [
+        0,
+        0,
+        0
+      ],
+      "thrust": 0,
+      "throttle": 0,
+      "yaw": 0,
+      "pitch": 0,
+      "roll": 0,
+      "crashed": false,
+      "back": null,
+      "down": 0,
+      "mode": "acro",
+      "flight": null,
+      "flown": null
+    },
+    "start": {
+      "slot": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "pilot": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "clip": null
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "pos": [
+        50,
+        27.93,
+        -6
+      ],
+      "yaw": 3.141592653589793
+    },
+    {
+      "is": "pilot",
+      "pos": [
+        50,
+        12.93,
+        -6
+      ],
+      "yaw": 3.141592653589793
+    }
+  ]
+}
