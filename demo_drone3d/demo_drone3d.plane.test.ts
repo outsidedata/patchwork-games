@@ -1,5 +1,5 @@
 // The scene plane, booted as its page boots it and flown by a gamepad: each plane in the air from the start, flown by the two
-// sticks, and put back after a crash.
+// sticks, and put back after a crash. The other plane picked starts over.
 import { expect, test, vi } from 'vitest'
 import { boot, type Scene } from '#engine/engine.ts'
 import { accept, link, load, manager, view } from '#addons/scenemanager/scenemanager.addon.ts'
@@ -42,6 +42,12 @@ test.each(Object.entries(scene.world.drone3d.planes))('%s starts in the air at i
   expect(data.crashed).toBe(false)
   expect(Math.abs(data.pos[1] - high)).toBeLessThan(1)
   expect(Math.abs(speed() - cruise)).toBeLessThan(1)
+  await run(2)
+  const [other, { cruise: its }] = Object.entries(scene.world.drone3d.planes).find(([plane]) => plane !== name)!
+  data.drone = other
+  await run(0.1)
+  expect(Math.hypot(...data.pos.map((v: number, i: number) => v - data.back.pos[i]))).toBeLessThan(5)
+  expect(Math.abs(speed() - its)).toBeLessThan(1)
   page.close()
   vi.unstubAllGlobals()
 }, 10000)

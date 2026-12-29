@@ -24,6 +24,11 @@ and on a full battery, and so does coming down on an empty one.
 - FPV planes: `dev.html?scene=plane`, over the same hills with no gates. The AR Wing Pro, a flying wing, starts in the air at its cruise
   speed, and so it does after a crash. The panel's `drone` picks the Bixler 2, which has a rudder on the left stick. Their numbers are
   `planes` in `plane.scene.json`, and [drone3d's README](../../plugins/drone3d/README.md#planes) says where each is from.
+- Six concrete bunkers on grass: `dev.html?scene=bunker`. The panel's `drone` picks any of the four drones or the two planes. Each starts
+  15 m over the ground, a drone hanging still and a plane at its cruise speed, and picking a plane, or a drone after a plane, starts over
+  there. The doorways and windows are open to fly through. The pilot stands under the start, wearing goggles and holding a radio, and is flown through.
+  `yarn bake demo_drone3d bunker`, after `yarn bake demo_drone3d`, builds the place from the library's stronghold solver
+  `fpv_tracks/bunker`, and the pilot and its gear.
 - The drones: `assets/demo_drone3d.items.json`, kit items of the library's `pro-ng/kit/modern/fpv/`. Your own rates, a
   drone's parts and every other number it flies by are in its `<drone>.flight.json` there. `yarn bake demo_drone3d` brings them in.
 - The course: the list of gates in `assets/circuit.mjs`, which writes `assets/circuit.actors.json`:
