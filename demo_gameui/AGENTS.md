@@ -7,7 +7,7 @@ shape.
 
 Open it: `yarn dev`, then `localhost:5173/games/demo_gameui/index.html`. That is the scene `main`, a card to a
 convention. Two more scenes, `stagerally` and `grandhotel`, are finished designs to copy a look from (The two
-designs), and `dev.html?scene=<scene>` opens each.
+designs), four more are whole role-playing interfaces (The four role-playing designs), and `dev.html?scene=<scene>` opens each.
 
 ## What you are looking at
 
@@ -40,11 +40,12 @@ designs), and `dev.html?scene=<scene>` opens each.
 
 The panels, keys and styles of `main` are `world.ui` in `main.scene.json`. Every place, word and number a
 look uses is that kind's entry in `assets/demo_gameui.json`. The gem and the pixel font are made
-by `assets/art.py`, the photographs by `assets/photos.py` and the two designs' typefaces by `assets/fonts.py`.
+by `assets/art.py`, the photographs by `assets/photos.py`, the role-playing designs' pictures by `assets/rpgart.py` and every design's
+typefaces by `assets/fonts.py`.
 
 ## The two designs
 
-`main` shows how each convention is done. The other two scenes show what a finished interface looks like:
+`main` shows how each convention is done. `stagerally` and `grandhotel` show what a finished interface looks like:
 each is the menu a game opens on and the screen where a map is picked, in a design of its own, with no game
 behind it. When a game's menus need a look, start from one of these.
 
@@ -118,6 +119,39 @@ size, a colour or a typeface of its own.
 6. Where the look writes the picked map to the store, call the game's own act or
    `plugins.scenemanager.go` as well.
 
+## The four role-playing designs
+
+Each is a whole interface for a role-playing game: a title menu with saved games, the bag and what is worn, the hero and
+their skills, a conversation, and the quest log. When a game needs any of these screens, start from one of them.
+
+| | `hearthguard` | `ashenvigil` | `azurepromise` | `perihelion` |
+| --- | --- | --- | --- | --- |
+| What it is | classic fantasy | dark fantasy | a Japanese role-playing game | science fiction |
+| Skin | leather, parchment, gilded corners | nothing but thin lines on black | white rounded cards over the sky | dark plates with cut corners |
+| Colour | brown, cream, gold, and wax red for the main button | bone and ash, and ember for the main button | white, cobalt, navy, and coral for the main button | blue-black, ice, cyan, and orange for the main button |
+| Type | Almendra and Alegreya | Cinzel and EB Garamond | M PLUS 1, heavy and plain | Saira, wide, plain and narrow |
+| The bag | a grid beside the hero, a parchment card | a grid, the thing itself large in the middle | a list in two columns, the hero large, a bar along the foot | a grid, lines from each slot to the hero's body |
+| The skills | three columns | a ring round the first vow | a branching board | a web from the middle |
+| The conversation | on parchment, at the lower left | words alone, in the middle | a wide card, the replies over it | the replies round a wheel |
+
+Open one with `dev.html?scene=<name>`.
+
+**The code is the same in all four.** Five kinds draw the five screens and one kit draws everything on them, and none of
+them names a design. A design is only its settings and its pictures:
+
+| Part | Where |
+| --- | --- |
+| The screens | `rpgtitle`, `rpggear`, `rpghero`, `rpgtalk` and `rpgquests`, each `<kind>.client.ts` |
+| Drawing a panel, a button, a bar, a picture | `plugins/rpgkit/rpgkit.plugin.ts`, whose header lists every setting |
+| Colours, type, panels and button kinds | the `rpg.` styles, `world.ui.styles` in `<design>.scene.json` |
+| Every place, word, thing, skill, line and quest | `assets/<design>.json` |
+| The pictures | `assets/rpg/<design>/`, from the prompts in `assets/rpgart.json` |
+| What the page keeps: the bag, what is worn, what is learned | the `rpg.` keys of the `store` prefab in `<design>.scene.json` |
+
+To copy one into a game: the kit's folder, the five kinds, the design's `rpg.` styles, panels, `store` keys, fonts and
+definitions. Then change its pictures and words. Where a look writes to the store, call the game's own act
+instead: in a game, what is worn and learned is the seat's `player` row's.
+
 ## The rules every file here follows
 
 1. **Show it every frame, in `tick`.** `ui.show(panel, key, make)` puts a thing on a panel. `make`
@@ -179,5 +213,5 @@ setter for the focus: the pointer, the focus keys and a modal coming up move it.
 `back`, each a key or a list, gamepad keys (`Pad0`…) among them.
 
 Not there yet: text entry, sliders, toggles, scroll lists, tooltips, a layout engine, and a pressed, chosen or
-disabled look of `ui.button`. The two designs' kits draw buttons with a pressed and a chosen look. Build the rest from `Graphics` and `Text` in a look, or add them to
+disabled look of `ui.button`. The designs' kits draw buttons with a pressed and a chosen look, and `rpgkit` with one for what can't be used yet. Build the rest from `Graphics` and `Text` in a look, or add them to
 `plugins/ui` in core with its tests.

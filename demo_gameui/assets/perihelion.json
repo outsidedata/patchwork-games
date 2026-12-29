@@ -1,0 +1,293 @@
+{
+  "rpgtabs": {
+    "at": [40, 26],
+    "step": [158, 0],
+    "across": 3,
+    "screens": [{ "panel": "rpggear", "text": "Loadout" }, { "panel": "rpghero", "text": "Commander" }, { "panel": "rpgquests", "text": "Missions" }],
+    "back": { "at": [1130, 26], "text": "Back" }
+  },
+  "rpgstats": {
+    "list": [{ "id": "damage", "name": "Damage" }, { "id": "shield", "name": "Shield" }, { "id": "tech", "name": "Tech" }, { "id": "stealth", "name": "Stealth" }],
+    "base": { "damage": 10, "shield": 12, "tech": 16, "stealth": 9 },
+    "most": 60
+  },
+  "rpgitems": {
+    "weapon-a": {
+      "name": "Halberd carbine",
+      "picture": "weapon-a",
+      "tone": "rare",
+      "kind": "Rifle",
+      "told": "Standard issue, with somebody's initials filed off.",
+      "slot": "weapon",
+      "stats": { "damage": 24 }
+    },
+    "weapon-b": {
+      "name": "Lodestar pistol",
+      "picture": "weapon-b",
+      "tone": "good",
+      "kind": "Sidearm",
+      "told": "Slow to draw and hard to argue with.",
+      "slot": "weapon",
+      "stats": { "damage": 18, "stealth": 9 }
+    },
+    "weapon-c": {
+      "name": "Arc blade",
+      "picture": "weapon-c",
+      "tone": "relic",
+      "kind": "Blade",
+      "told": "Cuts hull plate. Keep it away from the hull.",
+      "slot": "weapon",
+      "stats": { "damage": 31, "stealth": -4 }
+    },
+    "shield": {
+      "name": "Wrist barrier",
+      "picture": "shield",
+      "tone": "good",
+      "kind": "Barrier",
+      "told": "Holds for eight seconds. Count them.",
+      "slot": "shield",
+      "stats": { "shield": 12 }
+    },
+    "helm": {
+      "name": "Sealed helmet",
+      "picture": "helm",
+      "tone": "plain",
+      "kind": "Helmet",
+      "told": "Ninety minutes of air, or sixty if you talk.",
+      "slot": "helm",
+      "stats": { "shield": 8, "tech": 3 }
+    },
+    "body": { "name": "Graphite rig", "picture": "body", "tone": "rare", "kind": "Armour", "told": "Stops most things once.", "slot": "body", "stats": { "shield": 19 } },
+    "gloves": {
+      "name": "Grip gloves",
+      "picture": "gloves",
+      "tone": "plain",
+      "kind": "Gloves",
+      "told": "They hold a rail at four times gravity.",
+      "slot": "gloves",
+      "stats": { "damage": 3, "shield": 4 }
+    },
+    "boots": {
+      "name": "Mag boots",
+      "picture": "boots",
+      "tone": "good",
+      "kind": "Boots",
+      "told": "Loud on deck plate, silent on rock.",
+      "slot": "boots",
+      "stats": { "shield": 5, "stealth": 4 }
+    },
+    "amulet": {
+      "name": "Signal implant",
+      "picture": "amulet",
+      "tone": "rare",
+      "kind": "Implant",
+      "told": "You hear the ship before you see it.",
+      "slot": "amulet",
+      "stats": { "tech": 9 }
+    },
+    "ring": {
+      "name": "Reactor cell",
+      "picture": "ring",
+      "tone": "rare",
+      "kind": "Power cell",
+      "told": "Runs the barrier, or a small town.",
+      "slot": "ring",
+      "stats": { "tech": 4, "stealth": 3 }
+    },
+    "potion-a": { "name": "Med injector", "picture": "potion-a", "tone": "plain", "kind": "Medical", "told": "Stops bleeding. Hurts more than the bleeding did.", "count": 4 },
+    "potion-b": { "name": "Pulse grenade", "picture": "potion-b", "tone": "good", "kind": "Explosive", "told": "Knocks out power for thirty metres, yours too.", "count": 3 },
+    "paper": { "name": "Survey slate", "picture": "paper", "tone": "plain", "kind": "Data", "told": "The moon's survey, with one valley missing.", "keep": true },
+    "key": { "name": "Dock 9 key card", "picture": "key", "tone": "rare", "kind": "Access", "told": "Cancelled last week. It still works.", "keep": true },
+    "food": { "name": "Ration pack", "picture": "food", "tone": "plain", "kind": "Supplies", "told": "Tastes of the packet.", "count": 6 },
+    "treasure": { "name": "Patch drone", "picture": "treasure", "tone": "relic", "kind": "Drone", "told": "It fixes things. It hums while it does.", "keep": true }
+  },
+  "rpgtitle": {
+    "under": ["rpggear", "rpghero", "rpgtalk", "rpgquests"],
+    "dress": [
+      { "picture": "title", "at": [0, 0], "size": [1280, 720] },
+      { "fade": "left", "at": [0, 0], "size": [820, 720], "color": "#03060a", "alpha": 0.75 },
+      { "fade": "bottom", "at": [0, 420], "size": [1280, 300], "color": "#03060a", "alpha": 0.85 },
+      { "words": "PERIHELION", "style": "game", "at": [66, 84] },
+      { "words": "Arrow keys move, Enter presses", "style": "hint", "at": [72, 686] }
+    ],
+    "go": { "at": [72, 356], "text": "Continue" },
+    "fresh": { "at": [72, 420], "text": "New game" },
+    "saves": {
+      "at": [72, 560],
+      "step": [384, 0],
+      "across": 3,
+      "list": [
+        { "name": "Dock 9", "note": "Commander Reyes, level 18", "picture": "quest-2" },
+        { "name": "Derelict station", "note": "Commander Reyes, level 14", "picture": "quest-1" },
+        { "name": "Outpost Hale", "note": "Commander Reyes, level 6", "picture": "quest-3" }
+      ]
+    }
+  },
+  "rpggear": {
+    "dress": [
+      { "panel": "space", "at": [0, 0], "size": [1280, 720] },
+      { "picture": "talk", "at": [0, 0], "size": [1280, 720], "alpha": 0.3 },
+      { "picture": "hero", "at": [448, 712], "size": [0, 600], "anchor": [0.5, 1] },
+      { "line": [256, 133, 350, 133, 400, 300], "width": 1, "color": "#8ba3b2", "dot": 4 },
+      { "line": [256, 239, 340, 239, 372, 330], "width": 1, "color": "#8ba3b2", "dot": 4 },
+      { "line": [256, 345, 330, 345, 364, 410], "width": 1, "color": "#8ba3b2", "dot": 4 },
+      { "line": [256, 451, 350, 451, 410, 660], "width": 1, "color": "#8ba3b2", "dot": 4 },
+      { "line": [640, 133, 520, 133, 456, 150], "width": 1, "color": "#8ba3b2", "dot": 4 },
+      { "line": [640, 239, 520, 239, 456, 260], "width": 1, "color": "#8ba3b2", "dot": 4 },
+      { "line": [640, 345, 520, 345, 450, 196], "width": 1, "color": "#8ba3b2", "dot": 4 },
+      { "line": [640, 451, 560, 451, 520, 410], "width": 1, "color": "#8ba3b2", "dot": 4 },
+      { "panel": "plate", "at": [880, 92], "size": [360, 356] },
+      { "panel": "plate", "at": [880, 462], "size": [360, 238] }
+    ],
+    "none": "Empty",
+    "act": { "at": [895, 640], "wear": "Equip", "off": "Remove", "use": "Use", "keep": "Mission item" },
+    "slots": {
+      "weapon": { "at": [40, 100], "name": "Primary" },
+      "shield": { "at": [40, 206], "name": "Barrier" },
+      "gloves": { "at": [40, 312], "name": "Hands" },
+      "boots": { "at": [40, 418], "name": "Feet" },
+      "helm": { "at": [640, 100], "name": "Head" },
+      "body": { "at": [640, 206], "name": "Body" },
+      "amulet": { "at": [640, 312], "name": "Implant" },
+      "ring": { "at": [640, 418], "name": "Power" }
+    },
+    "bag": { "at": [896, 108], "step": [84, 84], "across": 4 },
+    "totals": { "at": [44, 540], "step": [110, 72], "across": 2, "value": { "by": [0, 20], "anchor": [0, 0] } },
+    "card": {
+      "picture": { "at": [894, 474], "size": [70, 70] },
+      "name": { "at": [978, 478] },
+      "kind": { "at": [978, 510] },
+      "told": { "at": [896, 550] },
+      "stats": { "at": [896, 606], "step": [172, 0], "across": 2, "value": 94, "change": 140 }
+    }
+  },
+  "rpghero": {
+    "dress": [
+      { "panel": "space", "at": [0, 0], "size": [1280, 720] },
+      { "picture": "talk", "at": [0, 0], "size": [1280, 720], "alpha": 0.3 },
+      { "panel": "plate", "at": [40, 92], "size": [560, 608] },
+      { "picture": "hero", "at": [752, 712], "size": [0, 610], "anchor": [0.5, 1] },
+      { "panel": "plate", "at": [900, 92], "size": [340, 320] },
+      { "panel": "plate", "at": [900, 426], "size": [340, 274] },
+      { "words": "Cmdr. Ana Reyes", "style": "hero", "at": [64, 112] },
+      { "words": "Level 18, Starship Vesper", "style": "class", "at": [64, 154] }
+    ],
+    "learn": { "at": [905, 356], "text": "Train", "done": "Trained", "shut": "Locked", "none": "No points left" },
+    "skills": {
+      "list": [
+        { "id": "strike", "name": "Marked target", "picture": "skill-strike", "told": "Your squad fires on one target at once.", "at": [172, 298], "needs": ["guard"] },
+        { "id": "guard", "name": "Hard light", "picture": "skill-guard", "told": "A barrier that covers two people for eight seconds.", "at": [278, 360], "needs": [] },
+        { "id": "fire", "name": "Breach charge", "picture": "skill-fire", "told": "Opens any door, and the wall it was in.", "at": [66, 236], "needs": ["strike"] },
+        {
+          "id": "heal",
+          "name": "Field medic",
+          "picture": "skill-heal",
+          "told": "Get one crew member back on their feet from ten metres.",
+          "at": [384, 298],
+          "needs": ["guard"]
+        },
+        { "id": "aim", "name": "Wide scan", "picture": "skill-aim", "told": "See heat through one bulkhead.", "at": [172, 422], "needs": ["guard"] },
+        { "id": "storm", "name": "Overload", "picture": "skill-storm", "told": "Burn out every circuit in the room.", "at": [490, 236], "needs": ["heal"] },
+        { "id": "swift", "name": "Boot thrust", "picture": "skill-swift", "told": "One jump, straight up, in any gravity.", "at": [384, 422], "needs": ["guard"] },
+        { "id": "beast", "name": "Wing drone", "picture": "skill-beast", "told": "A drone fights beside you until it is hit.", "at": [490, 484], "needs": ["swift"] },
+        {
+          "id": "crown",
+          "name": "Call the Vesper",
+          "picture": "skill-crown",
+          "told": "The ship fires once from orbit. Don't stand there.",
+          "at": [66, 484],
+          "needs": ["aim"]
+        }
+      ]
+    },
+    "points": { "at": [64, 656], "text": "Training points: {points}" },
+    "card": { "picture": { "at": [918, 110], "size": [70, 70], "tint": "#7fdcf0" }, "name": { "at": [918, 196] }, "told": { "at": [918, 232] } },
+    "stats": { "at": [920, 446], "step": [0, 60], "across": 1, "bar": { "size": [300, 5], "down": 28 } },
+    "xp": { "at": [64, 190], "size": [512, 4], "full": 0.55 }
+  },
+  "rpgtalk": {
+    "first": "greet",
+    "speed": 60,
+    "dress": [
+      { "picture": "talk", "at": [0, 0], "size": [1280, 720] },
+      { "fade": "bottom", "at": [0, 260], "size": [1280, 400], "color": "#03060a", "alpha": 0.9 },
+      { "picture": "npc", "at": [300, 664], "size": [0, 620], "anchor": [0.5, 1] },
+      { "fade": "bottom", "at": [0, 500], "size": [620, 164], "color": "#03060a", "alpha": 0.8 },
+      { "panel": "bar", "at": [0, 0], "size": [1280, 56] },
+      { "panel": "bar", "at": [0, 664], "size": [1280, 56] },
+      { "panel": "wheel", "at": [596, 526], "size": [108, 108] },
+      { "words": "Chief Engineer Okoro", "style": "who", "at": [596, 344] }
+    ],
+    "said": { "at": [596, 392] },
+    "replies": { "spots": [[724, 516], [740, 560], [724, 604]] },
+    "lines": {
+      "greet": {
+        "said": "Commander, that station isn't dead. Its reactor is cold, but somebody just answered our ping in our own voice.",
+        "replies": [
+          { "text": "Take us in, quietly.", "to": "go", "quest": "station" },
+          { "text": "Whose voice?", "to": "voice" },
+          { "text": "Trace the signal.", "note": "Tech 16", "to": "trace" }
+        ]
+      },
+      "voice": {
+        "said": "Yours. It read out our heading, and a time. The time is four hours from now.",
+        "replies": [{ "text": "Then we have four hours.", "to": "go", "quest": "station" }, { "text": "Trace the signal.", "note": "Tech 16", "to": "trace" }]
+      },
+      "trace": {
+        "said": "Done. It isn't coming from the station. It's coming from a locker on our own deck six.",
+        "replies": [{ "text": "Seal deck six. We still go.", "to": "go", "quest": "station" }]
+      },
+      "go": {
+        "said": "Aye. Engines at a whisper. I'll be on the open channel, and if I sound wrong, don't trust me.",
+        "replies": [{ "text": "Open the mission log", "opens": "rpgquests" }]
+      }
+    }
+  },
+  "rpgquests": {
+    "dress": [{ "panel": "space", "at": [0, 0], "size": [1280, 720] }, { "picture": "talk", "at": [0, 0], "size": [1280, 720], "alpha": 0.2 }],
+    "over": [
+      { "fade": "bottom", "at": [450, 292], "size": [790, 160], "color": "#060a10", "alpha": 0.95 },
+      { "panel": "view", "at": [450, 92], "size": [790, 360] },
+      { "panel": "plate", "at": [450, 466], "size": [790, 234] }
+    ],
+    "track": { "at": [888, 634], "text": "Set course", "done": "Course set" },
+    "list": { "at": [40, 92], "step": [0, 96], "across": 1, "tracked": "Course set" },
+    "shown": {
+      "picture": { "at": [450, 92], "size": [790, 360] },
+      "name": { "at": [474, 404] },
+      "told": { "at": [474, 482] },
+      "goals": { "at": [476, 586], "step": [0, 34], "across": 1, "words": [30, -3] },
+      "pays": { "at": [1020, 482], "step": [0, 64], "across": 1, "size": 54, "words": [66, 14] }
+    },
+    "quests": {
+      "station": {
+        "name": "A voice from Station 12",
+        "place": "Red moon, high orbit",
+        "picture": "quest-1",
+        "told": "The station went dark eleven years ago. Today it answered a ping in the commander's own voice.",
+        "goals": [
+          { "text": "Hear the chief engineer's report", "done": true },
+          { "text": "Board Station 12 unseen", "done": false },
+          { "text": "Find who is speaking", "done": false }
+        ],
+        "pays": ["amulet", "weapon-c"]
+      },
+      "dock": {
+        "name": "Nothing to declare",
+        "place": "Dock 9",
+        "picture": "quest-2",
+        "told": "A freighter has sat in dock nine for a month with its engines warm. Customs won't go near it.",
+        "goals": [{ "text": "Get a dock key card", "done": true }, { "text": "Look inside the hold", "done": false }],
+        "pays": ["potion-b", "food"]
+      },
+      "ice": {
+        "name": "Outpost Hale",
+        "place": "Ice plain, day side",
+        "picture": "quest-3",
+        "told": "Forty people wintered at Outpost Hale. The supply ship counted forty-one.",
+        "goals": [{ "text": "Land at the outpost", "done": true }, { "text": "Read the crew list", "done": true }, { "text": "Talk to all forty-one", "done": false }],
+        "pays": ["ring", "potion-a"]
+      }
+    }
+  }
+}

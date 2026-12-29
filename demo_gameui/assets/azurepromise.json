@@ -1,0 +1,293 @@
+{
+  "rpgtabs": {
+    "at": [170, 26],
+    "step": [174, 0],
+    "across": 3,
+    "screens": [{ "panel": "rpggear", "text": "Equipment" }, { "panel": "rpghero", "text": "Skills" }, { "panel": "rpgquests", "text": "Quests" }],
+    "back": { "at": [40, 26], "text": "Back" }
+  },
+  "rpgstats": {
+    "list": [{ "id": "attack", "name": "Attack" }, { "id": "defence", "name": "Defence" }, { "id": "magic", "name": "Magic" }, { "id": "speed", "name": "Speed" }],
+    "base": { "attack": 12, "defence": 8, "magic": 15, "speed": 18 },
+    "most": 60
+  },
+  "rpgitems": {
+    "weapon-a": {
+      "name": "Skyglass Edge",
+      "picture": "weapon-a",
+      "tone": "relic",
+      "kind": "Sword",
+      "told": "Cut from the ice under the first floating island.",
+      "slot": "weapon",
+      "stats": { "attack": 24 }
+    },
+    "weapon-b": {
+      "name": "Heron Lance",
+      "picture": "weapon-b",
+      "tone": "rare",
+      "kind": "Lance",
+      "told": "Light enough to throw, and it comes back on the wind.",
+      "slot": "weapon",
+      "stats": { "attack": 18, "speed": 9 }
+    },
+    "weapon-c": {
+      "name": "Star Rod",
+      "picture": "weapon-c",
+      "tone": "rare",
+      "kind": "Rod",
+      "told": "The star on top spins faster near a friend.",
+      "slot": "weapon",
+      "stats": { "attack": 31, "speed": -4 }
+    },
+    "shield": {
+      "name": "Harbour Guard",
+      "picture": "shield",
+      "tone": "good",
+      "kind": "Shield",
+      "told": "Every ship in the harbour painted its name on it.",
+      "slot": "shield",
+      "stats": { "defence": 12 }
+    },
+    "helm": {
+      "name": "Bluefeather Band",
+      "picture": "helm",
+      "tone": "good",
+      "kind": "Headgear",
+      "told": "The feather points towards home.",
+      "slot": "helm",
+      "stats": { "defence": 8, "magic": 3 }
+    },
+    "body": {
+      "name": "Captain's Coat",
+      "picture": "body",
+      "tone": "relic",
+      "kind": "Coat",
+      "told": "White, so the crew can always find you.",
+      "slot": "body",
+      "stats": { "defence": 19 }
+    },
+    "gloves": {
+      "name": "Rigger Gloves",
+      "picture": "gloves",
+      "tone": "plain",
+      "kind": "Gloves",
+      "told": "No fingers, so you can still tie a knot.",
+      "slot": "gloves",
+      "stats": { "attack": 3, "defence": 4 }
+    },
+    "boots": {
+      "name": "Cloudstep Boots",
+      "picture": "boots",
+      "tone": "good",
+      "kind": "Boots",
+      "told": "You can take one extra step off any ledge.",
+      "slot": "boots",
+      "stats": { "defence": 5, "speed": 4 }
+    },
+    "amulet": {
+      "name": "Star Pendant",
+      "picture": "amulet",
+      "tone": "rare",
+      "kind": "Pendant",
+      "told": "Half of a pair. She has the other half.",
+      "slot": "amulet",
+      "stats": { "magic": 9 }
+    },
+    "ring": {
+      "name": "Sunrise Ring",
+      "picture": "ring",
+      "tone": "rare",
+      "kind": "Ring",
+      "told": "It glows ten minutes before the sun comes up.",
+      "slot": "ring",
+      "stats": { "magic": 4, "speed": 3 }
+    },
+    "potion-a": { "name": "Mint Tonic", "picture": "potion-a", "tone": "plain", "kind": "Recovery", "told": "Restores 200 HP to one ally.", "count": 8 },
+    "potion-b": { "name": "Phoenix Plume", "picture": "potion-b", "tone": "rare", "kind": "Revival", "told": "Brings one ally back with half their HP.", "count": 2 },
+    "paper": { "name": "Sky Shard", "picture": "paper", "tone": "good", "kind": "Material", "told": "Used to repair skyglass.", "count": 14, "keep": true },
+    "key": { "name": "Lost Compass", "picture": "key", "tone": "relic", "kind": "Key item", "told": "It points at something, but not north.", "keep": true },
+    "food": { "name": "Rice Ball", "picture": "food", "tone": "plain", "kind": "Food", "told": "Restores 50 HP. Mira made too many.", "count": 5 },
+    "treasure": { "name": "Music Box", "picture": "treasure", "tone": "relic", "kind": "Key item", "told": "It plays a tune only you remember.", "keep": true }
+  },
+  "rpgtitle": {
+    "under": ["rpggear", "rpghero", "rpgtalk", "rpgquests"],
+    "dress": [
+      { "picture": "title", "at": [0, 0], "size": [1280, 720] },
+      { "fade": "left", "at": [0, 0], "size": [760, 720], "color": "#ffffff", "alpha": 0.75 },
+      { "picture": "hero", "at": [960, 1130], "size": [0, 1100], "anchor": [0.5, 1], "sway": 5 },
+      { "words": "Azure\nPromise", "style": "game", "at": [60, 44] },
+      { "words": "Arrow keys move, Enter presses", "style": "hint", "at": [68, 674] }
+    ],
+    "go": { "at": [64, 594], "text": "Continue" },
+    "fresh": { "at": [340, 594], "text": "New game" },
+    "saves": {
+      "at": [64, 290],
+      "step": [0, 96],
+      "across": 1,
+      "list": [
+        { "name": "Skyharbour", "note": "Chapter 5, level 28", "picture": "quest-2" },
+        { "name": "The Lone Light", "note": "Chapter 4, level 23", "picture": "quest-1" },
+        { "name": "Singing Cave", "note": "Chapter 2, level 11", "picture": "quest-3" }
+      ]
+    }
+  },
+  "rpggear": {
+    "dress": [
+      { "picture": "title", "at": [0, 0], "size": [1280, 720] },
+      { "panel": "wash", "at": [0, 0], "size": [1280, 720] },
+      { "picture": "hero", "at": [1030, 1010], "size": [0, 950], "anchor": [0.5, 1] },
+      { "panel": "glass", "at": [1130, 112], "size": [116, 344] },
+      { "panel": "deep", "at": [40, 600], "size": [1206, 106] }
+    ],
+    "none": "Empty",
+    "act": { "at": [966, 624], "wear": "Equip", "off": "Take off", "use": "Use", "keep": "Key item" },
+    "slots": {
+      "weapon": { "at": [40, 100], "name": "Weapon" },
+      "shield": { "at": [40, 162], "name": "Off hand" },
+      "helm": { "at": [40, 224], "name": "Head" },
+      "body": { "at": [40, 286], "name": "Body" },
+      "gloves": { "at": [40, 348], "name": "Hands" },
+      "boots": { "at": [40, 410], "name": "Feet" },
+      "amulet": { "at": [40, 472], "name": "Neck" },
+      "ring": { "at": [40, 534], "name": "Finger" }
+    },
+    "bag": { "at": [336, 100], "step": [250, 62], "across": 2, "empty": false },
+    "totals": { "at": [1188, 128], "step": [0, 82], "across": 1, "anchor": [0.5, 0], "value": { "by": [0, 22], "anchor": [0.5, 0] } },
+    "card": {
+      "picture": { "at": [56, 614], "size": [76, 76] },
+      "name": { "at": [150, 608] },
+      "kind": { "at": [660, 614], "anchor": [1, 0] },
+      "told": { "at": [150, 645] },
+      "stats": { "at": [704, 622], "step": [0, 30], "across": 1, "value": 130, "change": 196 }
+    }
+  },
+  "rpghero": {
+    "dress": [
+      { "picture": "title", "at": [0, 0], "size": [1280, 720] },
+      { "panel": "wash", "at": [0, 0], "size": [1280, 720] },
+      { "picture": "hero", "at": [236, 1060], "size": [0, 980], "anchor": [0.5, 1] },
+      { "panel": "glass", "at": [470, 100], "size": [436, 500] },
+      { "panel": "deep", "at": [930, 100], "size": [310, 284] },
+      { "panel": "glass", "at": [930, 400], "size": [310, 300] },
+      { "panel": "glass", "at": [40, 590], "size": [390, 110] },
+      { "words": "Kaito Arden", "style": "hero", "at": [64, 602] },
+      { "words": "Sky captain, level 28", "style": "class", "at": [64, 648] }
+    ],
+    "learn": { "at": [558, 632], "text": "Learn", "done": "Learned", "shut": "Locked", "none": "No points" },
+    "skills": {
+      "list": [
+        {
+          "id": "strike",
+          "name": "Skyfall Slash",
+          "picture": "skill-strike",
+          "told": "Leap, and come down sword first. Hits every enemy below.",
+          "at": [644, 482],
+          "needs": []
+        },
+        { "id": "guard", "name": "Harbour Wall", "picture": "skill-guard", "told": "Takes one hit for the whole party.", "at": [644, 300], "needs": ["strike"] },
+        {
+          "id": "fire",
+          "name": "Solar Flare",
+          "picture": "skill-fire",
+          "told": "A burst of sunlight. Burns, and lights dark rooms.",
+          "at": [768, 138],
+          "needs": ["storm"]
+        },
+        { "id": "heal", "name": "Gentle Rain", "picture": "skill-heal", "told": "Restores 120 HP to everyone.", "at": [768, 390], "needs": ["strike"] },
+        { "id": "aim", "name": "True North", "picture": "skill-aim", "told": "The next attack can't miss.", "at": [520, 264], "needs": ["swift"] },
+        { "id": "storm", "name": "Thunderhead", "picture": "skill-storm", "told": "Lightning that jumps between wet enemies.", "at": [768, 264], "needs": ["heal"] },
+        { "id": "swift", "name": "Tailwind", "picture": "skill-swift", "told": "The party acts first next turn.", "at": [520, 390], "needs": ["strike"] },
+        { "id": "beast", "name": "Storm Wolf", "picture": "skill-beast", "told": "Call the Storm Wolf for three turns.", "at": [520, 138], "needs": ["aim"] },
+        {
+          "id": "crown",
+          "name": "Captain's Oath",
+          "picture": "skill-crown",
+          "told": "While you stand, no one in the party can fall.",
+          "at": [644, 150],
+          "needs": ["guard"]
+        }
+      ]
+    },
+    "points": { "at": [688, 612], "anchor": [0.5, 0.5], "text": "Skill points: {points}" },
+    "card": { "picture": { "at": [954, 122], "size": [72, 72], "tint": "#9fc3ff" }, "name": { "at": [954, 208] }, "told": { "at": [954, 250] } },
+    "stats": { "at": [954, 424], "step": [0, 67], "across": 1, "bar": { "size": [262, 12], "down": 28 } },
+    "xp": { "at": [64, 680], "size": [340, 10], "full": 0.74 }
+  },
+  "rpgtalk": {
+    "first": "greet",
+    "speed": 80,
+    "dress": [
+      { "picture": "talk", "at": [0, 0], "size": [1280, 720] },
+      { "picture": "hero", "at": [210, 1010], "size": [0, 960], "anchor": [0.5, 1] },
+      { "picture": "npc", "at": [1010, 740], "size": [0, 690], "anchor": [0.5, 1] },
+      { "panel": "glass", "at": [70, 506], "size": [1140, 186] },
+      { "panel": "tag", "at": [104, 484], "size": [200, 44] },
+      { "words": "Mira", "style": "who", "at": [204, 506], "anchor": [0.5, 0.5] }
+    ],
+    "said": { "at": [116, 548] },
+    "replies": { "at": [388, 300], "step": [0, 60], "across": 1 },
+    "lines": {
+      "greet": {
+        "said": "Captain! The engine's singing again, and this time I know the tune. It's the one from your music box!",
+        "replies": [
+          { "text": "Where is it coming from?", "to": "where" },
+          { "text": "Set a course. Now.", "to": "go", "quest": "cave" },
+          { "text": "You've been awake all night.", "note": "Mira +5", "to": "night" }
+        ]
+      },
+      "where": {
+        "said": "Straight down. There's a cave under Skyharbour that isn't on any chart, and it hums back when I whistle!",
+        "replies": [{ "text": "Then let's whistle.", "to": "go", "quest": "cave" }]
+      },
+      "night": {
+        "said": "...Two nights. But I made rice balls! Now will you please look at this chart?",
+        "replies": [{ "text": "Show me.", "to": "where" }, { "text": "After you sleep.", "note": "Mira +5", "to": "go", "quest": "cave" }]
+      },
+      "go": { "said": "Aye, Captain! Hold on to something. The brakes are a work in progress.", "replies": [{ "text": "Open the quest list", "opens": "rpgquests" }] }
+    }
+  },
+  "rpgquests": {
+    "dress": [
+      { "picture": "title", "at": [0, 0], "size": [1280, 720] },
+      { "panel": "wash", "at": [0, 0], "size": [1280, 720] },
+      { "picture": "hero", "at": [1120, 1010], "size": [0, 950], "anchor": [0.5, 1] },
+      { "panel": "glass", "at": [40, 346], "size": [926, 352] }
+    ],
+    "over": [],
+    "track": { "at": [680, 622], "text": "Track quest", "done": "Tracking" },
+    "list": { "at": [40, 100], "step": [318, 0], "across": 3, "tracked": "Tracking now" },
+    "shown": {
+      "picture": { "at": [64, 370], "size": [300, 182], "shape": { "radius": 12 } },
+      "name": { "at": [388, 366] },
+      "told": { "at": [388, 410] },
+      "goals": { "at": [390, 506], "step": [0, 34], "across": 1, "words": [34, -1] },
+      "pays": { "at": [64, 570], "step": [0, 58], "across": 1, "size": 52, "words": [64, 14] }
+    },
+    "quests": {
+      "cave": {
+        "name": "The Cave That Sings",
+        "place": "Under Skyharbour",
+        "picture": "quest-3",
+        "told": "The engine and your music box are playing the same tune, and the answer comes from a cave no chart shows.",
+        "goals": [{ "text": "Talk to Mira on deck", "done": true }, { "text": "Fly under Skyharbour", "done": false }, { "text": "Play the music box in the cave", "done": false }],
+        "pays": ["ring", "paper"]
+      },
+      "market": {
+        "name": "Market Day",
+        "place": "Skyharbour",
+        "picture": "quest-2",
+        "told": "Half the stalls have lost their awnings to the wind, and the festival is tomorrow.",
+        "goals": [{ "text": "Find three awnings", "done": true }, { "text": "Hang them before sunset", "done": false }],
+        "pays": ["potion-a", "food"]
+      },
+      "light": {
+        "name": "The Lone Light",
+        "place": "Lantern Rock",
+        "picture": "quest-1",
+        "told": "The lighthouse keeper hasn't come down in a year. Someone is still lighting the lamp.",
+        "goals": [{ "text": "Land on Lantern Rock", "done": true }, { "text": "Climb the lighthouse", "done": false }, { "text": "Meet the keeper", "done": false }],
+        "pays": ["amulet", "potion-b"]
+      }
+    }
+  }
+}

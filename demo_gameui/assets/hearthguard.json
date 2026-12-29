@@ -1,0 +1,335 @@
+{
+  "rpgtabs": {
+    "at": [405, 20],
+    "step": [160, 0],
+    "across": 3,
+    "screens": [{ "panel": "rpggear", "text": "Satchel" }, { "panel": "rpghero", "text": "Ranger" }, { "panel": "rpgquests", "text": "Journal" }],
+    "back": { "at": [32, 20], "text": "Back" }
+  },
+  "rpgstats": {
+    "list": [{ "id": "damage", "name": "Damage" }, { "id": "armour", "name": "Armour" }, { "id": "wits", "name": "Wits" }, { "id": "luck", "name": "Luck" }],
+    "base": { "damage": 9, "armour": 6, "wits": 14, "luck": 8 },
+    "most": 50
+  },
+  "rpgitems": {
+    "weapon-a": {
+      "name": "Oathkeeper",
+      "picture": "weapon-a",
+      "tone": "relic",
+      "kind": "Longsword",
+      "told": "Your mother carried it to the siege and carried it home again.",
+      "slot": "weapon",
+      "stats": { "damage": 24 }
+    },
+    "weapon-b": {
+      "name": "Yew longbow",
+      "picture": "weapon-b",
+      "tone": "good",
+      "kind": "Bow",
+      "told": "Quiet, and it reaches further than anyone expects.",
+      "slot": "weapon",
+      "stats": { "damage": 18, "luck": 9 }
+    },
+    "weapon-c": {
+      "name": "Woodcutter's axe",
+      "picture": "weapon-c",
+      "tone": "rare",
+      "kind": "Two-handed axe",
+      "told": "Made for oak. It works on other things too.",
+      "slot": "weapon",
+      "stats": { "damage": 31, "luck": -4 }
+    },
+    "shield": {
+      "name": "Gatehouse shield",
+      "picture": "shield",
+      "tone": "plain",
+      "kind": "Shield",
+      "told": "Three arrowheads are still in it.",
+      "slot": "shield",
+      "stats": { "armour": 12 }
+    },
+    "helm": {
+      "name": "Watchman's helm",
+      "picture": "helm",
+      "tone": "plain",
+      "kind": "Helm",
+      "told": "The brass rim is dented over the left ear.",
+      "slot": "helm",
+      "stats": { "armour": 8, "wits": 3 }
+    },
+    "body": {
+      "name": "Studded jerkin",
+      "picture": "body",
+      "tone": "good",
+      "kind": "Armour",
+      "told": "Cut for someone taller and taken in at the sides.",
+      "slot": "body",
+      "stats": { "armour": 19 }
+    },
+    "gloves": {
+      "name": "Ranger's gauntlets",
+      "picture": "gloves",
+      "tone": "plain",
+      "kind": "Gauntlets",
+      "told": "The palms are worn smooth from the bowstring.",
+      "slot": "gloves",
+      "stats": { "damage": 3, "armour": 4 }
+    },
+    "boots": {
+      "name": "Mill road boots",
+      "picture": "boots",
+      "tone": "plain",
+      "kind": "Boots",
+      "told": "Resoled twice by the cobbler in Oakhollow.",
+      "slot": "boots",
+      "stats": { "armour": 5, "luck": 4 }
+    },
+    "amulet": {
+      "name": "Green amulet",
+      "picture": "amulet",
+      "tone": "rare",
+      "kind": "Amulet",
+      "told": "It is warm when somebody nearby is lying.",
+      "slot": "amulet",
+      "stats": { "wits": 9 }
+    },
+    "ring": {
+      "name": "Ruby ring",
+      "picture": "ring",
+      "tone": "good",
+      "kind": "Ring",
+      "told": "Won at cards. The other player wants it back.",
+      "slot": "ring",
+      "stats": { "wits": 4, "luck": 3 }
+    },
+    "potion-a": { "name": "Healing draught", "picture": "potion-a", "tone": "plain", "kind": "Potion", "told": "Closes a wound before you have finished swearing.", "count": 3 },
+    "potion-b": { "name": "Bluecap tonic", "picture": "potion-b", "tone": "good", "kind": "Potion", "told": "Tastes of moss. You see in the dark until morning.", "count": 1 },
+    "paper": { "name": "Tinker's map", "picture": "paper", "tone": "plain", "kind": "Map", "told": "The mill is drawn in, and then scratched out.", "keep": true },
+    "key": { "name": "Mill key", "picture": "key", "tone": "rare", "kind": "Key", "told": "It turns, but nothing has opened yet.", "keep": true },
+    "food": { "name": "Bread and cheese", "picture": "food", "tone": "plain", "kind": "Food", "told": "Enough for a day, or for one hungry friend.", "count": 2 },
+    "treasure": {
+      "name": "Tobin's purse",
+      "picture": "treasure",
+      "tone": "plain",
+      "kind": "Coin",
+      "told": "Forty crowns. He said not to come back without news.",
+      "count": 40,
+      "keep": true
+    }
+  },
+  "rpgtitle": {
+    "under": ["rpggear", "rpghero", "rpgtalk", "rpgquests"],
+    "dress": [
+      { "picture": "title", "at": [0, 0], "size": [1280, 720] },
+      { "fade": "left", "at": [0, 0], "size": [900, 720], "color": "#0c0704", "alpha": 0.85 },
+      { "fade": "bottom", "at": [0, 420], "size": [1280, 300], "color": "#0c0704", "alpha": 0.7 },
+      { "words": "Hearthguard", "style": "game", "at": [64, 52] },
+      { "picture": "rule", "at": [70, 186], "size": [0, 46] },
+      { "words": "Arrow keys move, Enter presses", "style": "hint", "at": [72, 670] }
+    ],
+    "go": { "at": [72, 584], "text": "Continue" },
+    "fresh": { "at": [358, 584], "text": "New game" },
+    "saves": {
+      "at": [72, 266],
+      "step": [0, 96],
+      "across": 1,
+      "list": [
+        { "name": "Oakhollow", "note": "Maren, level 12. Day 31.", "picture": "quest-1" },
+        { "name": "The Cold Pass", "note": "Maren, level 9. Day 22.", "picture": "quest-2" },
+        { "name": "Standing stones", "note": "Maren, level 4. Day 6.", "picture": "quest-3" }
+      ]
+    }
+  },
+  "rpggear": {
+    "dress": [
+      { "panel": "desk", "at": [0, 0], "size": [1280, 720] },
+      { "picture": "talk", "at": [35, 91], "size": [414, 594], "tint": "#7a5c44" },
+      { "fade": "bottom", "at": [35, 391], "size": [414, 294], "color": "#0c0704", "alpha": 0.95 },
+      { "picture": "hero", "at": [242, 662], "size": [0, 545], "anchor": [0.5, 1] },
+      { "fade": "bottom", "at": [35, 560], "size": [414, 125], "color": "#0c0704", "alpha": 0.95 },
+      { "panel": "niche", "at": [32, 88], "size": [420, 600] },
+      { "panel": "hide", "at": [476, 88], "size": [412, 600] },
+      { "panel": "page", "at": [912, 88], "size": [336, 600] },
+      { "words": "Satchel", "style": "head", "at": [682, 122], "anchor": [0.5, 0.5] }
+    ],
+    "act": { "at": [945, 612], "wear": "Put it on", "off": "Take it off", "use": "Use it", "keep": "Keep it safe" },
+    "slots": {
+      "weapon": { "at": [46, 112], "name": "Weapon" },
+      "shield": { "at": [46, 206], "name": "Shield" },
+      "gloves": { "at": [46, 300], "name": "Hands" },
+      "boots": { "at": [46, 394], "name": "Feet" },
+      "helm": { "at": [358, 112], "name": "Head" },
+      "body": { "at": [358, 206], "name": "Body" },
+      "amulet": { "at": [358, 300], "name": "Neck" },
+      "ring": { "at": [358, 394], "name": "Finger" }
+    },
+    "bag": { "at": [494, 162], "step": [96, 100], "across": 4 },
+    "totals": { "at": [92, 626], "step": [100, 0], "across": 4, "anchor": [0.5, 0], "value": { "by": [0, 22], "anchor": [0.5, 0] } },
+    "card": {
+      "picture": { "at": [1005, 112], "size": [150, 150] },
+      "name": { "at": [1080, 274], "anchor": [0.5, 0] },
+      "kind": { "at": [1080, 314], "anchor": [0.5, 0] },
+      "told": { "at": [1080, 350], "anchor": [0.5, 0] },
+      "stats": { "at": [948, 476], "step": [0, 34], "across": 1, "value": 186, "change": 262 }
+    }
+  },
+  "rpghero": {
+    "dress": [
+      { "panel": "desk", "at": [0, 0], "size": [1280, 720] },
+      { "panel": "page", "at": [32, 88], "size": [380, 600] },
+      { "picture": "hero", "at": [54, 110], "size": [336, 236], "top": true, "shape": { "radius": 6 } },
+      { "words": "Maren Oake", "style": "hero", "at": [56, 356] },
+      { "words": "Ranger, level 12", "style": "class", "at": [56, 402] },
+      { "panel": "hide", "at": [436, 88], "size": [464, 600] },
+      { "panel": "page", "at": [924, 88], "size": [324, 600] },
+      { "words": "Blade", "style": "branch", "at": [518, 122], "anchor": [0.5, 0.5] },
+      { "words": "Bow", "style": "branch", "at": [668, 122], "anchor": [0.5, 0.5] },
+      { "words": "Wild", "style": "branch", "at": [818, 122], "anchor": [0.5, 0.5] }
+    ],
+    "learn": { "at": [951, 612], "text": "Learn it", "done": "Learned", "shut": "Not yet", "none": "No points left" },
+    "skills": {
+      "list": [
+        { "id": "strike", "name": "Falling cut", "picture": "skill-strike", "told": "A heavy blow from above. It breaks a raised shield.", "at": [476, 160], "needs": [] },
+        {
+          "id": "guard",
+          "name": "Hold the door",
+          "picture": "skill-guard",
+          "told": "Stand still and nothing gets past you for ten seconds.",
+          "at": [476, 316],
+          "needs": ["strike"]
+        },
+        {
+          "id": "fire",
+          "name": "Hearthfire",
+          "picture": "skill-fire",
+          "told": "Light a fire that no wind puts out. Friends near it heal.",
+          "at": [776, 472],
+          "needs": ["beast"]
+        },
+        { "id": "heal", "name": "Woundwort", "picture": "skill-heal", "told": "Close a friend's wound with leaves you can find anywhere.", "at": [776, 160], "needs": [] },
+        { "id": "aim", "name": "Long shot", "picture": "skill-aim", "told": "Wait one breath longer, and hit from twice as far.", "at": [626, 160], "needs": [] },
+        {
+          "id": "storm",
+          "name": "Storm arrow",
+          "picture": "skill-storm",
+          "told": "Loose an arrow into a storm and lightning follows it down.",
+          "at": [626, 472],
+          "needs": ["swift"]
+        },
+        {
+          "id": "swift",
+          "name": "Light feet",
+          "picture": "skill-swift",
+          "told": "You make no sound on leaves, snow or old floorboards.",
+          "at": [626, 316],
+          "needs": ["aim"]
+        },
+        { "id": "beast", "name": "Wolf friend", "picture": "skill-beast", "told": "A grey wolf hunts beside you until dawn.", "at": [776, 316], "needs": ["heal"] },
+        {
+          "id": "crown",
+          "name": "Last stand",
+          "picture": "skill-crown",
+          "told": "When you should fall, you stay up for one more fight.",
+          "at": [476, 472],
+          "needs": ["guard"]
+        }
+      ]
+    },
+    "points": { "at": [668, 640], "anchor": [0.5, 0.5], "text": "Points to spend: {points}" },
+    "card": {
+      "picture": { "at": [1021, 140], "size": [130, 130], "tint": "#3c2411" },
+      "name": { "at": [1086, 300], "anchor": [0.5, 0] },
+      "told": { "at": [1086, 352], "anchor": [0.5, 0] }
+    },
+    "stats": { "at": [56, 466], "step": [0, 52], "across": 1, "bar": { "size": [332, 9], "down": 29 } },
+    "xp": { "at": [56, 438], "size": [332, 10], "full": 0.62 }
+  },
+  "rpgtalk": {
+    "first": "greet",
+    "speed": 70,
+    "dress": [
+      { "picture": "talk", "at": [0, 0], "size": [1280, 720] },
+      { "fade": "bottom", "at": [0, 300], "size": [1280, 420], "color": "#0c0704", "alpha": 0.8 },
+      { "picture": "npc", "at": [1040, 724], "size": [0, 640], "anchor": [0.5, 1] },
+      { "panel": "page", "at": [40, 384], "size": [810, 312] },
+      { "panel": "plate", "at": [74, 362], "size": [250, 46] },
+      { "words": "Tobin Marsh", "style": "who", "at": [199, 386], "anchor": [0.5, 0.5] }
+    ],
+    "said": { "at": [84, 430] },
+    "replies": { "at": [72, 546], "step": [0, 44], "across": 1 },
+    "lines": {
+      "greet": {
+        "said": "You came in by the mill road, so you saw it. The mill's been empty nine years, and tonight there's a green light in every window.",
+        "replies": [
+          { "text": "I saw it. I'll go and look.", "to": "thanks", "quest": "mill" },
+          { "text": "Who was the last miller?", "to": "miller" },
+          { "text": "You know more than that, Tobin.", "note": "Wits 14", "to": "truth" }
+        ]
+      },
+      "miller": {
+        "said": "Old Hale. Kept to himself. One morning the wheel was turning and he wasn't there. His dog wouldn't go near the door.",
+        "replies": [{ "text": "Then I'll go tonight.", "to": "thanks", "quest": "mill" }, { "text": "What aren't you telling me?", "note": "Wits 14", "to": "truth" }]
+      },
+      "truth": {
+        "said": "All right. Hale paid me to keep a key and never ask about it. Here. I should have thrown it in the river.",
+        "replies": [{ "text": "I'll find out what it opens.", "to": "thanks", "quest": "mill" }]
+      },
+      "thanks": {
+        "said": "Take the purse on the bar, and take the lantern too. If the light goes out while you're inside, run.",
+        "replies": [{ "text": "Open the journal", "opens": "rpgquests" }]
+      }
+    }
+  },
+  "rpgquests": {
+    "dress": [
+      { "panel": "desk", "at": [0, 0], "size": [1280, 720] },
+      { "panel": "page", "at": [72, 88], "size": [560, 604] },
+      { "panel": "page", "at": [648, 88], "size": [560, 604] },
+      { "words": "Journal", "style": "page.head", "at": [116, 112] }
+    ],
+    "over": [],
+    "track": { "at": [793, 622], "text": "Follow this", "done": "Following" },
+    "list": { "at": [116, 180], "step": [0, 98], "across": 1, "tracked": "Following" },
+    "shown": {
+      "picture": { "at": [688, 116], "size": [480, 176], "shape": { "radius": 5 } },
+      "name": { "at": [688, 300] },
+      "told": { "at": [688, 346] },
+      "goals": { "at": [690, 434], "step": [0, 31], "across": 1, "words": [32, -3] },
+      "pays": { "at": [690, 542], "step": [240, 0], "across": 2, "size": 60, "words": [72, 18] }
+    },
+    "quests": {
+      "mill": {
+        "name": "A light in the mill",
+        "place": "Oakhollow",
+        "picture": "quest-1",
+        "told": "The old mill has stood empty for nine years. Tonight there is a green light in every window.",
+        "goals": [
+          { "text": "Speak to Tobin at the inn", "done": true },
+          { "text": "Go to the mill before dawn", "done": false },
+          { "text": "Find what the key opens", "done": false }
+        ],
+        "pays": ["treasure", "amulet"]
+      },
+      "pass": {
+        "name": "The missing wagon",
+        "place": "The Cold Pass",
+        "picture": "quest-2",
+        "told": "A salt wagon went up the pass in the first snow. The horses came back without it.",
+        "goals": [{ "text": "Find the wagon", "done": true }, { "text": "Follow the tracks uphill", "done": false }],
+        "pays": ["potion-a", "boots"]
+      },
+      "stones": {
+        "name": "Nine stones, then ten",
+        "place": "Alder Wood",
+        "picture": "quest-3",
+        "told": "The charcoal burners count the standing stones every spring. This year there is one more.",
+        "goals": [
+          { "text": "Count the stones by day", "done": true },
+          { "text": "Count them again at night", "done": true },
+          { "text": "Ask the tenth stone its name", "done": false }
+        ],
+        "pays": ["ring", "potion-b"]
+      }
+    }
+  }
+}

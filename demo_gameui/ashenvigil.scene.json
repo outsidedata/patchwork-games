@@ -1,0 +1,210 @@
+{
+  "world": {
+    "defs": "ashenvigil",
+    "loader": {
+      "assets": {
+        "ashenvigil": { "type": "json", "url": "/games/demo_gameui/assets/ashenvigil.json", "preload": true },
+        "vigil-name": { "type": "font", "url": "/games/demo_gameui/assets/fonts/vigil-name.ttf" },
+        "vigil-text": { "type": "font", "url": "/games/demo_gameui/assets/fonts/vigil-text.ttf" },
+        "vigil-italic": { "type": "font", "url": "/games/demo_gameui/assets/fonts/vigil-italic.ttf" },
+        "title": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/title.webp", "for": "ui", "preload": true },
+        "hero": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/hero.webp", "for": "ui", "preload": true },
+        "npc": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/npc.webp", "for": "ui", "preload": true },
+        "talk": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/talk.webp", "for": "ui", "preload": true },
+        "quest-1": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/quest-1.webp", "for": "ui", "preload": true },
+        "quest-2": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/quest-2.webp", "for": "ui", "preload": true },
+        "quest-3": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/quest-3.webp", "for": "ui", "preload": true },
+        "weapon-a": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/weapon-a.webp", "for": "ui", "preload": true },
+        "weapon-b": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/weapon-b.webp", "for": "ui", "preload": true },
+        "weapon-c": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/weapon-c.webp", "for": "ui", "preload": true },
+        "shield": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/shield.webp", "for": "ui", "preload": true },
+        "helm": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/helm.webp", "for": "ui", "preload": true },
+        "body": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/body.webp", "for": "ui", "preload": true },
+        "gloves": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/gloves.webp", "for": "ui", "preload": true },
+        "boots": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/boots.webp", "for": "ui", "preload": true },
+        "amulet": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/amulet.webp", "for": "ui", "preload": true },
+        "ring": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/ring.webp", "for": "ui", "preload": true },
+        "potion-a": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/potion-a.webp", "for": "ui", "preload": true },
+        "potion-b": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/potion-b.webp", "for": "ui", "preload": true },
+        "paper": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/paper.webp", "for": "ui", "preload": true },
+        "key": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/key.webp", "for": "ui", "preload": true },
+        "food": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/food.webp", "for": "ui", "preload": true },
+        "treasure": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/treasure.webp", "for": "ui", "preload": true },
+        "skill-strike": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/skill-strike.webp", "for": "ui", "preload": true },
+        "skill-guard": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/skill-guard.webp", "for": "ui", "preload": true },
+        "skill-fire": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/skill-fire.webp", "for": "ui", "preload": true },
+        "skill-heal": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/skill-heal.webp", "for": "ui", "preload": true },
+        "skill-aim": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/skill-aim.webp", "for": "ui", "preload": true },
+        "skill-storm": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/skill-storm.webp", "for": "ui", "preload": true },
+        "skill-swift": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/skill-swift.webp", "for": "ui", "preload": true },
+        "skill-beast": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/skill-beast.webp", "for": "ui", "preload": true },
+        "skill-crown": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/skill-crown.webp", "for": "ui", "preload": true },
+        "rule": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/ashenvigil/rule.webp", "for": "ui", "preload": true }
+      }
+    },
+    "shipped": { "plugins": ["rpgkit"] },
+    "ui": {
+      "panels": {
+        "rpgtitle": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true },
+        "rpggear": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true, "layer": 1, "group": "rpg" },
+        "rpghero": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true, "layer": 1, "group": "rpg" },
+        "rpgtalk": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true, "layer": 1, "group": "rpg" },
+        "rpgquests": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true, "layer": 1, "group": "rpg" }
+      },
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "press": ["Enter", " "], "back": "Escape" },
+      "styles": {
+        "rpg.skin": { "rise": 0.3, "hold": 0.16 },
+        "rpg.tones": { "plain": "#6b665c", "good": "#8fa0a8", "rare": "#b9a36a", "relic": "#c8683a" },
+        "rpg.panel.night": { "fill": { "color": "#080706" } },
+        "rpg.panel.frame": { "lines": [{ "in": 0, "width": 1, "color": "#4a463f" }] },
+        "rpg.button.main": {
+          "size": [320, 50],
+          "rest": { "ink": "#f0913c" },
+          "pressed": { "ink": "#ffffff" },
+          "chosen": { "ink": "#c98a55" },
+          "off": { "ink": "#5c574e" },
+          "marks": [{ "kind": "smear", "color": "#c4601c", "alpha": 0.5 }],
+          "label": { "at": [160, 25], "anchor": [0.5, 0.5], "fontFamily": "vigil-text", "fontSize": 29, "padding": 5 }
+        },
+        "rpg.button.second": {
+          "size": [320, 50],
+          "rest": { "ink": "#ddd6c8" },
+          "pressed": { "ink": "#ffffff" },
+          "marks": [{ "kind": "smear", "color": "#8d8778", "alpha": 0.4 }],
+          "label": { "at": [160, 25], "anchor": [0.5, 0.5], "fontFamily": "vigil-text", "fontSize": 27, "padding": 5 }
+        },
+        "rpg.button.quiet": {
+          "size": [120, 46],
+          "rest": { "ink": "#968f82" },
+          "on": { "ink": "#ffffff" },
+          "marks": [{ "kind": "smear", "color": "#8d8778", "alpha": 0.4 }],
+          "label": { "at": [60, 23], "anchor": [0.5, 0.5], "fontFamily": "vigil-text", "fontSize": 23, "padding": 4 }
+        },
+        "rpg.button.tab": {
+          "size": [170, 46],
+          "rest": { "ink": "#5c574e" },
+          "on": { "ink": "#ddd6c8" },
+          "chosen": { "ink": "#f2ede2" },
+          "marks": [{ "kind": "smear", "color": "#8d8778", "alpha": 0.4 }],
+          "label": { "at": [85, 23], "anchor": [0.5, 0.5], "fontFamily": "vigil-text", "fontSize": 26, "padding": 5 }
+        },
+        "rpg.button.save": {
+          "size": [330, 76],
+          "rest": { "ink": "#968f82" },
+          "on": { "ink": "#ffffff" },
+          "chosen": { "ink": "#f2ede2", "line": { "width": 1, "color": "#8d8778" } },
+          "marks": [{ "kind": "smear", "color": "#8d8778", "alpha": 0.35 }],
+          "label": { "at": [165, 26], "anchor": [0.5, 0.5], "fontFamily": "vigil-text", "fontSize": 25, "padding": 5 },
+          "note": { "at": [165, 53], "anchor": [0.5, 0.5], "fontFamily": "vigil-italic", "fontSize": 19, "padding": 4 }
+        },
+        "rpg.button.tile": {
+          "size": [80, 80],
+          "tone": "foot",
+          "rest": { "fill": "#1b1916", "alpha": 0.85, "line": { "width": 1, "color": "#39352f" } },
+          "on": { "fill": "#4a453c", "alpha": 0.8, "line": { "width": 1, "color": "#ddd6c8" } },
+          "picture": { "at": [40, 38], "size": 66 },
+          "count": { "at": [74, 16], "anchor": [1, 0.5], "fontFamily": "vigil-text", "fontSize": 18, "padding": 4, "fill": "#ddd6c8" },
+          "held": { "kind": "edge", "width": 1.5, "color": "#f2ede2", "out": 3 }
+        },
+        "rpg.button.slot": {
+          "size": [80, 80],
+          "tone": "foot",
+          "rest": { "fill": "#1b1916", "alpha": 0.85, "ink": "#5c574e", "line": { "width": 1, "color": "#4a463f" } },
+          "on": { "fill": "#4a453c", "alpha": 0.8, "line": { "width": 1, "color": "#ddd6c8" } },
+          "picture": { "at": [40, 38], "size": 66 },
+          "note": { "at": [40, 40], "anchor": [0.5, 0.5], "fontFamily": "vigil-italic", "fontSize": 17, "padding": 4, "empty": true },
+          "held": { "kind": "edge", "width": 1.5, "color": "#f2ede2", "out": 3 }
+        },
+        "rpg.button.node": {
+          "size": [78, 78],
+          "shape": { "cut": [39, 39, 39, 39] },
+          "rest": { "fill": "#161411", "ink": "#968f82", "line": { "width": 1.5, "color": "#8d8778" } },
+          "on": { "fill": "#4a453c" },
+          "chosen": { "fill": "#d6cfc0", "ink": "#14110d", "line": { "width": 1.5, "color": "#ffffff" } },
+          "off": { "fill": "#0d0c0a", "ink": "#4a463f", "line": { "width": 1, "color": "#39352f" } },
+          "picture": { "at": [39, 39], "size": 38, "tint": true },
+          "held": { "kind": "edge", "width": 1.5, "color": "#f2ede2", "out": 7 }
+        },
+        "rpg.button.reply": {
+          "size": [760, 38],
+          "rest": { "ink": "#968f82" },
+          "on": { "ink": "#ffffff" },
+          "pressed": { "ink": "#f0913c" },
+          "marks": [{ "kind": "smear", "color": "#8d8778", "alpha": 0.45 }],
+          "label": { "at": [380, 19], "anchor": [0.5, 0.5], "fontFamily": "vigil-text", "fontSize": 23, "padding": 4 },
+          "note": { "at": [746, 19], "anchor": [1, 0.5], "fontFamily": "vigil-italic", "fontSize": 18, "padding": 4 }
+        },
+        "rpg.button.quest": {
+          "size": [372, 78],
+          "rest": { "ink": "#968f82" },
+          "on": { "ink": "#ffffff" },
+          "chosen": { "ink": "#f2ede2", "fill": "#1b1916", "alpha": 0.8, "line": { "width": 1, "color": "#5c574e" } },
+          "marks": [{ "kind": "bar", "width": 2, "color": "#ddd6c8" }],
+          "label": { "at": [20, 27], "fontFamily": "vigil-text", "fontSize": 26, "padding": 5 },
+          "note": { "at": [20, 55], "fontFamily": "vigil-italic", "fontSize": 19, "padding": 4 }
+        },
+        "rpg.link": { "on": { "width": 1.5, "color": "#d6cfc0" }, "off": { "width": 1, "color": "#4a463f" } },
+        "rpg.bar.stat": { "track": { "color": "#2a2722" }, "fill": { "color": "#a39c8d" } },
+        "rpg.bar.xp": { "track": { "color": "#2a2722" }, "fill": { "color": "#8a4a22" } },
+        "rpg.tick.goal": { "size": 16, "line": { "width": 1, "color": "#8d8778" }, "mark": { "width": 2.5, "color": "#ddd6c8" } },
+        "rpg.game": { "fontFamily": "vigil-name", "fontSize": 104, "fill": "#e9e3d6", "padding": 20, "letterSpacing": 14 },
+        "rpg.hint": { "fontFamily": "vigil-italic", "fontSize": 20, "fill": "#8d8778", "padding": 4 },
+        "rpg.head": { "fontFamily": "vigil-text", "fontSize": 24, "fill": "#968f82", "padding": 4 },
+        "rpg.who": { "fontFamily": "vigil-italic", "fontSize": 24, "fill": "#968f82", "padding": 4 },
+        "rpg.hero": { "fontFamily": "vigil-name", "fontSize": 34, "fill": "#e9e3d6", "padding": 6, "letterSpacing": 2 },
+        "rpg.class": { "fontFamily": "vigil-italic", "fontSize": 22, "fill": "#968f82", "padding": 4 },
+        "rpg.stat": { "fontFamily": "vigil-text", "fontSize": 20, "fill": "#968f82", "padding": 4 },
+        "rpg.value": { "fontFamily": "vigil-text", "fontSize": 21, "fill": "#ddd6c8", "padding": 4 },
+        "rpg.total": { "fontFamily": "vigil-text", "fontSize": 29, "fill": "#ddd6c8", "padding": 5 },
+        "rpg.card.name": { "fontFamily": "vigil-text", "fontSize": 36, "fill": "#f2ede2", "padding": 7 },
+        "rpg.card.kind": { "fontFamily": "vigil-italic", "fontSize": 21, "fill": "#968f82", "padding": 4 },
+        "rpg.card.told": { "fontFamily": "vigil-italic", "fontSize": 22, "fill": "#bdb6a8", "padding": 4, "lineHeight": 28, "wordWrap": true, "wordWrapWidth": 310, "align": "center" },
+        "rpg.card.stat": { "fontFamily": "vigil-text", "fontSize": 21, "fill": "#968f82", "padding": 4 },
+        "rpg.card.value": { "fontFamily": "vigil-text", "fontSize": 22, "fill": "#ddd6c8", "padding": 4 },
+        "rpg.better": { "fontFamily": "vigil-text", "fontSize": 20, "fill": "#a9c08a", "padding": 4 },
+        "rpg.worse": { "fontFamily": "vigil-text", "fontSize": 20, "fill": "#c26a55", "padding": 4 },
+        "rpg.points": { "fontFamily": "vigil-italic", "fontSize": 23, "fill": "#bdb6a8", "padding": 4 },
+        "rpg.said": {
+          "fontFamily": "vigil-text",
+          "fontSize": 28,
+          "fill": "#f2ede2",
+          "padding": 5,
+          "lineHeight": 36,
+          "align": "center",
+          "wordWrap": true,
+          "wordWrapWidth": 820,
+          "dropShadow": { "alpha": 0.7, "angle": 1.5708, "blur": 8, "color": "#000000", "distance": 2 }
+        },
+        "rpg.quest.name": { "fontFamily": "vigil-text", "fontSize": 40, "fill": "#f2ede2", "padding": 8 },
+        "rpg.quest.told": { "fontFamily": "vigil-italic", "fontSize": 22, "fill": "#bdb6a8", "padding": 4, "lineHeight": 29, "wordWrap": true, "wordWrapWidth": 680 },
+        "rpg.goal": { "fontFamily": "vigil-text", "fontSize": 21, "fill": "#ddd6c8", "padding": 4 },
+        "rpg.goal.done": { "fontFamily": "vigil-italic", "fontSize": 21, "fill": "#7a7468", "padding": 4 },
+        "rpg.pays": { "fontFamily": "vigil-text", "fontSize": 20, "fill": "#968f82", "padding": 4 },
+        "rpg.total.name": { "fontFamily": "vigil-text", "fontSize": 20, "fill": "#968f82", "padding": 4 },
+        "rpg.skill.told": { "fontFamily": "vigil-italic", "fontSize": 22, "fill": "#bdb6a8", "padding": 4, "lineHeight": 28, "wordWrap": true, "wordWrapWidth": 310, "align": "center" }
+      }
+    }
+  },
+  "plugins": ["loader", "scenemanager", "store", "ui", "shipped"],
+  "prefabs": {
+    "engine": { "dt": 0.016666666666666666, "width": 1280, "height": 720 },
+    "scenemanager": { "out": {} },
+    "loader": {},
+    "store": {
+      "rpg.save": 0,
+      "rpg.line": "greet",
+      "rpg.bag": ["weapon-b", "weapon-c", "shield", "helm", "gloves", "amulet", "potion-a", "potion-b", "food", "paper", "key", "treasure", null, null, null, null, null, null, null, null],
+      "rpg.worn": { "weapon": "weapon-a", "shield": null, "helm": null, "body": "body", "gloves": null, "boots": "boots", "amulet": null, "ring": "ring" },
+      "rpg.learned": ["crown", "strike", "heal", "aim"],
+      "rpg.points": 1,
+      "rpg.quests": ["bells", "bridge"],
+      "rpg.tracked": "bells"
+    },
+    "rpgtitle": {},
+    "rpggear": {},
+    "rpghero": {},
+    "rpgtalk": {},
+    "rpgquests": {}
+  },
+  "actors": [{ "is": "scenemanager" }, { "is": "loader" }, { "is": "rpgtitle" }, { "is": "rpggear" }, { "is": "rpghero" }, { "is": "rpgtalk" }, { "is": "rpgquests" }]
+}

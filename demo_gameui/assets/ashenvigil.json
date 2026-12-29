@@ -1,0 +1,314 @@
+{
+  "rpgtabs": {
+    "at": [36, 26],
+    "step": [176, 0],
+    "across": 3,
+    "screens": [{ "panel": "rpggear", "text": "Burdens" }, { "panel": "rpghero", "text": "Knight" }, { "panel": "rpgquests", "text": "Oaths" }],
+    "back": { "at": [1120, 26], "text": "Leave" }
+  },
+  "rpgstats": {
+    "list": [{ "id": "damage", "name": "Damage" }, { "id": "armour", "name": "Armour" }, { "id": "faith", "name": "Faith" }, { "id": "resolve", "name": "Resolve" }],
+    "base": { "damage": 11, "armour": 9, "faith": 7, "resolve": 12 },
+    "most": 50
+  },
+  "rpgitems": {
+    "weapon-a": {
+      "name": "Gravewarden",
+      "picture": "weapon-a",
+      "tone": "relic",
+      "kind": "Greatsword",
+      "told": "It was a gate bar once. The gate is gone.",
+      "slot": "weapon",
+      "stats": { "damage": 24 }
+    },
+    "weapon-b": {
+      "name": "Crooked knife",
+      "picture": "weapon-b",
+      "tone": "plain",
+      "kind": "Dagger",
+      "told": "Bent by the last hand that held it.",
+      "slot": "weapon",
+      "stats": { "damage": 18, "resolve": 9 }
+    },
+    "weapon-c": {
+      "name": "Penitent's flail",
+      "picture": "weapon-c",
+      "tone": "good",
+      "kind": "Flail",
+      "told": "Every link was forged as a confession.",
+      "slot": "weapon",
+      "stats": { "damage": 31, "resolve": -4 }
+    },
+    "shield": {
+      "name": "Pale sun shield",
+      "picture": "shield",
+      "tone": "rare",
+      "kind": "Shield",
+      "told": "The gold went grey the morning the bells stopped.",
+      "slot": "shield",
+      "stats": { "armour": 12 }
+    },
+    "helm": {
+      "name": "Hollow helm",
+      "picture": "helm",
+      "tone": "good",
+      "kind": "Helm",
+      "told": "There is no strap inside. It stays on by itself.",
+      "slot": "helm",
+      "stats": { "armour": 8, "faith": 3 }
+    },
+    "body": {
+      "name": "Cuirass of the Vigil",
+      "picture": "body",
+      "tone": "rare",
+      "kind": "Armour",
+      "told": "Worn by four knights. Buried with none of them.",
+      "slot": "body",
+      "stats": { "armour": 19 }
+    },
+    "gloves": {
+      "name": "Cold gauntlets",
+      "picture": "gloves",
+      "tone": "plain",
+      "kind": "Gauntlets",
+      "told": "Snow will not melt on them.",
+      "slot": "gloves",
+      "stats": { "damage": 3, "armour": 4 }
+    },
+    "boots": {
+      "name": "Pilgrim's greaves",
+      "picture": "boots",
+      "tone": "plain",
+      "kind": "Greaves",
+      "told": "They have walked the whole road twice.",
+      "slot": "boots",
+      "stats": { "armour": 5, "resolve": 4 }
+    },
+    "amulet": {
+      "name": "Finger bones",
+      "picture": "amulet",
+      "tone": "rare",
+      "kind": "Charm",
+      "told": "Seven bones. One of them is not from a hand.",
+      "slot": "amulet",
+      "stats": { "faith": 9 }
+    },
+    "ring": {
+      "name": "Widow's ring",
+      "picture": "ring",
+      "tone": "good",
+      "kind": "Ring",
+      "told": "She never took it off. Someone did.",
+      "slot": "ring",
+      "stats": { "faith": 4, "resolve": 3 }
+    },
+    "potion-a": { "name": "Amber tears", "picture": "potion-a", "tone": "plain", "kind": "Flask", "told": "It gives back what the dark took, a little at a time.", "count": 5 },
+    "potion-b": { "name": "Urn of ash", "picture": "potion-b", "tone": "plain", "kind": "Offering", "told": "Pour it where you mean to return.", "count": 2 },
+    "paper": { "name": "Unread letter", "picture": "paper", "tone": "rare", "kind": "Letter", "told": "The seal is your own.", "keep": true },
+    "key": { "name": "Cathedral key", "picture": "key", "tone": "relic", "kind": "Key", "told": "It fits every door but the one you want.", "keep": true },
+    "food": { "name": "Pale lantern", "picture": "food", "tone": "good", "kind": "Lantern", "told": "It lights only what is already lost.", "keep": true },
+    "treasure": { "name": "Saint's candle", "picture": "treasure", "tone": "rare", "kind": "Relic", "told": "It has burned for a hundred years and is no shorter.", "keep": true }
+  },
+  "rpgtitle": {
+    "under": ["rpggear", "rpghero", "rpgtalk", "rpgquests"],
+    "dress": [
+      { "picture": "title", "at": [0, 0], "size": [1280, 720] },
+      { "fade": "bottom", "at": [0, 260], "size": [1280, 460], "color": "#050403", "alpha": 0.9 },
+      { "words": "Ashen Vigil", "style": "game", "at": [640, 150], "anchor": [0.5, 0.5] },
+      { "picture": "rule", "at": [640, 218], "size": [0, 28], "anchor": [0.5, 0] },
+      { "words": "Arrow keys move, Enter presses", "style": "hint", "at": [640, 694], "anchor": [0.5, 0.5] }
+    ],
+    "go": { "at": [480, 424], "text": "Continue" },
+    "fresh": { "at": [480, 484], "text": "Begin again" },
+    "saves": {
+      "at": [131, 580],
+      "step": [344, 0],
+      "across": 3,
+      "list": [
+        { "name": "The Broken Doors", "note": "Level 34, 21 hours", "picture": "quest-1" },
+        { "name": "Flooded Crypt", "note": "Level 27, 15 hours", "picture": "quest-1" },
+        { "name": "Black Orchard", "note": "Level 12, 6 hours", "picture": "quest-2" }
+      ]
+    }
+  },
+  "rpggear": {
+    "dress": [
+      { "panel": "night", "at": [0, 0], "size": [1280, 720] },
+      { "picture": "talk", "at": [0, 0], "size": [1280, 720], "alpha": 0.28 },
+      { "fade": "left", "at": [0, 0], "size": [760, 720], "color": "#080706", "alpha": 0.9 },
+      { "picture": "hero", "at": [1090, 744], "size": [0, 650], "anchor": [0.5, 1] },
+      { "fade": "bottom", "at": [760, 480], "size": [520, 240], "color": "#080706", "alpha": 0.95 },
+      { "words": "Carried", "style": "head", "at": [48, 104] },
+      { "words": "Worn", "style": "head", "at": [770, 104] },
+      { "line": [48, 84, 1232, 84], "width": 1, "color": "#39352f" }
+    ],
+    "act": { "at": [425, 650], "wear": "Put it on", "off": "Take it off", "use": "Use it", "keep": "It stays with you" },
+    "slots": {
+      "weapon": { "at": [770, 144], "name": "Weapon" },
+      "shield": { "at": [770, 234], "name": "Shield" },
+      "gloves": { "at": [770, 324], "name": "Hands" },
+      "boots": { "at": [770, 414], "name": "Feet" },
+      "helm": { "at": [860, 144], "name": "Head" },
+      "body": { "at": [860, 234], "name": "Body" },
+      "amulet": { "at": [860, 324], "name": "Neck" },
+      "ring": { "at": [860, 414], "name": "Finger" }
+    },
+    "bag": { "at": [48, 144], "step": [88, 88], "across": 4 },
+    "totals": { "at": [88, 612], "step": [88, 0], "across": 4, "anchor": [0.5, 0], "value": { "by": [0, 24], "anchor": [0.5, 0] } },
+    "card": {
+      "picture": { "at": [470, 104], "size": [230, 230] },
+      "name": { "at": [585, 346], "anchor": [0.5, 0] },
+      "kind": { "at": [585, 392], "anchor": [0.5, 0] },
+      "told": { "at": [585, 428], "anchor": [0.5, 0] },
+      "stats": { "at": [465, 536], "step": [0, 32], "across": 1, "value": 170, "change": 240 }
+    }
+  },
+  "rpghero": {
+    "dress": [
+      { "panel": "night", "at": [0, 0], "size": [1280, 720] },
+      { "picture": "talk", "at": [0, 0], "size": [1280, 720], "alpha": 0.22 },
+      { "picture": "hero", "at": [196, 760], "size": [0, 690], "anchor": [0.5, 1] },
+      { "fade": "bottom", "at": [0, 420], "size": [440, 300], "color": "#080706", "alpha": 1 },
+      { "line": [48, 84, 1232, 84], "width": 1, "color": "#39352f" },
+      { "words": "Sir Nameless", "style": "hero", "at": [56, 606] },
+      { "words": "Knight of the Vigil, level 34", "style": "class", "at": [56, 650] }
+    ],
+    "learn": { "at": [912, 650], "text": "Take the vow", "done": "Vow taken", "shut": "The way is closed", "none": "Nothing left to give" },
+    "skills": {
+      "list": [
+        {
+          "id": "strike",
+          "name": "Gate falls",
+          "picture": "skill-strike",
+          "told": "Bring the sword down once. Whatever holds the way, breaks.",
+          "at": [601, 528],
+          "needs": ["crown"]
+        },
+        {
+          "id": "guard",
+          "name": "Unmoved",
+          "picture": "skill-guard",
+          "told": "Plant your feet. No blow moves you while you breathe out.",
+          "at": [456, 468],
+          "needs": ["strike"]
+        },
+        {
+          "id": "fire",
+          "name": "Ember breath",
+          "picture": "skill-fire",
+          "told": "Breathe on a dead fire and it remembers how to burn.",
+          "at": [456, 178],
+          "needs": ["beast"]
+        },
+        { "id": "heal", "name": "Mercy", "picture": "skill-heal", "told": "Give half your life to someone who has less.", "at": [746, 468], "needs": ["strike"] },
+        { "id": "aim", "name": "Watcher", "picture": "skill-aim", "told": "See the thing in the dark before it sees you.", "at": [806, 323], "needs": ["crown"] },
+        {
+          "id": "storm",
+          "name": "Bell of storms",
+          "picture": "skill-storm",
+          "told": "Ring the bell no one can hear. The sky answers.",
+          "at": [601, 118],
+          "needs": ["swift"]
+        },
+        { "id": "swift", "name": "Ashen step", "picture": "skill-swift", "told": "Be ash, and then be somewhere else.", "at": [746, 178], "needs": ["aim"] },
+        {
+          "id": "beast",
+          "name": "Hound of the crypt",
+          "picture": "skill-beast",
+          "told": "The hound comes when you kneel. Do not touch it.",
+          "at": [396, 323],
+          "needs": ["guard"]
+        },
+        {
+          "id": "crown",
+          "name": "The Vigil",
+          "picture": "skill-crown",
+          "told": "You stood when the others lay down. Everything starts here.",
+          "at": [601, 323],
+          "needs": []
+        }
+      ]
+    },
+    "points": { "at": [640, 664], "anchor": [0.5, 0.5], "text": "Vows left: {points}" },
+    "card": {
+      "picture": { "at": [1032, 112], "size": [80, 80], "tint": "#ddd6c8" },
+      "name": { "at": [1072, 206], "anchor": [0.5, 0] },
+      "told": { "at": [1072, 260], "anchor": [0.5, 0] }
+    },
+    "stats": { "at": [932, 410], "step": [0, 54], "across": 1, "bar": { "size": [280, 3], "down": 31 } },
+    "xp": { "at": [56, 690], "size": [260, 3], "full": 0.4 }
+  },
+  "rpgtalk": {
+    "first": "greet",
+    "speed": 38,
+    "dress": [
+      { "picture": "talk", "at": [0, 0], "size": [1280, 720] },
+      { "fade": "left", "at": [0, 0], "size": [400, 720], "color": "#050403", "alpha": 0.8 },
+      { "fade": "right", "at": [880, 0], "size": [400, 720], "color": "#050403", "alpha": 0.8 },
+      { "picture": "npc", "at": [640, 640], "size": [0, 600], "anchor": [0.5, 1] },
+      { "fade": "bottom", "at": [0, 300], "size": [1280, 420], "color": "#050403", "alpha": 1 },
+      { "words": "The candle nun", "style": "who", "at": [640, 452], "anchor": [0.5, 0.5] }
+    ],
+    "said": { "at": [640, 480], "anchor": [0.5, 0] },
+    "replies": { "at": [260, 580], "step": [0, 41], "across": 1 },
+    "lines": {
+      "greet": {
+        "said": "You are heavy on your feet. The last one was, too.\nHave you come to ring the bell, or to stop it?",
+        "replies": [{ "text": "To stop it.", "to": "stop", "quest": "crypt" }, { "text": "What bell?", "to": "bell" }, { "text": "Say nothing.", "to": "silent" }]
+      },
+      "bell": {
+        "said": "Then you have not slept near here. It rings under the water, and each night it is one stroke longer.",
+        "replies": [{ "text": "I will go down to it.", "to": "stop", "quest": "crypt" }, { "text": "Say nothing.", "to": "silent" }]
+      },
+      "silent": { "said": "Good. The ones who answer quickly never come back up the stairs.", "replies": [{ "text": "Where are the stairs?", "to": "stop", "quest": "crypt" }] },
+      "stop": { "said": "Behind the third saint. Take a candle. When it goes out, do not light it again.", "replies": [{ "text": "Read your oaths", "opens": "rpgquests" }] }
+    }
+  },
+  "rpgquests": {
+    "dress": [{ "panel": "night", "at": [0, 0], "size": [1280, 720] }, { "line": [48, 84, 1232, 84], "width": 1, "color": "#39352f" }],
+    "over": [
+      { "fade": "left", "at": [470, 104], "size": [200, 300], "color": "#080706", "alpha": 1 },
+      { "fade": "right", "at": [1080, 104], "size": [200, 300], "color": "#080706", "alpha": 1 },
+      { "fade": "bottom", "at": [470, 204], "size": [810, 200], "color": "#080706", "alpha": 1 }
+    ],
+    "track": { "at": [912, 650], "text": "Swear to this", "done": "Sworn" },
+    "list": { "at": [48, 120], "step": [0, 92], "across": 1, "tracked": "Sworn" },
+    "shown": {
+      "picture": { "at": [470, 104], "size": [810, 300] },
+      "name": { "at": [500, 376] },
+      "told": { "at": [500, 430] },
+      "goals": { "at": [502, 532], "step": [0, 34], "across": 1, "words": [30, -5] },
+      "pays": { "at": [912, 520], "step": [0, 58], "across": 1, "size": 52, "words": [66, 13] }
+    },
+    "quests": {
+      "crypt": {
+        "name": "The bell under the water",
+        "place": "Flooded Crypt",
+        "picture": "quest-1",
+        "told": "Something rings below the chapel. Each night it rings one stroke longer.",
+        "goals": [
+          { "text": "Speak to the candle nun", "done": true },
+          { "text": "Find the stairs behind the saint", "done": false },
+          { "text": "Silence the bell", "done": false }
+        ],
+        "pays": ["amulet", "potion-a"]
+      },
+      "bells": {
+        "name": "The black orchard",
+        "place": "Hanging Wood",
+        "picture": "quest-2",
+        "told": "The trees died the year the bells were hung in them. No wind blows here, and still they move.",
+        "goals": [{ "text": "Cut down three bells", "done": true }, { "text": "Bury them before dark", "done": false }],
+        "pays": ["ring", "potion-b"]
+      },
+      "bridge": {
+        "name": "The far side",
+        "place": "Broken Bridge",
+        "picture": "quest-3",
+        "told": "The bridge ends in the air. On clear nights there is a lantern on the other side, and it is waving.",
+        "goals": [{ "text": "Reach the last arch", "done": true }, { "text": "Answer the lantern", "done": false }],
+        "pays": ["shield", "treasure"]
+      }
+    }
+  }
+}

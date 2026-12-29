@@ -1,0 +1,249 @@
+{
+  "world": {
+    "defs": "hearthguard",
+    "loader": {
+      "assets": {
+        "hearthguard": { "type": "json", "url": "/games/demo_gameui/assets/hearthguard.json", "preload": true },
+        "hearth-name": { "type": "font", "url": "/games/demo_gameui/assets/fonts/hearth-name.ttf" },
+        "hearth-text": { "type": "font", "url": "/games/demo_gameui/assets/fonts/hearth-text.ttf" },
+        "hearth-italic": { "type": "font", "url": "/games/demo_gameui/assets/fonts/hearth-italic.ttf" },
+        "hearth-bold": { "type": "font", "url": "/games/demo_gameui/assets/fonts/hearth-bold.ttf" },
+        "title": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/title.webp", "for": "ui", "preload": true },
+        "hero": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/hero.webp", "for": "ui", "preload": true },
+        "npc": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/npc.webp", "for": "ui", "preload": true },
+        "talk": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/talk.webp", "for": "ui", "preload": true },
+        "quest-1": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/quest-1.webp", "for": "ui", "preload": true },
+        "quest-2": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/quest-2.webp", "for": "ui", "preload": true },
+        "quest-3": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/quest-3.webp", "for": "ui", "preload": true },
+        "weapon-a": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/weapon-a.webp", "for": "ui", "preload": true },
+        "weapon-b": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/weapon-b.webp", "for": "ui", "preload": true },
+        "weapon-c": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/weapon-c.webp", "for": "ui", "preload": true },
+        "shield": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/shield.webp", "for": "ui", "preload": true },
+        "helm": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/helm.webp", "for": "ui", "preload": true },
+        "body": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/body.webp", "for": "ui", "preload": true },
+        "gloves": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/gloves.webp", "for": "ui", "preload": true },
+        "boots": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/boots.webp", "for": "ui", "preload": true },
+        "amulet": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/amulet.webp", "for": "ui", "preload": true },
+        "ring": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/ring.webp", "for": "ui", "preload": true },
+        "potion-a": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/potion-a.webp", "for": "ui", "preload": true },
+        "potion-b": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/potion-b.webp", "for": "ui", "preload": true },
+        "paper": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/paper.webp", "for": "ui", "preload": true },
+        "key": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/key.webp", "for": "ui", "preload": true },
+        "food": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/food.webp", "for": "ui", "preload": true },
+        "treasure": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/treasure.webp", "for": "ui", "preload": true },
+        "skill-strike": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/skill-strike.webp", "for": "ui", "preload": true },
+        "skill-guard": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/skill-guard.webp", "for": "ui", "preload": true },
+        "skill-fire": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/skill-fire.webp", "for": "ui", "preload": true },
+        "skill-heal": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/skill-heal.webp", "for": "ui", "preload": true },
+        "skill-aim": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/skill-aim.webp", "for": "ui", "preload": true },
+        "skill-storm": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/skill-storm.webp", "for": "ui", "preload": true },
+        "skill-swift": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/skill-swift.webp", "for": "ui", "preload": true },
+        "skill-beast": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/skill-beast.webp", "for": "ui", "preload": true },
+        "skill-crown": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/skill-crown.webp", "for": "ui", "preload": true },
+        "parchment": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/parchment.webp", "for": "ui", "preload": true },
+        "leather": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/leather.webp", "for": "ui", "preload": true },
+        "corner": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/corner.webp", "for": "ui", "preload": true },
+        "rule": { "type": "texture", "url": "/games/demo_gameui/assets/rpg/hearthguard/rule.webp", "for": "ui", "preload": true }
+      }
+    },
+    "shipped": { "plugins": ["rpgkit"] },
+    "ui": {
+      "panels": {
+        "rpgtitle": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true },
+        "rpggear": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true, "layer": 1, "group": "rpg" },
+        "rpghero": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true, "layer": 1, "group": "rpg" },
+        "rpgtalk": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true, "layer": 1, "group": "rpg" },
+        "rpgquests": { "anchor": "top-left", "size": [1280, 720], "clip": true, "modal": true, "layer": 1, "group": "rpg" }
+      },
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "press": ["Enter", " "], "back": "Escape" },
+      "styles": {
+        "rpg.skin": { "rise": 0.14, "hold": 0.12 },
+        "rpg.tones": { "plain": "#7d6a4a", "good": "#6f9a3f", "rare": "#4a86c8", "relic": "#d8a83c" },
+        "rpg.panel.desk": { "fill": { "color": "#20130b" }, "texture": { "picture": "leather", "alpha": 0.55, "tint": "#8a6a50", "scale": 0.6 } },
+        "rpg.panel.hide": {
+          "shade": { "at": [4, 6], "color": "#000000", "alpha": 0.45 },
+          "fill": { "color": "#2b1a0f" },
+          "texture": { "picture": "leather", "alpha": 0.9, "tint": "#a07a5a", "scale": 0.5 },
+          "shape": { "radius": 6 },
+          "lines": [{ "in": 0, "width": 3, "color": "#9a7030" }, { "in": 7, "width": 1, "color": "#9a7030", "alpha": 0.5 }]
+        },
+        "rpg.panel.niche": { "lines": [{ "in": 0, "width": 3, "color": "#9a7030" }, { "in": 7, "width": 1, "color": "#9a7030", "alpha": 0.5 }] },
+        "rpg.panel.page": {
+          "shade": { "at": [4, 7], "color": "#000000", "alpha": 0.5 },
+          "texture": { "picture": "parchment", "alpha": 1, "tint": "#ffffff", "scale": 0.5 },
+          "lines": [{ "in": 12, "width": 1.5, "color": "#8a6a3a", "alpha": 0.6 }],
+          "corner": { "picture": "corner", "size": 64, "out": 7 }
+        },
+        "rpg.panel.plate": {
+          "shade": { "at": [2, 4], "color": "#000000", "alpha": 0.4 },
+          "fill": { "color": "#8e2b1c" },
+          "shape": { "radius": 6 },
+          "lines": [{ "in": 0, "width": 2, "color": "#d8a83c" }]
+        },
+        "rpg.button.main": {
+          "size": [270, 56],
+          "shape": { "radius": 6 },
+          "rest": { "fill": "#8e2b1c", "ink": "#fff1d6", "line": { "width": 2, "color": "#d8a83c" } },
+          "on": { "fill": "#b23c28" },
+          "pressed": { "fill": "#6d1f13" },
+          "chosen": { "fill": "#4f6b2c", "ink": "#fff1d6", "line": { "width": 2, "color": "#d8a83c" } },
+          "off": { "fill": "#6b5640", "ink": "#d3c19b" },
+          "marks": [{ "kind": "ends", "size": 6, "color": "#ffdf8a", "in": 22 }],
+          "label": { "at": [135, 28], "anchor": [0.5, 0.5], "fontFamily": "hearth-name", "fontSize": 27, "padding": 5 }
+        },
+        "rpg.button.second": {
+          "size": [230, 56],
+          "shape": { "radius": 6 },
+          "rest": { "fill": "#2b1a0f", "ink": "#f6e4bd", "line": { "width": 2, "color": "#9a7030" } },
+          "on": { "fill": "#4a2e1a" },
+          "pressed": { "fill": "#160c06" },
+          "marks": [{ "kind": "ends", "size": 6, "color": "#ffdf8a", "in": 20 }],
+          "label": { "at": [115, 28], "anchor": [0.5, 0.5], "fontFamily": "hearth-name", "fontSize": 25, "padding": 5 }
+        },
+        "rpg.button.quiet": {
+          "size": [110, 46],
+          "rest": { "ink": "#e2c893" },
+          "on": { "ink": "#ffffff" },
+          "marks": [{ "kind": "smear", "color": "#d8a83c", "alpha": 0.35 }],
+          "label": { "at": [55, 23], "anchor": [0.5, 0.5], "fontFamily": "hearth-name", "fontSize": 24, "padding": 4 }
+        },
+        "rpg.button.tab": {
+          "size": [150, 46],
+          "shape": { "radius": 6 },
+          "rest": { "ink": "#c9ab74" },
+          "on": { "ink": "#ffffff" },
+          "chosen": { "fill": "#4a2e1a", "ink": "#ffe6a8", "line": { "width": 2, "color": "#9a7030" } },
+          "marks": [{ "kind": "smear", "color": "#d8a83c", "alpha": 0.35 }],
+          "label": { "at": [75, 23], "anchor": [0.5, 0.5], "fontFamily": "hearth-name", "fontSize": 25, "padding": 5 }
+        },
+        "rpg.button.save": {
+          "size": [450, 82],
+          "shape": { "radius": 6 },
+          "rest": { "fill": "#20130b", "alpha": 0.82, "ink": "#d8bf8e", "line": { "width": 1.5, "color": "#6b4c22" } },
+          "on": { "fill": "#4a2e1a", "ink": "#ffffff" },
+          "chosen": { "fill": "#3a2414", "ink": "#ffe6a8", "line": { "width": 3, "color": "#d8a83c" } },
+          "picture": { "at": [68, 41], "size": 116 },
+          "label": { "at": [140, 29], "fontFamily": "hearth-name", "fontSize": 25, "padding": 5 },
+          "note": { "at": [140, 56], "fontFamily": "hearth-text", "fontSize": 19, "padding": 4 }
+        },
+        "rpg.button.tile": {
+          "size": [86, 86],
+          "shape": { "radius": 5 },
+          "tone": "edge",
+          "rest": { "fill": "#140b06", "alpha": 0.75, "line": { "width": 1.5, "color": "#5a3f1a" } },
+          "on": { "fill": "#6b4a26", "alpha": 0.8 },
+          "picture": { "at": [43, 43], "size": 70 },
+          "count": {
+            "at": [79, 72],
+            "anchor": [1, 0.5],
+            "fontFamily": "hearth-bold",
+            "fontSize": 19,
+            "padding": 4,
+            "fill": "#fff1d6",
+            "stroke": { "color": "#140b06", "width": 4, "join": "round" }
+          },
+          "held": { "kind": "edge", "width": 3, "color": "#ffe6a8", "out": 3 }
+        },
+        "rpg.button.slot": {
+          "size": [80, 80],
+          "shape": { "radius": 5 },
+          "tone": "edge",
+          "rest": { "fill": "#140b06", "alpha": 0.82, "ink": "#a88c5c", "line": { "width": 1.5, "color": "#7a5826" } },
+          "on": { "fill": "#6b4a26", "alpha": 0.8 },
+          "picture": { "at": [40, 40], "size": 66 },
+          "note": { "at": [40, 40], "anchor": [0.5, 0.5], "fontFamily": "hearth-text", "fontSize": 16, "padding": 4, "empty": true },
+          "held": { "kind": "edge", "width": 3, "color": "#ffe6a8", "out": 3 }
+        },
+        "rpg.button.node": {
+          "size": [84, 84],
+          "shape": { "radius": 42 },
+          "rest": { "fill": "#3a2414", "ink": "#e9d3a2", "line": { "width": 3, "color": "#b08a45" } },
+          "on": { "fill": "#6b4a26" },
+          "chosen": { "fill": "#c8922e", "ink": "#2a1606", "line": { "width": 3, "color": "#ffe6a8" } },
+          "off": { "fill": "#1a1009", "ink": "#6b553a", "line": { "width": 2, "color": "#4a3519" } },
+          "picture": { "at": [42, 42], "size": 50, "tint": true, "off": 0.8 },
+          "held": { "kind": "edge", "width": 3, "color": "#ffffff", "out": 6 }
+        },
+        "rpg.button.reply": {
+          "size": [748, 42],
+          "shape": { "radius": 5 },
+          "rest": { "ink": "#3c2411" },
+          "on": { "fill": "#8e2b1c", "ink": "#fff1d6" },
+          "pressed": { "fill": "#6d1f13", "ink": "#fff1d6" },
+          "marks": [{ "kind": "ends", "size": 5, "color": "#ffdf8a", "in": 14 }],
+          "label": { "at": [30, 21], "fontFamily": "hearth-bold", "fontSize": 21, "padding": 4 },
+          "note": { "at": [734, 21], "anchor": [1, 0.5], "fontFamily": "hearth-italic", "fontSize": 19, "padding": 4 }
+        },
+        "rpg.button.quest": {
+          "size": [472, 84],
+          "shape": { "radius": 5 },
+          "rest": { "ink": "#3c2411" },
+          "on": { "fill": "#c99f5a", "alpha": 0.4 },
+          "chosen": { "fill": "#3a2414", "ink": "#ffe6a8", "line": { "width": 2, "color": "#9a7030" } },
+          "label": { "at": [100, 30], "fontFamily": "hearth-name", "fontSize": 25, "padding": 5 },
+          "note": { "at": [100, 57], "fontFamily": "hearth-italic", "fontSize": 19, "padding": 4 },
+          "picture": { "at": [50, 42], "size": 78 }
+        },
+        "rpg.link": { "on": { "width": 5, "color": "#d8a83c" }, "off": { "width": 4, "color": "#5a3f1a" } },
+        "rpg.bar.stat": { "shape": { "radius": 4 }, "track": { "color": "#a98d5e", "alpha": 0.45 }, "fill": { "color": "#8e2b1c" } },
+        "rpg.bar.xp": { "shape": { "radius": 4 }, "track": { "color": "#a98d5e", "alpha": 0.45 }, "fill": { "color": "#b8862a" } },
+        "rpg.tick.goal": { "size": 20, "shape": { "radius": 3 }, "line": { "width": 2, "color": "#6b4c22" }, "mark": { "width": 4, "color": "#8e2b1c" } },
+        "rpg.game": {
+          "fontFamily": "hearth-name",
+          "fontSize": 112,
+          "fill": "#ffe9bd",
+          "padding": 22,
+          "dropShadow": { "alpha": 0.7, "angle": 1.5708, "blur": 14, "color": "#000000", "distance": 4 }
+        },
+        "rpg.hint": { "fontFamily": "hearth-text", "fontSize": 19, "fill": "#d8bf8e", "padding": 4 },
+        "rpg.head": { "fontFamily": "hearth-name", "fontSize": 34, "fill": "#ffe6a8", "padding": 6 },
+        "rpg.page.head": { "fontFamily": "hearth-name", "fontSize": 40, "fill": "#3c2411", "padding": 8 },
+        "rpg.branch": { "fontFamily": "hearth-name", "fontSize": 24, "fill": "#d8bf8e", "padding": 4 },
+        "rpg.who": { "fontFamily": "hearth-name", "fontSize": 25, "fill": "#fff1d6", "padding": 5 },
+        "rpg.class": { "fontFamily": "hearth-italic", "fontSize": 22, "fill": "#6b4422", "padding": 4 },
+        "rpg.hero": { "fontFamily": "hearth-name", "fontSize": 38, "fill": "#3c2411", "padding": 7 },
+        "rpg.stat": { "fontFamily": "hearth-text", "fontSize": 20, "fill": "#6b4422", "padding": 4 },
+        "rpg.value": { "fontFamily": "hearth-bold", "fontSize": 21, "fill": "#3c2411", "padding": 4 },
+        "rpg.total": { "fontFamily": "hearth-bold", "fontSize": 28, "fill": "#ffe6a8", "padding": 5 },
+        "rpg.card.name": { "fontFamily": "hearth-name", "fontSize": 33, "fill": "#3c2411", "padding": 6, "align": "center", "wordWrap": true, "wordWrapWidth": 290, "lineHeight": 34 },
+        "rpg.card.kind": { "fontFamily": "hearth-italic", "fontSize": 20, "fill": "#7a5226", "padding": 4 },
+        "rpg.card.told": { "fontFamily": "hearth-text", "fontSize": 20, "fill": "#3c2411", "padding": 4, "lineHeight": 25, "wordWrap": true, "wordWrapWidth": 276, "align": "center" },
+        "rpg.card.stat": { "fontFamily": "hearth-text", "fontSize": 21, "fill": "#6b4422", "padding": 4 },
+        "rpg.card.value": { "fontFamily": "hearth-bold", "fontSize": 23, "fill": "#3c2411", "padding": 4 },
+        "rpg.better": { "fontFamily": "hearth-bold", "fontSize": 21, "fill": "#3f7a26", "padding": 4 },
+        "rpg.worse": { "fontFamily": "hearth-bold", "fontSize": 21, "fill": "#b02a18", "padding": 4 },
+        "rpg.points": { "fontFamily": "hearth-name", "fontSize": 26, "fill": "#ffe6a8", "padding": 5 },
+        "rpg.said": { "fontFamily": "hearth-text", "fontSize": 24, "fill": "#3c2411", "padding": 4, "lineHeight": 31, "wordWrap": true, "wordWrapWidth": 724 },
+        "rpg.quest.name": { "fontFamily": "hearth-name", "fontSize": 35, "fill": "#3c2411", "padding": 7 },
+        "rpg.quest.told": { "fontFamily": "hearth-text", "fontSize": 20, "fill": "#3c2411", "padding": 4, "lineHeight": 25, "wordWrap": true, "wordWrapWidth": 478 },
+        "rpg.goal": { "fontFamily": "hearth-text", "fontSize": 20, "fill": "#3c2411", "padding": 4 },
+        "rpg.goal.done": { "fontFamily": "hearth-italic", "fontSize": 20, "fill": "#8a6a3a", "padding": 4 },
+        "rpg.pays": { "fontFamily": "hearth-text", "fontSize": 19, "fill": "#3c2411", "padding": 4 },
+        "rpg.total.name": { "fontFamily": "hearth-text", "fontSize": 20, "fill": "#f6e4bd", "padding": 4 },
+        "rpg.skill.told": { "fontFamily": "hearth-text", "fontSize": 20, "fill": "#3c2411", "padding": 4, "lineHeight": 25, "wordWrap": true, "wordWrapWidth": 276, "align": "center" }
+      }
+    }
+  },
+  "plugins": ["loader", "scenemanager", "store", "ui", "shipped"],
+  "prefabs": {
+    "engine": { "dt": 0.016666666666666666, "width": 1280, "height": 720 },
+    "scenemanager": { "out": {} },
+    "loader": {},
+    "store": {
+      "rpg.save": 0,
+      "rpg.line": "greet",
+      "rpg.bag": ["weapon-b", "weapon-c", "shield", "helm", "gloves", "amulet", "potion-a", "potion-b", "food", "paper", "key", "treasure", null, null, null, null, null, null, null, null],
+      "rpg.worn": { "weapon": "weapon-a", "shield": null, "helm": null, "body": "body", "gloves": null, "boots": "boots", "amulet": null, "ring": "ring" },
+      "rpg.learned": ["strike", "aim", "heal", "swift"],
+      "rpg.points": 2,
+      "rpg.quests": ["pass", "stones"],
+      "rpg.tracked": "stones"
+    },
+    "rpgtitle": {},
+    "rpggear": {},
+    "rpghero": {},
+    "rpgtalk": {},
+    "rpgquests": {}
+  },
+  "actors": [{ "is": "scenemanager" }, { "is": "loader" }, { "is": "rpgtitle" }, { "is": "rpggear" }, { "is": "rpghero" }, { "is": "rpgtalk" }, { "is": "rpgquests" }]
+}
