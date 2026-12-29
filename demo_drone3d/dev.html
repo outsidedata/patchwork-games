@@ -24,7 +24,10 @@
       import GUI from 'lil-gui'
       import { sim } from './demo_drone3d.sim.ts'
       import file from './demo_drone3d.scene.json'
+      import * as THREE from 'three'
       import { built } from '#plugins/drone3d/drone3d.build.ts'
+      import { ratesOf } from '#plugins/drone3d/drone3d.sim.ts'
+      import { hovering } from '#plugins/drone3d/drone3d.controller.ts'
       import { panel as dronePanel } from '#plugins/drone3d/drone3d.panel.ts'
 
       // Every error the page throws or writes, the last five, shown under the readout.
@@ -82,6 +85,52 @@
       gui.add(flown, 'view', ['camera', 'outside']).onChange(() => page.client.plugins.render3d.release('dev'))
       const drone = dronePanel(gui)
 
+      // The autopilot, in a scene with gates: it flies the circuit by the seat's two sticks, as the test's pilot does. It lines up
+      // 10 m in front of the gate to fly next, then goes through it. It wants a speed toward a point, tips the drone so its thrust
+      // gives that, and asks the sticks for the turn there. Let go, it leaves both sticks at rest.
+      const auto = { autopilot: false, lined: false, next: -1 }
+      const stickFor = (r, rate) => {
+        let lo = -1, hi = 1
+        for (let i = 0; i < 20; i++) { const mid = (lo + hi) / 2; if (ratesOf(r, mid) < rate) lo = mid; else hi = mid }
+        return (lo + hi) / 2
+      }
+      const steer = (row, to, speed) => {
+        const { pos, rot, vel, drone: name } = row.data, k = flying.drones[name], { gravity } = flying
+        // The power of the throttle's way that its thrust goes as.
+        const lift = (flying.modeling === 'simple' ? Math.log(k.thrust / (k.mass * gravity)) : -2 * Math.log(hovering(built(room().world, name)))) / Math.log(2)
+        const way = to.clone().sub(new THREE.Vector3(...pos)).setLength(speed)
+        if (auto.lined) way.y = 2 * (to.y - pos[1])
+        const push = way.clone().sub(new THREE.Vector3(...vel)).multiplyScalar(2).add(new THREE.Vector3(0, gravity, 0))
+        const up = push.clone().normalize()
+        const back = way.clone().setY(0).negate().projectOnPlane(up).normalize()
+        const want = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(up.clone().cross(back), up, back))
+        const turn = new THREE.Quaternion(...rot).invert().multiply(want)
+        const ask = [turn.x, turn.y, turn.z].map(v => (v * 2 * Math.sign(turn.w || 1) * 8 * 180) / Math.PI)
+        const throttle = Math.min(1, Math.pow(push.length() / gravity, 1 / lift) - 1)
+        const player = page.client.plugins.player
+        player.left(stickFor(k.rates.yaw, -ask[1]), -throttle)
+        player.right(stickFor(k.rates.roll, -ask[2]), stickFor(k.rates.pitch, ask[0]))
+      }
+      const autopilot = () => {
+        const row = me()
+        if (!auto.autopilot || !row?.data.rot || !page.client?.plugins.player) return
+        const gate = room().rows.find(g => g.kind === 'gate' && g.data.order === row.data.next)
+        if (!gate) return
+        if (row.data.crashed || auto.next !== row.data.next) auto.lined = false
+        auto.next = row.data.next
+        const { pos, yaw } = gate.data
+        const along = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)), middle = new THREE.Vector3(...pos)
+        const before = middle.clone().addScaledVector(along, -10), far = before.distanceTo(new THREE.Vector3(...row.data.pos))
+        if (far < 1.5) auto.lined = true
+        if (auto.lined) steer(row, middle.addScaledVector(along, 3), 8)
+        else steer(row, before, Math.min(12, 1.5 * far))
+      }
+      if (room().rows.some(r => r.kind === 'gate'))
+        gui.add(auto, 'autopilot').onChange(on => {
+          auto.lined = false
+          if (!on) { page.client.plugins.player.left(0, 0); page.client.plugins.player.right(0, 0) }
+        })
+
       // Its battery and each of its motors, for the readout.
       const read = () => {
         const f = me()?.data.flight
@@ -113,7 +162,7 @@
         // A frame that throws is shown, and the next frame goes on.
         try {
           page.input()
-          while (owed >= dt) { truth.step(dt); owed -= dt }
+          while (owed >= dt) { autopilot(); truth.step(dt); owed -= dt }
           drone(page.client?.plugins, window.__scenes.get(page.name))
           outside(owed / dt)
           await page.frame(owed / dt)
