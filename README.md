@@ -45,7 +45,7 @@ what it needs).
 - **demo_particle3d**: particle3d's effects fired from a craft you fly over a yard at dusk: a blast,
   sparks, smoke, a gun's tracer, a laser, lit flares, a comet and a rocket.
 - **demo_postprocess3d**: postprocess3d's effects over an avenue of lamps, each turned on and off with a
-  key: depth of field, chromatic aberration, a vignette and the PlayStation's dither.
+  key: depth of field, chromatic aberration, a vignette, a LUT with three looks and the PlayStation's dither.
 - **demo_ragdoll3d**: three X Bots round a block of TNT between ramps, a pump shotgun and sticks of
   dynamite to drop or throw, and box3d ragdolls left where they are shot or blown up.
 - **demo_skydome3d**: the sky, the weather and the clouds over flat sand.
