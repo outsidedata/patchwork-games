@@ -12,6 +12,16 @@
     },
     "camera": { "minPitch": -0.5, "maxPitch": 1.4, "minDist": 2, "maxDist": 40, "zoom": 0.0015, "turn": 2.6, "tilt": 1.6, "step": 120 }
   },
+  "thrower": {
+    "hold": 0.4,
+    "throws": {
+      "hits": { "effect": "hit", "every": 0.016666666666666666, "n": 4, "over": [9, 6] },
+      "flashes": { "effect": "flash", "every": 0.1, "n": 2, "over": [9, 6] },
+      "tracks": { "effect": "track", "radius": 8, "speed": 14 },
+      "grenades": { "effect": "grenade", "every": 0.5, "n": 1, "over": [8, 5] },
+      "fireworks": { "effect": "firework", "every": 1, "n": 1, "over": [8, 3] }
+    }
+  },
   "pad": {
     "size": 2,
     "leave": 0.15,

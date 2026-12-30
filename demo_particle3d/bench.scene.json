@@ -1,0 +1,53 @@
+{
+  "world": {
+    "defs": "demo_particle3d",
+    "seed": 7,
+    "loader": {
+      "assets": {
+        "demo_particle3d": {"type": "json", "url": "/games/demo_particle3d/assets/demo_particle3d.json", "preload": true},
+        "checker": {"type": "texture", "url": "/games/demo_particle3d/assets/checker-1024.webp", "preload": true, "wrap": "repeat", "anisotropy": 8},
+        "smoke": {"type": "sheet", "url": "/games/demo_particle3d/assets/effects/smoke/smoke.json", "preload": true},
+        "fireball": {"type": "sheet", "url": "/games/demo_particle3d/assets/effects/fireball/fireball.json", "preload": true},
+        "effects": {"type": "json", "url": "/games/demo_particle3d/assets/bench.effects.json", "preload": true}
+      }
+    },
+    "shapes3d": {
+      "kinds": {
+        "floor": {"shape": {"box": {"size": [48.8, 0.1, 48.8]}}, "look": {"colour": "#ffffff", "roughness": 0.85, "map": "checker", "scale": 2}},
+        "wall": {"shape": {"box": {"size": [48.8, 1.2, 0.4]}}, "look": {"colour": "#c9ced6", "roughness": 0.9}}
+      }
+    },
+    "solids": {"mods": {"models": "shapes3d"}},
+    "particle3d": {"effects": "effects", "hold": 0.25, "mods": {"behaviors": ["instances3d"], "solids": ["shapes3d"]}},
+    "instances3d": {},
+    "lights3d": {"grid": [16, 9], "slices": 24, "shadows": {"atlas": 4096, "tile": 256, "bias": 0.05, "normalBias": 0.06, "budget": 24}}
+  },
+  "plugins": ["loader", "scenemanager", "solids", "particle3d", "instances3d", "environment3d", "render3d", "lights3d", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666, "width": 1280, "height": 720},
+    "scenemanager": {"out": {}},
+    "loader": {},
+    "particle3d": {"next": 1, "live": []},
+    "render3d": {"camera": {"fov": 55, "near": 0.1, "far": 400, "at": [0, 9, -20], "look": [0, 3, 0]}, "pixelRatio": 1, "tone": "neutral", "exposure": 1, "shadows": "soft", "background": "#3a4250", "ao": {"on": false, "radius": 0.6, "thickness": 0.5, "falloff": 1, "scale": 1, "intensity": 1, "samples": 16}, "bloom": {"strength": 0.6, "radius": 0.4, "threshold": 1}},
+    "environment3d": {"sun": {"color": "#ffe6c8", "power": 1.8, "at": [-30, 50, -40], "shadow": {"map": 4096, "half": 24, "near": 1, "far": 200, "distance": 100, "bias": -0.0002, "normalBias": 0.02}}, "sky": {"color": "#9fb2d6", "ground": "#4a4038", "power": 1}},
+    "floor": {"pos": [0, 0, 0], "yaw": 0},
+    "wall": {"pos": [0, 0, 0], "yaw": 0},
+    "thrower": {"pos": [0, 0, 0], "throws": "", "t": 0, "turn": 0, "fx": 0}
+  },
+  "actors": [
+    {"is": "scenemanager"},
+    {"is": "loader"},
+    {"is": "particle3d"},
+    {"is": "floor", "pos": [0, -0.1, 0]},
+    {"is": "wall", "pos": [0, 0, 24.2]},
+    {"is": "wall", "pos": [0, 0, -24.2]},
+    {"is": "wall", "pos": [24.2, 0, 0], "yaw": 1.5707963267948966},
+    {"is": "wall", "pos": [-24.2, 0, 0], "yaw": 1.5707963267948966},
+    {"is": "thrower", "throws": "hits"},
+    {"is": "thrower", "throws": "flashes"},
+    {"is": "thrower", "throws": "tracks"},
+    {"is": "thrower", "throws": "grenades"},
+    {"is": "thrower", "throws": "fireworks"}
+  ]
+}

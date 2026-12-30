@@ -1,0 +1,20 @@
+{
+  "cap": 20000,
+  "ppm": 256,
+  "files": ["effects/grenade.json", "effects/firework.json"],
+  "effects": {
+    "hit": [
+      { "n": [8, 12], "life": [0.4, 0.9], "shape": "spark", "size": [0.05, 0.1], "dir": [0, 1, 0], "spread": 1.1, "speed": [2, 6], "g": 9.8, "bounce": 0.4, "stretch": true, "tint": 16769162, "tint1": 16729088, "gain": 4, "a1": 0, "add": true },
+      { "n": [2, 3], "life": [0.4, 0.8], "shape": "puff", "size": [0.15, 0.3], "grow": 2.5, "dir": [0, 1, 0], "spread": 0.6, "speed": [0.5, 1.5], "drag": 2, "tint": 9140830, "a0": 0.5, "a1": 0, "spin": 1 },
+      { "mark": true, "life": [6, 6], "size": [0.12, 0.2], "shape": "puff2", "tint": 1710618, "alphas": [[0, 0.9], [0.8, 0.9], [1, 0]], "spin": 3 }
+    ],
+    "flash": [
+      { "n": [1, 1], "life": [0.1, 0.1], "shape": "star", "size": [0.8, 1.2], "tint": 16775372, "gain": 5, "a1": 0, "add": true },
+      { "lamp": { "intensity": 20, "distance": 6, "decay": 2, "at": [0, 0.5, 0], "tint": 16765562 } }
+    ],
+    "track": [
+      { "mark": true, "apart": 0.3, "life": [12, 12], "size": [0.22, 0.22], "tint": 2760984, "a0": 0.7, "a1": 0 },
+      { "n": [1, 2], "every": 0.03, "life": [0.6, 1.2], "shape": "puff", "size": [0.3, 0.5], "grow": 3, "dir": [0, 1, 0], "spread": 0.8, "speed": [0.4, 1], "drag": 1.5, "tint": 11182711, "a0": 0.35, "a1": 0, "spin": 0.8 }
+    ]
+  }
+}

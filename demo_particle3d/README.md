@@ -98,6 +98,94 @@ The effects of the smoke and arc files are named `billow` and `crackle`, after t
 - the right mouse button dragged looks; the wheel zooms from 2 m to 40 m out
 - a gamepad: the left stick runs, the right stick looks
 
+## The bench scene
+
+`dev.html?scene=bench` is a second scene, made to be measured: the same room with nobody in it, a still camera, and five
+`thrower` rows that throw effects without stopping, about 10,700 particles in the air at once. The scene's `seed` rolls
+where each effect lands, so every run throws the same ones in the same places.
+
+| thrower | effect | throws |
+|---|---|---|
+| hits | `hit` | 240 a second: sparks that bounce, a puff, and a hole left on the floor for 6 s |
+| flashes | `flash` | 20 a second, each with a lamp |
+| tracks | `track` | one effect carried round a circle at 14 m/s, laying a tyre's track and dust |
+| grenades | `grenade` | one every half second, its chunks trailing smoke and sparks |
+| fireworks | `firework` | one a second, its sparks trailing glitter |
+
+`dev.html?scene=bench&throws=hits` runs that one thrower alone. The effects are in `assets/bench.effects.json`, the
+throwers' numbers in `assets/demo_particle3d.json` (`thrower`).
+
+### How to run the benchmark
+
+1. Serve the repo from its root: `yarn dev`. It prints its address; below it is `http://localhost:5173`.
+2. Close other heavy programs. A run made while the computer is busy, or has just been started, reads slow.
+3. Measure the scene for 10 seconds:
+
+   ```
+   node .claude/skills/benchmarking-a-game/scene-profile.mjs http://localhost:5173 demo_particle3d bench 10
+   ```
+
+   It opens the page in a Chrome with no window, waits for it to load, and saves the run in
+   `benchmarks/demo_particle3d/<when>-cpu`.
+4. Run it at least three times, one run after another and never two at once, since they share the graphics chip. Go by
+   the middle run.
+5. To see which kind of effect a change reached, measure one thrower alone:
+
+   ```
+   node .claude/skills/benchmarking-a-game/scene-profile.mjs http://localhost:5173 demo_particle3d "bench?throws=hits" 10
+   ```
+
+### Before a change and after it
+
+Measure before the change and again after it, on the same computer. Two runs that start in the same minute are saved in
+the same folder, so give each a name of its own:
+
+```
+node .claude/skills/benchmarking-a-game/scene-profile.mjs http://localhost:5173 demo_particle3d bench 10 --out benchmarks/demo_particle3d/before-1
+node .claude/skills/benchmarking-a-game/scene-profile.mjs http://localhost:5173 demo_particle3d bench 10 --out benchmarks/demo_particle3d/after-1
+```
+
+For a change already committed, copy core as it was before it into a folder outside the repo, with this game in it, and
+serve that copy on a port of its own. From the repo's root, `<commit>` being the change:
+
+```
+mkdir -p ~/core-before/games
+git archive <commit>^ | tar -x -C ~/core-before
+cp -R games/demo_particle3d ~/core-before/games/
+ln -s "$PWD/node_modules" ~/core-before/node_modules
+cd ~/core-before && yarn dev --port 5301
+```
+
+Then measure from inside that folder, with `http://localhost:5301`, so the profiler names the copy's own files. It
+prints `fatal: not a git repository` there, since the copy has no history, and measures all the same. Take the
+runs in turn, before, after, after, before, so a computer that slows down or speeds up does it to both. `--out` with a
+full path puts the copy's runs in the repo's `benchmarks/demo_particle3d`.
+
+To see two runs side by side, every row with its change:
+
+```
+node --experimental-strip-types scripts/benchmarkPage.ts benchmarks/demo_particle3d/before-1 benchmarks/demo_particle3d/after-1
+```
+
+### What to read
+
+- **a frame's work**: the processor's time for one frame, on average. A frame at 60 a second has 16.67 ms.
+- **plugin particle3d page**: particle3d's own part of it.
+- **browser garbage collection page**: the time spent clearing away memory that was made and dropped. It falls when a
+  change makes fewer things while the scene plays.
+- **the slowest frames**: the hitches. One bad frame in one run can be the computer's; one in every run is the scene's.
+
+The scene holds 60 frames a second on an M1, so the frame rate does not show a change here, and neither does the GPU
+profile. The scene draws no spent cases or dropped magazines, so it says nothing about item3d's items.
+
+Measured on an Apple M1 on 2026-12-30, the middle run of each:
+
+| particle3d | a frame's work | garbage collection |
+|---|---|---|
+| before both memory changes | 13.9 ms | 17.9 ms a second |
+| `d4a3a44`, records and tables kept | 13.8 ms | 16.9 ms a second |
+| `69cd5f3`, one pool | 10.4 ms | 4.7 ms a second |
+
 ## The dev page
 
 `dev.html` is the demo's main page. Three's stats panel is at the top left. The panel holds

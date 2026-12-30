@@ -14,7 +14,8 @@
       // The demo of particle3d: index.html, the manager truth and the scenes its row names all in this
       // tab, one seat on them over a loopback, stepped on the page's clock, and a panel holding every
       // number of `world.particle3d`, the effects file's own numbers, and the render3d settings that
-      // change how the particles look or what they cost. `?scene=<scene>` enters that scene. The truths
+      // change how the particles look or what they cost. `?scene=<scene>` enters that scene: main, or bench, what
+      // benchmarking-a-game measures, and with `?scene=bench&throws=<name>` its one thrower of that name. The truths
       // are kept on `window.__scenes` and the page on `window.__page` for the profilers
       // (benchmarking-a-game). The frame rate is three's stats panel, the stats plugin, at the top left.
       //
@@ -42,12 +43,17 @@
       import { prepared } from '#plugins/loader/loader.sim.ts'
       import GUI from 'lil-gui'
       import { sim } from './demo_particle3d.sim.ts'
-      import { scene as main } from './main.sim.ts'
+      import { scene as mainScene } from './main.sim.ts'
+      import { scene as benchScene } from './bench.sim.ts'
       import file from './demo_particle3d.scene.json'
 
       const clone = v => JSON.parse(JSON.stringify(v))
       const params = new URLSearchParams(location.search)
       file.prefabs.scenemanager.entry = params.get('scene') ?? file.prefabs.scenemanager.entry
+      // The scene entered, whose numbers the panel holds.
+      const main = { main: mainScene, bench: benchScene }[file.prefabs.scenemanager.entry]
+      // `?throws=hits` leaves the bench the one thrower of that name, so each is measured alone.
+      if (params.has('throws')) main.actors = main.actors.filter(a => a.is !== 'thrower' || a.throws === params.get('throws'))
       // The AO and the bloom, on or off from the address, before the renderer is made.
       const r3 = main.prefabs.render3d
       const fileBloom = clone(r3.bloom)
