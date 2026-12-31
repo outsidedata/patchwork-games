@@ -1,11 +1,11 @@
 // One seat's keys, gamepad and camera, bound to the scene's actions (`world.player.actions` in `main.scene.json`, which names
 // every key of each): up, w or the right trigger the throttle; down, s or the left trigger the brake; left and right, a and d, the
-// d-pad or the left stick the steering. The throttle and the brake are apart, so both can be held at once. All are read analog, so
+// d-pad or the left stick the steering; space or the bottom face button the handbrake; r or the top face button puts the car back on the road. The throttle and the brake are apart, so both can be held at once. All are read analog, so
 // a trigger or a stick pushed part of the way asks for that much. The car is drawn by drive3d.
 //
 // The camera is this page's alone. It follows the seat's car: the pivot is the car, followed across the ground at `followHz` and
 // up and down at `riseHz`; the eye is `back` metres behind the pivot along the heading and `high` above it, and looks at `aim`
-// above it (the `player` definition's `camera`). The heading is the way the car points laid flat, followed at `turnHz`. The
+// above it (the `player` definition's `camera`). The heading is the way the car goes, not the way it points, so a drift is seen from behind it, followed at `turnHz`. The
 // springs are critically damped (the smooth-damp of Game Programming Gems 4, 1.10), and move only on a frame that took a step,
 // so the camera is placed once a step, as the car is, and render3d draws both between the last two steps.
 import type * as THREE from 'three'
@@ -13,7 +13,6 @@ import type { Row } from '#engine/engine.ts'
 import type { Plugins } from '#engine/browser.ts'
 import type { Controls } from '#plugins/player/player.plugin.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
-import { rotate } from '#plugins/drive3d/drive3d.sim.ts'
 
 type Camera = { back: number; high: number; aim: number; followHz: number; riseHz: number; turnHz: number }
 type Spring = { x: number; v: number }
@@ -37,7 +36,8 @@ export function setup(row: Row, plugins: Plugins) {
   last = -1
   springs = undefined
   plugins.player.control({
-    hold: { throttle: v => ['throttle', v], brake: v => ['brake', v] },
+    press: { reset: ['reset'] },
+    hold: { throttle: v => ['throttle', v], brake: v => ['brake', v], handbrake: v => ['handbrake', v] },
     axis: { steer: v => ['steer', v] },
     analog: ['throttle', 'brake', 'steer'],
   } satisfies Controls)
@@ -45,9 +45,9 @@ export function setup(row: Row, plugins: Plugins) {
 
 export function tick(row: Row, plugins: Plugins) {
   const { n } = plugins.wire
-  if (!ours || !row.data.wheels.length || n === last) return
+  if (!ours || row.data.cut < 0 || n === last) return
   const c = def(plugins.wire, row.kind).camera as Camera
-  const [px, py, pz] = row.data.pos as number[], [fx, , fz] = rotate(row.data.rot, [1, 0, 0])
+  const [px, py, pz] = row.data.pos as number[], fx = Math.cos(row.data.path), fz = -Math.sin(row.data.path)
   if (!springs) springs = { x: { x: px, v: 0 }, y: { x: py, v: 0 }, z: { x: pz, v: 0 }, fx: { x: fx, v: 0 }, fz: { x: fz, v: 0 } }
   else {
     const dt = (n - last) * plugins.wire.scene.prefabs.engine.dt

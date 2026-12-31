@@ -9,7 +9,6 @@ import type * as THREE from 'three'
 import type { Row } from '#engine/engine.ts'
 import type { Plugins } from '#engine/browser.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
-import { build } from '#plugins/drive3d/drive3d.sim.ts'
 import { sheets } from '#plugins/drive3d/drive3d.sheets.ts'
 import { add, type V } from '#plugins/drive3d/drive3d.track.ts'
 import { courseOf, driverOf } from './driver.sim.ts'
@@ -43,7 +42,7 @@ export function driver() {
   return {
     tick(plugins: Plugins) {
       const { wire } = plugins, { THREE: T } = plugins.render3d, world = wire.scene.world!, all = sheets(world)
-      const cars = wire.rows.filter((r: Row) => r.kind === 'cpu' && r.data.wheels.length)
+      const cars = wire.rows.filter((r: Row) => r.kind === 'cpu' && r.data.cut >= 0)
       if (!cars.length) {
         for (const kept of [lines, minds, boxes] as Map<unknown, THREE.Line>[]) keep(plugins, kept, new Map())
         return
@@ -68,7 +67,7 @@ export function driver() {
       const touching = new Set(cars.flatMap((r: Row) => (r.data.touching.length ? [r.id, ...r.data.touching] : [])))
       const hit = wire.rows.filter((r: Row) => touching.has(r.id))
       keep(plugins, boxes, new Map(hit.map((r: Row) => [r.id, () => {
-        const sheet = all.cars[r.data.car], [long, tall, wide] = sheet.body.size, box = new T.BoxGeometry(long, tall, wide).translate(...build(sheet, all.gravity).middle)
+        const sheet = all.cars[r.data.car], [long, tall, wide] = sheet.size, box = new T.BoxGeometry(long, tall, wide).translate(0, tall / 2, 0)
         const edges = new T.LineSegments(new T.EdgesGeometry(box.scale(draw.swell, draw.swell, draw.swell)), new T.LineBasicMaterial({ color: draw.touch }))
         box.dispose()
         return edges

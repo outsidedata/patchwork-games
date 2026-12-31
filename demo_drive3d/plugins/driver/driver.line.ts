@@ -6,20 +6,20 @@
 // car and `edge` metres to spare. A bend tighter than half the road is one the road folds over in: there the line is on the
 // outside, moved there over `wide` metres each side.
 //
-// THE SPEED at a place is the most the tyres hold round the bend there, times `grip`: the surface, the bank, the hill, the
-// downforce, and the load the bend moves onto the outside wheels, on whichever axle has less to spare. From the slowest place
-// one lap backward lowers each speed to one the car can brake from, and one lap forward to one it can reach, by what grip the
-// bend leaves and what the engine gives. `gain` is the m/s² along the line at each place.
+// THE SPEED at a place is the most the car can corner at round the bend there, times the driver's `grip`. From the slowest place
+// one lap backward lowers each speed to one the car can brake from, and one lap forward to one it can reach. `gain` is the m/s²
+// along the line at each place, and `hold` the m/s² the car corners at there.
 import * as math from '#plugins/math/math.sim.ts'
-import { along, sheets, type Car } from '#plugins/drive3d/drive3d.sheets.ts'
-import { add, cross, dot, road, sub, under, unit, type Track, type V } from '#plugins/drive3d/drive3d.track.ts'
+import { sheets, type Car } from '#plugins/drive3d/drive3d.sheets.ts'
+import { corners, pull } from '#plugins/drive3d/drive3d.sim.ts'
+import { add, cross, dot, on, road, sub, unit, type Track, type V } from '#plugins/drive3d/drive3d.track.ts'
 
 export type Line = { strip: string; reach: number; wide: number; edge: number; chord: number }
 export type Driver = {
   grip: number
   line: Line
-  hands: { soon: number; side: number; cut: number; hold: number }
-  race: { gap: number; beside: number; near: number; next: number; commit: number; earned: number; brake: number; edge: number; funnel: number; swerve: [number, number, number] }
+  hands: { soon: number; turn: number; side: number; cut: number; hold: number }
+  race: { gap: number; beside: number; near: number; next: number; commit: number; earned: number; brake: number; creep: number; edge: number; funnel: number; swerve: [number, number, number] }
 }
 export type Course = {
   at: V[]
@@ -30,7 +30,7 @@ export type Course = {
   lanes: [number, number][] // the least and the most metres right of the middle a car may race at
   surface: string[] // the surface under each place
   bend: number[] // 1/m, right positive
-  hold: number[] // the grip the plan counts on, m/s² for each m/s² the road presses back
+  hold: number[] // the m/s² the plan corners at
   speed: number[]
   gain: number[]
   far: number[] // metres to the next place
@@ -39,14 +39,7 @@ export type Course = {
 }
 
 export const wrap = (i: number, n: number) => ((i % n) + n) % n
-const RPM = 60 / (2 * Math.PI)
-
-/** The m/s² the engine gives at full throttle at `v` m/s, in the gear the car is in there. */
-export function pull(car: Car, v: number): number {
-  const { gears, final, up, loss } = car.gearbox, r = car.wheels.rear.radius, turns = (v / r) * final * RPM
-  const gear = gears.find(g => turns * g < up) ?? gears[gears.length - 1], rpm = Math.max(car.clutch.launch, turns * gear)
-  return ((along(car.engine.curve, rpm) - along(car.engine.friction, rpm)) * gear * final * (1 - loss)) / r / car.mass
-}
+const CREEP = 1 // m/s, the slowest a plan goes
 
 // The places `metres` before and after each of a closed row of places, going along them.
 function around(at: V[], metres: number): [number, number][] {
@@ -82,7 +75,7 @@ function drawn(track: Track, name: string, car: Car, sheet: Line, strips: string
   if (!track.closed) throw new Error(`the track ${name} is not closed, and a driver laps`)
   if (k < 0) throw new Error(`the track ${name} has no strip ${sheet.strip}`)
   const apart = cuts.reduce((sum, c, i) => sum + math.hypot(...sub(cuts[(i + 1) % n].at, c.at)), 0) / n
-  const places = (metres: number) => Math.max(1, Math.round(metres / apart)), spare = car.body.size[2] / 2 + sheet.edge
+  const places = (metres: number) => Math.max(1, Math.round(metres / apart)), spare = car.size[2] / 2 + sheet.edge
   const room = cuts.map((c): [number, number] => [c.edges[k] + spare, c.edges[k + 1] - spare])
 
   // 1 and -1 where the road folds over itself, the way that is outside, fading over `wide` metres each side.
@@ -114,72 +107,43 @@ function drawn(track: Track, name: string, car: Car, sheet: Line, strips: string
     }
     const m = cuts[near].at, limit = dot(sub(p, m), cuts[near].right) > 0 ? room[near][1] : -room[near][0]
     const f = 1 / math.pow(1 + math.pow(least / limit, 4), 0.25), q: V = [m[0] + (p[0] - m[0]) * f, m[1], m[2] + (p[2] - m[2]) * f]
-    const ground = under(track, q)
-    return ground ? add(q, ground.up, -ground.height) : q
+    return on(track, q, near, 0).at
   })
-  const grounds = at.map(p => under(track, p)), up = grounds.map((g, i) => g?.up ?? cuts[i].up)
+  const grounds = at.map((p, i) => on(track, p, i, 0)), up = grounds.map(g => g.up)
   const ahead = at.map((_, i) => unit(sub(at[(i + 1) % n], at[wrap(i - 1, n)]))), right = ahead.map((a, i) => unit(cross(a, up[i])))
-  const surface = grounds.map((g, i) => g?.surface ?? cuts[i].surfaces[k])
+  const surface = grounds.map(g => g.surface)
   return { at, up, ahead, right, surface, turns, tight: turned(cuts.map(c => c.at), cuts.map(c => c.up), sheet.chord), step: apart, edges: cuts.map((c): [number, number] => [c.edges[k], c.edges[k + 1]]), side: at.map((p, i) => dot(sub(p, cuts[i].at), cuts[i].right)) }
 }
 
 function make(world: Record<string, any>, name: string, carName: string, driver: Driver): Course {
   const all = sheets(world), car = all.cars[carName], track = road(world, name), n = track.cuts.length
   const { at, up, ahead, right, surface, turns, tight, step, edges, side } = drawn(track, name, car, driver.line, all.tracks[name].strips.map(s => s[0]))
-  const { mass, tyre, weight, airDrag, gearbox, engine, wheels, springs, downforce } = car, { gravity, creep } = all
-  const { chord } = driver.line, bend = bends(at, up, chord), ends = around(at, chord), far = at.map((p, i) => math.hypot(...sub(at[(i + 1) % n], p)))
-  // The hill's own bend, up out of the road positive: a dip presses the car down and a crest lets it up.
-  const hill = at.map((p, i) => {
-    const u = sub(p, at[ends[i][0]]), v = sub(at[ends[i][1]], p)
-    return (2 * dot(sub(unit(v), unit(u)), up[i])) / (math.hypot(...u) + math.hypot(...v))
+  const { chord } = driver.line, bend = bends(at, up, chord), far = at.map((p, i) => math.hypot(...sub(at[(i + 1) % n], p)))
+  const ground = surface.map(name => all.surfaces[name])
+  const speed = at.map((_, i) => {
+    // The bend's own speed: cornering goes up with speed, so it is come to from its last answer.
+    const tight = Math.abs(bend[i]), top = car.top * ground[i].top
+    let v = top
+    for (let k = 0; k < 12; k++) v = Math.min(top, Math.sqrt((corners(car, v, ground[i].grip) * driver.grip) / Math.max(1e-9, tight)))
+    return Math.max(CREEP, v)
   })
-  const wing = (downforce.front + downforce.rear) / mass
-  const top = (engine.redline / RPM / (gearbox.gears[gearbox.gears.length - 1] * gearbox.final)) * wheels.rear.radius
-
-  // The share of a tyre's plain grip each axle keeps when a bend moves its load to the outside, and the lesser of the two.
-  const axles = (['front', 'rear'] as const).map(end => {
-    const share = end === 'front' ? weight.front : 1 - weight.front, { track: wide } = wheels[end], { stiffness, rollBar } = springs[end]
-    return { share, wide, stiff: (stiffness / 2 + rollBar) * wide * wide, down: downforce[end], rest: (mass * gravity * share) / 2 }
-  }), stiff = axles[0].stiff + axles[1].stiff
-  const kept = (grip: number, press: number, v: number) => Math.min(...axles.map(x => {
-    const load = (mass * press * x.share + x.down * v * v) / 2
-    const over = Math.min(load, (grip * press * mass * weight.height * x.stiff) / stiff / x.wide)
-    const gives = (l: number) => (l > 0 ? l * math.pow(1 - tyre.loadLoss, math.log2(l / x.rest)) : 0)
-    return (gives(load + over) + gives(load - over)) / (x.share * mass * (press + wing * v * v))
-  }))
-
-  const hold: number[] = [], speed = at.map((_, i) => {
-    const plain = all.surfaces[surface[i]].grip * along(tyre.heat, tyre.start) * driver.grip, tight = Math.abs(bend[i])
-    const press = gravity * up[i][1], lean = -gravity * right[i][1] * Math.sign(bend[i])
-    const most = (grip: number) => {
-      const spare = tight - grip * (hill[i] + wing)
-      return spare > 0 ? Math.min(top, Math.sqrt(Math.max(creep * creep, (grip * press + lean) / spare))) : top
-    }
-    hold.push(plain * kept(plain, press, most(plain)))
-    return most(hold[i])
-  })
-
-  // What grip a bend leaves for braking and power.
-  const left = (i: number, v: number) => {
-    const have = hold[i] * Math.max(0, gravity * up[i][1] + v * v * (hill[i] + wing)), used = v * v * bend[i] + gravity * right[i][1]
-    return Math.sqrt(Math.max(0, have * have - used * used))
-  }
-  const to = (v: number, a: number, d: number) => Math.sqrt(Math.max(creep * creep, v * v + 2 * a * d))
+  const hold = speed.map((v, i) => corners(car, v, ground[i].grip) * driver.grip)
+  const to = (v: number, a: number, d: number) => Math.sqrt(Math.max(CREEP * CREEP, v * v + 2 * a * d))
   let slowest = 0
   speed.forEach((v, i) => { if (v < speed[slowest]) slowest = i })
   for (let j = 1; j <= n; j++) {
-    const i = wrap(slowest - j, n), q = (i + 1) % n, v = speed[q]
-    speed[i] = Math.min(speed[i], to(v, left(q, v) + (airDrag * v * v) / mass + gravity * ahead[i][1], far[i]))
+    const i = wrap(slowest - j, n), q = (i + 1) % n
+    speed[i] = Math.min(speed[i], to(speed[q], car.brake * ground[i].grip * driver.grip, far[i]))
   }
   for (let j = 1; j <= n; j++) {
-    const i = (slowest + j) % n, q = wrap(i - 1, n), v = speed[q]
-    speed[i] = Math.min(speed[i], to(v, Math.min(left(q, v), pull(car, v)) - (airDrag * v * v) / mass - gravity * ahead[q][1], far[q]))
+    const i = (slowest + j) % n, q = wrap(i - 1, n)
+    speed[i] = Math.min(speed[i], to(speed[q], pull(car, speed[q], ground[q].grip, ground[q].top), far[q]))
   }
   const gain = speed.map((v, i) => (speed[(i + 1) % n] ** 2 - v * v) / 2 / far[i])
 
   // A lane keeps half a car and the race's `edge` off the strip's edges, and turns no tighter than the car can at the tightest
   // place near. It narrows to that by `funnel` a metre, before it and after it.
-  const spare = car.body.size[2] / 2 + driver.race.edge, tightest = (wheels.front.at - wheels.rear.at) / math.tan((along(car.steering.angle, 0) * Math.PI) / 180)
+  const spare = car.size[2] / 2 + driver.race.edge, tightest = car.radius
   const lanes = edges.map(([l, r], i): [number, number] => {
     let near = 0
     for (let k = i, gone = 0; gone < chord; k = (k + 1) % n) { near = Math.max(near, Math.abs(tight[k])); gone += step }

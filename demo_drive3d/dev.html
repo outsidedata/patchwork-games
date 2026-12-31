@@ -14,12 +14,17 @@
     <div id="readout"></div>
     <script type="module">
       // The testbed: index.html, the manager truth and the scenes its row names all in this tab, one
-      // seat on them over a loopback, stepped on the page's clock. `?scene=<scene>` enters that scene.
+      // seat on them over a loopback, stepped on the page's clock. `?scene=<scene>` enters that scene, race
+      // without one; `?track=<track>` and `?car=<car>` are what the panel's two lists were last left on.
       // The truths are kept on `window.__scenes` and the page on `window.__page` for the profilers
       // (benchmarking-a-game). The frame rate is the stats plugin's panel at the top left. The readout
-      // shows the scene and the step, each driver's lap, its speed, who it is passing or following, and whether it touches a car, and the last five errors the page
-      // threw or wrote.
+      // shows the scene and the step; every car on the track, the first at the top, with its lap, its
+      // speed, its last lap and its best; and the last five errors the page threw or wrote.
+      //
+      // The seat's car is a sheet of this page's own, `yours`: a copy of the one chosen, which the panel
+      // changes as you drive. The other cars run the scene's sheets, which nothing here changes.
       import { boot } from '#engine/engine.ts'
+      import { imported } from '#engine/browser.ts'
       import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
       import { loopback } from '#addons/loopback/loopback.addon.ts'
       import GUI from 'lil-gui'
@@ -39,7 +44,23 @@
       const written = console.error.bind(console)
       console.error = (...a) => { caught(a.map(x => x?.message ?? x).join(' ')); written(...a) }
 
-      file.prefabs.scenemanager.entry = new URLSearchParams(location.search).get('scene') ?? file.prefabs.scenemanager.entry
+      const query = new URLSearchParams(location.search)
+      file.prefabs.scenemanager.entry = query.get('scene') ?? 'race'
+
+      // Before the boot: the seat's car is `yours`, and every car is on the track chosen.
+      const YOURS = 'yours', clone = v => structuredClone(v)
+      const { scene: entered } = await imported(new URL(file.prefabs.scenemanager.scenes[file.prefabs.scenemanager.entry].file.replace(/\.scene\.json$/, '.sim.ts'), import.meta.url).href)
+      const files = clone(entered.world.drive3d.cars), tracks = Object.keys(entered.world.drive3d.tracks), { player: mine, cpu: theirs } = entered.prefabs
+      const named = (key, names, own) => {
+        const it = query.get(key) ?? own
+        if (!names.includes(it)) throw new Error(`the scene has no ${key} ${it}: ${names.join(', ')}`)
+        return it
+      }
+      const picked = { car: named('car', Object.keys(files), mine.car), track: named('track', tracks, mine.track), theirs: theirs?.car }
+      const own = clone(files[picked.car])
+      entered.world.drive3d.cars[YOURS] = clone(own)
+      mine.car = YOURS
+      for (const p of [mine, theirs]) if (p) p.track = picked.track
 
       const dt = file.prefabs.engine.dt
       const truth = boot(file, sim)
@@ -75,21 +96,106 @@
       gui.add(chosen, 'scene', Object.keys(file.prefabs.scenemanager.scenes)).onChange(s => reload('scene', s))
       const room = () => window.__scenes.get(chosen.scene)
 
-      // Where the scene has cars the game drives: the track all of them drive, each stood on its start again, and whose
-      // car the camera follows, the seat's own, a driver's, or none, from over the whole track.
+      // Every car stood on its start again, those the scene holds held until you give it throttle.
       const drivers = room().rows.filter(r => r.kind === 'cpu'), OWN = 'my car', OVER = 'the whole track'
-      const view3 = { track: drivers[0]?.data.track, watch: OWN }
-      if (drivers.length) {
-        gui.add(view3, 'track', Object.keys(room().world.drive3d.tracks)).onChange(track => {
-          for (const r of room().rows) if (r.data.wheels) Object.assign(r.data, { track, wheels: [], throttle: 0, brake: 0, steer: 0 })
-        })
-        gui.add(view3, 'watch', [OWN, OVER, ...drivers.map((r, i) => `${i + 1} ${r.data.driver}`)])
+      const view3 = { watch: OWN }
+      const restart = () => {
+        for (const r of room().rows) if (r.data.cut !== undefined) {
+          Object.assign(r.data, { track: picked.track, cut: -1, throttle: 0, brake: 0, handbrake: 0, steer: 0 })
+          if (r.kind === 'cpu') Object.assign(r.data, { car: picked.theirs, held: theirs.held })
+        }
+        laps.clear()
       }
-      // The car the seat drives, and the one all the drivers do, each a sheet of the scene's `cars`, stood on its start again.
-      const kinds = Object.keys(room().world.drive3d.cars), again = (rows, car) => { for (const r of rows) Object.assign(r.data, { car, wheels: [], throttle: 0, brake: 0, steer: 0 }) }
-      const garage = { mine: room().scene.prefabs.player.car, theirs: drivers[0]?.data.car }
-      gui.add(garage, 'mine', kinds).name('my car').onChange(car => again(room().rows.filter(r => r.kind === 'player'), car))
-      if (drivers.length) gui.add(garage, 'theirs', kinds).name('their car').onChange(car => again(drivers, car))
+      const keep = (key, value) => { const url = new URL(location.href); url.searchParams.set(key, value); history.replaceState(null, '', url.href) }
+      gui.add(picked, 'track', tracks).onChange(v => { keep('track', v); restart() })
+      gui.add(picked, 'car', Object.keys(files)).name('my car').onChange(v => { keep('car', v); into(own, files[v]); settings(); lay(); restart() })
+      if (chosen.scene === 'swarm') gui.add(picked, 'theirs', Object.keys(files)).name('their car').onChange(restart)
+      if (drivers.length) gui.add(view3, 'watch', [OWN, OVER, ...drivers.map((r, i) => `${i + 1} ${r.data.driver}`)])
+      gui.add({ restart }, 'restart').name('restart the race')
+
+      // The seat's sheet, laid into the rules' world and the page's as a new object, which is what makes drive3d work it out
+      // again. A line the page draws the car from has it drawn again.
+      const shape = car => JSON.stringify([car.size, car.wheel])
+      let drawn = shape(own)
+      const lay = () => {
+        for (const world of new Set([room().world, page.client?.plugins.wire.scene.world])) if (world) world.drive3d.cars[YOURS] = clone(own)
+        if (shape(own) !== drawn) { drawn = shape(own); page.client?.plugins.drive3d.close(page.client.plugins) }
+      }
+      const into = (to, from) => { for (const k of Object.keys(to)) if (!(k in from)) delete to[k]; for (const k of Object.keys(from)) to[k] = clone(from[k]) }
+
+      // Every line of the sheet: its key, what it is called, its least, most and step, and what it does. A line of several numbers
+      // names each.
+      const LINES = [
+        ['top', 'top speed (m/s)', 10, 250, 1, 'as fast as it goes'],
+        ['push', 'speeds up', 1, 80, 0.5, 'how hard it speeds up at full throttle, m/s²'],
+        ['brake', 'brakes', 1, 100, 0.5, 'how hard it slows on the brake, m/s²'],
+        ['corner', ['turns, slow', 'turns, fast'], 2, 200, 1, 'how hard it can turn, standing and at top speed, m/s²'],
+        ['quick', 'steering delay (s)', 0.02, 1, 0.01, 'from straight to full: less is sharper'],
+        ['grip', 'grip', 1, 30, 0.5, 'less slides wider in a bend'],
+        ['radius', 'tightest circle (m)', 2, 30, 0.5, 'at walking speed'],
+        ['coast', 'slows by itself', 0, 20, 0.5, 'with nothing pressed, m/s²'],
+        ['back', 'reverse speed (m/s)', 2, 40, 1, 'as fast as it backs up'],
+        ['lean', 'lean (°)', 0, 15, 0.5, 'only how it looks'],
+        ['size', ['long (m)', 'tall (m)', 'wide (m)'], 0.5, 8, 0.1, 'the body'],
+        ['wheel', 'wheel (m)', 0.1, 1, 0.01, 'a wheel\'s radius: only how it looks'],
+      ]
+      // The lines a car of the drift model has besides.
+      const DRIFT = [
+        ['hold', 'angle it holds (°)', 10, 70, 1, 'where steering against the slide with the throttle down keeps it'],
+        ['answer', 'how fast it moves', 0.3, 6, 0.1, 'how quickly the angle goes where the keys send it: less is easier'],
+        ['kick', 'handbrake kick (° per s)', 0, 400, 10, 'how hard the handbrake throws the tail out'],
+        ['wide', 'too far (°)', 40, 90, 1, 'where it goes if you never steer against it'],
+        ['swap', 'swings over by (°)', 0, 90, 1, 'how hard it swings to the other side when you let the throttle up'],
+        ['carve', 'drift turns', 2, 40, 0.5, 'how hard it goes round while drifting, m/s²: more is a smaller circle'],
+        ['scrub', 'drift slows', 0, 4, 0.05, 'how much speed the slide takes off: more is slower and a smaller circle'],
+        ['catch', 'tyres catch under (°)', 1, 25, 1, 'the angle at which it goes back to gripping'],
+        ['from', 'drifts from (m/s)', 1, 30, 1, 'the slowest the handbrake starts a drift'],
+      ]
+      let shown
+      const settings = () => {
+        shown?.destroy()
+        shown = gui.addFolder(`${picked.car}, yours`)
+        const one = (holder, key, name, lo, hi, step, what) => { shown.add(holder, key, lo, hi, step).name(name).onChange(lay).domElement.title = what }
+        for (const [key, name, ...rest] of own.model === 'drift' ? [...DRIFT, ...LINES] : LINES) {
+          if (Array.isArray(name)) name.forEach((n, i) => one(own[key], i, n, ...rest))
+          else one(own, key, name, ...rest)
+        }
+        shown.add({ copy }, 'copy').name('copy what I changed')
+        shown.add({ undo: () => { into(own, files[picked.car]); lay(); settings() } }, 'undo').name("back to the file's")
+      }
+      // Only the lines moved off the file's, at the place in the file they go.
+      const moved = (now, was) => {
+        if (Array.isArray(now) || typeof now !== 'object') return JSON.stringify(now) === JSON.stringify(was) ? undefined : now
+        const out = Object.entries(now).flatMap(([k, v]) => { const m = moved(v, was[k]); return m === undefined ? [] : [[k, m]] })
+        return out.length ? Object.fromEntries(out) : undefined
+      }
+      const copy = () => {
+        const text = JSON.stringify({ [`games/demo_drive3d/${chosen.scene}.scene.json`]: { world: { drive3d: { cars: { [picked.car]: moved(own, files[picked.car]) ?? {} } } } } }, (_, v) => (typeof v === 'number' ? Number(v.toPrecision(6)) : v), 2)
+        navigator.clipboard?.writeText(text)
+        console.log(text)
+      }
+
+      // Each car's laps, by the place of the road nearest it: how far it has gone in places, a lap being all of them, and when
+      // it crossed the start, in steps.
+      const laps = new Map()
+      const lapped = () => {
+        const { n, world, rows } = room()
+        for (const r of rows) {
+          if (!(r.data.cut >= 0)) continue
+          const { cuts } = road(world, r.data.track), many = cuts.length, place = r.kind === 'cpu' ? r.data.place : r.data.cut
+          const it = laps.get(r.id)
+          if (!it) { laps.set(r.id, { place, gone: place > many / 2 ? place - many : place, lap: 0, since: undefined, last: undefined, best: undefined }); continue }
+          it.gone += ((place - it.place + many + many / 2) % many) - many / 2
+          it.place = place
+          const lap = Math.floor(it.gone / many) + 1
+          if (lap <= it.lap) continue
+          if (it.since !== undefined) { it.last = (n - it.since) * dt; it.best = Math.min(it.best ?? Infinity, it.last) }
+          it.lap = lap
+          it.since = n
+        }
+      }
+      settings()
+
       // The camera is placed as render3d is about to draw, after the seat's own car has placed it.
       const taken = new WeakSet()
       const takeCamera = r3 => {
@@ -115,6 +221,8 @@
         r3.camera.lookAt(d.pos[0], d.pos[1] + 0.8, d.pos[2])
       }
 
+      window.__dev = { own, picked, laps, lay, restart, gui }
+
       let last = performance.now(), owed = 0
       const loop = async now => {
         owed += Math.min((now - last) / 1000, 0.25)
@@ -123,13 +231,19 @@
         try {
           takeCamera(page.client?.plugins.render3d)
           page.input()
-          while (owed >= dt) { truth.step(dt); owed -= dt }
+          while (owed >= dt) { truth.step(dt); lapped(); owed -= dt }
           await page.frame(owed / dt)
         } catch (e) { caught(e) }
         const name = id => { const i = drivers.findIndex(r => r.id === id); return i < 0 ? 'you' : i + 1 }
         const minds = d => (d.pass ? `passing ${name(d.pass)}` : d.yields ? `behind ${name(d.yields)}` : '')
-        const each = drivers.map(({ data: d }, i) => `${String(i + 1).padStart(2)} ${d.driver.padEnd(6)} lap ${String(Math.max(0, d.lap)).padStart(2)}  ${(d.vel ? Math.hypot(...d.vel) * 3.6 : 0).toFixed(0).padStart(3)} km/h  ${minds(d).padEnd(11)}${d.touching.length ? '  TOUCHING' : ''}`)
-        readout.textContent = [`${chosen.scene}  step ${truth.n}`, ...each, ...errors].join('\n')
+        const time = t => (t === undefined ? '-' : t.toFixed(2)).padStart(6)
+        const cars = room().rows.filter(r => laps.has(r.id)).sort((a, b) => laps.get(b.id).gone - laps.get(a.id).gone)
+        const each = cars.map(({ id, kind, data: d }, i) => {
+          const { lap, last, best } = laps.get(id), who = kind === 'cpu' ? `${name(id)} ${d.driver}` : 'YOU'
+          return `${String(i + 1).padStart(2)}  ${who.padEnd(9)} ${(kind === 'cpu' ? d.car : picked.car).padEnd(9)} ${String(lap).padStart(3)}  ${(Math.hypot(...d.vel) * 3.6).toFixed(0).padStart(4)}  ${time(last)}  ${time(best)}  ${kind === 'cpu' ? `${minds(d).padEnd(11)}${d.touching.length ? '  TOUCHING' : ''}` : ''}`
+        })
+        const waits = drivers.some(r => r.data.held) ? ['they go when you press the throttle'] : []
+        readout.textContent = [`${chosen.scene}  ${picked.track}  step ${truth.n}`, '    car       sheet     lap  km/h    last    best', ...each, ...waits, ...errors].join('\n')
         requestAnimationFrame(loop)
       }
       requestAnimationFrame(loop)

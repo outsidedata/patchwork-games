@@ -6,26 +6,27 @@
 //   race(me, w)   in `before`: who it gives way to, who it passes and on which side.
 //   hands(me, w)  in `tick`, before `drive`: the throttle, the brake and the steering.
 //   touches(me, w) in `after`: the ids of the cars its body is in.
+//   spot(w, track, slot, row, gap) is the place and the metres right of the middle for a slot of the grid.
 //   lineUp(me, w, row, gap) once `drive` has stood the car on the track: moves it back to its `slot` on the grid, two abreast.
-//   rescue(me, w, dt, after) in `after`: puts a car stopped or off the road for `after` seconds back on its line.
+//   rescue(me, w, dt, after) in `after`: puts a car stopped for `after` seconds back on its line.
 //
 // It writes on the row: `place`, the place of the line it is at, one for each cut of the road; `lap`; `shift`, metres it is
 // holding off its line, right positive; `aim`, the shift it is moving to; `drift`, m/s it is moving there; `pass`, the id of
 // the car it is passing, 0 for none, and `way`, the side it is passing on, 1 right; `yields`, the id of the car holding it up,
-// 0 for none, and `most`, the m/s² that car leaves it; `still`, the seconds it has been stopped or off the road.
+// 0 for none, and `most`, the m/s² that car leaves it; `still`, the seconds it has been stopped.
 //
 // A driver's sheet:
-//   grip    the share of the tyres' grip it plans to use.
+//   grip    the share of the car's cornering and braking it plans to use.
 //   line    `strip`, the strip it keeps to; `reach`, metres of road each place of the line is averaged over; `wide`, metres
 //           over which it moves outside for a bend that folds; `edge`, metres it leaves at the strip's edge; `chord`, metres
 //           each way a bend is measured over.
-//   hands   `soon`, seconds ahead it reads the line's bend; `side`, how hard it steers back to its lane, 1/s, and `cut`, the
+//   hands   `soon`, seconds ahead it reads the line's bend; `turn`, how hard it turns its nose to the line's way, 1/s; `side`, how hard it steers back to its lane, 1/s, and `cut`, the
 //           most it cuts across the road to do it, radians; `hold`, m/s² for each m/s it is off its speed.
 //   race    `gap`, metres it follows behind a bumper; `beside`, metres between two cars side by side, and twice that round one
 //           that isn't moving; `near`, seconds behind a car at which it goes to pass; `next`, seconds ahead it looks for the
 //           bend whose inside it wants; `commit`, the share of the grip a bend takes from which it is too late to start a pass;
-//           `earned`, the share of a car's length alongside that earns room; `brake`, the share of its grip it brakes behind a
-//           car with; `edge`, metres a lane leaves at the strip's edge; `funnel`, metres a lane narrows each metre toward a
+//           `earned`, the share of a car's length alongside that earns room; `brake`, the share of its cornering it brakes behind a
+//           car with; `creep`, m/s under which a car isn't moving; `edge`, metres a lane leaves at the strip's edge; `funnel`, metres a lane narrows each metre toward a
 //           bend too tight for two; `swerve` `[m/s, m/s², share]`, how fast it changes lane, how soon, and the most of its own
 //           speed that may be.
 //
@@ -39,21 +40,18 @@
 //                 With less it gives the pass up and drops in behind.
 //   SINGLE FILE   where the road is too narrow for two, nobody passes and nobody has earned room.
 //
-// STEERING is the bend of the line `soon` ahead, turned toward the way the line goes there and back to the line. The front
-// wheels are never turned further from the way they are moving than the slip they grip best at, so in a slide it steers into
-// it. THE PEDALS give the plan's gain, and `hold` for the speed it is off, kept to the grip that turning leaves. Its speed goes
-// by the tyres as they are now, their heat and their wear, and the brake by its fade.
+// STEERING is the bend of the line `soon` ahead, turned toward the way the line goes and back to the line. THE PEDALS give the
+// plan's gain, and `hold` for the speed it is off.
 import type { Row, W } from '#engine/engine.ts'
 import type { Wire } from '#engine/browser.ts'
 import * as math from '#plugins/math/math.sim.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
-import { along, sheets } from '#plugins/drive3d/drive3d.sheets.ts'
-import { rotate, type Q, type Wheel } from '#plugins/drive3d/drive3d.sim.ts'
-import { add, dot, road, sub, type V } from '#plugins/drive3d/drive3d.track.ts'
-import { course, pull, wrap, type Course, type Driver } from './driver.line.ts'
+import { sheets } from '#plugins/drive3d/drive3d.sheets.ts'
+import { pull, put, rotate, turning } from '#plugins/drive3d/drive3d.sim.ts'
+import { dot, road, sub, type V } from '#plugins/drive3d/drive3d.track.ts'
+import { course, wrap, type Course, type Driver } from './driver.line.ts'
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
-const DEGREES = 180 / Math.PI
 
 const worldOf = (from: W | Wire) => ('find' in from ? from.world : from.scene.world!)
 
@@ -70,60 +68,48 @@ function on(c: Course, i: number, metres: number): number {
   return i
 }
 
-/** Stands a car still at a place of the road, `side` metres right of its middle, facing along it. */
+/** Stands a car the game drives still at a place of the road, its mind on nothing but its line. */
 function stand(me: Row, w: W, i: number, side: number) {
-  const { ahead: f, up: u, right: r, at } = road(w.world, me.data.track).cuts[i], d = me.data, all = sheets(w.world)
-  const s = 1 + f[0] + u[1] + r[2]
-  // The turn whose forward, up and right are the road's there, taken from whichever of its parts isn't near nothing.
-  const q: Q = s > 0.01 ? [u[2] - r[1], r[0] - f[2], f[1] - u[0], s] : [u[0] + f[1], 1 + u[1] - f[0] - r[2], r[1] + u[2], r[0] - f[2]], l = math.hypot(...q)
-  d.pos = add(add(at, u, all.cars[d.car].weight.height), r, side)
-  d.rot = q.map(v => v / l)
-  d.vel = [0, 0, 0]
-  d.spin = [0, 0, 0]
+  const d = me.data
+  put(me, w, i, side)
   d.place = i
   d.shift = d.aim = side - courseOf(me, w).side[i]
   d.drift = d.pass = d.yields = d.most = d.still = 0
 }
 
-export function lineUp(me: Row, w: W, row: number, gap: number) {
-  const c = courseOf(me, w), { slot } = me.data
+/** A slot of the grid behind a track's start, two abreast: its place of the road and the metres right of the middle. */
+export function spot(w: W, track: string, slot: number, row: number, gap: number): [number, number] {
+  const { cuts } = road(w.world, track), n = cuts.length
   let i = 0, back = (Math.floor(slot / 2) + 1) * row
-  while (back > 0) { i = wrap(i - 1, c.at.length); back -= c.far[i] }
-  stand(me, w, i, ((slot % 2 ? 1 : -1) * gap) / 2)
+  while (back > 0) { const from = i; i = wrap(i - 1, n); back -= math.hypot(...sub(cuts[from].at, cuts[i].at)) }
+  return [i, ((slot % 2 ? 1 : -1) * gap) / 2]
+}
+
+export function lineUp(me: Row, w: W, row: number, gap: number) {
+  stand(me, w, ...spot(w, me.data.track, me.data.slot, row, gap))
   me.data.lap = -1
 }
 
-/** Puts a car that has been stopped, or had no wheel on the road, for `after` seconds back on its line, with nobody in the way. */
+/** Puts a car that has been stopped for `after` seconds back on its line, with nobody in the way. */
 export function rescue(me: Row, w: W, dt: number, after: number) {
-  const d = me.data, { creep } = sheets(w.world), c = courseOf(me, w)
-  const lost = math.hypot(...d.vel) < creep || d.wheels.every((x: Wheel) => x.surface === null)
-  d.still = lost ? d.still + dt : 0
+  const d = me.data, c = courseOf(me, w)
+  d.still = Math.abs(d.speed) < driverOf(me, w).race.creep ? d.still + dt : 0
   if (d.still < after) return
-  const long = sheets(w.world).cars[d.car].body.size[0]
-  if (w.all(me.kind).concat(w.all('player')).some(o => o.id !== me.id && o.data.track === d.track && o.data.wheels.length && math.hypot(...sub(o.data.pos, c.at[d.place])) < 2 * long)) return
+  const long = sheets(w.world).cars[d.car].size[0]
+  if (w.all(me.kind).concat(w.all('player')).some(o => o.id !== me.id && o.data.track === d.track && o.data.cut >= 0 && math.hypot(...sub(o.data.pos, c.at[d.place])) < 2 * long)) return
   stand(me, w, d.place, c.side[d.place])
-}
-
-/** The place of the road nearest a car that keeps none, a player's. */
-function nearest(at: V[], p: V): number {
-  let best = 0, least = Infinity
-  at.forEach((a, i) => {
-    const off = (a[0] - p[0]) ** 2 + (a[1] - p[1]) ** 2 + (a[2] - p[2]) ** 2
-    if (off < least) { least = off; best = i }
-  })
-  return best
 }
 
 export function race(me: Row, w: W) {
   const d = me.data
-  if (!d.wheels.length) return
-  const { cars, gravity, creep } = sheets(w.world), { race: r, hands: h } = driverOf(me, w), c = courseOf(me, w), n = c.at.length, i: number = d.place
-  const v = dot(d.vel, c.ahead[i]), body = cars[d.car].body.size, grip = c.hold[i] * gravity
+  if (d.cut < 0) return
+  const { cars } = sheets(w.world), { race: r, hands: h } = driverOf(me, w), c = courseOf(me, w), n = c.at.length, i: number = d.place
+  const v = dot(d.vel, c.ahead[i]), body = cars[d.car].size, grip = c.hold[i], { creep } = r
   // Where a car is, along this one's line and off it.
   const on = (o: Row, k: number) => ({ s: c.along[k] + dot(sub(o.data.pos, c.at[k]), c.ahead[k]), shift: dot(sub(o.data.pos, c.at[k]), c.right[k]) })
   const mine = on(me, i)
-  const others = [...w.all(me.kind), ...w.all('player')].filter(o => o.id !== me.id && o.data.wheels?.length && o.data.track === d.track).map(o => {
-    const k = o.kind === me.kind ? o.data.place : nearest(c.at, o.data.pos), { s, shift } = on(o, k), [long, , wide] = cars[o.data.car].body.size
+  const others = [...w.all(me.kind), ...w.all('player')].filter(o => o.id !== me.id && o.data.cut >= 0 && o.data.track === d.track).map(o => {
+    const k = o.kind === me.kind ? o.data.place : o.data.cut, { s, shift } = on(o, k), [long, , wide] = cars[o.data.car].size
     const bodies = (wide + body[2]) / 2
     // Where it is going counts as much as where it is, on whichever side that leaves less room.
     const to = o.kind === me.kind ? o.data.aim : shift, left = Math.min(shift, to), right = Math.max(shift, to)
@@ -214,68 +200,53 @@ export function race(me: Row, w: W) {
 
 export function hands(me: Row, w: W, dt: number) {
   const d = me.data
-  if (!d.wheels.length) return
-  const all = sheets(w.world), car = all.cars[d.car], c = courseOf(me, w), { hands: h, race: r } = driverOf(me, w), n = c.at.length
-  const wheels = d.wheels as Wheel[], { gravity, surfaces } = all
+  if (d.cut < 0) return
+  const { cars, surfaces } = sheets(w.world), car = cars[d.car], c = courseOf(me, w), { hands: h, race: r } = driverOf(me, w), n = c.at.length
   for (let k = 0; k < n; k++) {
     const next = (d.place + 1) % n
     if (dot(sub(d.pos, c.at[next]), c.ahead[next]) < 0) break
     d.place = next
     if (next === 0) d.lap += 1
   }
-  const i: number = d.place, ahead = rotate(d.rot, [1, 0, 0]), right = rotate(d.rot, [0, 0, 1]), up = rotate(d.rot, [0, 1, 0])
-  const v = Math.max(0, dot(d.vel, ahead)), base = car.wheels.front.at - car.wheels.rear.at
+  const i: number = d.place, v = Math.max(0, d.speed), ground = surfaces[d.surface]
   // It changes lane no faster than it can stop at the one it is going to.
   const [widest, quick, slope] = r.swerve, fast = Math.min(widest, v * slope), to = d.aim - d.shift, glide = Math.sign(to) * Math.min(fast, Math.sqrt(2 * quick * Math.abs(to)))
   d.drift += clamp(glide - d.drift, -quick * dt, quick * dt)
   d.shift = clamp(d.shift + d.drift * dt, c.lanes[i][0] - c.side[i], c.lanes[i][1] - c.side[i])
   const side = (k: number) => clamp(c.side[k] + d.shift, c.lanes[k][0], c.lanes[k][1]) - c.side[k]
 
-  // The steering.
+  // The steering, right positive until the last line.
   const k = on(c, i, v * h.soon), off = dot(sub(d.pos, c.at[i]), c.right[i]) - side(i)
-  const bend = c.bend[k] / (1 - clamp(c.bend[k] * side(k), -1, 0.5)), nose = math.atan2(dot(c.ahead[k], right), dot(c.ahead[k], ahead))
-  let turn = -(math.atan(base * bend) + nose - clamp(math.atan2(h.side * off, all.creep + v), -h.cut, h.cut)) * DEGREES
-  const under = wheels[0].surface ?? wheels[1].surface
-  if (under && v > all.creep) {
-    const front = car.wheels.front.at - (car.wheels.rear.at + base * car.weight.front)
-    const way = math.atan2(dot(d.spin, up) * front - dot(d.vel, right), v) * DEGREES, most = math.atan(surfaces[under].peak / 100) * DEGREES
-    turn = clamp(turn, way - most, way + most)
-  }
-  d.steer = clamp(turn / along(car.steering.angle, v), -1, 1)
+  const bend = c.bend[k] / (1 - clamp(c.bend[k] * side(k), -1, 0.5)), ways = d.yaw - math.atan2(-c.ahead[i][2], c.ahead[i][0]), nose = math.atan2(math.sin(ways), math.cos(ways))
+  // In a bend the way it goes is that much behind its nose, so its nose is held that much further in.
+  const wide = (v * bend) / car.grip / ground.grip
+  const turn = v * bend + h.turn * (nose + wide - clamp(math.atan2(h.side * off, r.creep + v), -h.cut, h.cut)), most = turning(car, v, ground.grip)
+  d.steer = most > 0 ? clamp(-turn / most, -1, 1) : 0
 
-  // The speed, by the grip there is now against the grip the plan counted on.
-  const now = Math.min(...wheels.map(x => along(car.tyre.heat, x.heat) * along(car.tyre.wear, x.wear))) / along(car.tyre.heat, car.tyre.start)
-    * (under ? surfaces[under].grip / surfaces[c.surface[i]].grip : 1)
-  const next = (i + 1) % n, tighter = Math.max(1, Math.abs(bend) / Math.max(1e-6, Math.abs(c.bend[k])))
-  // Turned away from the way the road goes, it wants only the speed it has left along it.
-  const share = Math.sqrt(Math.min(1, now) / tighter) * Math.max(0, dot(ahead, c.ahead[i]))
-  let wanted = c.gain[i] * share * share + (c.speed[next] * share - v) * h.hold
+  // The speed.
+  const next = (i + 1) % n
+  let wanted = c.gain[i] + (c.speed[next] - v) * h.hold
   if (d.yields) wanted = Math.min(wanted, d.most)
   // Off its line a bend is tighter or wider than the line's: it brakes for the one its lane has.
-  for (let q = next, gone = c.far[i]; Math.abs(d.shift) > r.edge && gone < (v * v) / 2 / c.hold[i] / gravity; gone += c.far[q], q = (q + 1) % n) {
-    const slows = c.speed[q] * Math.sqrt(now < 1 ? now : 1) * Math.sqrt(Math.min(1, Math.max(0.1, 1 - c.bend[q] * side(q)))), need = (v * v - slows * slows) / 2 / gone
-    if (need > c.hold[i] * gravity) wanted = Math.min(wanted, -need)
+  const stops = car.brake * ground.grip
+  for (let q = next, gone = c.far[i]; Math.abs(d.shift) > r.edge && gone < (v * v) / 2 / stops; gone += c.far[q], q = (q + 1) % n) {
+    const slows = c.speed[q] * Math.sqrt(Math.min(1, Math.max(0.1, 1 - c.bend[q] * side(q)))), need = (v * v - slows * slows) / 2 / gone
+    if (need > stops * 0.9) wanted = Math.min(wanted, -need)
   }
-  const used = Math.max(...[[0, 1], [2, 3]].map(([a, b]) => {
-    const most = wheels[a].max + wheels[b].max
-    return most > 0 ? Math.min(1, Math.abs(wheels[a].grip[1] + wheels[b].grip[1]) / most) : 0
-  }))
-  const most = under ? surfaces[under].grip * gravity * Math.sqrt(1 - used * used) : Infinity, a = clamp(wanted, -most, most)
-  const stops = (2 * (car.wheels.front.brake / car.wheels.front.radius + car.wheels.rear.brake / car.wheels.rear.radius) * along(car.brakes.fade, Math.max(...wheels.map(x => x.brake)))) / car.mass
-  d.throttle = a > 0 ? clamp(a / Math.max(all.creep, pull(car, v)), 0, 1) : 0
-  d.brake = a < 0 && v > car.gearbox.reverseUnder ? clamp(-a / stops, 0, 1) : 0
+  d.throttle = wanted > 0 ? clamp(wanted / Math.max(1, pull(car, v, ground.grip, ground.top)), 0, 1) : 0
+  d.brake = wanted < 0 && v > r.creep ? clamp(-wanted / stops, 0, 1) : 0
 }
 
 /** The ids of the cars whose bodies this one's is in, seen from above. */
 export function touches(me: Row, w: W): number[] {
   const { cars } = sheets(w.world)
   const box = (r: Row) => {
-    const f = rotate(r.data.rot, [1, 0, 0]), s = rotate(r.data.rot, [0, 0, 1]), [long, , wide] = cars[r.data.car].body.size
+    const f = rotate(r.data.rot, [1, 0, 0]), s = rotate(r.data.rot, [0, 0, 1]), [long, , wide] = cars[r.data.car].size
     return { p: r.data.pos as V, axes: [f, s], half: [long / 2, wide / 2] }
   }
   const a = box(me)
   return [...w.all(me.kind), ...(me.kind === 'player' ? [] : w.all('player'))].filter(o => {
-    if (o.id === me.id || !o.data.wheels?.length || o.data.track !== me.data.track) return false
+    if (o.id === me.id || !(o.data.cut >= 0) || o.data.track !== me.data.track) return false
     const b = box(o), to = sub(b.p, a.p)
     if (math.hypot(...to) > a.half[0] + b.half[0] + 1) return false
     return [...a.axes, ...b.axes].every(x => {

@@ -5,13 +5,25 @@
 //   throttle 0 to 1.
 //   brake    0 to 1. It backs the car up once it has stopped.
 //   steer    -1 to 1, left positive.
+//   handbrake  0 or 1.
+//   reset    stands the car still on the middle of the road, at the place nearest it.
+//
+// `slot` is its place on the grid the cpu cars stand on (the `cpu` definition's `grid`), -1 for the track's start itself.
 import type { Kind } from '#engine/engine.ts'
-import { drive } from '#plugins/drive3d/drive3d.sim.ts'
+import { def } from '#plugins/loader/loader.sim.ts'
+import { drive, put } from '#plugins/drive3d/drive3d.sim.ts'
+import { spot } from './plugins/driver/driver.sim.ts'
 
 const kept = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
 
 export const player: Kind = {
-  tick(me, dt, w) { drive(me, w, dt) },
+  tick(me, dt, w) {
+    if (me.data.cut < 0 && me.data.slot >= 0) {
+      const { row, gap } = def(w, 'cpu').grid
+      put(me, w, ...spot(w, me.data.track, me.data.slot, row, gap))
+    }
+    drive(me, w, dt)
+  },
   acts: {
     throttle(me, _w, _seat, v: unknown) {
       if (kept(v)) me.data.throttle = Math.min(1, Math.max(0, v))
@@ -21,6 +33,12 @@ export const player: Kind = {
     },
     steer(me, _w, _seat, v: unknown) {
       if (kept(v)) me.data.steer = Math.min(1, Math.max(-1, v))
+    },
+    handbrake(me, _w, _seat, v: unknown) {
+      if (kept(v)) me.data.handbrake = v > 0 ? 1 : 0
+    },
+    reset(me, w) {
+      if (me.data.cut >= 0) put(me, w, me.data.cut, 0)
     },
   },
 }
