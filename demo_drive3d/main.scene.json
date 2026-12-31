@@ -82,6 +82,168 @@
         },
         "antilock": { "on": true, "slip": 1.1, "ease": 8, "return": 4 },
         "traction": { "on": true, "slip": 1.1, "ease": 8, "return": 4 }
+      }, "slot": {
+        "mass": 900,
+        "weight": { "front": 0.48, "height": 0.2 },
+        "body": { "size": [4.2, 1.1, 1.8], "clearance": 0.12, "scrape": 0.4 },
+        "airDrag": 0.4,
+        "downforce": { "front": 4, "rear": 6 },
+        "engine": {
+          "curve": [[1000, 250], [6000, 480], [9000, 400]],
+          "friction": [[1000, 25], [5000, 50], [9000, 95]],
+          "inertia": 0.12,
+          "idle": 1000,
+          "redline": 9000,
+          "limiter": 0.05
+        },
+        "clutch": { "torque": 600, "launch": 3500 },
+        "gearbox": {
+          "gears": [3.2, 2.2, 1.6, 1.25, 1],
+          "final": 3.6,
+          "shift": 0.08,
+          "up": 8600,
+          "down": 4500,
+          "reverse": 3,
+          "reverseUnder": 1,
+          "loss": 0.1
+        },
+        "drive": 0.4,
+        "differential": { "front": 0, "centre": 0.2, "rear": 0.3 },
+        "wheels": {
+          "front": { "at": 1, "track": 1.8, "radius": 0.33, "width": 0.25, "mass": 18, "brake": 3600 },
+          "rear": { "at": -1, "track": 1.8, "radius": 0.33, "width": 0.25, "mass": 18, "brake": 2400 }
+        },
+        "springs": {
+          "front": { "stiffness": 90000, "travel": 0.2, "stop": 200000, "squash": 6000, "stretch": 8000, "rollBar": 0 },
+          "rear": { "stiffness": 90000, "travel": 0.2, "stop": 200000, "squash": 6000, "stretch": 8000, "rollBar": 20000 }
+        },
+        "steering": { "angle": [[0, 32], [6, 32], [12, 24], [20, 13.8], [30, 10.5], [45, 9], [60, 8.4]], "rate": 500 },
+        "tyre": {
+          "build": 0.15,
+          "loadLoss": 0.05,
+          "start": 60,
+          "heating": 0.5,
+          "cooling": [[0, 0.01], [60, 0.07]],
+          "heat": [[20, 1.2], [90, 1.5], [140, 1.13]],
+          "wearing": [[90, 0.01], [140, 0.04]],
+          "wear": [[0, 1], [1, 0.7]]
+        },
+        "brakes": {
+          "start": 60,
+          "heating": 0.27,
+          "cooling": [[0, 0.01], [60, 0.06]],
+          "fade": [[20, 1], [400, 1], [800, 0.5]]
+        },
+        "antilock": { "on": true, "slip": 1.1, "ease": 8, "return": 4 },
+        "traction": { "on": true, "slip": 1.1, "ease": 8, "return": 4 }
+      }, "glue": {
+        "mass": 900,
+        "weight": { "front": 0.48, "height": 0.2 },
+        "body": { "size": [4.2, 1.1, 1.8], "clearance": 0.12, "scrape": 0.4 },
+        "airDrag": 0.4,
+        "downforce": { "front": 5, "rear": 5 },
+        "engine": {
+          "curve": [[1000, 400], [6000, 768], [9000, 640]],
+          "friction": [[1000, 25], [5000, 50], [9000, 95]],
+          "inertia": 0.12,
+          "idle": 1000,
+          "redline": 9000,
+          "limiter": 0.05
+        },
+        "clutch": { "torque": 960, "launch": 3500 },
+        "gearbox": {
+          "gears": [3.2, 2.2, 1.6, 1.25, 1],
+          "final": 3.6,
+          "shift": 0.08,
+          "up": 8600,
+          "down": 4500,
+          "reverse": 3,
+          "reverseUnder": 1,
+          "loss": 0.1
+        },
+        "drive": 0.4,
+        "differential": { "front": 0, "centre": 0.2, "rear": 0.3 },
+        "wheels": {
+          "front": { "at": 1, "track": 2.1, "radius": 0.33, "width": 0.25, "mass": 18, "brake": 7200 },
+          "rear": { "at": -1, "track": 2.1, "radius": 0.33, "width": 0.25, "mass": 18, "brake": 4800 }
+        },
+        "springs": {
+          "front": { "stiffness": 200000, "travel": 0.2, "stop": 200000, "squash": 13333.333, "stretch": 18181.818, "rollBar": 0 },
+          "rear": { "stiffness": 200000, "travel": 0.2, "stop": 200000, "squash": 13333.333, "stretch": 18181.818, "rollBar": 0 }
+        },
+        "steering": { "angle": [[0, 32], [6, 32], [12, 32], [20, 22.2], [30, 15.8], [45, 12.9], [60, 11.9]], "rate": 500 },
+        "tyre": {
+          "build": 0.15,
+          "loadLoss": 0.05,
+          "start": 60,
+          "heating": 0.5,
+          "cooling": [[0, 0.01], [60, 0.07]],
+          "heat": [[20, 2.4], [90, 3], [140, 2.25]],
+          "wearing": [[90, 0.01], [140, 0.04]],
+          "wear": [[0, 1], [1, 0.7]]
+        },
+        "brakes": {
+          "start": 60,
+          "heating": 0.27,
+          "cooling": [[0, 0.01], [60, 0.06]],
+          "fade": [[20, 1], [400, 1], [800, 0.5]]
+        },
+        "antilock": { "on": true, "slip": 1.1, "ease": 8, "return": 4 },
+        "traction": { "on": true, "slip": 1.1, "ease": 8, "return": 4 }
+      }, "drift": {
+        "mass": 900,
+        "weight": { "front": 0.56, "height": 0.2 },
+        "body": { "size": [4.2, 1.1, 1.8], "clearance": 0.12, "scrape": 0.4 },
+        "airDrag": 0.4,
+        "downforce": { "front": 1.3, "rear": 1.3 },
+        "engine": {
+          "curve": [[1000, 375], [6000, 720], [9000, 600]],
+          "friction": [[1000, 25], [5000, 50], [9000, 95]],
+          "inertia": 0.12,
+          "idle": 1000,
+          "redline": 9000,
+          "limiter": 0.05
+        },
+        "clutch": { "torque": 900, "launch": 3500 },
+        "gearbox": {
+          "gears": [3.2, 2.2, 1.6, 1.25, 1],
+          "final": 3.6,
+          "shift": 0.08,
+          "up": 8600,
+          "down": 4500,
+          "reverse": 3,
+          "reverseUnder": 1,
+          "loss": 0.1
+        },
+        "drive": 0,
+        "differential": { "front": 0, "centre": 0.2, "rear": 0.9 },
+        "wheels": {
+          "front": { "at": 1.1, "track": 1.8, "radius": 0.33, "width": 0.25, "mass": 18, "brake": 3120 },
+          "rear": { "at": -1.1, "track": 1.8, "radius": 0.33, "width": 0.25, "mass": 18, "brake": 2080 }
+        },
+        "springs": {
+          "front": { "stiffness": 90000, "travel": 0.2, "stop": 200000, "squash": 6000, "stretch": 8000, "rollBar": 0 },
+          "rear": { "stiffness": 90000, "travel": 0.2, "stop": 200000, "squash": 6000, "stretch": 8000, "rollBar": 0 }
+        },
+        "steering": { "angle": [[0, 50], [12, 35], [30, 35], [60, 24.5]], "rate": 500 },
+        "tyre": {
+          "build": 0.15,
+          "loadLoss": 0.05,
+          "start": 60,
+          "heating": 0.5,
+          "cooling": [[0, 0.01], [60, 0.07]],
+          "heat": [[20, 1.04], [90, 1.3], [140, 0.98]],
+          "wearing": [[90, 0.01], [140, 0.04]],
+          "wear": [[0, 1], [1, 0.7]]
+        },
+        "brakes": {
+          "start": 60,
+          "heating": 0.27,
+          "cooling": [[0, 0.01], [60, 0.06]],
+          "fade": [[20, 1], [400, 1], [800, 0.5]]
+        },
+        "antilock": { "on": true, "slip": 1.1, "ease": 8, "return": 4 },
+        "traction": { "on": false, "slip": 1.1, "ease": 8, "return": 4 }
       } }
     }
   },
@@ -95,7 +257,7 @@
       "camera": { "fov": 60, "near": 0.1, "far": 1000, "at": [0, 5, 10], "look": [0, 0, 0] },
       "pixelRatio": 2, "tone": "none", "background": "#101216"
     },
-    "player": { "seat": 0, "car": "stadium", "track": "first", "throttle": 0, "brake": 0, "steer": 0, "wheels": [] }
+    "player": { "seat": 0, "car": "glue", "track": "first", "throttle": 0, "brake": 0, "steer": 0, "wheels": [] }
   },
   "actors": [
     { "is": "scenemanager" },

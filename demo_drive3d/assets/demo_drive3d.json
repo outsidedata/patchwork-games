@@ -1,5 +1,39 @@
 {
   "player": {
     "camera": { "back": 7, "high": 2.6, "aim": 0.8, "followHz": 4, "riseHz": 2, "turnHz": 2 }
+  },
+  "cpu": {
+    "grid": { "row": 9, "gap": 4.5 },
+    "rescue": 4,
+    "draw": { "lift": 0.15, "line": "#35d0ff", "over": 1.2, "pass": "#3fdc6a", "follow": "#ffb020", "touch": "#ff0000", "swell": 1.05 },
+    "drivers": {
+      "calm": {
+        "grip": 0.75,
+        "line": { "strip": "road", "reach": 18, "wide": 45, "edge": 2, "chord": 3 },
+        "hands": { "soon": 0.15, "side": 2, "cut": 0.5, "hold": 3 },
+        "race": {
+          "gap": 2, "beside": 1, "near": 0.6, "next": 4, "commit": 0.7, "earned": 0.25,
+          "brake": 0.7, "edge": 0.5, "funnel": 0.15, "swerve": [3, 5, 0.4]
+        }
+      },
+      "steady": {
+        "grip": 0.85,
+        "line": { "strip": "road", "reach": 18, "wide": 45, "edge": 2, "chord": 3 },
+        "hands": { "soon": 0.15, "side": 2, "cut": 0.5, "hold": 3 },
+        "race": {
+          "gap": 1.5, "beside": 0.9, "near": 0.8, "next": 4, "commit": 0.85, "earned": 0.25,
+          "brake": 0.8, "edge": 0.5, "funnel": 0.15, "swerve": [3, 5, 0.4]
+        }
+      },
+      "bold": {
+        "grip": 0.95,
+        "line": { "strip": "road", "reach": 18, "wide": 45, "edge": 2, "chord": 3 },
+        "hands": { "soon": 0.15, "side": 2, "cut": 0.5, "hold": 3 },
+        "race": {
+          "gap": 1, "beside": 0.7, "near": 1, "next": 4, "commit": 0.95, "earned": 0.25,
+          "brake": 0.9, "edge": 0.5, "funnel": 0.15, "swerve": [3, 5, 0.4]
+        }
+      }
+    }
   }
 }

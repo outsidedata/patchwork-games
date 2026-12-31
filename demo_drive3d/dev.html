@@ -7,7 +7,7 @@
       body { margin: 0; background: #0b0b0e; display: grid; place-items: center; height: 100vh }
       canvas { grid-area: 1 / 1 }
       .lil-gui.root { max-height: 100vh; overflow-y: auto }
-      #readout { position: fixed; left: 8px; bottom: 8px; color: #e8e8e8; font: 13px monospace; white-space: pre; background: #000a; padding: 6px 8px; pointer-events: none }
+      #readout { position: fixed; left: 8px; top: 60px; color: #e8e8e8; font: 13px monospace; white-space: pre; background: #000a; padding: 6px 8px; pointer-events: none }
     </style>
   </head>
   <body>
@@ -17,11 +17,14 @@
       // seat on them over a loopback, stepped on the page's clock. `?scene=<scene>` enters that scene.
       // The truths are kept on `window.__scenes` and the page on `window.__page` for the profilers
       // (benchmarking-a-game). The frame rate is the stats plugin's panel at the top left. The readout
-      // shows the scene and the step, and the last five errors the page threw or wrote.
+      // shows the scene and the step, each driver's lap, its speed, who it is passing or following, and whether it touches a car, and the last five errors the page
+      // threw or wrote.
       import { boot } from '#engine/engine.ts'
       import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
       import { loopback } from '#addons/loopback/loopback.addon.ts'
       import GUI from 'lil-gui'
+      import { rotate } from '#plugins/drive3d/drive3d.sim.ts'
+      import { road } from '#plugins/drive3d/drive3d.track.ts'
       import { sim } from './demo_drive3d.sim.ts'
       import file from './demo_drive3d.scene.json'
 
@@ -72,17 +75,61 @@
       gui.add(chosen, 'scene', Object.keys(file.prefabs.scenemanager.scenes)).onChange(s => reload('scene', s))
       const room = () => window.__scenes.get(chosen.scene)
 
+      // Where the scene has cars the game drives: the track all of them drive, each stood on its start again, and whose
+      // car the camera follows, the seat's own, a driver's, or none, from over the whole track.
+      const drivers = room().rows.filter(r => r.kind === 'cpu'), OWN = 'my car', OVER = 'the whole track'
+      const view3 = { track: drivers[0]?.data.track, watch: OWN }
+      if (drivers.length) {
+        gui.add(view3, 'track', Object.keys(room().world.drive3d.tracks)).onChange(track => {
+          for (const r of room().rows) if (r.data.wheels) Object.assign(r.data, { track, wheels: [], throttle: 0, brake: 0, steer: 0 })
+        })
+        gui.add(view3, 'watch', [OWN, OVER, ...drivers.map((r, i) => `${i + 1} ${r.data.driver}`)])
+      }
+      // The car the seat drives, and the one all the drivers do, each a sheet of the scene's `cars`, stood on its start again.
+      const kinds = Object.keys(room().world.drive3d.cars), again = (rows, car) => { for (const r of rows) Object.assign(r.data, { car, wheels: [], throttle: 0, brake: 0, steer: 0 }) }
+      const garage = { mine: room().scene.prefabs.player.car, theirs: drivers[0]?.data.car }
+      gui.add(garage, 'mine', kinds).name('my car').onChange(car => again(room().rows.filter(r => r.kind === 'player'), car))
+      if (drivers.length) gui.add(garage, 'theirs', kinds).name('their car').onChange(car => again(drivers, car))
+      // The camera is placed as render3d is about to draw, after the seat's own car has placed it.
+      const taken = new WeakSet()
+      const takeCamera = r3 => {
+        if (!r3 || taken.has(r3)) return
+        taken.add(r3)
+        const after = r3.afterTick.bind(r3)
+        r3.afterTick = plugins => { place(r3); return after(plugins) }
+      }
+      let from
+      const place = r3 => {
+        if (view3.watch === OWN) { from = undefined; return }
+        if (view3.watch === OVER) {
+          const at = road(room().world, drivers[0].data.track).cuts.map(c => c.at), mid = k => (Math.min(...at.map(p => p[k])) + Math.max(...at.map(p => p[k]))) / 2
+          const wide = Math.max(...at.map(p => Math.max(Math.abs(p[0] - mid(0)), 1.7 * Math.abs(p[2] - mid(2)))))
+          r3.camera.position.set(mid(0), wide * 1.15 + 20, mid(2) + 1)
+          r3.camera.lookAt(mid(0), 0, mid(2))
+          from = undefined
+          return
+        }
+        const d = drivers[parseInt(view3.watch) - 1].data, f = rotate(d.rot, [1, 0, 0]), l = Math.hypot(f[0], f[2]) || 1, want = [d.pos[0] - (f[0] / l) * 12, d.pos[1] + 5, d.pos[2] - (f[2] / l) * 12]
+        from = from ? from.map((v, i) => v + (want[i] - v) * 0.12) : want
+        r3.camera.position.set(...from)
+        r3.camera.lookAt(d.pos[0], d.pos[1] + 0.8, d.pos[2])
+      }
+
       let last = performance.now(), owed = 0
       const loop = async now => {
         owed += Math.min((now - last) / 1000, 0.25)
         last = now
         // A frame that throws is shown, and the next frame goes on.
         try {
+          takeCamera(page.client?.plugins.render3d)
           page.input()
           while (owed >= dt) { truth.step(dt); owed -= dt }
           await page.frame(owed / dt)
         } catch (e) { caught(e) }
-        readout.textContent = [`${chosen.scene}  step ${truth.n}`, ...errors].join('\n')
+        const name = id => { const i = drivers.findIndex(r => r.id === id); return i < 0 ? 'you' : i + 1 }
+        const minds = d => (d.pass ? `passing ${name(d.pass)}` : d.yields ? `behind ${name(d.yields)}` : '')
+        const each = drivers.map(({ data: d }, i) => `${String(i + 1).padStart(2)} ${d.driver.padEnd(6)} lap ${String(Math.max(0, d.lap)).padStart(2)}  ${(d.vel ? Math.hypot(...d.vel) * 3.6 : 0).toFixed(0).padStart(3)} km/h  ${minds(d).padEnd(11)}${d.touching.length ? '  TOUCHING' : ''}`)
+        readout.textContent = [`${chosen.scene}  step ${truth.n}`, ...each, ...errors].join('\n')
         requestAnimationFrame(loop)
       }
       requestAnimationFrame(loop)
