@@ -21,7 +21,7 @@ numbers are in `assets/demo_drive3d.json`.
 Cars pass through each other. In the panel:
 
 - `track`: `oval`, two straights and two banked bends, or `circuit`, bends both ways.
-- `my car`: `normal`, `fast`, `too fast` or `drift`. The other five stay in `normal`.
+- `my car`: `normal`, `fast`, `too fast`, `drift` or `rally`. The other five stay in `normal`.
 - The sliders under it are every number the car has. They change yours while you drive, and the pointer over one says what it does.
 - `copy what I changed` copies those lines, to paste into `race.scene.json`. The page saves nothing: a reload is the file's.
 
@@ -38,6 +38,17 @@ The board at the top left has every car in order, with its lap, its last lap and
 4. To stop drifting, let everything go. The tyres catch when it is nearly straight.
 
 With the throttle down and no steering against it, the car goes too far round and loses its speed.
+
+## The rally stage
+
+`/games/demo_drive3d/dev.html?scene=stage`: the `rally` car on a loop of gravel 1.9 km round, with three jumps, two hairpins, a hill and a
+stretch of tarmac. The board has your lap times.
+
+1. Brake or let the throttle up as you turn in. The tail comes round.
+2. When the car points where you want to go, throttle. It pulls straight and out of the bend.
+3. For a hairpin, steer away from it first and then into it, or pull the handbrake.
+
+In the air nothing you press changes where the car goes, so be straight before a jump.
 
 ## The swarm
 

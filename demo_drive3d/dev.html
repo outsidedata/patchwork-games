@@ -135,11 +135,30 @@
         ['radius', 'tightest circle (m)', 2, 30, 0.5, 'at walking speed'],
         ['coast', 'slows by itself', 0, 20, 0.5, 'with nothing pressed, m/s²'],
         ['back', 'reverse speed (m/s)', 2, 40, 1, 'as fast as it backs up'],
+        ['jumps', 'jumps', 0, 1, 1, 'whether it leaves the ground over a crest'],
         ['lean', 'lean (°)', 0, 15, 0.5, 'only how it looks'],
         ['size', ['long (m)', 'tall (m)', 'wide (m)'], 0.5, 8, 0.1, 'the body'],
         ['wheel', 'wheel (m)', 0.1, 1, 0.01, 'a wheel\'s radius: only how it looks'],
       ]
-      // The lines a car of the drift model has besides.
+      // The lines a car of the road model has besides, each off at 0, and those of the rally and the drift models.
+      const ROAD = [
+        ['trail', 'braking cuts turning', 0, 0.5, 0.01, 'the share of its turning that full braking takes away'],
+        ['shift', 'weight shift', 0, 0.5, 0.01, 'slowing puts weight on the nose and it turns more; speeding up, less'],
+        ['hills', 'hills', 0, 3, 0.1, 'slopes speed it up and slow it: 1 is real'],
+        ['banking', 'banking', 0, 3, 0.1, 'a road banked into the bend turns it more: 1 is real'],
+      ]
+      const RALLY = [
+        ['tuck', 'brake swings it', 0, 4, 0.05, 'how much more it turns in on loose ground with the brake on'],
+        ['lift', 'lifting swings it', 0, 1, 0.05, 'how much of that letting the throttle up does by itself'],
+        ['dig', 'throttle pulls straight', 0.5, 12, 0.1, 'how quickly the throttle ends a slide'],
+        ['slip', 'slides on', 0.1, 6, 0.1, 'how quickly a slide ends without the throttle: less slides longer'],
+        ['flick', 'flick', 0, 3, 0.05, 'how much harder it swings when you steer out of a slide the other way'],
+        ['yank', 'handbrake', 0, 5, 0.1, 'how much the handbrake throws the tail round'],
+        ['heavy', 'nose answers', 1, 16, 0.5, 'how quickly its nose starts and stops swinging on loose ground: less is heavier'],
+        ['scrub', 'slides slow it', 0, 3, 0.05, 'how much speed being sideways takes off'],
+        ['most', 'most sideways (°)', 10, 90, 1, 'the furthest it goes round'],
+        ['hills', 'hills', 0, 3, 0.1, 'slopes speed it up and slow it: 1 is real'],
+      ]
       const DRIFT = [
         ['hold', 'angle it holds (°)', 10, 70, 1, 'where steering against the slide with the throttle down keeps it'],
         ['answer', 'how fast it moves', 0.3, 6, 0.1, 'how quickly the angle goes where the keys send it: less is easier'],
@@ -156,7 +175,7 @@
         shown?.destroy()
         shown = gui.addFolder(`${picked.car}, yours`)
         const one = (holder, key, name, lo, hi, step, what) => { shown.add(holder, key, lo, hi, step).name(name).onChange(lay).domElement.title = what }
-        for (const [key, name, ...rest] of own.model === 'drift' ? [...DRIFT, ...LINES] : LINES) {
+        for (const [key, name, ...rest] of [...{ road: ROAD, rally: RALLY, drift: DRIFT }[own.model], ...LINES]) {
           if (Array.isArray(name)) name.forEach((n, i) => one(own[key], i, n, ...rest))
           else one(own, key, name, ...rest)
         }
