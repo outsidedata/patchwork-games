@@ -6,7 +6,8 @@ A car to drive round a banked track, drawn as debug graphics. It shows [drive3d]
 
 - W or the up arrow: throttle. S or the down arrow: brake, and reverse once stopped.
 - A and D, or the left and right arrows: steer.
-- On a gamepad, the triggers and the left stick.
+- On a gamepad, the right trigger is the throttle, the left trigger the brake, and the left stick or the d-pad steers. Each gives as
+  much as it is pushed, and both triggers can be held at once.
 
 The track, its surfaces and the car are the sheets in `world.drive3d` of `main.scene.json`. Change a line and reload. The camera's
 numbers are in `assets/demo_drive3d.json`.

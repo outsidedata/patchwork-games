@@ -1,4 +1,4 @@
-// demo_drive3d, booted as its page boots it: a driver on the pedal and the steering alone takes the car once round the track.
+// demo_drive3d, booted as its page boots it: a driver on the throttle, the brake and the steering alone takes the car once round the track.
 import { expect, test } from 'vitest'
 import { boot, type Scene } from '#engine/engine.ts'
 import { connection, load, manager, type Down } from '#addons/scenemanager/scenemanager.addon.ts'
@@ -9,7 +9,7 @@ import file from './demo_drive3d.scene.json' with { type: 'json' }
 
 const DT = file.prefabs.engine.dt
 
-test('driven by its pedal and its steering, the car goes once round the track, on the road all the way', async () => {
+test('driven by its throttle, its brake and its steering, the car goes once round the track, on the road all the way', async () => {
   const truth = boot(file as Scene, sim)
   const room = (await load(truth, import.meta.url)).get('main')!
   let last!: Down, seq = 0
@@ -30,7 +30,9 @@ test('driven by its pedal and its steering, the car goes once round the track, o
     const ahead = dot(to, rotate(me.data.rot, [1, 0, 0])), left = -dot(to, rotate(me.data.rot, [0, 0, 1]))
     const bend = Math.max(...[5, 10, 15, 20, 25, 30].map(n => 1 - dot(cut(reached + n).ahead, cut(reached + n - 5).ahead)))
     send('steer', Math.max(-1, Math.min(1, 2 * Math.atan2(left, ahead))))
-    send('pedal', Math.max(-1, Math.min(1, ((bend > 0.1 ? 6 : 18) - speed) / 4)))
+    const pedal = ((bend > 0.1 ? 6 : 18) - speed) / 4
+    send('throttle', Math.max(0, Math.min(1, pedal)))
+    send('brake', Math.max(0, Math.min(1, -pedal)))
     truth.step(DT)
     expect(me.data.pos[1]).toBeGreaterThan(-1)
   }

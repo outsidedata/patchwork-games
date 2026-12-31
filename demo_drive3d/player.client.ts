@@ -1,7 +1,7 @@
 // One seat's keys, gamepad and camera, bound to the scene's actions (`world.player.actions` in `main.scene.json`, which names
-// every key of each): up and down, w and s or the triggers the throttle and the brake, left and right, a and d, the d-pad or the
-// left stick the steering. Both are read analog, so a trigger or a stick pushed part of the way asks for that much. The car is
-// drawn by drive3d.
+// every key of each): up, w or the right trigger the throttle; down, s or the left trigger the brake; left and right, a and d, the
+// d-pad or the left stick the steering. The throttle and the brake are apart, so both can be held at once. All are read analog, so
+// a trigger or a stick pushed part of the way asks for that much. The car is drawn by drive3d.
 //
 // The camera is this page's alone. It follows the seat's car: the pivot is the car, followed across the ground at `followHz` and
 // up and down at `riseHz`; the eye is `back` metres behind the pivot along the heading and `high` above it, and looks at `aim`
@@ -37,8 +37,9 @@ export function setup(row: Row, plugins: Plugins) {
   last = -1
   springs = undefined
   plugins.player.control({
-    axis: { pedal: v => ['pedal', v], steer: v => ['steer', v] },
-    analog: ['pedal', 'steer'],
+    hold: { throttle: v => ['throttle', v], brake: v => ['brake', v] },
+    axis: { steer: v => ['steer', v] },
+    analog: ['throttle', 'brake', 'steer'],
   } satisfies Controls)
 }
 
