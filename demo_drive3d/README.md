@@ -7,9 +7,10 @@ A car to drive round a banked track, drawn as debug graphics. It shows [drive3d]
 - W or the up arrow: throttle. S or the down arrow: brake, and reverse once stopped.
 - A and D, or the left and right arrows: steer.
 - Space: the handbrake.
+- Shift: boost, in the `arcade` car.
 - R: back on the road, stopped.
 - On a gamepad, the right trigger is the throttle, the left trigger the brake, and the left stick or the d-pad steers. Each gives as
-  much as it is pushed, and both triggers can be held at once. The bottom face button is the handbrake, and
+  much as it is pushed, and both triggers can be held at once. The bottom face button is the handbrake, the right shoulder the boost, and
   the top one puts the car back on the road.
 
 The track, its surfaces and the car are the sheets in `world.drive3d` of `main.scene.json`. Change a line and reload. The camera's
@@ -21,7 +22,7 @@ numbers are in `assets/demo_drive3d.json`.
 Cars pass through each other. In the panel:
 
 - `track`: `oval`, two straights and two banked bends, or `circuit`, bends both ways.
-- `my car`: `normal`, `fast`, `too fast`, `drift` or `rally`. The other five stay in `normal`.
+- `my car`: `normal`, `fast`, `too fast`, `drift`, `rally` or `arcade`. The other five stay in `normal`.
 - The sliders under it are every number the car has. They change yours while you drive, and the pointer over one says what it does.
 - `copy what I changed` copies those lines, to paste into `race.scene.json`. The page saves nothing: a reload is the file's.
 
@@ -49,6 +50,14 @@ stretch of tarmac. The board has your lap times.
 3. For a hairpin, steer away from it first and then into it, or pull the handbrake.
 
 In the air nothing you press changes where the car goes, so be straight before a jump.
+
+## The coast road
+
+`/games/demo_drive3d/dev.html?scene=coast`: the `arcade` car on a wide road 4 km round, long bends joined by straights.
+
+1. Steer into a bend and tap the brake, with the throttle held. The car snaps into a drift and fills the boost.
+2. Keep steering into the bend to hold it. Let the steering go to come out, with a kick. Steer the other way to swing over.
+3. Hold shift on the straight to spend the boost.
 
 ## The swarm
 

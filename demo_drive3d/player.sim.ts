@@ -5,7 +5,7 @@
 //   throttle 0 to 1.
 //   brake    0 to 1. It backs the car up once it has stopped.
 //   steer    -1 to 1, left positive.
-//   handbrake  0 or 1.
+//   handbrake, boost  0 or 1.
 //   reset    stands the car still on the middle of the road, at the place nearest it.
 //
 // `slot` is its place on the grid the cpu cars stand on (the `cpu` definition's `grid`), -1 for the track's start itself.
@@ -36,6 +36,9 @@ export const player: Kind = {
     },
     handbrake(me, _w, _seat, v: unknown) {
       if (kept(v)) me.data.handbrake = v > 0 ? 1 : 0
+    },
+    boost(me, _w, _seat, v: unknown) {
+      if (kept(v)) me.data.boost = v > 0 ? 1 : 0
     },
     reset(me, w) {
       if (me.data.cut >= 0) put(me, w, me.data.cut, 0)
