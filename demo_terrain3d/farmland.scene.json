@@ -1,0 +1,137 @@
+{
+  "world": {
+    "shipped": {
+      "plugins": [
+        "fields"
+      ]
+    },
+    "terrain3d": {
+      "field": "farmland",
+      "rings": [
+        {
+          "reach": 240,
+          "seg": 160
+        },
+        {
+          "reach": 960,
+          "seg": 160
+        },
+        {
+          "reach": 3600,
+          "seg": 150
+        },
+        {
+          "reach": 9000,
+          "seg": 90
+        }
+      ],
+      "shadowReach": 0,
+      "budget": 8,
+      "preload": true,
+      "seabed": false,
+      "mods": {
+        "behaviors": [
+          "fields"
+        ]
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "store",
+    "player",
+    "shipped",
+    "terrain3d",
+    "skydome3d",
+    "render3d",
+    "chasecamera3d"
+  ],
+  "seats": 4,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "render3d": {
+      "camera": {
+        "fov": 62,
+        "near": 0.1,
+        "far": 12000,
+        "at": [
+          0,
+          200,
+          0
+        ],
+        "look": [
+          0,
+          150,
+          200
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "shadows": "none"
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "skydome3d"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "at": [
+        0,
+        0
+      ],
+      "up": 200,
+      "yaw": 0,
+      "pitch": 0.25
+    },
+    {
+      "is": "start",
+      "slot": 1,
+      "at": [
+        10,
+        0
+      ],
+      "up": 200,
+      "yaw": 0,
+      "pitch": 0.25
+    },
+    {
+      "is": "start",
+      "slot": 2,
+      "at": [
+        20,
+        0
+      ],
+      "up": 200,
+      "yaw": 0,
+      "pitch": 0.25
+    },
+    {
+      "is": "start",
+      "slot": 3,
+      "at": [
+        30,
+        0
+      ],
+      "up": 200,
+      "yaw": 0,
+      "pitch": 0.25
+    }
+  ]
+}

@@ -16,6 +16,7 @@
         "heights-hill": { "type": "pixels", "url": "/games/demo_terrain3d/assets/heights/hill.png", "preload": true },
         "heights-hill-paint": { "type": "pixels", "url": "/games/demo_terrain3d/assets/heights/hill-paint.png", "preload": true },
         "heights-checker": { "type": "texture", "url": "/games/demo_terrain3d/assets/heights/checker.png", "wrap": "repeat" },
+        "farmland": { "type": "json", "url": "/games/demo_terrain3d/assets/farmland.json", "preload": true },
         "weathers": { "type": "json", "url": "/games/demo_terrain3d/assets/weathers.json", "preload": true },
         "tour": { "type": "json", "url": "/games/demo_terrain3d/assets/tour.json", "preload": true },
         "helvetiker": { "type": "json", "url": "/games/demo_terrain3d/assets/helvetiker_bold.typeface.json", "preload": true },
@@ -60,7 +61,15 @@
         "desert-rock-color-1024": { "type": "texture", "url": "/games/demo_terrain3d/assets/ground/desert-rock-color-1024.webp", "wrap": "repeat" },
         "desert-rock-normal-1024": { "type": "texture", "url": "/games/demo_terrain3d/assets/ground/desert-rock-normal-1024.webp", "space": "linear", "wrap": "repeat" },
         "desert-rock-color-512": { "type": "texture", "url": "/games/demo_terrain3d/assets/ground/desert-rock-color-512.webp", "wrap": "repeat" },
-        "desert-rock-normal-512": { "type": "texture", "url": "/games/demo_terrain3d/assets/ground/desert-rock-normal-512.webp", "space": "linear", "wrap": "repeat" }
+        "desert-rock-normal-512": { "type": "texture", "url": "/games/demo_terrain3d/assets/ground/desert-rock-normal-512.webp", "space": "linear", "wrap": "repeat" },
+        "crop-color-1024": { "type": "texture", "url": "/games/demo_terrain3d/assets/ground/crop-color-1024.webp", "wrap": "repeat" },
+        "crop-normal-1024": { "type": "texture", "url": "/games/demo_terrain3d/assets/ground/crop-normal-1024.webp", "space": "linear", "wrap": "repeat" },
+        "pasture-color-1024": { "type": "texture", "url": "/games/demo_terrain3d/assets/ground/pasture-color-1024.webp", "wrap": "repeat" },
+        "pasture-normal-1024": { "type": "texture", "url": "/games/demo_terrain3d/assets/ground/pasture-normal-1024.webp", "space": "linear", "wrap": "repeat" },
+        "plough-color-1024": { "type": "texture", "url": "/games/demo_terrain3d/assets/ground/plough-color-1024.webp", "wrap": "repeat" },
+        "plough-normal-1024": { "type": "texture", "url": "/games/demo_terrain3d/assets/ground/plough-normal-1024.webp", "space": "linear", "wrap": "repeat" },
+        "hedge-color-1024": { "type": "texture", "url": "/games/demo_terrain3d/assets/ground/hedge-color-1024.webp", "wrap": "repeat" },
+        "hedge-normal-1024": { "type": "texture", "url": "/games/demo_terrain3d/assets/ground/hedge-normal-1024.webp", "space": "linear", "wrap": "repeat" }
       }
     },
     "skydome3d": {
@@ -125,7 +134,8 @@
         "uhd": { "file": "uhd.scene.json", "suspend": true },
         "hd": { "file": "hd.scene.json", "suspend": true },
         "lofi": { "file": "lofi.scene.json", "suspend": true },
-        "heights": { "file": "heights.scene.json", "suspend": true }
+        "heights": { "file": "heights.scene.json", "suspend": true },
+        "farmland": { "file": "farmland.scene.json", "suspend": true }
       },
       "dt": 0.016666666666666666,
       "entry": "uhd",

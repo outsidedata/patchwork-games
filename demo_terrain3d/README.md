@@ -1,7 +1,8 @@
 # demo_terrain3d
 
 terrain3d's demo: an eye flown over a valley of four biomes, meadow, crags, glacier and desert, with lakes, a road and
-weather. The same valley is drawn at three tiers, UHD, HD and lofi. A fourth scene, `heights`, shows heightmaps.
+weather. The same valley is drawn at three tiers, UHD, HD and lofi. A fourth scene, `heights`, shows heightmaps, and a
+fifth, `farmland`, farm fields over rolling hills.
 
 | Key | What it does |
 |---|---|
@@ -19,13 +20,20 @@ weather. The same valley is drawn at three tiers, UHD, HD and lofi. A fourth sce
 `/games/demo_terrain3d/client.html`.
 
 `dev.html` has keys of its own, listed at its top, and a panel that sets every number of the land's file.
-`dev.html?scene=<scene>` enters one scene: `uhd`, `hd`, `lofi` or `heights`.
+`dev.html?scene=<scene>` enters one scene: `uhd`, `hd`, `lofi`, `heights` or `farmland`.
 
 ## The heights scene
 
 A checkerboard ground with four heightmaps on it: a mound, a crater, the letter F and a hill. The hill has a painted map,
 `assets/heights/hill-paint.png`, a second picture of the same size. `assets/heights.json` says which surface each of its
 colours is and which texture each surface is drawn with. A pixel's alpha is how strongly it is painted.
+
+## The farmland scene
+
+Gentle hills covered to the horizon in farm fields, a warped Voronoi pattern with a hedge between every two, seen from 200
+metres up. Open it with `dev.html?scene=farmland`. The pattern is a ground layer of the word `fields`, which the game's own
+plugin `plugins/fields/` gives terrain3d. `assets/farmland.json` holds its numbers: the fields' size, the hedges' width, and
+which texture layers a field may be.
 
 ## Remaking the art
 

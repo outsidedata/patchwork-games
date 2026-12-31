@@ -171,13 +171,16 @@
         g.layers.forEach((l, k) => {
           const f = folder.addFolder(`layer ${k}: ${l.name}${k === 0 ? ' (base)' : ''}`)
           f.close()
-          f.add(l, 'scale', 0.5, 100, 0.5).name('repeat m').onChange(() => apply(part))
-          l.strength ??= 1
-          f.add(l, 'strength', 0, 3, 0.05).name('normal strength').onChange(() => apply(part))
-          l.tri ??= false
-          f.add(l, 'tri').name('triplanar').onChange(() => apply(part))
-          l.sharp ??= 4
-          f.add(l, 'sharp', 1, 16, 0.5).name('triplanar sharpness').onChange(() => apply(part))
+          // a layer of another word than `map` has no picture of its own to scale
+          if (l.map) {
+            f.add(l, 'scale', 0.5, 100, 0.5).name('repeat m').onChange(() => apply(part))
+            l.strength ??= 1
+            f.add(l, 'strength', 0, 3, 0.05).name('normal strength').onChange(() => apply(part))
+            l.tri ??= false
+            f.add(l, 'tri').name('triplanar').onChange(() => apply(part))
+            l.sharp ??= 4
+            f.add(l, 'sharp', 1, 16, 0.5).name('triplanar sharpness').onChange(() => apply(part))
+          }
           if (k === 0) { if (l.warp) octaves(f, l.warp, part); return }
           ;(l.where ?? []).forEach(r => rule(f, r, part))
           l.noise ??= { freq: 0.05, amp: 0 }

@@ -1,0 +1,134 @@
+{
+  "program": {
+    "world": 4000,
+    "hscale": 57,
+    "sea": 0.5,
+    "flood": false,
+    "out": "hills",
+    "nodes": [
+      {
+        "id": "broad",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 6,
+        "seed": 11
+      },
+      {
+        "id": "low",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 12.6,
+        "seed": 12
+      },
+      {
+        "id": "hills",
+        "op": "combine",
+        "a": "broad",
+        "b": "low",
+        "mode": "lerp",
+        "t": 0.15
+      }
+    ]
+  },
+  "analysis": {
+    "slopeStep": 2,
+    "curveStep": 8,
+    "positionRadius": 30,
+    "occlusionRadius": 60,
+    "occlusionSteps": 4,
+    "cliffProbe": 20,
+    "cliffSlope": 0.6,
+    "cliffDrop": 20,
+    "flatAngle": 0.03,
+    "records": 10000
+  },
+  "ground": {
+    "compose": "stack",
+    "far": {
+      "amount": 0.5,
+      "scale": 7.3
+    },
+    "roughness": 0.9,
+    "layers": [
+      {
+        "name": "hedge",
+        "map": "hedge-color-1024",
+        "normal": "hedge-normal-1024",
+        "scale": 12
+      },
+      {
+        "name": "grass",
+        "map": "meadow-color-1024",
+        "normal": "meadow-normal-1024",
+        "scale": 30
+      },
+      {
+        "name": "crop",
+        "map": "crop-color-1024",
+        "normal": "crop-normal-1024",
+        "scale": 20
+      },
+      {
+        "name": "pasture",
+        "map": "pasture-color-1024",
+        "normal": "pasture-normal-1024",
+        "scale": 30
+      },
+      {
+        "name": "plough",
+        "map": "plough-color-1024",
+        "normal": "plough-normal-1024",
+        "scale": 20
+      },
+      {
+        "name": "stubble",
+        "map": "cracked-mud-color-1024",
+        "normal": "cracked-mud-normal-1024",
+        "scale": 30
+      },
+      {
+        "name": "fields",
+        "fields": {
+          "seed": 5,
+          "size": 150,
+          "jitter": 0.9,
+          "hedge": {
+            "layer": "hedge",
+            "width": 5
+          },
+          "crops": [
+            "grass",
+            "crop",
+            "pasture",
+            "plough",
+            "stubble"
+          ]
+        },
+        "warp": [
+          {
+            "freq": 0.004,
+            "amp": 35,
+            "stretch": [
+              1,
+              0,
+              1
+            ],
+            "rotate": 0
+          },
+          {
+            "freq": 0.012,
+            "amp": 8,
+            "stretch": [
+              1,
+              0,
+              1
+            ],
+            "rotate": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  "surfaces": {},
+  "layers": []
+}
