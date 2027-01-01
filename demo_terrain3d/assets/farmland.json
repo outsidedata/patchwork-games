@@ -27,6 +27,205 @@
         "b": "low",
         "mode": "lerp",
         "t": 0.15
+      },
+      {
+        "id": "bendX",
+        "op": "noise",
+        "kind": "value",
+        "freq": 16,
+        "seed": 31
+      },
+      {
+        "id": "bendZ",
+        "op": "noise",
+        "kind": "value",
+        "freq": 16,
+        "seed": 32
+      },
+      {
+        "id": "fineX",
+        "op": "noise",
+        "kind": "value",
+        "freq": 48,
+        "seed": 33,
+        "rotate": 0.5
+      },
+      {
+        "id": "fineZ",
+        "op": "noise",
+        "kind": "value",
+        "freq": 48,
+        "seed": 34,
+        "rotate": 0.5
+      },
+      {
+        "id": "moveX",
+        "op": "combine",
+        "a": "bendX",
+        "b": "fineX",
+        "mode": "lerp",
+        "t": 0.186
+      },
+      {
+        "id": "moveZ",
+        "op": "combine",
+        "a": "bendZ",
+        "b": "fineZ",
+        "mode": "lerp",
+        "t": 0.186
+      },
+      {
+        "id": "cells",
+        "op": "voronoi",
+        "kind": "cell",
+        "freq": 26.67,
+        "seed": 5,
+        "jitter": 0.9
+      },
+      {
+        "id": "edges",
+        "op": "voronoi",
+        "kind": "edge",
+        "freq": 26.67,
+        "seed": 5,
+        "jitter": 0.9
+      },
+      {
+        "id": "fields",
+        "op": "warp",
+        "input": "cells",
+        "x": "moveX",
+        "z": "moveZ",
+        "amount": 86
+      },
+      {
+        "id": "gaps",
+        "op": "warp",
+        "input": "edges",
+        "x": "moveX",
+        "z": "moveZ",
+        "amount": 86
+      },
+      {
+        "id": "from1",
+        "op": "remap",
+        "input": "fields",
+        "inLo": 0.2,
+        "inHi": 0.2001,
+        "outLo": 0,
+        "outHi": 1
+      },
+      {
+        "id": "from2",
+        "op": "remap",
+        "input": "fields",
+        "inLo": 0.4,
+        "inHi": 0.4001,
+        "outLo": 0,
+        "outHi": 1
+      },
+      {
+        "id": "from3",
+        "op": "remap",
+        "input": "fields",
+        "inLo": 0.6,
+        "inHi": 0.6001,
+        "outLo": 0,
+        "outHi": 1
+      },
+      {
+        "id": "from4",
+        "op": "remap",
+        "input": "fields",
+        "inLo": 0.8,
+        "inHi": 0.8001,
+        "outLo": 0,
+        "outHi": 1
+      },
+      {
+        "id": "all",
+        "op": "const",
+        "value": 1
+      },
+      {
+        "id": "grass",
+        "op": "combine",
+        "a": "all",
+        "b": "from1",
+        "mode": "sub"
+      },
+      {
+        "id": "crop",
+        "op": "combine",
+        "a": "from1",
+        "b": "from2",
+        "mode": "sub"
+      },
+      {
+        "id": "pasture",
+        "op": "combine",
+        "a": "from2",
+        "b": "from3",
+        "mode": "sub"
+      },
+      {
+        "id": "plough",
+        "op": "combine",
+        "a": "from3",
+        "b": "from4",
+        "mode": "sub"
+      },
+      {
+        "id": "stubble",
+        "op": "scale",
+        "input": "from4",
+        "by": 1
+      },
+      {
+        "id": "hedge",
+        "op": "remap",
+        "input": "gaps",
+        "inLo": 0,
+        "inHi": 0.024,
+        "outLo": 4,
+        "outHi": 0
+      },
+      {
+        "id": "land",
+        "op": "biomes",
+        "list": [
+          {
+            "name": "grass",
+            "strength": "grass",
+            "height": "hills"
+          },
+          {
+            "name": "crop",
+            "strength": "crop",
+            "height": "hills"
+          },
+          {
+            "name": "pasture",
+            "strength": "pasture",
+            "height": "hills"
+          },
+          {
+            "name": "plough",
+            "strength": "plough",
+            "height": "hills"
+          },
+          {
+            "name": "stubble",
+            "strength": "stubble",
+            "height": "hills"
+          },
+          {
+            "name": "hedge",
+            "strength": "hedge",
+            "height": "hills"
+          }
+        ],
+        "sharp": 1
       }
     ]
   },
@@ -51,59 +250,190 @@
     "roughness": 0.9,
     "layers": [
       {
-        "name": "hedge",
-        "map": "hedge-color-1024",
-        "normal": "hedge-normal-1024",
-        "scale": 12
-      },
-      {
         "name": "grass",
         "map": "meadow-color-1024",
         "normal": "meadow-normal-1024",
-        "scale": 30
+        "scale": 30,
+        "warp": [
+          {
+            "freq": 0.004,
+            "amp": 35,
+            "stretch": [
+              1,
+              0,
+              1
+            ],
+            "rotate": 0
+          },
+          {
+            "freq": 0.012,
+            "amp": 8,
+            "stretch": [
+              1,
+              0,
+              1
+            ],
+            "rotate": 0.5
+          }
+        ]
       },
       {
         "name": "crop",
         "map": "crop-color-1024",
         "normal": "crop-normal-1024",
-        "scale": 20
+        "scale": 20,
+        "where": [
+          {
+            "q": "biome:crop",
+            "lo": 0.1,
+            "hi": 0.5
+          }
+        ],
+        "edge": 0.3,
+        "warp": [
+          {
+            "freq": 0.004,
+            "amp": 35,
+            "stretch": [
+              1,
+              0,
+              1
+            ],
+            "rotate": 0
+          },
+          {
+            "freq": 0.012,
+            "amp": 8,
+            "stretch": [
+              1,
+              0,
+              1
+            ],
+            "rotate": 0.5
+          }
+        ]
       },
       {
         "name": "pasture",
         "map": "pasture-color-1024",
         "normal": "pasture-normal-1024",
-        "scale": 30
+        "scale": 30,
+        "where": [
+          {
+            "q": "biome:pasture",
+            "lo": 0.1,
+            "hi": 0.5
+          }
+        ],
+        "edge": 0.3,
+        "warp": [
+          {
+            "freq": 0.004,
+            "amp": 35,
+            "stretch": [
+              1,
+              0,
+              1
+            ],
+            "rotate": 0
+          },
+          {
+            "freq": 0.012,
+            "amp": 8,
+            "stretch": [
+              1,
+              0,
+              1
+            ],
+            "rotate": 0.5
+          }
+        ]
       },
       {
         "name": "plough",
         "map": "plough-color-1024",
         "normal": "plough-normal-1024",
-        "scale": 20
+        "scale": 20,
+        "where": [
+          {
+            "q": "biome:plough",
+            "lo": 0.1,
+            "hi": 0.5
+          }
+        ],
+        "edge": 0.3,
+        "warp": [
+          {
+            "freq": 0.004,
+            "amp": 35,
+            "stretch": [
+              1,
+              0,
+              1
+            ],
+            "rotate": 0
+          },
+          {
+            "freq": 0.012,
+            "amp": 8,
+            "stretch": [
+              1,
+              0,
+              1
+            ],
+            "rotate": 0.5
+          }
+        ]
       },
       {
         "name": "stubble",
         "map": "cracked-mud-color-1024",
         "normal": "cracked-mud-normal-1024",
-        "scale": 30
+        "scale": 30,
+        "where": [
+          {
+            "q": "biome:stubble",
+            "lo": 0.1,
+            "hi": 0.5
+          }
+        ],
+        "edge": 0.3,
+        "warp": [
+          {
+            "freq": 0.004,
+            "amp": 35,
+            "stretch": [
+              1,
+              0,
+              1
+            ],
+            "rotate": 0
+          },
+          {
+            "freq": 0.012,
+            "amp": 8,
+            "stretch": [
+              1,
+              0,
+              1
+            ],
+            "rotate": 0.5
+          }
+        ]
       },
       {
-        "name": "fields",
-        "fields": {
-          "seed": 5,
-          "size": 150,
-          "jitter": 0.9,
-          "hedge": {
-            "layer": "hedge",
-            "width": 5
-          },
-          "crops": [
-            "grass",
-            "crop",
-            "pasture",
-            "plough",
-            "stubble"
-          ]
-        },
+        "name": "hedge",
+        "map": "hedge-color-1024",
+        "normal": "hedge-normal-1024",
+        "scale": 12,
+        "where": [
+          {
+            "q": "biome:hedge",
+            "lo": 0,
+            "hi": 1
+          }
+        ],
+        "edge": 0.3,
         "warp": [
           {
             "freq": 0.004,

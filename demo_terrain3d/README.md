@@ -31,9 +31,9 @@ colours is and which texture each surface is drawn with. A pixel's alpha is how 
 ## The farmland scene
 
 Gentle hills covered to the horizon in farm fields, a warped Voronoi pattern with a hedge between every two, seen from 200
-metres up. Open it with `dev.html?scene=farmland`. The pattern is a ground layer of the word `fields`, which the game's own
-plugin `plugins/fields/` gives terrain3d. `assets/farmland.json` holds its numbers: the fields' size, the hedges' width, and
-which texture layers a field may be.
+metres up. Open it with `dev.html?scene=farmland`. The pattern is terrain3d's `voronoi`
+operator in `assets/farmland.json`: each field's number picks one of five biomes, the distance to its edge a sixth, the
+hedge, and each ground texture lies where its biome is.
 
 ## Remaking the art
 

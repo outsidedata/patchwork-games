@@ -1,39 +1,29 @@
 {
   "world": {
-    "shipped": {
-      "plugins": [
-        "fields"
-      ]
-    },
     "terrain3d": {
       "field": "farmland",
       "rings": [
         {
-          "reach": 240,
-          "seg": 160
+          "reach": 320,
+          "seg": 320
         },
         {
-          "reach": 960,
-          "seg": 160
+          "reach": 1200,
+          "seg": 600
         },
         {
           "reach": 3600,
-          "seg": 150
+          "seg": 450
         },
         {
           "reach": 9000,
-          "seg": 90
+          "seg": 300
         }
       ],
       "shadowReach": 0,
       "budget": 8,
       "preload": true,
-      "seabed": false,
-      "mods": {
-        "behaviors": [
-          "fields"
-        ]
-      }
+      "seabed": false
     }
   },
   "plugins": [
@@ -41,7 +31,6 @@
     "scenemanager",
     "store",
     "player",
-    "shipped",
     "terrain3d",
     "skydome3d",
     "render3d",
