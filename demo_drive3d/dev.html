@@ -114,12 +114,9 @@
       gui.add({ restart }, 'restart').name('restart the race')
 
       // The seat's sheet, laid into the rules' world and the page's as a new object, which is what makes drive3d work it out
-      // again. A line the page draws the car from has it drawn again.
-      const shape = car => JSON.stringify([car.size, car.wheel])
-      let drawn = shape(own)
+      // again. drive3d draws another car when the sheet names another.
       const lay = () => {
         for (const world of new Set([room().world, page.client?.plugins.wire.scene.world])) if (world) world.drive3d.cars[YOURS] = clone(own)
-        if (shape(own) !== drawn) { drawn = shape(own); page.client?.plugins.drive3d.close(page.client.plugins) }
       }
       const into = (to, from) => { for (const k of Object.keys(to)) if (!(k in from)) delete to[k]; for (const k of Object.keys(from)) to[k] = clone(from[k]) }
 
@@ -137,8 +134,7 @@
         ['back', 'reverse speed (m/s)', 2, 40, 1, 'as fast as it backs up'],
         ['jumps', 'jumps', 0, 1, 1, 'whether it leaves the ground over a crest'],
         ['lean', 'lean (°)', 0, 15, 0.5, 'only how it looks'],
-        ['size', ['long (m)', 'tall (m)', 'wide (m)'], 0.5, 8, 0.1, 'the body'],
-        ['wheel', 'wheel (m)', 0.1, 1, 0.01, 'a wheel\'s radius: only how it looks'],
+        ['size', ['long (m)', 'tall (m)', 'wide (m)'], 0.5, 8, 0.1, 'the room it takes up on the road: the car drawn keeps its own size'],
       ]
       // The lines a car of the road model has besides, each off at 0, and those of the rally, the drift and the arcade models.
       const ROAD = [

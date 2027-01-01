@@ -1,5 +1,205 @@
 {
-  "world": {},
+  "world": {
+    "loader": {
+      "assets": {
+        "demo_drive3d": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/demo_drive3d.json",
+          "preload": true
+        },
+        "cars": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars.json",
+          "preload": true
+        },
+        "kit-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/kit.looks.json",
+          "preload": true
+        },
+        "ae86-body": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/ae86/body.glb",
+          "preload": false
+        },
+        "ae86-body-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/ae86/body.looks.json",
+          "preload": true
+        },
+        "ae86-wheel-front": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/ae86/wheel-front.glb",
+          "preload": false
+        },
+        "ae86-wheel-front-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/ae86/wheel-front.looks.json",
+          "preload": true
+        },
+        "ae86-wheel-rear": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/ae86/wheel-rear.glb",
+          "preload": false
+        },
+        "ae86-wheel-rear-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/ae86/wheel-rear.looks.json",
+          "preload": true
+        },
+        "golf_gti_mk1-body": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/golf_gti_mk1/body.glb",
+          "preload": false
+        },
+        "golf_gti_mk1-body-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/golf_gti_mk1/body.looks.json",
+          "preload": true
+        },
+        "golf_gti_mk1-wheel-front": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/golf_gti_mk1/wheel-front.glb",
+          "preload": false
+        },
+        "golf_gti_mk1-wheel-front-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/golf_gti_mk1/wheel-front.looks.json",
+          "preload": true
+        },
+        "golf_gti_mk1-wheel-rear": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/golf_gti_mk1/wheel-rear.glb",
+          "preload": false
+        },
+        "golf_gti_mk1-wheel-rear-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/golf_gti_mk1/wheel-rear.looks.json",
+          "preload": true
+        },
+        "porsche_911-body": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/porsche_911/body.glb",
+          "preload": false
+        },
+        "porsche_911-body-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/porsche_911/body.looks.json",
+          "preload": true
+        },
+        "porsche_911-wheel-front": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/porsche_911/wheel-front.glb",
+          "preload": false
+        },
+        "porsche_911-wheel-front-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/porsche_911/wheel-front.looks.json",
+          "preload": true
+        },
+        "porsche_911-wheel-rear": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/porsche_911/wheel-rear.glb",
+          "preload": false
+        },
+        "porsche_911-wheel-rear-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/porsche_911/wheel-rear.looks.json",
+          "preload": true
+        },
+        "sauber_c9-body": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/sauber_c9/body.glb",
+          "preload": false
+        },
+        "sauber_c9-body-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/sauber_c9/body.looks.json",
+          "preload": true
+        },
+        "sauber_c9-wheel-front": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/sauber_c9/wheel-front.glb",
+          "preload": false
+        },
+        "sauber_c9-wheel-front-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/sauber_c9/wheel-front.looks.json",
+          "preload": true
+        },
+        "sauber_c9-wheel-rear": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/sauber_c9/wheel-rear.glb",
+          "preload": false
+        },
+        "sauber_c9-wheel-rear-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/sauber_c9/wheel-rear.looks.json",
+          "preload": true
+        },
+        "skyline_gtr-body": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/skyline_gtr/body.glb",
+          "preload": false
+        },
+        "skyline_gtr-body-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/skyline_gtr/body.looks.json",
+          "preload": true
+        },
+        "skyline_gtr-wheel-front": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/skyline_gtr/wheel-front.glb",
+          "preload": false
+        },
+        "skyline_gtr-wheel-front-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/skyline_gtr/wheel-front.looks.json",
+          "preload": true
+        },
+        "skyline_gtr-wheel-rear": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/skyline_gtr/wheel-rear.glb",
+          "preload": false
+        },
+        "skyline_gtr-wheel-rear-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/skyline_gtr/wheel-rear.looks.json",
+          "preload": true
+        },
+        "vaz2108-body": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/vaz2108/body.glb",
+          "preload": false
+        },
+        "vaz2108-body-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/vaz2108/body.looks.json",
+          "preload": true
+        },
+        "vaz2108-wheel-front": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/vaz2108/wheel-front.glb",
+          "preload": false
+        },
+        "vaz2108-wheel-front-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/vaz2108/wheel-front.looks.json",
+          "preload": true
+        },
+        "vaz2108-wheel-rear": {
+          "type": "binary",
+          "url": "/games/demo_drive3d/assets/cars/vaz2108/wheel-rear.glb",
+          "preload": false
+        },
+        "vaz2108-wheel-rear-looks": {
+          "type": "json",
+          "url": "/games/demo_drive3d/assets/cars/vaz2108/wheel-rear.looks.json",
+          "preload": true
+        }
+      }
+    }
+  },
   "prefabs": {
     "engine": {
       "dt": 0.016666666666666666

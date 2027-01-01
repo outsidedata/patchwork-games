@@ -1,6 +1,6 @@
 # demo_drive3d
 
-A car to drive round a banked track, drawn as debug graphics. It shows [drive3d](../../plugins/drive3d/README.md).
+A car to drive round a banked track: the library's low-poly cars on solid ground. It shows [drive3d](../../plugins/drive3d/README.md).
 
 `yarn dev`, then `/games/demo_drive3d/index.html`. Over its server: `yarn serve demo_drive3d`, then `/games/demo_drive3d/client.html`.
 
@@ -15,6 +15,24 @@ A car to drive round a banked track, drawn as debug graphics. It shows [drive3d]
 
 The track, its surfaces and the car are the sheets in `world.drive3d` of `main.scene.json`. Change a line and reload. The camera's
 numbers are in `assets/demo_drive3d.json`.
+
+## The cars
+
+| Car | Drawn as |
+|---|---|
+| `normal` | 1976 Volkswagen Golf GTI |
+| `fast` | 1974-77 Porsche 911 |
+| `too fast` | 1987 Sauber C9 |
+| `drift` | Toyota AE86 |
+| `rally` | VAZ-2108 (Lada Samara) rally car |
+| `arcade` | Nissan Skyline GT-R (R34) |
+
+A car's `look` names it. Any car of the library's `pro-ng/kit/lowpoly/automobiles/cars` can be named there.
+
+## Remaking the art
+
+`yarn bake demo_drive3d` makes every car the scenes name, from the library. It takes about two minutes. The models are not in git, so a
+fresh copy needs it run once.
 
 ## The race
 
