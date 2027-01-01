@@ -23,7 +23,136 @@
       "shadowReach": 0,
       "budget": 8,
       "preload": true,
-      "seabed": false
+      "seabed": false,
+      "mods": {
+        "ready": [
+          "lod3d"
+        ]
+      }
+    },
+    "supershader3d": {
+      "looks": "farmland-looks"
+    },
+    "item3d": {
+      "items": {
+        "bush": {
+          "glb": "bush-glb",
+          "file": "bush-item"
+        },
+        "berry_bush": {
+          "glb": "berry_bush-glb",
+          "file": "berry_bush-item"
+        },
+        "oak": {
+          "glb": "oak-glb",
+          "file": "oak-item"
+        },
+        "birch": {
+          "glb": "birch-glb",
+          "file": "birch-item"
+        },
+        "poplar": {
+          "glb": "poplar-glb",
+          "file": "poplar-item"
+        }
+      }
+    },
+    "lod3d": {
+      "mods": {
+        "surfaces": [
+          "terrain3d"
+        ],
+        "seen": [
+          "terrain3d"
+        ],
+        "behaviors": [
+          "terrain3d",
+          "item3d"
+        ]
+      },
+      "rings": [
+        500,
+        1000,
+        2500
+      ],
+      "budget": 3,
+      "layers": {
+        "bushes": {
+          "on": [
+            "land"
+          ],
+          "rows": {
+            "bush": {
+              "weight": 3
+            },
+            "berry_bush": {
+              "weight": 1
+            }
+          },
+          "cell": 50,
+          "spacing": 3,
+          "seed": 23,
+          "density": 0.9,
+          "rules": [
+            {
+              "q": "biome:hedge",
+              "lo": 0.45,
+              "hi": 0.55
+            }
+          ],
+          "size": [
+            0.7,
+            0.6
+          ],
+          "vary": 0.15,
+          "lean": 0,
+          "sink": [
+            0.04,
+            0.06
+          ],
+          "item": {
+            "shells": 1,
+            "shadow": 0
+          }
+        },
+        "trees": {
+          "on": [
+            "land"
+          ],
+          "rows": {
+            "oak": {
+              "weight": 4
+            },
+            "birch": {
+              "weight": 2
+            },
+            "poplar": {
+              "weight": 1
+            }
+          },
+          "cell": 100,
+          "spacing": 8,
+          "seed": 11,
+          "density": 0.35,
+          "rules": [
+            {
+              "q": "biome:hedge",
+              "lo": 0.6,
+              "hi": 0.7
+            }
+          ],
+          "size": [
+            0.75,
+            0.5
+          ],
+          "vary": 0.15,
+          "lean": 0,
+          "item": {
+            "shells": 3,
+            "shadow": 0
+          }
+        }
+      }
     }
   },
   "plugins": [
@@ -31,7 +160,10 @@
     "scenemanager",
     "store",
     "player",
+    "supershader3d",
     "terrain3d",
+    "item3d",
+    "lod3d",
     "skydome3d",
     "render3d",
     "chasecamera3d"

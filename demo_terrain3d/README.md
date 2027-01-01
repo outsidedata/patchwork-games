@@ -35,9 +35,12 @@ metres up. Open it with `dev.html?scene=farmland`. The pattern is terrain3d's `v
 operator in `assets/farmland.json`: each field's number picks one of five biomes, the distance to its edge a sixth, the
 hedge, and each ground texture lies where its biome is.
 
+lod3d stands low poly bushes, oaks, birches and poplars along the hedges, by a rule on `biome:hedge` in `farmland.scene.json`.
+
 ## Remaking the art
 
-- `yarn bake demo_terrain3d` cuts the ground textures into `assets/ground/` from the sets `assets/cc0-textures.json` names.
+- `yarn bake demo_terrain3d` cuts the ground textures into `assets/ground/` from the sets `assets/cc0-textures.json` names,
+  and builds the plants `assets/demo_terrain3d.items.json` names into `assets/items/`.
 - `node games/demo_terrain3d/assets/heights.mjs` draws every picture in `assets/heights/`. It reads nothing.
 - `node games/demo_terrain3d/assets/valley.mjs` writes the valley's `uhd.json`, `hd.json` and `lofi.json`. It reads nothing.
 
