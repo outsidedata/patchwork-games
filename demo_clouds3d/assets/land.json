@@ -1,0 +1,46 @@
+{
+  "program": {
+    "world": 24000,
+    "hscale": 1800,
+    "sea": 0.5,
+    "flood": false,
+    "out": "ground",
+    "nodes": [
+      { "id": "roll", "op": "noise", "kind": "simplex", "freq": 26, "seed": 11 },
+      { "id": "hills", "op": "remap", "input": "roll", "inLo": 0.1, "inHi": 0.9, "outLo": 0, "outHi": 0.06, "ease": "smooth" },
+      { "id": "pushX", "op": "noise", "kind": "value", "freq": 18, "seed": 31 },
+      { "id": "pushZ", "op": "noise", "kind": "value", "freq": 18, "seed": 32 },
+      { "id": "grain", "op": "noise", "kind": "simplex", "freq": 9, "seed": 41 },
+      { "id": "warped", "op": "warp", "input": "grain", "x": "pushX", "z": "pushZ", "amount": 700 },
+      { "id": "crest", "op": "fold", "input": "warped", "kind": "ridge" },
+      { "id": "blunt", "op": "remap", "input": "crest", "inLo": 0, "inHi": 1, "outLo": 0, "outHi": 1, "ease": "smooth" },
+      { "id": "spurs", "op": "noise", "kind": "simplex", "freq": 34, "seed": 52 },
+      { "id": "rugged", "op": "combine", "mode": "lerp", "a": "blunt", "b": "spurs", "t": 0.14 },
+      { "id": "where", "op": "noise", "kind": "value", "freq": 5, "seed": 121 },
+      { "id": "open", "op": "clearing", "input": "where", "flat": 2600, "floor": 0 },
+      { "id": "range", "op": "remap", "input": "open", "inLo": 0.35, "inHi": 0.95, "outLo": 0, "outHi": 1, "ease": "smoother" },
+      { "id": "peaks", "op": "combine", "mode": "mul", "a": "rugged", "b": "range" },
+      { "id": "ground", "op": "combine", "mode": "add", "a": "hills", "b": "peaks" }
+    ]
+  },
+  "analysis": {
+    "slopeStep": 3, "curveStep": 10, "positionRadius": 50, "occlusionRadius": 100, "occlusionSteps": 6,
+    "cliffProbe": 40, "cliffSlope": 0.6, "cliffDrop": 40, "flatAngle": 0.03, "records": 50000
+  },
+  "ground": {
+    "compose": "stack",
+    "heightBlend": { "amount": 2, "depth": 0.1 },
+    "far": { "amount": 0.7, "scale": 7.3 },
+    "roughness": 0.95,
+    "layers": [
+      { "name": "grass", "map": "crop", "normal": "cropNormal", "scale": 34,
+        "warp": [{ "freq": 0.005, "amp": 30, "stretch": [1, 1, 1], "rotate": 0 }, { "freq": 0.035, "amp": 3, "stretch": [1, 1, 1], "rotate": 0.7 }] },
+      { "name": "rock", "map": "rock", "normal": "rockNormal", "scale": 45, "tri": true, "sharp": 12,
+        "where": [{ "q": "slope", "lo": 0.16, "hi": 0.3 }], "noise": { "freq": 0.02, "amp": 0.8 }, "edge": 0.35 },
+      { "name": "snow", "map": "snow", "normal": "snowNormal", "scale": 45,
+        "where": [{ "q": "height", "lo": 850, "hi": 1150 }, { "q": "slope", "lo": 0.5, "hi": 0.3 }], "noise": { "freq": 0.01, "amp": 0.9 }, "edge": 0.35 }
+    ]
+  },
+  "surfaces": {},
+  "layers": []
+}

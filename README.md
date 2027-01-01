@@ -29,6 +29,8 @@ what it needs).
   drive, a ragdoll, a rope and a piston, with spawning, explosions and wind.
 - **demo_box3d**: box3d's bodies and joints in an arena: piles to knock over, every shape, a hinged
   door, a pendulum, a sprung plank and a welded chain, with a ball to fire and an explosion.
+- **demo_clouds3d**: clouds3d's clouds over hills and mountains: a small jet to fly through them, and the ground to
+  look up at them from.
 - **demo_gamepads**: what the player plugin reads of every gamepad, drawn live.
 - **demo_gameui**: the conventions of the `ui` plugin, each shown by a kind of its own, and two finished
   designs to copy, a rally game's and a hotel mystery's, each a menu and a screen where a map is picked.
