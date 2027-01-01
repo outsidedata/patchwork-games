@@ -19,14 +19,17 @@
       // (benchmarking-a-game). The frame rate is the stats plugin's panel at the top left. The readout
       // shows the scene and the step, and the last five errors the page threw or wrote.
       //
-      // The panel sets every number of this page's own copy of `world.clouds3d`, the hour, and the plane's
-      // place; `copy clouds JSON` copies the clouds' numbers for main.scene.json. `dev.look([x, y, z], [x, y, z])`
-      // in the console holds the camera at the first looking at the second, and `dev.look()` gives it back.
+      // The panel sets every number of this page's own copy of `world.clouds3d`; `copy clouds JSON` copies them for
+      // main.scene.json. Its `sky` folder is skydome3d's own panel: the hour, the day of the year, the latitude and
+      // the moon on the truth's row, and the sky's look and shadow. `dev.look([x, y, z], [x, y, z])` in the console
+      // holds the camera at the first looking at the second, and `dev.look()` gives it back. `dev.clock.hour` is the
+      // hour of the day.
       // `?off=clouds3d` takes a plugin out, and `?look=x,y,z,x,y,z` opens on that `dev.look`.
       import { boot } from '#engine/engine.ts'
       import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
       import { loopback } from '#addons/loopback/loopback.addon.ts'
       import GUI from 'lil-gui'
+      import { panel as skyPanel } from '#plugins/skydome3d/skydome3d.panel.ts'
       import { sim } from './demo_clouds3d.sim.ts'
       import { scene as main } from './main.sim.ts'
       import file from './demo_clouds3d.scene.json'
@@ -97,9 +100,9 @@
       cf.add(clouds.wind, '0', -60, 60, 1).name('wind x')
       cf.add(clouds.wind, '1', -60, 60, 1).name('wind z')
       cf.add({ copy: () => navigator.clipboard?.writeText(JSON.stringify(clouds, null, 2)) }, 'copy').name('copy clouds JSON')
-      const sky = () => room()?.rows.find(r => r.kind === 'skydome3d')
-      const clock = { get hour() { return ((sky()?.data.t ?? 0) / main.world.skydome3d.day) * 24 }, set hour(h) { sky().data.t = (h / 24) * main.world.skydome3d.day } }
-      gui.add(clock, 'hour', 0, 24, 0.05).listen()
+      const sky = skyPanel(gui)
+      const row = () => room()?.rows.find(r => r.kind === 'skydome3d')
+      const clock = { get hour() { return ((row()?.data.t ?? 0) / main.world.skydome3d.day) * 24 }, set hour(h) { row().data.t = (h / 24) * main.world.skydome3d.day } }
 
       // The camera held, for a picture from anywhere.
       const at = new URLSearchParams(location.search).get('look')?.split(',').map(Number)
@@ -122,6 +125,7 @@
             r3.camera.lookAt(...held.at)
           }
           await page.frame(owed / dt)
+          sky(page.client?.plugins, room())
         } catch (e) { caught(e) }
         readout.textContent = [`${chosen.scene}  step ${truth.n}`, ...errors].join('\n')
         requestAnimationFrame(loop)
