@@ -57,7 +57,9 @@ true`. The bake hands it to the place's build, and you start on the place that c
 - **The people** (`person.sim.ts`): the people the light lab's solvers placed, spawned by world3d from the place's
   crowd file, each an npc3d NPC on crowd3d's body, loitering at a landmark and going on to another of its chain on its
   verbs, every verb playing one of its clips. The verbs' clips (`assets/demo_world3d.verbs.json`) and the people's
-  bodies are the rig's (`assets/player.rig.json`), named so by the bake.
+  bodies are the rig's (`assets/player.rig.json`), named so by the bake. A person the verbs table gives no body is who the
+  light lab's solver casts them as, a MakeHuman person the bake makes on the rig's clips (world3d's README, The cast):
+  King Bob, the innkeeper and the villagers.
 - **The animals and bugs**: each a kit item of the library's pro-ng (`assets/items/`), played on its verbs by the
   game's animals table (`assets/demo_world3d.animals.json`) and bugs table (`assets/demo_world3d.bugs.json`).
 
@@ -67,13 +69,12 @@ true`. The bake hands it to the place's build, and you start on the place that c
 `build.mjs` on the light lab with its overrides file, copies its files into `assets/lightlab/` with
 `lightlab.art.refusals.json` beside them (every override or ask the solvers refused), writes `main.scene.json`'s
 `world.world3d.place` and its catalogue, and bakes the bodies with every clip of the rig, writing the table anim plays
-by back into the rig. `yarn bake demo_world3d main` bakes the place alone, no bodies;
-`node --experimental-strip-types games/demo_world3d/assets/lightlab.bake.ts` does the same by hand.
+by back into the rig. `node --experimental-strip-types games/demo_world3d/assets/lightlab.bake.ts` bakes the place alone, with its cast's
+bodies and none of the rig's.
 
 The plants' flat pictures are shot by the library's kit runtime, so `yarn pro-ng:runtime` must be running there.
 
 ## Tests
 
 `yarn vitest run games/demo_world3d`: the bear stands at its den and goes between its dens on the animals' own verbs,
-the bugs live at their homes, and the bear, the dog and the bird each go at the speed of the clip they go on
-(`demo_world3d.sim.test.ts`); every place's crowd file passes anim's `fit` on the rig (`demo_world3d.clips.test.ts`).
+and the bugs live at their homes (`demo_world3d.sim.test.ts`); every place's crowd file passes anim's `fit` on the rig (`demo_world3d.clips.test.ts`).

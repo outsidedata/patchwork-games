@@ -40,6 +40,9 @@
 //                 `activities` (`{id, verbs}`), `landmarks` (`{<whole name>: {at, yaw, activities}}`) and `people`
 //                 (`{person, chains, activities?}`); the bake adds each verb's `clips` and each person's `model` from
 //                 demo_world3d.verbs.json, the names player.rig.json gives the clips and the bodies
+//   lightlab.art.cast.json, lightlab.art.cast.rig.json, lightlab/<body>.glb
+//                 who the solver casts its people as, the rig file world3d's bake makes of the bodies used, on
+//                 player.rig.json's clips, and each body baked (plugins/world3d/README.md, The cast)
 //   lightlab.art.pictures.json, lightlab.art.decals.json
 //                 the posters the sun room hangs on its back wall, each named by a word (`foo`, `bar`), as decal3d's
 //                 marks and looks; demo_world3d.decals.json maps each word to its picture in decals/, which the catalogue
