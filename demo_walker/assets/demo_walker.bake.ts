@@ -98,4 +98,6 @@ export default async (tools: Tools) => {
 
   // the X Bot and its clips, and the rig's measures
   await bakeRig(tools, { rig, into: here, merge: true })
+  // the MakeHuman man of the makehuman scene, on the same clips
+  await bakeRig(tools, { rig: path.join(here, 'makehuman.rig.json'), into: here, merge: true })
 }
