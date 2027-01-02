@@ -1,0 +1,56 @@
+{
+  "world": {
+    "player": {
+      "actions": {
+        "throttle": {"label": "Forward and back", "keys": [["s", "ArrowDown", "PadStickDown"], ["w", "ArrowUp", "PadStickUp"]]},
+        "steer": {"label": "Turn", "keys": [["d", "ArrowRight", "PadStickRight"], ["a", "ArrowLeft", "PadStickLeft"]]},
+        "look": {"label": "Aim", "keys": [["PadRightStickLeft"], ["PadRightStickRight"], ["PadRightStickUp"], ["PadRightStickDown"]]},
+        "fire": {"label": "Main gun", "keys": ["Mouse0", "Pad7"]},
+        "coax": {"label": "Machine gun", "keys": ["Mouse2", "f", "Pad6"]},
+        "brake": {"label": "Brake", "keys": [" ", "Pad0"]},
+        "load": {"label": "The other round", "keys": ["e", "Pad2"]},
+        "tank": {"label": "The next tank", "keys": ["c", "Pad3"]},
+        "sherman": {"label": "Sherman", "keys": ["1"]},
+        "t34": {"label": "T-34-85", "keys": ["2"]},
+        "abrams": {"label": "Abrams", "keys": ["3"]},
+        "hour": {"label": "Three hours on", "keys": ["t", "Pad5"]},
+        "lamps": {"label": "Lamps", "keys": ["l", "Pad4"]},
+        "reset": {"label": "Start again", "keys": ["r", "Pad9"]},
+        "next": {"label": "Next place", "keys": ["Tab", "Pad8"]}
+      },
+      "deadzone": 0.15,
+      "resolution": 64
+    },
+    "ui": {
+      "panels": {
+        "tank": {"anchor": "bottom-left", "at": [28, -24], "size": [460, 120]},
+        "keys": {"anchor": "bottom-right", "at": [-28, -20], "size": [760, 74]},
+        "place": {"anchor": "top-right", "at": [-28, 24], "size": [620, 64]},
+        "marks": {"anchor": "top-left", "at": [0, 0], "size": [1280, 720]},
+        "card": {"anchor": "center", "at": [0, -150], "size": [900, 120]}
+      },
+      "styles": {
+        "big": {
+          "fontFamily": "monospace",
+          "fontSize": 40,
+          "fontWeight": "700",
+          "fill": "#f4f1e8",
+          "stroke": {"color": "#14161a", "width": 5, "join": "round"}
+        },
+        "small": {"fontFamily": "monospace", "fontSize": 17, "fill": "#f4f1e8", "stroke": {"color": "#14161a", "width": 4, "join": "round"}}
+      }
+    }
+  },
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666},
+    "scenemanager": {
+      "scenes": {"farm": {"file": "farm.scene.json", "suspend": true}, "town": {"file": "town.scene.json", "suspend": true}},
+      "dt": 0.016666666666666666,
+      "entry": "farm",
+      "port": 9168
+    }
+  },
+  "actors": [{"is": "scenemanager"}],
+  "plugins": ["scenemanager"],
+  "seats": 1
+}

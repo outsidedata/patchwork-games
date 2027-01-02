@@ -37,6 +37,8 @@ what it needs).
   designs to copy, a rally game's and a hotel mystery's, each a menu and a screen where a map is picked.
 - **demo_flight2d**: planes on flight2d under sky2d's sun and clouds2d's clouds: an airfield seen isometrically, with a course of hoops and a runway to land on, and a front seen from above, with waves of planes and
   balloons to bring down.
+- **demo_tanks2d**: three tanks on tanks2d: a farm seen isometrically, with waves of tanks, a river to ford and trees that go down under the tracks, and a town seen from above, with tanks and fuel dumps
+  to clear against the clock.
 - **demo_item2d**: an isometric yard of kit items drawn as sprite sheets, houses, an airplane, a mailbox, and people
   holding and wearing them, with a wrench, a torch and a sword to pick up.
 - **demo_motion2d**: a hero on motion2d in a side-on yard and an isometric one: nine weapons with chained blows, a ledge, a

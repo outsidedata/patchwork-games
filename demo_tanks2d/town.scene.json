@@ -1,0 +1,584 @@
+{
+  "world": {
+    "defs": "demo_tanks2d",
+    "here": "town",
+    "next": "farm",
+    "seed": 7,
+    "loader": {
+      "assets": {
+        "demo_tanks2d": {"type": "json", "url": "/games/demo_tanks2d/assets/demo_tanks2d.json"},
+        "tanks": {"type": "json", "url": "/games/demo_tanks2d/assets/tanks.json"},
+        "effects": {"type": "json", "url": "/games/demo_tanks2d/assets/effects.json"},
+        "land": {"type": "json", "url": "/games/demo_tanks2d/assets/town.terrain2d.json"},
+        "buildings": {"type": "json", "url": "/games/demo_tanks2d/assets/town.shapes2d.json"},
+        "sherman_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/sherman_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.03125, "mirror": false}
+        },
+        "sherman_t.faces": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/sherman_t.faces.png"},
+        "sherman_t.deep": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/sherman_t.deep.png"},
+        "sherman_t_tracks": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/sherman_t_tracks.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.03125, "mirror": false}
+        },
+        "sherman_t_tracks.faces": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/sherman_t_tracks.faces.png"},
+        "sherman_t_tracks.deep": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/sherman_t_tracks.deep.png"},
+        "sherman_t_turret": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/sherman_t_turret.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.03125, "mirror": false}
+        },
+        "sherman_t_turret.faces": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/sherman_t_turret.faces.png"},
+        "sherman_t_turret.deep": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/sherman_t_turret.deep.png"},
+        "sherman_t_gun": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/sherman_t_gun.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.03125, "mirror": false}
+        },
+        "sherman_t_gun.faces": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/sherman_t_gun.faces.png"},
+        "sherman_t_gun.deep": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/sherman_t_gun.deep.png"},
+        "t34_85_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/t34_85_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.03125, "mirror": false}
+        },
+        "t34_85_t.faces": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/t34_85_t.faces.png"},
+        "t34_85_t.deep": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/t34_85_t.deep.png"},
+        "t34_85_t_tracks": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/t34_85_t_tracks.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.03125, "mirror": false}
+        },
+        "t34_85_t_tracks.faces": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/t34_85_t_tracks.faces.png"},
+        "t34_85_t_tracks.deep": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/t34_85_t_tracks.deep.png"},
+        "t34_85_t_turret": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/t34_85_t_turret.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.03125, "mirror": false}
+        },
+        "t34_85_t_turret.faces": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/t34_85_t_turret.faces.png"},
+        "t34_85_t_turret.deep": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/t34_85_t_turret.deep.png"},
+        "t34_85_t_gun": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/t34_85_t_gun.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.03125, "mirror": false}
+        },
+        "t34_85_t_gun.faces": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/t34_85_t_gun.faces.png"},
+        "t34_85_t_gun.deep": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/t34_85_t_gun.deep.png"},
+        "abrams_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/abrams_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.03125, "mirror": false}
+        },
+        "abrams_t.faces": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/abrams_t.faces.png"},
+        "abrams_t.deep": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/abrams_t.deep.png"},
+        "abrams_t_tracks": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/abrams_t_tracks.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.03125, "mirror": false}
+        },
+        "abrams_t_tracks.faces": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/abrams_t_tracks.faces.png"},
+        "abrams_t_tracks.deep": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/abrams_t_tracks.deep.png"},
+        "abrams_t_turret": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/abrams_t_turret.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.03125, "mirror": false}
+        },
+        "abrams_t_turret.faces": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/abrams_t_turret.faces.png"},
+        "abrams_t_turret.deep": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/abrams_t_turret.deep.png"},
+        "abrams_t_gun": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/abrams_t_gun.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.03125, "mirror": false}
+        },
+        "abrams_t_gun.faces": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/abrams_t_gun.faces.png"},
+        "abrams_t_gun.deep": {"type": "texture", "url": "/games/demo_tanks2d/assets/sheets/abrams_t_gun.deep.png"},
+        "turf": {"type": "sheet", "url": "/games/demo_tanks2d/assets/sheets/turf.sheet.json", "nearest": true},
+        "pasture": {"type": "sheet", "url": "/games/demo_tanks2d/assets/sheets/pasture.sheet.json", "nearest": true},
+        "dirt": {"type": "sheet", "url": "/games/demo_tanks2d/assets/sheets/dirt.sheet.json", "nearest": true},
+        "mud": {"type": "sheet", "url": "/games/demo_tanks2d/assets/sheets/mud.sheet.json", "nearest": true},
+        "hay": {"type": "sheet", "url": "/games/demo_tanks2d/assets/sheets/hay.sheet.json", "nearest": true},
+        "gravel": {"type": "sheet", "url": "/games/demo_tanks2d/assets/sheets/gravel.sheet.json", "nearest": true},
+        "tarmac": {"type": "sheet", "url": "/games/demo_tanks2d/assets/sheets/tarmac.sheet.json", "nearest": true},
+        "rubble": {"type": "sheet", "url": "/games/demo_tanks2d/assets/sheets/rubble.sheet.json", "nearest": true},
+        "oak_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/oak_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.3333333333333333, "mirror": false}
+        },
+        "pine_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/pine_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.5, "mirror": false}
+        },
+        "poplar_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/poplar_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.5, "mirror": false}
+        },
+        "bush_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/bush_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.5, "mirror": false}
+        },
+        "boulder_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/boulder_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.25, "mirror": false}
+        },
+        "tuft_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/tuft_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.5, "mirror": false}
+        },
+        "house_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/house_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.25, "mirror": false}
+        },
+        "cottage_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/cottage_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.25, "mirror": false}
+        },
+        "barn_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/barn_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.25, "mirror": false}
+        },
+        "church_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/church_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.25, "mirror": false}
+        },
+        "silo_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/silo_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0, "mirror": false}
+        },
+        "bunker_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/bunker_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.25, "mirror": false}
+        },
+        "sandbags_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/sandbags_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.25, "mirror": false}
+        },
+        "trap_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/trap_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.25, "mirror": false}
+        },
+        "drums_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/drums_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.5, "mirror": false}
+        },
+        "fence_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/fence_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.25, "mirror": false}
+        },
+        "bale_t": {
+          "type": "sheet",
+          "url": "/games/demo_tanks2d/assets/sheets/bale_t.sheet.json",
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.25, "mirror": false}
+        }
+      }
+    },
+    "render2d": {
+      "mode": "topdown",
+      "ground": [[16.97, 0], [0, 14.6965]],
+      "up": [0, -8.485],
+      "zoom": 1.4,
+      "look": [-82, 42, 0],
+      "background": "#2c3a26",
+      "fit": "contain",
+      "layers": ["under", "marks", "shadows", {"name": "things", "sort": true}, "ghost", "dark", "over"]
+    },
+    "sky2d": {
+      "day": 720,
+      "look": [
+        {"at": -18, "sun": "#000000", "sky": "#222b55"},
+        {"at": -9, "sun": "#000000", "sky": "#2e376a"},
+        {"at": -3, "sun": "#341a20", "sky": "#4c4a72"},
+        {"at": 0, "sun": "#74341f", "sky": "#5c5576"},
+        {"at": 5, "sun": "#a55c30", "sky": "#5b5a7c"},
+        {"at": 14, "sun": "#9a7850", "sky": "#69708c"},
+        {"at": 32, "sun": "#8b7f66", "sky": "#74809a"},
+        {"at": 60, "sun": "#85806f", "sky": "#7a7f90"}
+      ],
+      "moon": {"colour": "#2a3a60"},
+      "longest": 2.6,
+      "shadows": {"layer": "shadows", "dark": 0.55}
+    },
+    "terrain2d": {"field": "land", "layers": {"under": "under", "things": "things"}, "near": 25.46, "every": 0.16, "budget": 9, "mods": {"behaviors": ["sky2d"]}},
+    "shapes2d": {"kinds": {}, "shapes": ["buildings"], "floor": -500, "near": 25.46, "mods": {"solids": ["terrain2d"]}},
+    "sprite2d": {
+      "kinds": {
+        "prop": {"layer": "things", "turn": 1, "near": 25.46, "clip": "still"},
+        "crush": {
+          "layer": "things",
+          "turn": 1,
+          "near": 25.46,
+          "clip": "still",
+          "shadow": {"layer": "shadows", "size": [14, 7.0], "alpha": 0.55, "fade": 0, "tall": 0.7}
+        },
+        "tree": {
+          "layer": "things",
+          "turn": 1,
+          "near": 25.46,
+          "clip": "still",
+          "shadow": {"layer": "shadows", "size": [26, 13.0], "alpha": 0.55, "fade": 0, "tall": 7}
+        },
+        "dump": {
+          "layer": "things",
+          "turn": 1,
+          "near": 25.46,
+          "clip": "still",
+          "sheet": "drums_t",
+          "facing": 0,
+          "shadow": {"layer": "shadows", "size": [22, 11.0], "alpha": 0.55, "fade": 0, "tall": 0.9}
+        }
+      },
+      "mods": {"land": "shapes2d", "sun": "sky2d"}
+    },
+    "tanks2d": {
+      "kinds": ["player", "foe"],
+      "over": 11,
+      "help": 2.2,
+      "tanks": "tanks",
+      "rounds": {
+        "ap75": {
+          "speed": 92,
+          "drop": 5,
+          "life": 1.6,
+          "damage": 36,
+          "pierce": 96,
+          "stray": 0.35,
+          "blast": null,
+          "colour": "#ffe9a0",
+          "long": 2.6,
+          "wide": 2,
+          "fires": "muzzle",
+          "lands": "strike"
+        },
+        "he75": {
+          "speed": 62,
+          "drop": 9.8,
+          "life": 2.4,
+          "damage": 22,
+          "pierce": 28,
+          "stray": 0.5,
+          "blast": {"radius": 5.5, "damage": 42},
+          "colour": "#ffb060",
+          "long": 1.4,
+          "wide": 3,
+          "fires": "muzzle",
+          "lands": "burst"
+        },
+        "ap85": {
+          "speed": 96,
+          "drop": 5,
+          "life": 1.6,
+          "damage": 40,
+          "pierce": 112,
+          "stray": 0.35,
+          "blast": null,
+          "colour": "#ffe9a0",
+          "long": 2.6,
+          "wide": 2,
+          "fires": "muzzle",
+          "lands": "strike"
+        },
+        "he85": {
+          "speed": 64,
+          "drop": 9.8,
+          "life": 2.4,
+          "damage": 26,
+          "pierce": 28,
+          "stray": 0.5,
+          "blast": {"radius": 6, "damage": 46},
+          "colour": "#ffb060",
+          "long": 1.4,
+          "wide": 3,
+          "fires": "muzzle",
+          "lands": "burst"
+        },
+        "ap120": {
+          "speed": 130,
+          "drop": 5,
+          "life": 1.6,
+          "damage": 75,
+          "pierce": 330,
+          "stray": 0.35,
+          "blast": null,
+          "colour": "#ffe9a0",
+          "long": 3.6,
+          "wide": 2,
+          "fires": "muzzle",
+          "lands": "strike"
+        },
+        "he120": {
+          "speed": 80,
+          "drop": 9.8,
+          "life": 2.4,
+          "damage": 35,
+          "pierce": 28,
+          "stray": 0.5,
+          "blast": {"radius": 7, "damage": 62},
+          "colour": "#ffb060",
+          "long": 1.4,
+          "wide": 3,
+          "fires": "muzzle",
+          "lands": "burst"
+        },
+        "mg": {
+          "speed": 110,
+          "drop": 3,
+          "life": 0.6,
+          "damage": 3,
+          "pierce": 8,
+          "stray": 1.3,
+          "blast": null,
+          "colour": "#ffd060",
+          "long": 1.6,
+          "wide": 1,
+          "fires": "chatter",
+          "lands": "ping"
+        }
+      },
+      "crews": {
+        "green": {
+          "sees": 58,
+          "forgets": 7,
+          "keeps": [20, 34],
+          "shifts": 9,
+          "throttle": 0.55,
+          "steady": 1.6,
+          "misses": 2.6,
+          "leads": 0.6,
+          "waits": 1.6,
+          "coax": 0
+        },
+        "old": {
+          "sees": 70,
+          "forgets": 12,
+          "keeps": [18, 38],
+          "shifts": 6,
+          "throttle": 0.75,
+          "steady": 1,
+          "misses": 1.3,
+          "leads": 1,
+          "waits": 0.8,
+          "coax": 0
+        }
+      },
+      "surfaces": {
+        "turf": {"grip": 0.85, "top": 0.85},
+        "pasture": {"grip": 0.85, "top": 0.85},
+        "hay": {"grip": 0.85, "top": 0.82},
+        "dirt": {"grip": 0.95, "top": 1},
+        "mud": {"grip": 0.6, "top": 0.6},
+        "gravel": {"grip": 0.9, "top": 0.95},
+        "tarmac": {"grip": 1, "top": 1},
+        "rubble": {"grip": 0.75, "top": 0.7}
+      },
+      "hits": {"dump": {"radius": 1.3, "up": 0.6}, "crush": {"radius": 0.7, "up": 0.5}, "tree": {"radius": 0.45, "up": 1.6}},
+      "crushes": {"crush": {"radius": 0.4, "slows": 0.06}, "tree": {"radius": 0.3, "slows": 0.18}},
+      "effects": {"bounce": "bounce", "hit": "through", "wreck": "wreck", "burn": "burn", "smoke": "smoke", "track": "thrown"},
+      "camera": {"toward": 0.3, "most": 14, "zoom": [1.35, 1.1], "speeds": [3, 13], "follows": 0.9, "zooms": 0.3},
+      "draw": {
+        "layers": {"things": "things", "over": "over", "ghost": "ghost"},
+        "ghost": 0.35,
+        "near": 25.46,
+        "slices": 3,
+        "shades": 6,
+        "dark": 0.5,
+        "bright": 1.15,
+        "shadow": 0.42,
+        "flash": "#ffffff",
+        "char": 0.85,
+        "ending": "_t",
+        "sight": {"colour": "#f4f1e8", "laid": "#8dff6a", "size": 9},
+        "bars": {"size": [34, 4], "over": 4, "hold": 4, "full": "#63c74d", "low": "#e43b44", "back": "#14161a"}
+      },
+      "mods": {"stand": "shapes2d", "stop": "shapes2d", "surface": "terrain2d", "depth": "terrain2d", "effect": "particle2d", "sun": "sky2d"}
+    },
+    "particle2d": {
+      "effects": "effects",
+      "hold": 0.25,
+      "mods": {"sources": ["tanks2d"], "solids": ["shapes2d"]},
+      "attach": [
+        {"on": "track", "effect": "treads", "when": "grounded and speed > 0.3"},
+        {"on": "track", "effect": "dust", "when": "grounded and speed > 1"},
+        {"on": "track", "effect": "clods", "when": "grounded and slip > 1.5"},
+        {"on": "exhaust", "effect": "diesel", "when": "works"}
+      ],
+      "near": 25.46
+    },
+    "light2d": {
+      "layer": "dark",
+      "kinds": {},
+      "budget": 40,
+      "falloff": {"size": 64, "core": 0.15, "power": 1.8},
+      "flicker": {"rate": 8, "depth": 0.3},
+      "mods": {"ambient": "sky2d", "lights": ["particle2d", "tanks2d"]}
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "sky2d", "terrain2d", "sprite2d", "tanks2d", "particle2d", "light2d", "render2d", "ui", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666, "width": 1280, "height": 720},
+    "scenemanager": {"out": {}},
+    "loader": {},
+    "sky2d": {"t": 550.5, "rate": 0.5, "doy": 150, "lat": 48, "phase": 0.5},
+    "particle2d": {"next": 0, "live": []},
+    "start": {"slot": 0, "pos": [0, 0], "yaw": 0},
+    "prop": {"pos": [0, 0, 0], "sheet": null, "facing": 0},
+    "crush": {"pos": [0, 0, 0], "sheet": null, "facing": 0, "effect": "splinters"},
+    "tree": {"pos": [0, 0, 0], "sheet": null, "facing": 0, "effect": "felled"},
+    "dump": {"pos": [0, 0, 0], "team": "red", "taken": 0},
+    "player": {"seat": 0, "team": "blue", "tank": "sherman", "health": null, "lit": false, "lies": 0},
+    "foe": {"team": "red", "tank": "t34", "crew": "green", "health": null, "pos": [0, 0], "yaw": 0, "route": [], "lit": false, "lies": 0},
+    "battle": {"wave": -1, "wait": 3, "downed": 0, "best": 0, "counted": []},
+    "raid": {"state": null, "t": 0, "best": null, "foes": 0, "dumps": 0}
+  },
+  "actors": [
+    {"is": "scenemanager"},
+    {"is": "loader"},
+    {"is": "sky2d"},
+    {"is": "particle2d"},
+    {"is": "start", "slot": 0, "pos": [-82, 42], "yaw": 0},
+    {"is": "raid"},
+    {"is": "prop", "pos": [24, -17, 0], "sheet": "church_t", "facing": 0.75},
+    {"is": "prop", "pos": [-76, -51, 0], "sheet": "house_t", "facing": 0.75},
+    {"is": "prop", "pos": [-64, -51, 0], "sheet": "cottage_t", "facing": 0.75},
+    {"is": "prop", "pos": [-34, -51, 0], "sheet": "house_t", "facing": 0.75},
+    {"is": "prop", "pos": [-22, -51, 0], "sheet": "cottage_t", "facing": 0.75},
+    {"is": "prop", "pos": [-12, -51, 0], "sheet": "house_t", "facing": 0.75},
+    {"is": "prop", "pos": [12, -51, 0], "sheet": "cottage_t", "facing": 0.75},
+    {"is": "prop", "pos": [24, -51, 0], "sheet": "house_t", "facing": 0.75},
+    {"is": "prop", "pos": [36, -51, 0], "sheet": "cottage_t", "facing": 0.75},
+    {"is": "prop", "pos": [62, -51, 0], "sheet": "house_t", "facing": 0.75},
+    {"is": "prop", "pos": [74, -51, 0], "sheet": "cottage_t", "facing": 0.75},
+    {"is": "prop", "pos": [-76, -26, 0], "sheet": "cottage_t", "facing": 0.25},
+    {"is": "prop", "pos": [-64, -26, 0], "sheet": "house_t", "facing": 0.25},
+    {"is": "prop", "pos": [-34, -26, 0], "sheet": "cottage_t", "facing": 0.25},
+    {"is": "prop", "pos": [62, -26, 0], "sheet": "house_t", "facing": 0.25},
+    {"is": "prop", "pos": [74, -26, 0], "sheet": "cottage_t", "facing": 0.25},
+    {"is": "prop", "pos": [-34, -9, 0], "sheet": "house_t", "facing": 0.75},
+    {"is": "prop", "pos": [-12, -9, 0], "sheet": "cottage_t", "facing": 0.75},
+    {"is": "prop", "pos": [62, -9, 0], "sheet": "house_t", "facing": 0.75},
+    {"is": "prop", "pos": [74, -9, 0], "sheet": "cottage_t", "facing": 0.75},
+    {"is": "prop", "pos": [-76, 17, 0], "sheet": "house_t", "facing": 0.25},
+    {"is": "prop", "pos": [-64, 17, 0], "sheet": "cottage_t", "facing": 0.25},
+    {"is": "prop", "pos": [-28, 17, 0], "sheet": "house_t", "facing": 0.25},
+    {"is": "prop", "pos": [-16, 17, 0], "sheet": "cottage_t", "facing": 0.25},
+    {"is": "prop", "pos": [12, 17, 0], "sheet": "house_t", "facing": 0.25},
+    {"is": "prop", "pos": [24, 17, 0], "sheet": "cottage_t", "facing": 0.25},
+    {"is": "prop", "pos": [36, 17, 0], "sheet": "house_t", "facing": 0.25},
+    {"is": "prop", "pos": [60, 17, 0], "sheet": "cottage_t", "facing": 0.25},
+    {"is": "prop", "pos": [-76, 29, 0], "sheet": "house_t", "facing": 0.75},
+    {"is": "prop", "pos": [-64, 29, 0], "sheet": "cottage_t", "facing": 0.75},
+    {"is": "prop", "pos": [-34, 29, 0], "sheet": "house_t", "facing": 0.75},
+    {"is": "prop", "pos": [-16, 29, 0], "sheet": "cottage_t", "facing": 0.75},
+    {"is": "prop", "pos": [12, 29, 0], "sheet": "house_t", "facing": 0.75},
+    {"is": "prop", "pos": [36, 29, 0], "sheet": "cottage_t", "facing": 0.75},
+    {"is": "prop", "pos": [62, 29, 0], "sheet": "house_t", "facing": 0.75},
+    {"is": "prop", "pos": [76, 29, 0], "sheet": "cottage_t", "facing": 0.75},
+    {"is": "prop", "pos": [-34, 55, 0], "sheet": "house_t", "facing": 0.25},
+    {"is": "prop", "pos": [-22, 55, 0], "sheet": "cottage_t", "facing": 0.25},
+    {"is": "prop", "pos": [-10, 55, 0], "sheet": "house_t", "facing": 0.25},
+    {"is": "prop", "pos": [36, 55, 0], "sheet": "cottage_t", "facing": 0.25},
+    {"is": "prop", "pos": [62, 55, 0], "sheet": "house_t", "facing": 0.25},
+    {"is": "prop", "pos": [74, 55, 0], "sheet": "cottage_t", "facing": 0.25},
+    {"is": "prop", "pos": [-9, -27, 0], "sheet": "bunker_t", "facing": 0.25},
+    {"is": "prop", "pos": [55.5, -17, 0], "sheet": "bunker_t", "facing": 0.25},
+    {"is": "prop", "pos": [-55.5, 23, 0], "sheet": "bunker_t", "facing": 0},
+    {"is": "prop", "pos": [-7, 10, 0], "sheet": "sandbags_t", "facing": 0},
+    {"is": "prop", "pos": [7, -32, 0], "sheet": "sandbags_t", "facing": 0},
+    {"is": "prop", "pos": [55, -3, 0], "sheet": "sandbags_t", "facing": 0.25},
+    {"is": "prop", "pos": [41, 11, 0], "sheet": "sandbags_t", "facing": 0.25},
+    {"is": "prop", "pos": [-41, -45, 0], "sheet": "sandbags_t", "facing": 0.25},
+    {"is": "prop", "pos": [41, 49, 0], "sheet": "sandbags_t", "facing": 0.25},
+    {"is": "prop", "pos": [-51.4, 24, 0], "sheet": "trap_t", "facing": 0},
+    {"is": "prop", "pos": [-47.8, 24, 0], "sheet": "trap_t", "facing": 0},
+    {"is": "prop", "pos": [-24, 38.6, 0], "sheet": "trap_t", "facing": 0},
+    {"is": "prop", "pos": [-24, 42.2, 0], "sheet": "trap_t", "facing": 0},
+    {"is": "prop", "pos": [24, -37.8, 0], "sheet": "trap_t", "facing": 0},
+    {"is": "prop", "pos": [24, -34.4, 0], "sheet": "trap_t", "facing": 0},
+    {"is": "prop", "pos": [-70, -41.4, 0], "sheet": "trap_t", "facing": 0},
+    {"is": "prop", "pos": [-70, -37.8, 0], "sheet": "trap_t", "facing": 0},
+    {"is": "crush", "pos": [-82.0, 46.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-82.0, 64.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-79.0, 46.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-79.0, 64.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-76.0, 46.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-76.0, 64.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-73.0, 64.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-70.0, 64.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-67.0, 64.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-64.0, 46.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-64.0, 64.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-61.0, 46.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-61.0, 64.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-58.0, 46.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-58.0, 64.0, 0], "sheet": "fence_t", "facing": 0.25, "effect": "splinters"},
+    {"is": "crush", "pos": [-84.0, 48.0, 0], "sheet": "fence_t", "facing": 0, "effect": "splinters"},
+    {"is": "crush", "pos": [-56.0, 48.0, 0], "sheet": "fence_t", "facing": 0, "effect": "splinters"},
+    {"is": "crush", "pos": [-84.0, 60.0, 0], "sheet": "fence_t", "facing": 0, "effect": "splinters"},
+    {"is": "crush", "pos": [-56.0, 60.0, 0], "sheet": "fence_t", "facing": 0, "effect": "splinters"},
+    {"is": "crush", "pos": [-84.0, 63.0, 0], "sheet": "fence_t", "facing": 0, "effect": "splinters"},
+    {"is": "crush", "pos": [-56.0, 63.0, 0], "sheet": "fence_t", "facing": 0, "effect": "splinters"},
+    {"is": "crush", "pos": [-62.0, 8.0, 0], "sheet": "bale_t", "facing": 0, "effect": "straw"},
+    {"is": "crush", "pos": [-22.0, 24.0, 0], "sheet": "bale_t", "facing": 0, "effect": "straw"},
+    {"is": "crush", "pos": [70.0, 10.0, 0], "sheet": "bale_t", "facing": 0.25, "effect": "straw"},
+    {"is": "crush", "pos": [24.0, 24.0, 0], "sheet": "bale_t", "facing": 0, "effect": "straw"},
+    {"is": "tree", "pos": [-61.81, 52.39, 0], "sheet": "oak_t", "facing": 0, "effect": "felled"},
+    {"is": "tree", "pos": [19.02, 51.19, 0], "sheet": "poplar_t", "facing": 0.5, "effect": "felled"},
+    {"is": "tree", "pos": [-75.93, 53.8, 0], "sheet": "poplar_t", "facing": 0, "effect": "felled"},
+    {"is": "tree", "pos": [-57.99, -12.75, 0], "sheet": "oak_t", "facing": 0, "effect": "felled"},
+    {"is": "tree", "pos": [-64.64, -6.53, 0], "sheet": "poplar_t", "facing": 0, "effect": "felled"},
+    {"is": "tree", "pos": [-21.52, -24.16, 0], "sheet": "poplar_t", "facing": 0.5, "effect": "felled"},
+    {"is": "tree", "pos": [11.32, 54.19, 0], "sheet": "oak_t", "facing": 0, "effect": "felled"},
+    {"is": "tree", "pos": [74.76, 13.05, 0], "sheet": "poplar_t", "facing": 0.5, "effect": "felled"},
+    {"is": "tree", "pos": [23.99, 29.81, 0], "sheet": "poplar_t", "facing": 0, "effect": "felled"},
+    {"is": "tree", "pos": [-69.15, 55.68, 0], "sheet": "oak_t", "facing": 0, "effect": "felled"},
+    {"is": "tree", "pos": [-57.72, -5.15, 0], "sheet": "poplar_t", "facing": 0, "effect": "felled"},
+    {"is": "tree", "pos": [-65.12, -13.74, 0], "sheet": "poplar_t", "facing": 0.5, "effect": "felled"}
+  ]
+}

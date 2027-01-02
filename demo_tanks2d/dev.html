@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>demo_tanks2d dev</title>
+    <style>
+      body { margin: 0; background: #0b0b0e; display: grid; place-items: center; height: 100vh }
+      canvas { grid-area: 1 / 1 }
+      .lil-gui.root { max-height: 100vh; overflow-y: auto }
+      #readout { position: fixed; left: 8px; bottom: 8px; color: #e8e8e8; font: 13px monospace; white-space: pre; background: #000a; padding: 6px 8px; pointer-events: none }
+    </style>
+  </head>
+  <body>
+    <div id="readout"></div>
+    <script type="module">
+      // The testbed: index.html, the manager truth and the scenes its row names all in this tab, one
+      // seat on them over a loopback, stepped on the page's clock. `?scene=<scene>` enters that scene.
+      // The truths are kept on `window.__scenes` and the page on `window.__page` for the profilers
+      // (benchmarking-a-game), and the seat's tank is `window.__mine()`. The frame rate is the stats plugin's panel at the top left. The readout
+      // shows the scene and the step, and the last five errors the page threw or wrote.
+      import { boot } from '#engine/engine.ts'
+      import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
+      import { loopback } from '#addons/loopback/loopback.addon.ts'
+      import GUI from 'lil-gui'
+      import { crew } from '#plugins/tanks2d/tanks2d.crew.ts'
+      import { sheets } from '#plugins/tanks2d/tanks2d.sheets.ts'
+      import { place, wound } from '#plugins/tanks2d/tanks2d.sim.ts'
+      import { sim } from './demo_tanks2d.sim.ts'
+      import file from './demo_tanks2d.scene.json'
+
+      // Every error the page throws or writes, the last five, shown under the readout.
+      const errors = []
+      const caught = e => {
+        errors.push(String(e?.message ?? e))
+        if (errors.length > 5) errors.shift()
+      }
+      addEventListener('error', e => caught(e.error ?? e.message))
+      addEventListener('unhandledrejection', e => caught(e.reason))
+      const written = console.error.bind(console)
+      console.error = (...a) => { caught(a.map(x => x?.message ?? x).join(' ')); written(...a) }
+
+      file.prefabs.scenemanager.entry = new URLSearchParams(location.search).get('scene') ?? file.prefabs.scenemanager.entry
+
+      const dt = file.prefabs.engine.dt
+      const truth = boot(file, sim)
+      window.__scenes = await load(truth, import.meta.url)
+      const page = view(link(loopback(accept(manager(truth)))), file, import.meta.url, (me, scene) => {
+        for (const surface of [me.plugins.render3d ?? me.plugins.render2d, me.plugins.ui]) {
+          if (!surface) continue
+          const canvas = document.createElement('canvas')
+          canvas.width = scene.prefabs.engine.width
+          canvas.height = scene.prefabs.engine.height
+          document.body.appendChild(canvas)
+          surface.mount(canvas)
+        }
+        me.plugins.stats?.mount(document.body)
+      })
+      window.__page = page
+      const readout = document.getElementById('readout')
+
+      // The panel. A press on it stops at it, a release never does, and after a click the focus goes
+      // back to the page unless it went into a number to type or a list to pick from (section 5).
+      const gui = new GUI({ title: 'demo_tanks2d dev' })
+      for (const type of ['keydown', 'keyup', 'click', 'mousedown', 'contextmenu', 'wheel'])
+        gui.domElement.addEventListener(type, e => e.stopPropagation())
+      gui.domElement.addEventListener('pointerup', () => requestAnimationFrame(() => {
+        const at = document.activeElement
+        if (gui.domElement.contains(at) && at.tagName !== 'SELECT' && !(at.tagName === 'INPUT' && (at.type === 'text' || at.type === 'number'))) at.blur()
+      }))
+      addEventListener('change', e => { if (gui.domElement.contains(e.target)) e.target.blur() })
+
+      // The scene, chosen from the manager's table, the page loaded again on it.
+      const chosen = { scene: file.prefabs.scenemanager.entry }
+      const reload = (key, value) => { const url = new URL(location.href); url.searchParams.set(key, value); location.href = url.href }
+      gui.add(chosen, 'scene', Object.keys(file.prefabs.scenemanager.scenes)).onChange(s => reload('scene', s))
+      const room = () => window.__scenes.get(chosen.scene)
+
+      // The tank, and its own sheet's numbers, changed while it drives. A change is this page's alone: `copy` hands the sheet over, to paste into assets/tanks.json.
+      const row = kind => room()?.rows.find(r => r.kind === kind)
+      const mine = () => row('player')?.data
+      const tank = { tank: '' }
+      let numbers
+      const sheet = () => sheets(room().world).tanks[mine().tank]
+      const show = () => {
+        numbers?.destroy()
+        numbers = gui.addFolder('its numbers').close()
+        const add = (folder, of) => { for (const [k, v] of Object.entries(of)) if (typeof v === 'number') folder.add(of, k, 0, Math.max(1, Math.abs(v) * 3)) }
+        add(numbers, sheet())
+        for (const part of ['rocks', 'turret', 'gun']) add(numbers.addFolder(part).close(), sheet()[part])
+        add(numbers.addFolder('main gun').close(), sheet().guns[0])
+        for (const on of ['hull', 'turret']) add(numbers.addFolder(`armour, ${on}`).close(), sheet().armour[on])
+        numbers.add({ copy: () => navigator.clipboard.writeText(JSON.stringify(sheet(), null, 2)) }, 'copy').name('copy this tank')
+      }
+      gui.add(tank, 'tank', ['sherman', 't34', 'abrams']).onChange(t => page.client.plugins.player.take(t)).listen()
+
+      // The sky, the truth's own row: the hour, and how fast the day goes.
+      const sky = { get hour() { return row('sky2d') ? (row('sky2d').data.t / room().world.sky2d.day) * 24 : 0 }, set hour(v) { row('sky2d').data.t = (v / 24) * room().world.sky2d.day }, get rate() { return row('sky2d')?.data.rate ?? 0 }, set rate(v) { row('sky2d').data.rate = v } }
+      const above = gui.addFolder('sky')
+      above.add(sky, 'hour', 0, 23.99, 0.05).listen()
+      above.add(sky, 'rate', 0, 30, 0.5).name('how fast').listen()
+
+      // What the tank has lost, broken and mended here; `safe` keeps it from being hurt; and `a crew` has one of the scene's crews fight it, for watching.
+      const whole = () => ({ world: room().world, all: k => room().rows.filter(r => r.kind === k), find: k => row(k), die: Math.random, call() {} })
+      const damage = gui.addFolder('damage'), fight = { safe: false, crew: 'nobody' }
+      for (const part of ['right', 'left', 'engine', 'turret']) damage.add({ go: () => { const d = mine(); d.out = { ...d.out, [part]: d.out[part] > 0 ? 0 : 20 } } }, 'go').name(`${part} out, or mended`)
+      damage.add({ go: () => wound(row('player'), whole(), { by: 0, damage: 1e6, at: mine().pos, way: [0, 0, 1] }) }, 'go').name('knock it out')
+      damage.add(fight, 'safe')
+      gui.add(fight, 'crew', ['nobody', 'green', 'old']).name('a crew')
+      // The tank put where it is asked for, `__put([x, y], yaw)`; `__foes()` is every foe.
+      Object.assign(window, {
+        __sky: sky, __fight: fight, __put: (pos, yaw = 0) => place(row('player'), whole(), pos, yaw),
+        __foes: () => room().rows.filter(r => r.kind === 'foe').map(r => r.data),
+      })
+      // `hold time` stops the game where it is, `until(f)` at the first step `f(tank)` is true of the seat's tank.
+      const time = { held: false, until: undefined }
+      gui.add(time, 'held').name('hold time').listen()
+      Object.assign(window, { __mine: mine, __time: time, until: f => new Promise(done => { time.until = () => f(mine()) && (time.until = undefined, time.held = true, done(mine()), true) }) })
+
+      let last = performance.now(), owed = 0
+      const loop = async now => {
+        owed += Math.min((now - last) / 1000, 0.25)
+        last = now
+        // A frame that throws is shown, and the next frame goes on.
+        try {
+          page.input()
+          if (time.held) owed = 0
+          while (owed >= dt) { if (fight.safe && mine()?.health != null && !mine().wrecked) mine().health = sheet().health; if (fight.crew !== 'nobody' && mine()?.health != null) { mine().crew = fight.crew; crew(row('player'), whole(), dt) } truth.step(dt); owed -= dt; if (time.until?.()) owed = 0 }
+          await page.frame(owed / dt)
+        } catch (e) { caught(e) }
+        const d = mine()
+        if (d?.health != null && d.tank !== tank.tank) { tank.tank = d.tank; show() }
+        const foes = room()?.rows.filter(r => r.kind === 'foe') ?? []
+        readout.textContent = [`${chosen.scene}  step ${truth.n}`, d?.health != null && `${d.pos.map(v => v.toFixed(1)).join(', ')}   ${d.speed.toFixed(1)} m/s   on ${d.surface}   ${d.wrecked ? 'wrecked' : d.flying ? 'in the air' : ''}   foes ${foes.filter(r => !r.data.wrecked).length}`, page.client?.plugins.tanks2d?.loading() && `waiting for ${page.client.plugins.tanks2d.loading()}`, ...errors].filter(Boolean).join('\n')
+        requestAnimationFrame(loop)
+      }
+      requestAnimationFrame(loop)
+    </script>
+  </body>
+</html>
