@@ -1,0 +1,21 @@
+{
+  "seed": 9,
+  "materials": {
+    "turf": {"sheet": "turf_side", "metre": 33.71, "rank": 3},
+    "soil": {"sheet": "soil_side", "metre": 33.71, "rank": 2},
+    "rubble": {"sheet": "rubble_side", "metre": 33.71, "rank": 1}
+  },
+  "lands": [
+    {
+      "top": [[-20, 0], [-4, 0], [0, -0.8], [4, -0.8], [8, 0], [24, 0]],
+      "bottom": 7,
+      "layers": [{"material": "turf", "deep": 0}, {"material": "soil", "deep": 0.22, "rough": 0.12}, {"material": "rubble", "deep": 1.7, "rough": 0.6}],
+      "blades": {"material": "turf", "high": 0.16}
+    }
+  ],
+  "backs": [
+    {"top": [[-12, -3.6], [-8, -3.6]], "bottom": 1, "layers": [{"material": "rubble", "deep": 0}, {"material": "rubble", "deep": 6}], "shade": 0.75},
+    {"top": [[9, -3.9], [15, -3.9]], "bottom": 1, "layers": [{"material": "rubble", "deep": 0}, {"material": "rubble", "deep": 6}], "shade": 0.75}
+  ],
+  "scatter": []
+}

@@ -1,0 +1,137 @@
+{
+  "world": {
+    "defs": "demo_fabric2d",
+    "loader": {
+      "assets": {
+        "demo_fabric2d": {"type": "json", "url": "/games/demo_fabric2d/assets/demo_fabric2d.json", "preload": true},
+        "hero": {"type": "json", "url": "/games/demo_fabric2d/assets/hero.motion2d.json", "preload": true},
+        "land": {"type": "json", "url": "/games/demo_fabric2d/assets/wall.terrain2d.json", "preload": true},
+        "fabrics": {"type": "json", "url": "/games/demo_fabric2d/assets/wall.fabrics.json", "preload": true},
+        "moves": {"type": "json", "url": "/games/demo_fabric2d/assets/sheets/hero_side.moves.json", "preload": true},
+        "hero_side": {
+          "type": "sheet",
+          "url": "/games/demo_fabric2d/assets/sheets/hero_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0, "mirror": true}
+        },
+        "turf_side": {
+          "type": "sheet",
+          "url": "/games/demo_fabric2d/assets/sheets/turf_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0, "mirror": false}
+        },
+        "soil_side": {
+          "type": "sheet",
+          "url": "/games/demo_fabric2d/assets/sheets/soil_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0, "mirror": false}
+        },
+        "rubble_side": {
+          "type": "sheet",
+          "url": "/games/demo_fabric2d/assets/sheets/rubble_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0, "mirror": false}
+        }
+      }
+    },
+    "render2d": {
+      "mode": "side",
+      "ground": [[34, 0], [0, 34]],
+      "up": [0, -34],
+      "zoom": 1,
+      "look": [0, 0],
+      "layers": ["backs", "lands", "cloths", "bodies", "water"],
+      "background": "#9cc3dc",
+      "fit": "integer"
+    },
+    "terrain2d": {"field": "land", "layers": {"backs": "backs", "lands": "lands", "water": "water"}, "every": 0.16, "budget": 12},
+    "shapes2d": {
+      "kinds": {
+        "mast1": {"shape": {"platform": {"size": [0.14, 4.4]}}, "look": {"layer": "backs", "colour": "#8a6a48", "edge": "#4d3a26"}},
+        "mast2": {"shape": {"platform": {"size": [0.14, 5.2]}}, "look": {"layer": "backs", "colour": "#8a6a48", "edge": "#4d3a26"}},
+        "mast3": {"shape": {"platform": {"size": [0.14, 3.6]}}, "look": {"layer": "backs", "colour": "#8a6a48", "edge": "#4d3a26"}},
+        "hook": {"shape": {"platform": {"size": [1.7, 0.08]}}, "look": {"layer": "backs", "colour": "#4d3a26"}}
+      },
+      "mods": {"solids": ["terrain2d"]}
+    },
+    "sprite2d": {"kinds": {"player": {"layer": "bodies", "turn": 1}}},
+    "motion2d": {
+      "kinds": {
+        "player": {
+          "motion": "hero",
+          "anywhere": ["walk"],
+          "turn": 1,
+          "sheets": {"hero_side": "moves"},
+          "body": {"width": 0.5, "height": 1.7, "step": 0.3},
+          "fall": {"gravity": 22, "most": 14},
+          "air": 14,
+          "pace": 0.05
+        }
+      },
+      "mods": {"behaviors": ["shapes2d"], "spaces": ["shapes2d"], "faces": ["shapes2d"]}
+    },
+    "gpgpu2d": {"reach": 18, "mods": {"things": ["terrain2d"], "behaviors": ["shapes2d"]}},
+    "fabric2d": {
+      "fabrics": "fabrics",
+      "attach": [
+        {"fabric": "cape", "of": "player"},
+        {"fabric": "scarf", "of": "player"},
+        {"fabric": "striped", "of": "mast1"},
+        {"fabric": "pennant", "of": "mast2"},
+        {"fabric": "sun", "of": "mast3"},
+        {"fabric": "banner", "of": "hook"}
+      ],
+      "gravity": 9.8,
+      "wind": {"way": 180, "speed": 6.5},
+      "gusts": {"size": 1.8, "strength": 0.8},
+      "substep": 0.0084,
+      "passes": 10,
+      "most": 0.05,
+      "draw": {"layer": "cloths", "way": [-0.5, -0.6, 0.6]},
+      "mods": {"sources": ["motion2d", "shapes2d"]}
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "sprite2d", "shapes2d", "terrain2d", "gpgpu2d", "fabric2d", "render2d", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666, "width": 640, "height": 360},
+    "scenemanager": {"out": {}},
+    "loader": {},
+    "start": {"slot": 0, "pos": [0, 0]},
+    "mast1": {"pos": [0, 0]},
+    "mast2": {"pos": [0, 0]},
+    "mast3": {"pos": [0, 0]},
+    "hook": {"pos": [0, 0]},
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "pos": [0, 0],
+      "vel": [0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stick": [0, 0],
+      "run": false,
+      "next": "yard"
+    }
+  },
+  "actors": [
+    {"is": "scenemanager"},
+    {"is": "loader"},
+    {"is": "start", "pos": [2, -0.8]},
+    {"is": "mast1", "pos": [-3, 0]},
+    {"is": "mast2", "pos": [7.4, 0]},
+    {"is": "mast3", "pos": [4.6, -0.6]},
+    {"is": "hook", "pos": [-10, -3.1]},
+    {"is": "hook", "pos": [11, -3.3]},
+    {"is": "hook", "pos": [13.2, -3.3]}
+  ]
+}

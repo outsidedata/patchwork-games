@@ -1,0 +1,20 @@
+{
+  "at": [-24, -24],
+  "size": [48, 48],
+  "seed": 3,
+  "materials": {
+    "turf": {"sheet": "turf", "metre": 22.67, "rank": 3, "vary": {"size": 3, "by": 0.05}},
+    "cobbles": {"sheet": "cobbles", "metre": 22.67, "rank": 2, "vary": {"size": 3, "by": 0.05}},
+    "earth": {"sheet": "earth", "metre": 22.67, "rank": 1, "vary": {"size": 3, "by": 0.05}},
+    "rubble": {"sheet": "rubble", "metre": 22.67, "rank": 0, "vary": {"size": 3, "by": 0.05}}
+  },
+  "base": "turf",
+  "rise": [],
+  "paint": [
+    {"material": "cobbles", "box": [-7, -7, 14, 14], "rough": 0.4},
+    {"material": "earth", "path": [[-24, 0], [-7, 0]], "radius": 1, "rough": 0.3},
+    {"material": "earth", "path": [[7, 0], [24, 0]], "radius": 1, "rough": 0.3}
+  ],
+  "cliff": {"material": "rubble", "lip": 0.2, "right": 0.66, "left": 0.84},
+  "scatter": []
+}
