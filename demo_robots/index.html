@@ -2,7 +2,7 @@
 <html>
   <head>
     <meta charset="utf-8" />
-    <title>demo_robots3d</title>
+    <title>demo_robots</title>
     <style>
       body { margin: 0; background: #0b0b0e; display: grid; place-items: center; height: 100vh }
       canvas { grid-area: 1 / 1 }
@@ -17,8 +17,8 @@
       import { boot } from '#engine/engine.ts'
       import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
       import { loopback } from '#addons/loopback/loopback.addon.ts'
-      import { sim } from './demo_robots3d.sim.ts'
-      import file from './demo_robots3d.scene.json'
+      import { sim } from './demo_robots.sim.ts'
+      import file from './demo_robots.scene.json'
 
       const dt = file.prefabs.engine.dt
       const truth = boot(file, sim)

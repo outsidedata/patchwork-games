@@ -1,4 +1,4 @@
-// demo_robots3d's bake, `yarn bake demo_robots3d`: every low-poly robot of the library (pro-ng's `kit/lowpoly/robots`), and the scene they
+// demo_robots's bake, `yarn bake demo_robots`: every low-poly robot of the library (pro-ng's `kit/lowpoly/robots`), and the scene they
 // are in. A robot made in the library is in the game at the next bake, with nothing written here. It writes
 //   items/<robot>.glb, .item.json     each robot's model and sidecar, by the bake's `items` tool
 //   machines/<robot>.machine.json     its machine as mech3d reads it, copied as the library has it. Its joints are named
@@ -13,7 +13,7 @@ import type { Tools } from '#scripts/bake.ts'
 
 // the robot the seat drives as the demo opens
 const FIRST = 'tin_robot'
-const here = import.meta.dirname, url = '/games/demo_robots3d/assets'
+const here = import.meta.dirname, url = '/games/demo_robots/assets'
 const read = (file: string) => JSON.parse(fs.readFileSync(file, 'utf8'))
 const write = (file: string, what: unknown) => { fs.writeFileSync(file, JSON.stringify(what, null, 1) + '\n'); console.log('wrote', path.relative(process.cwd(), file)) }
 const round = (v: number) => Math.round(v * 1000) / 1000
@@ -123,9 +123,9 @@ export default async ({ items, looks, scratch, library }: Tools) => {
       solids: { kinds: {}, mods: { models: 'shapes3d' } },
       walker: { kinds: walkers, mods: { behaviors: 'shapes3d' } },
       chasecamera3d: { radius: 0.1, step: 0.5, mods: { reach: ['shapes3d'] } },
-      mech3d: { kinds: Object.fromEntries(names.map(n => [n, { machine: `${n}-machine` }])), things, mods: { behaviors: ['mech3d', 'robot3d'], skins: ['item3d', 'robot3d'], land: 'shapes3d', grasps: ['shapes3d'] } },
+      mech3d: { kinds: Object.fromEntries(names.map(n => [n, { machine: `${n}-machine` }])), things, mods: { behaviors: ['mech3d'], skins: ['item3d'], land: 'shapes3d', grasps: ['shapes3d'] } },
     },
-    plugins: ['loader', 'scenemanager', 'player', 'supershader3d', 'item3d', 'solids', 'robot3d', 'mech3d', 'environment3d', 'render3d', 'chasecamera3d', 'stats'],
+    plugins: ['loader', 'scenemanager', 'player', 'supershader3d', 'item3d', 'solids', 'mech3d', 'environment3d', 'render3d', 'chasecamera3d', 'stats'],
     seats: 1,
     prefabs: {
       engine: { dt: 1 / 60, width: 1280, height: 720 },

@@ -5,8 +5,8 @@ import { accept, link, load, manager, view } from '#addons/scenemanager/sceneman
 import { loopback } from '#addons/loopback/loopback.addon.ts'
 import { machineOf } from '#plugins/mech3d/mech3d.sim.ts'
 import { rootOf } from '#plugins/mech3d/words/reach.ts'
-import { sim } from './demo_robots3d.sim.ts'
-import file from './demo_robots3d.scene.json' with { type: 'json' }
+import { sim } from './demo_robots.sim.ts'
+import file from './demo_robots.scene.json' with { type: 'json' }
 import robots from './assets/robots.json' with { type: 'json' }
 
 globalThis.addEventListener = () => {}

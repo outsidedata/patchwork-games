@@ -3,8 +3,8 @@
 import { boot, type Scene } from '#engine/engine.ts'
 import { accept, load, manager, run } from '#addons/scenemanager/scenemanager.addon.ts'
 import { serve } from '#addons/socket/socket.addon.ts'
-import { sim } from './demo_robots3d.sim.ts'
-import file from './demo_robots3d.scene.json' with { type: 'json' }
+import { sim } from './demo_robots.sim.ts'
+import file from './demo_robots.scene.json' with { type: 'json' }
 
 const scene = file as Scene
 const truth = boot(scene, sim)
