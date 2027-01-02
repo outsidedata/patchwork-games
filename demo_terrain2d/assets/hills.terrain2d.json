@@ -68,10 +68,12 @@
     "boxes": [[20.6, -0.15, 10.9, 2.3]]
   },
   "scatter": [
-    { "item": "tree_side", "on": ["turf"], "every": 6, "chance": 0.5 },
-    { "item": "juniper_side", "on": ["turf"], "every": 4.5, "chance": 0.3, "ways": 2 },
-    { "item": "boulder_side", "on": ["turf"], "every": 5, "chance": 0.3, "ways": 4 },
-    { "item": "flowers_side", "on": ["turf"], "every": 3, "chance": 0.35, "ways": 2 },
-    { "item": "tuft_side", "on": ["turf"], "every": 0.8, "chance": 0.4, "ways": 2 }
+    { "name": "trees", "items": {"tree_side": {"weight": 3}, "juniper_side": {"weight": 2, "ways": 2}}, "on": ["turf"], "every": 2.4, "chance": 0.9,
+      "areas": [{"box": [-14, -8, 10, 12], "fade": 8}, {"box": [55, -8, 6, 12], "fade": 6}, {"box": [-14, -8, 84, 16], "by": 0.12}], "rules": [{"q": "slope", "lo": 0.3, "hi": 0.15}] },
+    { "item": "tuft_side", "ways": 2, "on": ["turf"], "round": {"of": "trees", "count": 4, "ring": [0.3, 1]}, "chance": 0.8 },
+    { "item": "boulder_side", "ways": 4, "on": ["turf"], "every": 2.5, "chance": 0.7, "rules": [{"q": "height", "lo": 0.8, "hi": 1.6}] },
+    { "name": "flowers", "item": "flowers_side", "ways": 2, "on": ["turf"], "every": 1.5, "chance": 0.8, "rules": [{"q": "noise", "size": 6, "lo": 0.4, "hi": 0.6}] },
+    { "round": {"of": "flowers", "count": 1, "ring": [0, 0]}, "chance": 0.4, "emitter": {"effect": "fireflies", "at": [0, -0.5]} },
+    { "item": "tuft_side", "ways": 2, "on": ["turf"], "every": 0.8, "chance": 0.35 }
   ]
 }

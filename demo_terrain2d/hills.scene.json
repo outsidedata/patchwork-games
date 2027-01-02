@@ -5,6 +5,7 @@
       "assets": {
         "demo_terrain2d": { "type": "json", "url": "/games/demo_terrain2d/assets/demo_terrain2d.json", "preload": true },
         "hero": { "type": "json", "url": "/games/demo_terrain2d/assets/hero.motion2d.json", "preload": true },
+        "effects": { "type": "json", "url": "/games/demo_terrain2d/assets/hills.effects.json", "preload": true },
         "land": { "type": "json", "url": "/games/demo_terrain2d/assets/hills.terrain2d.json", "preload": true },
         "hero_side_moves": { "type": "json", "url": "/games/demo_terrain2d/assets/sheets/hero_side.moves.json", "preload": true },
         "hero_side": {
@@ -89,7 +90,8 @@
       "background": "#9cc3dc",
       "fit": "integer"
     },
-    "terrain2d": { "field": "land", "layers": {"backs": "backs", "lands": "lands", "water": "water"}, "every": 0.16, "budget": 12 },
+    "terrain2d": { "field": "land", "layers": {"backs": "backs", "lands": "lands", "water": "water"}, "every": 0.16, "budget": 12, "mods": {"behaviors": ["particle2d"]} },
+    "particle2d": { "effects": "effects", "hold": 0.2 },
     "shapes2d": { "kinds": {}, "mods": {"solids": ["terrain2d"]} },
     "sprite2d": { "kinds": {"player": {"layer": "bodies", "turn": 1}} },
     "motion2d": {
@@ -108,12 +110,13 @@
       "mods": { "behaviors": ["shapes2d"], "spaces": ["shapes2d"], "faces": ["shapes2d"] }
     }
   },
-  "plugins": ["loader", "scenemanager", "player", "sprite2d", "terrain2d", "render2d", "stats"],
+  "plugins": ["loader", "scenemanager", "player", "sprite2d", "terrain2d", "particle2d", "render2d", "stats"],
   "seats": 1,
   "prefabs": {
     "engine": { "dt": 0.016666666666666666, "width": 480, "height": 270 },
     "scenemanager": { "out": {} },
     "loader": {},
+    "particle2d": { "next": 1, "live": [] },
     "start": { "slot": 0, "pos": [0, 0] },
     "player": {
       "seat": 0,
@@ -132,5 +135,5 @@
       "run": false
     }
   },
-  "actors": [{"is": "scenemanager"}, {"is": "loader"}, {"is": "start", "pos": [0, 0]}]
+  "actors": [{"is": "scenemanager"}, {"is": "loader"}, {"is": "particle2d"}, {"is": "start", "pos": [0, 0]}]
 }
