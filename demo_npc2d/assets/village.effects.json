@@ -3,10 +3,10 @@
   "layer": "things",
   "ppm": 1,
   "effects": {
-    "blood": [{"n": [9, 14], "life": [0.25, 0.55], "size": [1, 2], "speed": [40, 120], "dir": [0, -1], "spread": 1.2, "g": 300, "tint": 10491928}],
+    "blood": [{"n": [9, 14], "life": [0.25, 0.55], "size": [1, 2], "speed": [40, 120], "spread": 0.9, "g": 300, "bounce": 0, "tint": 10491928}],
     "dust": [
-      { "n": [5, 7], "life": [0.2, 0.4], "size": [1, 2], "speed": [60, 140], "dir": [0, -1], "spread": 1.5, "g": 120, "tint": 16770976 },
-      { "n": [1, 1], "life": [0.08, 0.1], "shape": "glow", "size": [14, 18], "speed": [0, 0], "dir": [0, -1], "spread": 0, "tint": 16773824, "add": true }
+      { "n": [5, 7], "life": [0.2, 0.4], "size": [1, 2], "speed": [60, 140], "spread": 1.5, "g": 120, "bounce": 0.3, "tint": 16770976 },
+      { "n": [1, 1], "life": [0.08, 0.1], "shape": "glow", "size": [14, 18], "speed": [0, 0], "tint": 16773824, "add": true }
     ]
   }
 }

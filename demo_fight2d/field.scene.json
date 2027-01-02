@@ -189,6 +189,7 @@
       }
     },
     "render2d": {
+      "mode": "isometric",
       "ground": [[16, 8], [-16, 8]],
       "up": [0, -19.6],
       "zoom": 1,
@@ -271,7 +272,7 @@
       },
       "mods": { "behaviors": ["shapes2d"], "spaces": ["shapes2d"], "faces": ["shapes2d"] }
     },
-    "particle2d": { "effects": "effects", "hold": 0.2 },
+    "particle2d": { "effects": "effects", "hold": 0.2, "near": 8.5, "mods": { "solids": ["shapes2d"] } },
     "fight2d": {
       "kinds": {
         "player": {
