@@ -1,0 +1,75 @@
+{
+  "world": {
+    "defs": "demo_smash2d",
+    "here": "site",
+    "next": "street",
+    "loader": {
+      "assets": {
+        "demo_smash2d": {"type": "json", "url": "/games/demo_smash2d/assets/demo_smash2d.json", "preload": true},
+        "site": {"type": "json", "url": "/games/demo_smash2d/assets/site.smash2d.json", "preload": true},
+        "ground": {"type": "json", "url": "/games/demo_smash2d/assets/site.shapes2d.json", "preload": true}
+      }
+    },
+    "render2d": {
+      "mode": "side",
+      "ground": [[34, 0], [0, 34]],
+      "up": [0, -34],
+      "zoom": 1,
+      "look": [0, -4.6],
+      "background": "#a8c4d6",
+      "fit": "contain",
+      "layers": ["lands", "town", "ball"]
+    },
+    "shapes2d": {
+      "kinds": {
+        "ground": {"shape": {"box": {"size": [60, 8]}}, "look": {"layer": "lands", "colour": "#6b6355", "edge": "#4a4438"}},
+        "ball": {"shape": {"circle": {"radius": 0.75, "sides": 24}}, "look": {"layer": "ball", "colour": "#2f3339", "edge": "#15171a"}}
+      },
+      "shapes": ["ground"]
+    },
+    "gpgpu2d": {"reach": 40, "mods": {"things": ["shapes2d"], "behaviors": ["shapes2d"]}},
+    "smash2d": {
+      "buildings": "site",
+      "kinds": ["building"],
+      "layer": "town",
+      "hold": 0.25,
+      "light": {"way": [-0.5, -1, 0.5]},
+      "numbers": {
+        "breaks": 0.8,
+        "throws": 0.6,
+        "spread": 1.8,
+        "spins": 7,
+        "holds": 0.5,
+        "waits": 0.35,
+        "resists": 0.35,
+        "leans": 0.35,
+        "crush": 0.5,
+        "gravity": 12,
+        "bounces": 0.25,
+        "slides": 5
+      }
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "shapes2d", "gpgpu2d", "smash2d", "render2d", "ui", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666, "width": 1280, "height": 540},
+    "scenemanager": {"out": {}},
+    "loader": {},
+    "smash2d": {"next": 1, "live": []},
+    "start": {"slot": 0, "pos": [-13, -10.5]},
+    "building": {"building": "block", "pos": [0, 0]},
+    "ball": {"pos": [0, 0], "vel": [0, 0], "was": null},
+    "player": {"seat": 0, "stood": false, "pos": [0, 0], "throttle": 0, "brake": 0, "steer": 0, "rope": 7, "mended": 0}
+  },
+  "actors": [
+    {"is": "scenemanager"},
+    {"is": "loader"},
+    {"is": "smash2d"},
+    {"is": "start", "pos": [-13, -10.5]},
+    {"is": "ball", "pos": [-15, -4]},
+    {"is": "building", "building": "block", "pos": [-5.5, 0]},
+    {"is": "building", "building": "bureau", "pos": [1.5, 0]},
+    {"is": "building", "building": "store", "pos": [9, 0]}
+  ]
+}

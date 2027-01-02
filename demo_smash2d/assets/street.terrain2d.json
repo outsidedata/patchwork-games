@@ -1,0 +1,15 @@
+{
+  "at": [-30, -24],
+  "size": [60, 48],
+  "seed": 3,
+  "materials": {
+    "concrete": {"sheet": "concrete", "metre": 22.63, "rank": 2, "vary": {"size": 5, "by": 0.05}},
+    "sand": {"sheet": "sand", "metre": 22.63, "rank": 1},
+    "rock": {"sheet": "rock", "metre": 22.63, "rank": 0}
+  },
+  "base": "concrete",
+  "rise": [],
+  "paint": [{"material": "sand", "path": [[-30, 20], [30, 20]], "radius": 2, "rough": 1}],
+  "cliff": {"material": "rock", "lip": 0.1, "right": 0.66, "left": 0.84},
+  "scatter": []
+}

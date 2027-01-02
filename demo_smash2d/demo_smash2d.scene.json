@@ -1,0 +1,56 @@
+{
+  "world": {
+    "player": {
+      "actions": {
+        "throttle": {"label": "Throttle and reverse, or the rope", "keys": [["ArrowDown", "s", "Pad6"], ["ArrowUp", "w", "Pad7"]]},
+        "steer": {"label": "Steer, or move the crane", "keys": [["ArrowRight", "d", "Pad15", "PadStickRight"], ["ArrowLeft", "a", "Pad14", "PadStickLeft"]]},
+        "brake": {"label": "Brake", "keys": [" ", "Pad0"]},
+        "blast": {"label": "Explosion before the car", "keys": ["e", "Pad2"]},
+        "reset": {"label": "Everything whole again", "keys": ["r", "Pad3"]},
+        "camera": {"label": "The other camera", "keys": ["c", "Pad9"]},
+        "next": {"label": "Next place", "keys": ["Tab", "Pad8"]}
+      },
+      "deadzone": 0.15,
+      "resolution": 64
+    },
+    "ui": {
+      "panels": {
+        "load": {"anchor": "bottom-left", "at": [28, -24], "size": [420, 96]},
+        "keys": {"anchor": "bottom-right", "at": [-28, -20], "size": [620, 80]},
+        "place": {"anchor": "top-right", "at": [-28, 24], "size": [520, 64]}
+      },
+      "styles": {
+        "big": {
+          "fontFamily": "monospace",
+          "fontSize": 46,
+          "fontWeight": "700",
+          "fill": "#f4f1e8",
+          "stroke": {"color": "#14161a", "width": 4, "join": "round"}
+        },
+        "small": {
+          "fontFamily": "monospace",
+          "fontSize": 17,
+          "fontWeight": "400",
+          "fill": "#f4f1e8",
+          "stroke": {"color": "#14161a", "width": 4, "join": "round"}
+        }
+      }
+    }
+  },
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666},
+    "scenemanager": {
+      "scenes": {
+        "street": {"file": "street.scene.json", "suspend": true},
+        "street_topdown": {"file": "street_topdown.scene.json", "suspend": true},
+        "site": {"file": "site.scene.json", "suspend": true}
+      },
+      "dt": 0.016666666666666666,
+      "entry": "street",
+      "port": 9186
+    }
+  },
+  "actors": [{"is": "scenemanager"}],
+  "plugins": ["scenemanager"],
+  "seats": 1
+}
