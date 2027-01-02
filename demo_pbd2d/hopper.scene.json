@@ -1,0 +1,119 @@
+{
+  "world": {
+    "defs": "demo_pbd2d",
+    "here": "hopper",
+    "next": "yard",
+    "loader": {
+      "assets": {
+        "demo_pbd2d": {"type": "json", "url": "/games/demo_pbd2d/assets/demo_pbd2d.json", "preload": true},
+        "hopper": {"type": "json", "url": "/games/demo_pbd2d/assets/hopper.shapes2d.json", "preload": true}
+      }
+    },
+    "render2d": {
+      "mode": "side",
+      "ground": [[34, 0], [0, 34]],
+      "up": [0, -34],
+      "zoom": 1,
+      "look": [0, 0.2],
+      "background": "#22262e",
+      "fit": "contain",
+      "layers": ["lands", "things", "grains", "over"]
+    },
+    "shapes2d": {
+      "kinds": {
+        "floor": {"shape": {"box": {"size": [1, 1]}}, "look": {"layer": "lands", "colour": "#5b6472", "edge": "#39404b"}},
+        "wall": {"shape": {"box": {"size": [1, 1]}}, "look": {"layer": "lands", "colour": "#5b6472", "edge": "#39404b"}},
+        "shelf": {"shape": {"box": {"size": [1, 1]}}, "look": {"layer": "lands", "colour": "#5b6472", "edge": "#39404b"}},
+        "left": {
+          "shape": {"polygon": {"points": [[-4, -3], [-0.55, 0], [-0.95, 0], [-4.4, -3]]}},
+          "look": {"layer": "lands", "colour": "#5b6472", "edge": "#39404b"}
+        },
+        "right": {
+          "shape": {"polygon": {"points": [[4, -3], [0.55, 0], [0.95, 0], [4.4, -3]]}},
+          "look": {"layer": "lands", "colour": "#5b6472", "edge": "#39404b"}
+        },
+        "paddle": {
+          "shape": {"polygon": {"points": [[-2.1, -0.14], [2.1, -0.14], [2.1, 0.14], [-2.1, 0.14]]}},
+          "look": {"layer": "things", "colour": "#e0923a", "edge": "#b06f26"}
+        },
+        "spout": {"shape": {"box": {"size": [1, 0.5]}}, "look": {"layer": "over", "colour": "#8fa3b8", "edge": "#39404b"}, "activities": []}
+      },
+      "shapes": ["hopper"]
+    },
+    "shipped": {"plugins": ["tipper"]},
+    "gpgpu2d": {"reach": 30, "mods": {"things": ["shapes2d"], "behaviors": ["shapes2d"]}},
+    "pbd2d": {
+      "area": {"at": [0, 7], "size": [24, 16]},
+      "max": 40000,
+      "gravity": 9.8,
+      "substep": 0.0084,
+      "iterations": 4,
+      "most": 0.0334,
+      "friction": 0.6,
+      "seed": 11,
+      "materials": {
+        "dirt": {
+          "colours": ["#6b4a2e", "#7a5636", "#8a6340", "#5c3f27"],
+          "density": 1600,
+          "size": [0.05, 0.085],
+          "grain": {"still": 3, "sliding": 2, "cohesion": 0, "reach": 0.0}
+        },
+        "mud": {
+          "colours": ["#3d2e22", "#4b3a2a", "#443325"],
+          "density": 1800,
+          "size": [0.05, 0.08],
+          "grain": {"still": 0.05, "sliding": 0.03, "cohesion": 0.08, "reach": 0.0075}
+        },
+        "snow": {
+          "colours": ["#c9d6e4", "#d7e1ec", "#e2eaf2"],
+          "density": 400,
+          "size": [0.05, 0.085],
+          "grain": {"still": 1.2, "sliding": 0.9, "cohesion": 0.35, "reach": 0.01}
+        },
+        "sand": {
+          "colours": ["#d9b46a", "#e6c67e", "#cda55a", "#efd594"],
+          "density": 1500,
+          "size": [0.045, 0.07],
+          "grain": {"still": 0.6, "sliding": 0.45, "cohesion": 0, "reach": 0.0}
+        }
+      },
+      "blocks": [
+        {"material": "dirt", "at": [-6, 3], "size": [3, 1.4]},
+        {"material": "snow", "at": [5.5, 4.2], "size": [4, 1.6]},
+        {"material": "mud", "at": [-10.8, 7], "size": [2, 1.6]},
+        {"material": "sand", "at": [0, -3.2], "size": [5, 1.6]}
+      ],
+      "draw": {"layer": "grains", "grow": 1.5, "way": [-0.5, -1, 0], "dark": 0.62, "bright": 1.12, "steps": 5},
+      "mods": {"behaviors": ["pbd2d"], "pours": ["tipper"]}
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "shipped", "shapes2d", "gpgpu2d", "pbd2d", "render2d", "ui", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666, "width": 960, "height": 540},
+    "scenemanager": {"out": {}},
+    "loader": {},
+    "start": {"slot": 0, "pos": [0, -6.6]},
+    "paddle": {"pos": [0, 0], "rot": [1, 0], "angle": 0, "way": 1, "was": null},
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "pos": [0, 0],
+      "throttle": 0,
+      "brake": 0,
+      "steer": 0,
+      "material": 3,
+      "pouring": false,
+      "since": 0,
+      "loads": [],
+      "tipped": 0
+    }
+  },
+  "actors": [
+    {"is": "scenemanager"},
+    {"is": "loader"},
+    {"is": "start", "pos": [0, -6.6]},
+    {"is": "paddle", "pos": [0.2, 3.2]},
+    {"is": "paddle", "pos": [-3.4, 5.2], "way": -1}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "player": {
+    "camera": {"ahead": 0.5, "most": 5, "zoom": [2, 1.5], "speeds": [3, 14], "follows": 0.6, "zooms": 0.35},
+    "pour": {"every": 5, "most": 60, "yard": {"high": 2.6, "ahead": 3.4, "size": [0.9, 0.9, 0.5]}, "hopper": {"size": [0.7, 0.5]}},
+    "spout": {"speed": 5, "from": -9, "to": 9},
+    "materials": ["dirt", "mud", "snow", "sand"]
+  },
+  "paddle": {"turn": 0.9},
+  "hud": {
+    "keys": {
+      "yard": ["W A S D drive   Space brake   E tip a load", "1 dirt  2 mud  3 snow  4 sand   C the other camera", "R start again   Tab next place"],
+      "hopper": ["A D move the spout   E pour", "1 dirt  2 mud  3 snow  4 sand", "R start again   Tab next place"]
+    },
+    "places": {"yard": "the yard", "yard_topdown": "the yard, from above", "hopper": "the hopper"}
+  }
+}
