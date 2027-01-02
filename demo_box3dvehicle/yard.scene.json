@@ -98,6 +98,13 @@
             " ",
             "Pad0"
           ]
+        },
+        "next": {
+          "label": "Next scene",
+          "keys": [
+            "Tab",
+            "Pad8"
+          ]
         }
       },
       "deadzone": 0.15,
@@ -220,7 +227,8 @@
         "sources": [
           "box3dvehicle"
         ],
-        "light": "skydome3d"
+        "light": "skydome3d",
+        "clouds": "clouds3d"
       },
       "attach": [
         {
@@ -274,7 +282,7 @@
         "half": 45,
         "near": 1,
         "far": 1600,
-        "bias": -0.00002,
+        "bias": -2e-05,
         "normalBias": 0.04
       },
       "mods": {
@@ -349,19 +357,37 @@
       }
     },
     "clouds3d": {
-      "look": {
-        "cloudScale": 0.004,
-        "cloudSharp": 0.42,
-        "cloudDrift": 0.01,
-        "cloudShadow": 0.55,
-        "godrays": 1,
-        "cloudLit": 0.35,
-        "cloudShade": 0.55,
-        "lining": 0.8,
-        "cirrusAlpha": 0.5
+      "cover": 0.25,
+      "base": 900,
+      "top": 2300,
+      "size": 1700,
+      "thick": 0.03,
+      "ragged": 0.48,
+      "wind": [
+        10,
+        4
+      ],
+      "churn": 1.5,
+      "seed": 19,
+      "reach": 24000,
+      "light": {
+        "sun": 0.8,
+        "sky": 0.8
+      },
+      "shadow": {
+        "dark": 0.8,
+        "reach": 9000,
+        "map": 384
+      },
+      "draw": {
+        "resolution": 0.35,
+        "step": 12,
+        "grow": 0.04,
+        "rays": 4,
+        "blend": 0.1
       },
       "mods": {
-        "weather": "weather3d"
+        "light": "skydome3d"
       }
     },
     "seed": 1,
@@ -614,7 +640,9 @@
     },
     "supershader3d": {
       "looks": "kit-looks"
-    }
+    },
+    "next": "limits",
+    "here": "yard"
   },
   "plugins": [
     "loader",
@@ -625,8 +653,8 @@
     "box3dvehicle",
     "solids",
     "skydome3d",
-    "weather3d",
     "clouds3d",
+    "weather3d",
     "particle3d",
     "render3d",
     "stats"

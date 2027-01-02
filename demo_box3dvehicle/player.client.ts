@@ -7,7 +7,7 @@
 // The camera is this page's alone: nothing of it is on a row. It follows the bike this seat holds
 // (`holding`, `plugins/player`), read off the rows the page draws: the pivot is the bike's frame, followed
 // across the ground at `followHz` and up and down at `riseHz`; the eye is `back` metres behind the pivot
-// along the heading and `high` above it, and looks at `aim` above it (the `player` definition's `camera`).
+// along the heading and `high` above it, and looks at `aim` above it (the `player` definition's `cameras`, one for each scene, by its `here`).
 // The heading is the frame's forward laid flat and followed at `turnHz` as a vector. The springs are
 // critically damped (the smooth-damp of Game Programming Gems 4, 1.10), and move only on a frame that took
 // a step, by the steps' seconds since they last moved (at most a tenth of a second, after a hidden tab), so
@@ -15,6 +15,7 @@
 // While something else holds render3d's camera (`claimed()`, dev.html's views) it is left alone, and the
 // springs jump to the bike when it is given back. The frame leans and the camera does not: it follows the
 // heading and the position, never the roll.
+import type * as PIXI from 'pixi.js'
 import type * as THREE from 'three'
 import type { Row } from '#engine/engine.ts'
 import type { Plugins } from '#engine/browser.ts'
@@ -24,6 +25,7 @@ import { def } from '#plugins/loader/loader.sim.ts'
 type Camera = { back: number; high: number; aim: number; followHz: number; riseHz: number; turnHz: number }
 type Spring = { x: number; v: number }
 
+const DEGREES = 180 / Math.PI
 let followed = 0
 let last = -1 // the step the camera was last placed on; -1 is none
 let springs: Record<'x' | 'y' | 'z' | 'fx' | 'fz', Spring> | undefined
@@ -44,19 +46,37 @@ function setupOurs(plugins: Plugins) {
   plugins.player.control({
     axis: { pedal: v => ['pedal', v], steer: v => ['steer', v] },
     hold: { brake: v => ['brake', v] },
+    press: { next: ['go'], ...('limits' in plugins.wire.scene.world!.player.actions && { limits: ['limits'], reset: ['reset'] }) },
     analog: ['pedal', 'steer'],
   } satisfies Controls)
+}
+
+// What the `limits` scene writes over the game, by the `hud` of the definitions: whether the car is held in its limits, how far it is
+// tipped, and the keys.
+function written(held: Row | undefined, frame: Row | undefined, plugins: Plugins) {
+  const { ui } = plugins
+  if (!ui || !held || !frame) return
+  const { on, off, keys } = def(plugins.wire, 'hud'), { Text } = ui.PIXI as typeof PIXI, [x, y, z, s] = frame.data.rot as number[]
+  const nose = Math.asin(2 * (x * y + s * z)) * DEGREES, side = Math.atan2(2 * (s * x - y * z), 1 - 2 * (x * x + z * z)) * DEGREES
+  const write = (name: string, style: string, at: number, text: string) => {
+    const t = ui.show('state', name, () => new Text({ text: '', style: ui.style(style) }))
+    t.position.set(0, at)
+    t.text = text
+  }
+  write('state', 'big', 0, `${held.data.limited === false ? off : on}   nose ${Math.round(Math.abs(nose))}°  side ${Math.round(Math.abs(side))}°`)
+  write('keys', 'small', 44, keys)
 }
 
 function tickOurs(row: Row, plugins: Plugins) {
   const n = plugins.wire.n
   const held = holding(plugins.wire.rows)
+  written(held, held && plugins.wire.rows.find(r => r.id === held.data.chassis), plugins)
   const frame = held && plugins.wire.rows.find(r => r.id === held.data.chassis)
   if (!frame || plugins.render3d.claimed() !== undefined) { last = -1; return }
   // A frame that took no step leaves the camera where the last step placed it, for render3d to draw
   // between the steps with the bike.
   if (springs && last >= 0 && n === last && frame.id === followed) return
-  const c = def(plugins.wire, row.kind).camera as Camera
+  const c = def(plugins.wire, row.kind).cameras[plugins.wire.scene.world!.here] as Camera
   const [px, py, pz] = frame.data.pos as number[]
   const [x, y, z, s] = frame.data.rot as number[]
   const fx = 1 - 2 * (y * y + z * z)

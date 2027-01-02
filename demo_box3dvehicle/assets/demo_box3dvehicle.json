@@ -37,7 +37,14 @@
       ]
     }
   },
+  "hud": {
+    "on": "LIMITS ON", "off": "LIMITS OFF",
+    "keys": "WASD drive   SPACE brake   L limits on and off   R start again   TAB the motorcycle"
+  },
   "player": {
-    "camera": { "back": 5, "high": 1.6, "aim": 0.7, "followHz": 4, "riseHz": 2, "turnHz": 2 }
+    "cameras": {
+      "yard": { "back": 5, "high": 1.6, "aim": 0.7, "followHz": 4, "riseHz": 2, "turnHz": 2 },
+      "limits": { "back": 9, "high": 3.6, "aim": 1, "followHz": 4, "riseHz": 2, "turnHz": 1.2 }
+    }
   }
 }

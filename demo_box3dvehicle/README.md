@@ -11,6 +11,12 @@ and packs it (`assets/demo_box3dvehicle.bake.ts`), writing the ride clips' sprin
 the throttle and the brake, A and D or left and right steer, space brakes. A second bike stands parked
 in the yard. `dev.html` has a panel for the time of day and the bike's engine and handling numbers.
 
+## Limits
+
+Tab goes to the other scene, `limits`: demo_imprint3d's hatch on a lane with a wedge that only its left wheels climb, a kicker with its landing and two steep dunes. The car is held in box3dvehicle's tip limits,
+35 degrees of its nose and 25 of its side (`limits` of `world.box3dvehicle.vehicles.hatch` in `limits.scene.json`). L lets go of them and holds it in them again, R starts again. With them off the wedge throws it
+onto its roof; turned on while it lies there, they roll it back onto its wheels. `dev.html?scene=limits` has a slider for each.
+
 ## The yard
 
 What stands in it is shapes3d's (`world.shapes3d.kinds` in `yard.scene.json`), solid to box3d and drawn by solids
@@ -34,4 +40,4 @@ surface, and a ramp that is to be solid has it reach the ground.
 ## Where things are
 
 - `parking.sim.ts`: a bike no seat holds is parked, controls let go and brake held.
-- `player.sim.ts`: the rider, who takes the bike its `start` names and hands it the seat's controls.
+- `player.sim.ts`: the rider or the driver, who takes what its `start` names and hands it the seat's controls.

@@ -83,8 +83,9 @@
       // The bike's numbers, the entry `world.box3dvehicle.vehicles.motorcycle` of the scene: the panel keeps its own copy and lays it
       // into the truth's world and the page's, so the rules and the look read the same numbers. Every one is read each step (the page
       // draws the bike again from the entry when it changes), so a change shows on the next one; the springs' travel and the look are the kit's.
+      const bikeRow = () => room()?.rows.find(r => r.kind === 'box3dvehicle' && ['bike', 'car'].includes(r.data.name))
       const own = structuredClone(room().world.box3dvehicle.vehicles.motorcycle)
-      const bikeRow = () => room()?.rows.find(r => r.kind === 'box3dvehicle' && r.data.name === 'bike')
+      if (own) {
       let timer
       const apply = () => {
         clearTimeout(timer)
@@ -111,6 +112,16 @@
       handling.add(own.balance, 'rate', 0.2, 6, 0.05).name('how fast it leans (rad/s)').onChange(apply)
       const grip = { get v() { return front.wheel.friction }, set v(x) { front.wheel.friction = x; rear.wheel.friction = x } }
       handling.add(grip, 'v', 0.2, 2.5, 0.05).name('tyre grip').onChange(apply)
+      } else {
+        // The car's limits, in degrees, laid into the truth, which reads them every step.
+        const { limits } = room().world.box3dvehicle.vehicles.hatch, folder = gui.addFolder('limits')
+        for (const [key, name] of [['pitch', 'nose (degrees)'], ['roll', 'side (degrees)']]) {
+          const degrees = { get v() { return limits[key] * 180 / Math.PI }, set v(x) { limits[key] = x * Math.PI / 180 } }
+          folder.add(degrees, 'v', 5, 85, 1).name(name)
+        }
+        folder.add(limits, 'hertz', 1, 8, 0.1).name('how hard it is turned back (Hz)')
+        folder.add(limits, 'rate', 0.5, 10, 0.1).name('how fast it is rolled back (rad/s)')
+      }
 
       let last = performance.now(), owed = 0
       const loop = async now => {
