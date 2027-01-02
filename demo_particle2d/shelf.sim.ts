@@ -1,6 +1,6 @@
-// The hall's exhibits. The shelf's definition in `assets/demo_particle2d.json` lists them, each an
-// `effect` of `assets/effects.json` and the point `at` it is thrown from, [x, the hall's floor, its
-// height above the floor], with the `scale`, `dir` and `floor` it gives particle2d when it has them,
+// A scene's exhibits. The shelf's definition in the scene's `defs` lists them, each an
+// `effect` of the scene's effects file and the point `at` it is thrown from, [x, the floor's y, its
+// height above the floor] in the hall and [x, y, h] in the court, with the `scale`, `dir` and `floor` it gives particle2d when it has them,
 // and one of:
 //   stream   the effect runs from the first step on without a break: it is emitted once, its entry's id
 //            kept in the row's `held` by the exhibit's place in the list, and each step after its `life`

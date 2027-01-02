@@ -2,7 +2,8 @@
 // exhibits, each playing its effect from the first step, a kite trailing a comet, and a bouncer that
 // throws up dust where it lands. Every number of a kind is its definition in
 // `assets/demo_particle2d.json`, which the scene's `world.defs` names, and every effect, force generator
-// and driver is in `assets/effects.json`, which `world.particle2d` names. The hall is render2d's world,
+// and driver is in `assets/effects.json`, which `world.particle2d` names. The floor and the plinths are shapes2d's, in
+// `assets/hall.shapes2d.json`. The hall is render2d's world in the mode `side`,
 // whose points are the stage's: x grows to the right and y down, and a height lifts a thing up the screen.
 import type { Scene, Sim } from '#engine/engine.ts'
 import { scenemanager } from '#plugins/scenemanager/scenemanager.sim.ts'

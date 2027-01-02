@@ -1,0 +1,23 @@
+{
+  "kinds": {
+    "slab": { "shape": {"block": {"size": [16, 16], "height": 0.4}}, "look": {"layer": "floor", "colour": "#262a36", "edge": "#3a4152"} },
+    "wall": { "shape": {"block": {"size": [6, 0.5], "height": 1.6}}, "look": {"layer": "things", "colour": "#5b6378", "edge": "#3a4152"} },
+    "plinth": { "shape": {"block": {"size": [1, 1], "height": 0.8}}, "look": {"layer": "things", "colour": "#6b6f86", "edge": "#403e54"} },
+    "crate": { "shape": {"block": {"size": [0.9, 0.9], "height": 0.9}}, "look": {"layer": "things", "colour": "#a87b4a", "edge": "#4a3320"} },
+    "post": { "shape": {"cylinder": {"radius": 0.35, "height": 2.2}}, "look": {"layer": "things", "colour": "#7b8296"} }
+  },
+  "shapes": [
+    { "kind": "slab", "pos": [0, 0, -0.4] },
+    { "kind": "wall", "pos": [4, -7.5] },
+    { "kind": "plinth", "pos": [-6, -6] },
+    { "kind": "plinth", "pos": [4, -5.5] },
+    { "kind": "plinth", "pos": [-6, 6] },
+    { "kind": "plinth", "pos": [0, -6] },
+    { "kind": "crate", "pos": [1.9, -0.6, 0] },
+    { "kind": "crate", "pos": [-1.4, 1.5, 0] },
+    { "kind": "crate", "pos": [-1.4, 1.5, 0.9] },
+    { "kind": "crate", "pos": [0.8, 1.9, 0] },
+    { "kind": "post", "pos": [-1.5, -1.7] },
+    { "kind": "post", "pos": [6.5, 2] }
+  ]
+}

@@ -16,8 +16,8 @@
       // `world.particle2d`'s `hold`, the effects file's `cap`, the file's drivers, and render2d's camera,
       // background and mosaic. `?scene=<scene>` enters that scene. The truths are kept on
       // `window.__scenes` and the page on `window.__page` for the profilers (benchmarking-a-game). The
-      // frame rate is three's stats panel, the stats plugin, at the top left. The hall plays itself from
-      // the first frame, so the seat binds no keys.
+      // frame rate is three's stats panel, the stats plugin, at the top left. Every scene plays itself from
+      // the first frame; Tab goes on to the next. The panel is the entered scene's.
       //
       // The panel tweaks a copy of the scene's `world.particle2d`, laid into the truth's world and the
       // page's a quarter second after the last change, so the server's ledger and the page read the same
@@ -36,12 +36,14 @@
       import { prepared } from '#plugins/loader/loader.sim.ts'
       import GUI from 'lil-gui'
       import { sim } from './demo_particle2d.sim.ts'
-      import { scene as main } from './main.sim.ts'
+      import { imported } from '#engine/browser.ts'
       import file from './demo_particle2d.scene.json'
 
       const clone = v => JSON.parse(JSON.stringify(v))
       const params = new URLSearchParams(location.search)
       file.prefabs.scenemanager.entry = params.get('scene') ?? file.prefabs.scenemanager.entry
+      const entry = file.prefabs.scenemanager.scenes[file.prefabs.scenemanager.entry]
+      const { scene: main } = await imported(new URL(entry.file.replace(/\.scene\.json$/, '.sim.ts'), import.meta.url).href)
       // The file's numbers, as they were, for `reset to the file`.
       const fileOwn = clone(main.world.particle2d)
       const r2 = main.world.render2d
@@ -69,7 +71,7 @@
       // The panel: the scene, chosen from the manager's table, the page loaded again on it. Keys typed
       // into it and the wheel turned over it reach neither this page nor the game.
       const gui = new GUI({ title: 'demo_particle2d dev' })
-      for (const type of ['keydown', 'keyup', 'wheel']) gui.domElement.addEventListener(type, e => e.stopPropagation())
+      for (const type of ['keydown', 'keyup', 'click', 'mousedown', 'contextmenu', 'wheel']) gui.domElement.addEventListener(type, e => e.stopPropagation())
       const chosen = { scene: file.prefabs.scenemanager.entry }
       const reload = (key, value) => {
         const url = new URL(location.href)
@@ -145,10 +147,11 @@
       const r2d = () => client?.plugins.render2d
       const cam = { zoom: r2.zoom ?? 1, x: r2.look[0], y: r2.look[1], background: r2.background, mosaic: 1 }
       rf.add(cam, 'zoom', 0.25, 4, 0.05).onChange(v => r2d()?.zoom(v))
-      rf.add(cam, 'x', 0, 1280, 1).name('look x').onChange(() => r2d()?.look([cam.x, cam.y]))
-      rf.add(cam, 'y', 0, 720, 1).name('look y').onChange(() => r2d()?.look([cam.x, cam.y]))
+      const wide = r2.mode === 'side' ? [1280, 720, 1] : [16, 16, 0.1], from = r2.mode === 'side' ? 0 : -16
+      rf.add(cam, 'x', from, wide[0], wide[2]).name('look x').onChange(() => r2d()?.look([cam.x, cam.y]))
+      rf.add(cam, 'y', from, wide[1], wide[2]).name('look y').onChange(() => r2d()?.look([cam.x, cam.y]))
       rf.addColor(cam, 'background').onChange(v => r2d()?.background(parseInt(v.slice(1), 16)))
-      rf.add(cam, 'mosaic', 1, 16, 1).name('mosaic, px').onChange(v => r2d()?.mosaic(v, r2.layers))
+      rf.add(cam, 'mosaic', 1, 16, 1).name('mosaic, px').onChange(v => r2d()?.mosaic(v, r2.layers.map(l => l.name ?? l)))
       rf.close()
 
       let last = performance.now(), owed = 0
