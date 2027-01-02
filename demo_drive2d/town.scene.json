@@ -1128,6 +1128,55 @@
         ]
       }
     },
+    "sky2d": {
+      "day": 600,
+      "look": [
+        {
+          "at": -18,
+          "sun": "#000000",
+          "sky": "#18203f"
+        },
+        {
+          "at": -9,
+          "sun": "#000000",
+          "sky": "#262e58"
+        },
+        {
+          "at": -3,
+          "sun": "#341a20",
+          "sky": "#464468"
+        },
+        {
+          "at": 0,
+          "sun": "#74341f",
+          "sky": "#575070"
+        },
+        {
+          "at": 5,
+          "sun": "#a55c30",
+          "sky": "#5b5a7c"
+        },
+        {
+          "at": 14,
+          "sun": "#9a7850",
+          "sky": "#69708c"
+        },
+        {
+          "at": 32,
+          "sun": "#8b7f66",
+          "sky": "#74809a"
+        },
+        {
+          "at": 60,
+          "sun": "#85806f",
+          "sky": "#7a7f90"
+        }
+      ],
+      "moon": {
+        "colour": "#1f2c48"
+      },
+      "longest": 4
+    },
     "world2d": {
       "place": "small_town.art",
       "layer": "place",
@@ -1148,26 +1197,8 @@
         "exposure": 0.5,
         "steps": 22,
         "dither": 0.6,
-        "day": {
-          "sun": {
-            "colour": "#fff4dc",
-            "power": 2.6
-          },
-          "sky": {
-            "colour": "#cfe0f2",
-            "power": 1.5
-          }
-        },
-        "night": {
-          "sun": {
-            "colour": "#8cadff",
-            "power": 0.5
-          },
-          "sky": {
-            "colour": "#5a78b8",
-            "power": 0.42
-          }
-        }
+        "sun": 2.6,
+        "sky": 1.5
       },
       "lights": {
         "headlight": {
@@ -1198,6 +1229,7 @@
         }
       },
       "mods": {
+        "sun": "sky2d",
         "doors": "world3d",
         "over": [
           "drive2d"
@@ -1253,6 +1285,7 @@
     "loader",
     "scenemanager",
     "player",
+    "sky2d",
     "world2d",
     "drive2d",
     "render2d",
@@ -1280,8 +1313,7 @@
       "yaw": 0
     },
     "world2d": {
-      "things": null,
-      "night": 1
+      "things": null
     },
     "lamp": {
       "pos": [
@@ -1314,6 +1346,13 @@
       "lit": true,
       "lights": [],
       "holding": []
+    },
+    "sky2d": {
+      "t": 575,
+      "rate": 0,
+      "doy": 172,
+      "lat": 45,
+      "phase": 0.5
     }
   },
   "actors": [
@@ -1331,6 +1370,9 @@
         1
       ],
       "yaw": 0
+    },
+    {
+      "is": "sky2d"
     },
     {
       "is": "world2d"

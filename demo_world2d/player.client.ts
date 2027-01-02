@@ -6,7 +6,7 @@ import type { Binds } from '#plugins/player/player.plugin.ts'
 export function setup(row: Row, plugins: Plugins) {
   if (!row.data.mine) return
   plugins.player.bind({
-    press: { e: ['use'], Pad0: ['use'], t: ['torch'], Pad3: ['torch'], n: ['night'], Pad8: ['night'] },
+    press: { e: ['use'], Pad0: ['use'], t: ['torch'], Pad3: ['torch'], n: ['later', 3], Pad8: ['later', 3] },
     hold: [{ keys: ['Shift', 'Pad10'], send: on => ['run', on] }],
     stick: [{
       keys: [['a', 'ArrowLeft', 'PadStickLeft'], ['d', 'ArrowRight', 'PadStickRight'], ['w', 'ArrowUp', 'PadStickUp'], ['s', 'ArrowDown', 'PadStickDown']],

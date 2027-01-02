@@ -73,9 +73,10 @@
       const room = () => window.__scenes.get(chosen.scene)
 
       // What world2d draws: which of its pictures, which layers are left out of every room, what becomes of an open room's roof and near walls and of what
-      // stands before the hero, and the light. All of it is the page's own copy but the night, which is the truth's row.
+      // stands before the hero, and the light. All of it is the page's own copy but the hour, which is the truth's.
+      const sky = () => room()?.rows.find(r => r.kind === 'sky2d')?.data
       const world = () => page.client?.plugins.wire.scene?.world?.world2d
-      const draw = { show: 'lit', roof: 'hide', near: 'hide', behind: 'window', radius: 30, keep: 0.25, night: 0 }
+      const draw = { show: 'lit', roof: 'hide', near: 'hide', behind: 'window', radius: 30, keep: 0.25, get hour() { return sky() ? (sky().t / room().world.sky2d.day) * 24 : 0 }, set hour(v) { sky().t = (v / 24) * room().world.sky2d.day }, get held() { return sky()?.rate === 0 }, set held(v) { sky().rate = v ? 0 : 1 } }
       const numbers = word => (word === 'window' ? { radius: draw.radius, rim: 8 } : word === 'thin' ? { keep: draw.keep } : {})
       const lay = () => {
         const w = world()
@@ -92,7 +93,8 @@
       open.add(draw, 'radius', 5, 90, 1).name('window radius').onChange(lay)
       open.add(draw, 'keep', 0, 1, 0.05).name('thin keeps').onChange(lay)
       const light = gui.addFolder('light')
-      light.add(draw, 'night', 0, 1, 0.01).onChange(v => { room().rows.find(r => r.kind === 'world2d').data.night = v })
+      light.add(draw, 'hour', 0, 23.99, 0.05).listen()
+      light.add(draw, 'held').name('hold the hour').listen()
       const lit = { get exposure() { return world()?.light.exposure ?? 1 }, set exposure(v) { world().light.exposure = v }, get steps() { return world()?.light.steps ?? 16 }, set steps(v) { world().light.steps = v }, get grain() { return world()?.light.dither ?? 0 }, set grain(v) { world().light.dither = v } }
       light.add(lit, 'exposure', 0.1, 2, 0.01).listen()
       light.add(lit, 'steps', 2, 32, 1).listen()

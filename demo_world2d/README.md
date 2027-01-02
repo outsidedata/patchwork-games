@@ -4,6 +4,8 @@ The demo of world2d (`plugins/world2d`): the library's light lab, a row of rooms
 
 Walking into a room takes its roof off and its near walls down. Walking behind a house opens a hole in it. The people on the street are the solver's own.
 
+A day goes by in eight minutes: [sky2d](../../plugins/sky2d/README.md)'s sun crosses the sky, and its light moves over the walls and across the floors.
+
 ## Keys
 
 | key | gamepad | what |
@@ -12,11 +14,11 @@ Walking into a room takes its roof off and its near walls down. Walking behind a
 | Shift | L3 | run |
 | E | A | open or shut the door before the hero, or pull the lever |
 | T | Y | take the torch out, or put it away |
-| N | Back | day to night, and back |
+| N | Back | three hours on |
 
 ## Files
 
-- `lab.scene.json`: `world.world2d`, the light and what becomes of each layer.
+- `lab.scene.json`: `world.sky2d`, the sun and the sky through the day; `world.world2d`, what becomes of each layer.
 - `assets/demo_world2d.shoot.json`: how the place is shot. `assets/lab.terrain2d.json`: the ground and what grows on it.
 - `assets/demo_world2d.cast.json`: which sheet each of the solver's people is drawn from.
 - `assets/demo_world2d.items.json`: the people, the plants and the ground's materials, in `assets/sheets/`.

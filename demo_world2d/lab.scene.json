@@ -4,385 +4,1421 @@
     "defs": "demo_world2d",
     "loader": {
       "assets": {
-        "demo_world2d": { "type": "json", "url": "/games/demo_world2d/assets/demo_world2d.json", "preload": true },
-        "hero_motion": { "type": "json", "url": "/games/demo_world2d/assets/hero.motion2d.json", "preload": true },
-        "people_motion": { "type": "json", "url": "/games/demo_world2d/assets/people.motion2d.json", "preload": true },
-        "effects": { "type": "json", "url": "/games/demo_world2d/assets/lab.effects.json", "preload": true },
+        "demo_world2d": {
+          "type": "json",
+          "url": "/games/demo_world2d/assets/demo_world2d.json",
+          "preload": true
+        },
+        "hero_motion": {
+          "type": "json",
+          "url": "/games/demo_world2d/assets/hero.motion2d.json",
+          "preload": true
+        },
+        "people_motion": {
+          "type": "json",
+          "url": "/games/demo_world2d/assets/people.motion2d.json",
+          "preload": true
+        },
+        "effects": {
+          "type": "json",
+          "url": "/games/demo_world2d/assets/lab.effects.json",
+          "preload": true
+        },
         "hero": {
           "type": "sheet",
           "url": "/games/demo_world2d/assets/sheets/hero.sheet.json",
           "preload": true,
           "nearest": true,
-          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+          "facing": {
+            "first": 0,
+            "step": 0.125,
+            "mirror": false
+          }
         },
-        "hero.faces": { "type": "texture", "url": "/games/demo_world2d/assets/sheets/hero.faces.png", "preload": true },
+        "hero.faces": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/sheets/hero.faces.png",
+          "preload": true
+        },
         "hero_torch": {
           "type": "sheet",
           "url": "/games/demo_world2d/assets/sheets/hero_torch.sheet.json",
           "preload": true,
           "nearest": true,
-          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+          "facing": {
+            "first": 0,
+            "step": 0.125,
+            "mirror": false
+          }
         },
-        "hero_torch.faces": { "type": "texture", "url": "/games/demo_world2d/assets/sheets/hero_torch.faces.png", "preload": true },
-        "hero_moves": { "type": "json", "url": "/games/demo_world2d/assets/sheets/hero.moves.json", "preload": true },
+        "hero_torch.faces": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/sheets/hero_torch.faces.png",
+          "preload": true
+        },
+        "hero_moves": {
+          "type": "json",
+          "url": "/games/demo_world2d/assets/sheets/hero.moves.json",
+          "preload": true
+        },
         "farmer": {
           "type": "sheet",
           "url": "/games/demo_world2d/assets/sheets/farmer.sheet.json",
           "preload": true,
           "nearest": true,
-          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+          "facing": {
+            "first": 0,
+            "step": 0.125,
+            "mirror": false
+          }
         },
-        "farmer.faces": { "type": "texture", "url": "/games/demo_world2d/assets/sheets/farmer.faces.png", "preload": true },
-        "farmer_moves": { "type": "json", "url": "/games/demo_world2d/assets/sheets/farmer.moves.json", "preload": true },
+        "farmer.faces": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/sheets/farmer.faces.png",
+          "preload": true
+        },
+        "farmer_moves": {
+          "type": "json",
+          "url": "/games/demo_world2d/assets/sheets/farmer.moves.json",
+          "preload": true
+        },
         "oldwoman": {
           "type": "sheet",
           "url": "/games/demo_world2d/assets/sheets/oldwoman.sheet.json",
           "preload": true,
           "nearest": true,
-          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+          "facing": {
+            "first": 0,
+            "step": 0.125,
+            "mirror": false
+          }
         },
-        "oldwoman.faces": { "type": "texture", "url": "/games/demo_world2d/assets/sheets/oldwoman.faces.png", "preload": true },
-        "oldwoman_moves": { "type": "json", "url": "/games/demo_world2d/assets/sheets/oldwoman.moves.json", "preload": true },
+        "oldwoman.faces": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/sheets/oldwoman.faces.png",
+          "preload": true
+        },
+        "oldwoman_moves": {
+          "type": "json",
+          "url": "/games/demo_world2d/assets/sheets/oldwoman.moves.json",
+          "preload": true
+        },
         "blacksmith": {
           "type": "sheet",
           "url": "/games/demo_world2d/assets/sheets/blacksmith.sheet.json",
           "preload": true,
           "nearest": true,
-          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+          "facing": {
+            "first": 0,
+            "step": 0.125,
+            "mirror": false
+          }
         },
-        "blacksmith.faces": { "type": "texture", "url": "/games/demo_world2d/assets/sheets/blacksmith.faces.png", "preload": true },
-        "blacksmith_moves": { "type": "json", "url": "/games/demo_world2d/assets/sheets/blacksmith.moves.json", "preload": true },
+        "blacksmith.faces": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/sheets/blacksmith.faces.png",
+          "preload": true
+        },
+        "blacksmith_moves": {
+          "type": "json",
+          "url": "/games/demo_world2d/assets/sheets/blacksmith.moves.json",
+          "preload": true
+        },
         "juniper": {
           "type": "sheet",
           "url": "/games/demo_world2d/assets/sheets/juniper.sheet.json",
           "preload": true,
           "nearest": true,
-          "facing": { "first": 0.875, "step": 0.5, "mirror": false }
+          "facing": {
+            "first": 0.875,
+            "step": 0.5,
+            "mirror": false
+          }
         },
-        "juniper.faces": { "type": "texture", "url": "/games/demo_world2d/assets/sheets/juniper.faces.png", "preload": true },
+        "juniper.faces": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/sheets/juniper.faces.png",
+          "preload": true
+        },
         "pinyon": {
           "type": "sheet",
           "url": "/games/demo_world2d/assets/sheets/pinyon.sheet.json",
           "preload": true,
           "nearest": true,
-          "facing": { "first": 0.875, "step": 0.5, "mirror": false }
+          "facing": {
+            "first": 0.875,
+            "step": 0.5,
+            "mirror": false
+          }
         },
-        "pinyon.faces": { "type": "texture", "url": "/games/demo_world2d/assets/sheets/pinyon.faces.png", "preload": true },
+        "pinyon.faces": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/sheets/pinyon.faces.png",
+          "preload": true
+        },
         "sagebrush": {
           "type": "sheet",
           "url": "/games/demo_world2d/assets/sheets/sagebrush.sheet.json",
           "preload": true,
           "nearest": true,
-          "facing": { "first": 0.875, "step": 0.5, "mirror": false }
+          "facing": {
+            "first": 0.875,
+            "step": 0.5,
+            "mirror": false
+          }
         },
-        "sagebrush.faces": { "type": "texture", "url": "/games/demo_world2d/assets/sheets/sagebrush.faces.png", "preload": true },
+        "sagebrush.faces": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/sheets/sagebrush.faces.png",
+          "preload": true
+        },
         "rabbitbrush": {
           "type": "sheet",
           "url": "/games/demo_world2d/assets/sheets/rabbitbrush.sheet.json",
           "preload": true,
           "nearest": true,
-          "facing": { "first": 0.875, "step": 0.5, "mirror": false }
+          "facing": {
+            "first": 0.875,
+            "step": 0.5,
+            "mirror": false
+          }
         },
-        "rabbitbrush.faces": { "type": "texture", "url": "/games/demo_world2d/assets/sheets/rabbitbrush.faces.png", "preload": true },
-        "lightlab.art.place2d": { "type": "json", "url": "/games/demo_world2d/assets/lab/lightlab.art.place2d.json", "preload": true },
-        "lightlab.art.solids": { "type": "json", "url": "/games/demo_world2d/assets/lab/lightlab.art.solids.json", "preload": true },
-        "lightlab.art.nav": { "type": "json", "url": "/games/demo_world2d/assets/lab/lightlab.art.nav.json", "preload": true },
-        "lightlab.art.crowd": { "type": "json", "url": "/games/demo_world2d/assets/lab/lightlab.art.crowd.json", "preload": true },
-        "lightlab.art.interactions": { "type": "json", "url": "/games/demo_world2d/assets/lab/lightlab.art.interactions.json", "preload": true },
-        "lightlab.art.0.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.0.colour.png", "preload": true },
-        "lightlab.art.0.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.0.facing.png", "preload": true },
-        "lightlab.art.0.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.0.deep.png", "preload": true },
-        "lightlab.art.0.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.0.light.png", "preload": true },
-        "lightlab.art.1.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.1.colour.png", "preload": true },
-        "lightlab.art.1.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.1.facing.png", "preload": true },
-        "lightlab.art.1.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.1.deep.png", "preload": true },
-        "lightlab.art.1.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.1.light.png", "preload": true },
-        "lightlab.art.2.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.2.colour.png", "preload": true },
-        "lightlab.art.2.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.2.facing.png", "preload": true },
-        "lightlab.art.2.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.2.deep.png", "preload": true },
-        "lightlab.art.2.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.2.light.png", "preload": true },
-        "lightlab.art.3.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.3.colour.png", "preload": true },
-        "lightlab.art.3.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.3.facing.png", "preload": true },
-        "lightlab.art.3.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.3.deep.png", "preload": true },
-        "lightlab.art.3.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.3.light.png", "preload": true },
-        "lightlab.art.4.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.4.colour.png", "preload": true },
-        "lightlab.art.4.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.4.facing.png", "preload": true },
-        "lightlab.art.4.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.4.deep.png", "preload": true },
-        "lightlab.art.4.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.4.light.png", "preload": true },
-        "lightlab.art.5.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.5.colour.png", "preload": true },
-        "lightlab.art.5.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.5.facing.png", "preload": true },
-        "lightlab.art.5.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.5.deep.png", "preload": true },
-        "lightlab.art.5.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.5.light.png", "preload": true },
-        "lightlab.art.6.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.6.colour.png", "preload": true },
-        "lightlab.art.6.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.6.facing.png", "preload": true },
-        "lightlab.art.6.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.6.deep.png", "preload": true },
-        "lightlab.art.6.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.6.light.png", "preload": true },
-        "lightlab.art.7.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.7.colour.png", "preload": true },
-        "lightlab.art.7.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.7.facing.png", "preload": true },
-        "lightlab.art.7.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.7.deep.png", "preload": true },
-        "lightlab.art.7.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.7.light.png", "preload": true },
-        "lightlab.art.8.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.8.colour.png", "preload": true },
-        "lightlab.art.8.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.8.facing.png", "preload": true },
-        "lightlab.art.8.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.8.deep.png", "preload": true },
-        "lightlab.art.8.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.8.light.png", "preload": true },
-        "lightlab.art.9.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.9.colour.png", "preload": true },
-        "lightlab.art.9.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.9.facing.png", "preload": true },
-        "lightlab.art.9.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.9.deep.png", "preload": true },
-        "lightlab.art.9.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.9.light.png", "preload": true },
-        "lightlab.art.10.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.10.colour.png", "preload": true },
-        "lightlab.art.10.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.10.facing.png", "preload": true },
-        "lightlab.art.10.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.10.deep.png", "preload": true },
-        "lightlab.art.10.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.10.light.png", "preload": true },
-        "lightlab.art.11.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.11.colour.png", "preload": true },
-        "lightlab.art.11.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.11.facing.png", "preload": true },
-        "lightlab.art.11.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.11.deep.png", "preload": true },
-        "lightlab.art.11.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.11.light.png", "preload": true },
-        "lightlab.art.12.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.12.colour.png", "preload": true },
-        "lightlab.art.12.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.12.facing.png", "preload": true },
-        "lightlab.art.12.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.12.deep.png", "preload": true },
-        "lightlab.art.12.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.12.light.png", "preload": true },
-        "lightlab.art.13.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.13.colour.png", "preload": true },
-        "lightlab.art.13.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.13.facing.png", "preload": true },
-        "lightlab.art.13.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.13.deep.png", "preload": true },
-        "lightlab.art.13.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.13.light.png", "preload": true },
-        "lightlab.art.14.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.14.colour.png", "preload": true },
-        "lightlab.art.14.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.14.facing.png", "preload": true },
-        "lightlab.art.14.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.14.deep.png", "preload": true },
-        "lightlab.art.14.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.14.light.png", "preload": true },
-        "lightlab.art.15.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.15.colour.png", "preload": true },
-        "lightlab.art.15.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.15.facing.png", "preload": true },
-        "lightlab.art.15.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.15.deep.png", "preload": true },
-        "lightlab.art.15.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.15.light.png", "preload": true },
-        "lightlab.art.16.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.16.colour.png", "preload": true },
-        "lightlab.art.16.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.16.facing.png", "preload": true },
-        "lightlab.art.16.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.16.deep.png", "preload": true },
-        "lightlab.art.16.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.16.light.png", "preload": true },
-        "lightlab.art.17.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.17.colour.png", "preload": true },
-        "lightlab.art.17.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.17.facing.png", "preload": true },
-        "lightlab.art.17.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.17.deep.png", "preload": true },
-        "lightlab.art.17.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.17.light.png", "preload": true },
-        "lightlab.art.18.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.18.colour.png", "preload": true },
-        "lightlab.art.18.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.18.facing.png", "preload": true },
-        "lightlab.art.18.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.18.deep.png", "preload": true },
-        "lightlab.art.18.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.18.light.png", "preload": true },
-        "lightlab.art.19.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.19.colour.png", "preload": true },
-        "lightlab.art.19.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.19.facing.png", "preload": true },
-        "lightlab.art.19.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.19.deep.png", "preload": true },
-        "lightlab.art.19.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.19.light.png", "preload": true },
-        "lightlab.art.20.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.20.colour.png", "preload": true },
-        "lightlab.art.20.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.20.facing.png", "preload": true },
-        "lightlab.art.20.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.20.deep.png", "preload": true },
-        "lightlab.art.20.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.20.light.png", "preload": true },
-        "lightlab.art.21.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.21.colour.png", "preload": true },
-        "lightlab.art.21.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.21.facing.png", "preload": true },
-        "lightlab.art.21.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.21.deep.png", "preload": true },
-        "lightlab.art.21.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.21.light.png", "preload": true },
-        "lightlab.art.22.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.22.colour.png", "preload": true },
-        "lightlab.art.22.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.22.facing.png", "preload": true },
-        "lightlab.art.22.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.22.deep.png", "preload": true },
-        "lightlab.art.22.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.22.light.png", "preload": true },
-        "lightlab.art.23.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.23.colour.png", "preload": true },
-        "lightlab.art.23.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.23.facing.png", "preload": true },
-        "lightlab.art.23.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.23.deep.png", "preload": true },
-        "lightlab.art.23.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.23.light.png", "preload": true },
-        "lightlab.art.24.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.24.colour.png", "preload": true },
-        "lightlab.art.24.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.24.facing.png", "preload": true },
-        "lightlab.art.24.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.24.deep.png", "preload": true },
-        "lightlab.art.24.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.24.light.png", "preload": true },
-        "lightlab.art.25.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.25.colour.png", "preload": true },
-        "lightlab.art.25.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.25.facing.png", "preload": true },
-        "lightlab.art.25.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.25.deep.png", "preload": true },
-        "lightlab.art.25.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.25.light.png", "preload": true },
-        "lightlab.art.26.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.26.colour.png", "preload": true },
-        "lightlab.art.26.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.26.facing.png", "preload": true },
-        "lightlab.art.26.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.26.deep.png", "preload": true },
-        "lightlab.art.26.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.26.light.png", "preload": true },
-        "lightlab.art.27.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.27.colour.png", "preload": true },
-        "lightlab.art.27.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.27.facing.png", "preload": true },
-        "lightlab.art.27.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.27.deep.png", "preload": true },
-        "lightlab.art.27.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.27.light.png", "preload": true },
-        "lightlab.art.28.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.28.colour.png", "preload": true },
-        "lightlab.art.28.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.28.facing.png", "preload": true },
-        "lightlab.art.28.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.28.deep.png", "preload": true },
-        "lightlab.art.28.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.28.light.png", "preload": true },
-        "lightlab.art.29.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.29.colour.png", "preload": true },
-        "lightlab.art.29.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.29.facing.png", "preload": true },
-        "lightlab.art.29.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.29.deep.png", "preload": true },
-        "lightlab.art.29.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.29.light.png", "preload": true },
-        "lightlab.art.30.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.30.colour.png", "preload": true },
-        "lightlab.art.30.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.30.facing.png", "preload": true },
-        "lightlab.art.30.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.30.deep.png", "preload": true },
-        "lightlab.art.30.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.30.light.png", "preload": true },
-        "lightlab.art.31.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.31.colour.png", "preload": true },
-        "lightlab.art.31.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.31.facing.png", "preload": true },
-        "lightlab.art.31.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.31.deep.png", "preload": true },
-        "lightlab.art.31.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.31.light.png", "preload": true },
-        "lightlab.art.32.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.32.colour.png", "preload": true },
-        "lightlab.art.32.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.32.facing.png", "preload": true },
-        "lightlab.art.32.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.32.deep.png", "preload": true },
-        "lightlab.art.32.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.32.light.png", "preload": true },
-        "lightlab.art.33.colour": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.33.colour.png", "preload": true },
-        "lightlab.art.33.facing": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.33.facing.png", "preload": true },
-        "lightlab.art.33.deep": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.33.deep.png", "preload": true },
-        "lightlab.art.33.light": { "type": "texture", "url": "/games/demo_world2d/assets/lab/lightlab.art.33.light.png", "preload": true }
+        "rabbitbrush.faces": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/sheets/rabbitbrush.faces.png",
+          "preload": true
+        },
+        "lightlab.art.place2d": {
+          "type": "json",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.place2d.json",
+          "preload": true
+        },
+        "lightlab.art.solids": {
+          "type": "json",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.solids.json",
+          "preload": true
+        },
+        "lightlab.art.nav": {
+          "type": "json",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.nav.json",
+          "preload": true
+        },
+        "lightlab.art.crowd": {
+          "type": "json",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.crowd.json",
+          "preload": true
+        },
+        "lightlab.art.interactions": {
+          "type": "json",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.interactions.json",
+          "preload": true
+        },
+        "lightlab.art.0.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.0.colour.png",
+          "preload": true
+        },
+        "lightlab.art.0.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.0.facing.png",
+          "preload": true
+        },
+        "lightlab.art.0.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.0.deep.png",
+          "preload": true
+        },
+        "lightlab.art.0.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.0.light.png",
+          "preload": true
+        },
+        "lightlab.art.1.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.1.colour.png",
+          "preload": true
+        },
+        "lightlab.art.1.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.1.facing.png",
+          "preload": true
+        },
+        "lightlab.art.1.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.1.deep.png",
+          "preload": true
+        },
+        "lightlab.art.1.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.1.light.png",
+          "preload": true
+        },
+        "lightlab.art.2.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.2.colour.png",
+          "preload": true
+        },
+        "lightlab.art.2.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.2.facing.png",
+          "preload": true
+        },
+        "lightlab.art.2.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.2.deep.png",
+          "preload": true
+        },
+        "lightlab.art.2.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.2.light.png",
+          "preload": true
+        },
+        "lightlab.art.3.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.3.colour.png",
+          "preload": true
+        },
+        "lightlab.art.3.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.3.facing.png",
+          "preload": true
+        },
+        "lightlab.art.3.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.3.deep.png",
+          "preload": true
+        },
+        "lightlab.art.3.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.3.light.png",
+          "preload": true
+        },
+        "lightlab.art.4.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.4.colour.png",
+          "preload": true
+        },
+        "lightlab.art.4.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.4.facing.png",
+          "preload": true
+        },
+        "lightlab.art.4.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.4.deep.png",
+          "preload": true
+        },
+        "lightlab.art.4.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.4.light.png",
+          "preload": true
+        },
+        "lightlab.art.5.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.5.colour.png",
+          "preload": true
+        },
+        "lightlab.art.5.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.5.facing.png",
+          "preload": true
+        },
+        "lightlab.art.5.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.5.deep.png",
+          "preload": true
+        },
+        "lightlab.art.5.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.5.light.png",
+          "preload": true
+        },
+        "lightlab.art.6.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.6.colour.png",
+          "preload": true
+        },
+        "lightlab.art.6.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.6.facing.png",
+          "preload": true
+        },
+        "lightlab.art.6.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.6.deep.png",
+          "preload": true
+        },
+        "lightlab.art.6.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.6.light.png",
+          "preload": true
+        },
+        "lightlab.art.7.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.7.colour.png",
+          "preload": true
+        },
+        "lightlab.art.7.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.7.facing.png",
+          "preload": true
+        },
+        "lightlab.art.7.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.7.deep.png",
+          "preload": true
+        },
+        "lightlab.art.7.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.7.light.png",
+          "preload": true
+        },
+        "lightlab.art.8.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.8.colour.png",
+          "preload": true
+        },
+        "lightlab.art.8.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.8.facing.png",
+          "preload": true
+        },
+        "lightlab.art.8.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.8.deep.png",
+          "preload": true
+        },
+        "lightlab.art.8.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.8.light.png",
+          "preload": true
+        },
+        "lightlab.art.9.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.9.colour.png",
+          "preload": true
+        },
+        "lightlab.art.9.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.9.facing.png",
+          "preload": true
+        },
+        "lightlab.art.9.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.9.deep.png",
+          "preload": true
+        },
+        "lightlab.art.9.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.9.light.png",
+          "preload": true
+        },
+        "lightlab.art.10.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.10.colour.png",
+          "preload": true
+        },
+        "lightlab.art.10.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.10.facing.png",
+          "preload": true
+        },
+        "lightlab.art.10.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.10.deep.png",
+          "preload": true
+        },
+        "lightlab.art.10.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.10.light.png",
+          "preload": true
+        },
+        "lightlab.art.11.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.11.colour.png",
+          "preload": true
+        },
+        "lightlab.art.11.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.11.facing.png",
+          "preload": true
+        },
+        "lightlab.art.11.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.11.deep.png",
+          "preload": true
+        },
+        "lightlab.art.11.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.11.light.png",
+          "preload": true
+        },
+        "lightlab.art.12.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.12.colour.png",
+          "preload": true
+        },
+        "lightlab.art.12.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.12.facing.png",
+          "preload": true
+        },
+        "lightlab.art.12.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.12.deep.png",
+          "preload": true
+        },
+        "lightlab.art.12.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.12.light.png",
+          "preload": true
+        },
+        "lightlab.art.13.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.13.colour.png",
+          "preload": true
+        },
+        "lightlab.art.13.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.13.facing.png",
+          "preload": true
+        },
+        "lightlab.art.13.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.13.deep.png",
+          "preload": true
+        },
+        "lightlab.art.13.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.13.light.png",
+          "preload": true
+        },
+        "lightlab.art.14.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.14.colour.png",
+          "preload": true
+        },
+        "lightlab.art.14.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.14.facing.png",
+          "preload": true
+        },
+        "lightlab.art.14.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.14.deep.png",
+          "preload": true
+        },
+        "lightlab.art.14.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.14.light.png",
+          "preload": true
+        },
+        "lightlab.art.15.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.15.colour.png",
+          "preload": true
+        },
+        "lightlab.art.15.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.15.facing.png",
+          "preload": true
+        },
+        "lightlab.art.15.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.15.deep.png",
+          "preload": true
+        },
+        "lightlab.art.15.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.15.light.png",
+          "preload": true
+        },
+        "lightlab.art.16.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.16.colour.png",
+          "preload": true
+        },
+        "lightlab.art.16.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.16.facing.png",
+          "preload": true
+        },
+        "lightlab.art.16.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.16.deep.png",
+          "preload": true
+        },
+        "lightlab.art.16.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.16.light.png",
+          "preload": true
+        },
+        "lightlab.art.17.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.17.colour.png",
+          "preload": true
+        },
+        "lightlab.art.17.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.17.facing.png",
+          "preload": true
+        },
+        "lightlab.art.17.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.17.deep.png",
+          "preload": true
+        },
+        "lightlab.art.17.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.17.light.png",
+          "preload": true
+        },
+        "lightlab.art.18.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.18.colour.png",
+          "preload": true
+        },
+        "lightlab.art.18.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.18.facing.png",
+          "preload": true
+        },
+        "lightlab.art.18.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.18.deep.png",
+          "preload": true
+        },
+        "lightlab.art.18.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.18.light.png",
+          "preload": true
+        },
+        "lightlab.art.19.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.19.colour.png",
+          "preload": true
+        },
+        "lightlab.art.19.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.19.facing.png",
+          "preload": true
+        },
+        "lightlab.art.19.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.19.deep.png",
+          "preload": true
+        },
+        "lightlab.art.19.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.19.light.png",
+          "preload": true
+        },
+        "lightlab.art.20.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.20.colour.png",
+          "preload": true
+        },
+        "lightlab.art.20.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.20.facing.png",
+          "preload": true
+        },
+        "lightlab.art.20.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.20.deep.png",
+          "preload": true
+        },
+        "lightlab.art.20.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.20.light.png",
+          "preload": true
+        },
+        "lightlab.art.21.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.21.colour.png",
+          "preload": true
+        },
+        "lightlab.art.21.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.21.facing.png",
+          "preload": true
+        },
+        "lightlab.art.21.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.21.deep.png",
+          "preload": true
+        },
+        "lightlab.art.21.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.21.light.png",
+          "preload": true
+        },
+        "lightlab.art.22.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.22.colour.png",
+          "preload": true
+        },
+        "lightlab.art.22.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.22.facing.png",
+          "preload": true
+        },
+        "lightlab.art.22.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.22.deep.png",
+          "preload": true
+        },
+        "lightlab.art.22.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.22.light.png",
+          "preload": true
+        },
+        "lightlab.art.23.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.23.colour.png",
+          "preload": true
+        },
+        "lightlab.art.23.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.23.facing.png",
+          "preload": true
+        },
+        "lightlab.art.23.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.23.deep.png",
+          "preload": true
+        },
+        "lightlab.art.23.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.23.light.png",
+          "preload": true
+        },
+        "lightlab.art.24.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.24.colour.png",
+          "preload": true
+        },
+        "lightlab.art.24.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.24.facing.png",
+          "preload": true
+        },
+        "lightlab.art.24.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.24.deep.png",
+          "preload": true
+        },
+        "lightlab.art.24.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.24.light.png",
+          "preload": true
+        },
+        "lightlab.art.25.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.25.colour.png",
+          "preload": true
+        },
+        "lightlab.art.25.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.25.facing.png",
+          "preload": true
+        },
+        "lightlab.art.25.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.25.deep.png",
+          "preload": true
+        },
+        "lightlab.art.25.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.25.light.png",
+          "preload": true
+        },
+        "lightlab.art.26.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.26.colour.png",
+          "preload": true
+        },
+        "lightlab.art.26.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.26.facing.png",
+          "preload": true
+        },
+        "lightlab.art.26.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.26.deep.png",
+          "preload": true
+        },
+        "lightlab.art.26.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.26.light.png",
+          "preload": true
+        },
+        "lightlab.art.27.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.27.colour.png",
+          "preload": true
+        },
+        "lightlab.art.27.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.27.facing.png",
+          "preload": true
+        },
+        "lightlab.art.27.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.27.deep.png",
+          "preload": true
+        },
+        "lightlab.art.27.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.27.light.png",
+          "preload": true
+        },
+        "lightlab.art.28.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.28.colour.png",
+          "preload": true
+        },
+        "lightlab.art.28.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.28.facing.png",
+          "preload": true
+        },
+        "lightlab.art.28.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.28.deep.png",
+          "preload": true
+        },
+        "lightlab.art.28.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.28.light.png",
+          "preload": true
+        },
+        "lightlab.art.29.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.29.colour.png",
+          "preload": true
+        },
+        "lightlab.art.29.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.29.facing.png",
+          "preload": true
+        },
+        "lightlab.art.29.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.29.deep.png",
+          "preload": true
+        },
+        "lightlab.art.29.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.29.light.png",
+          "preload": true
+        },
+        "lightlab.art.30.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.30.colour.png",
+          "preload": true
+        },
+        "lightlab.art.30.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.30.facing.png",
+          "preload": true
+        },
+        "lightlab.art.30.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.30.deep.png",
+          "preload": true
+        },
+        "lightlab.art.30.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.30.light.png",
+          "preload": true
+        },
+        "lightlab.art.31.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.31.colour.png",
+          "preload": true
+        },
+        "lightlab.art.31.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.31.facing.png",
+          "preload": true
+        },
+        "lightlab.art.31.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.31.deep.png",
+          "preload": true
+        },
+        "lightlab.art.31.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.31.light.png",
+          "preload": true
+        },
+        "lightlab.art.32.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.32.colour.png",
+          "preload": true
+        },
+        "lightlab.art.32.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.32.facing.png",
+          "preload": true
+        },
+        "lightlab.art.32.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.32.deep.png",
+          "preload": true
+        },
+        "lightlab.art.32.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.32.light.png",
+          "preload": true
+        },
+        "lightlab.art.33.colour": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.33.colour.png",
+          "preload": true
+        },
+        "lightlab.art.33.facing": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.33.facing.png",
+          "preload": true
+        },
+        "lightlab.art.33.deep": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.33.deep.png",
+          "preload": true
+        },
+        "lightlab.art.33.light": {
+          "type": "texture",
+          "url": "/games/demo_world2d/assets/lab/lightlab.art.33.light.png",
+          "preload": true
+        }
       }
     },
     "render2d": {
       "mode": "isometric",
-      "ground": [[16, 8], [-16, 8]],
-      "up": [0, -19.5959],
+      "ground": [
+        [
+          16,
+          8
+        ],
+        [
+          -16,
+          8
+        ]
+      ],
+      "up": [
+        0,
+        -19.5959
+      ],
       "zoom": 1,
-      "look": [9, -4, 0],
-      "layers": ["place", "fire", "marks"],
+      "look": [
+        9,
+        -4,
+        0
+      ],
+      "layers": [
+        "place",
+        "fire",
+        "marks"
+      ],
       "background": "#0b0f12",
       "fit": "integer"
+    },
+    "sky2d": {
+      "day": 480,
+      "look": [
+        {
+          "at": -18,
+          "sun": "#000000",
+          "sky": "#18203f"
+        },
+        {
+          "at": -9,
+          "sun": "#000000",
+          "sky": "#262e58"
+        },
+        {
+          "at": -3,
+          "sun": "#341a20",
+          "sky": "#464468"
+        },
+        {
+          "at": 0,
+          "sun": "#74341f",
+          "sky": "#575070"
+        },
+        {
+          "at": 5,
+          "sun": "#a55c30",
+          "sky": "#5b5a7c"
+        },
+        {
+          "at": 14,
+          "sun": "#9a7850",
+          "sky": "#69708c"
+        },
+        {
+          "at": 32,
+          "sun": "#8b7f66",
+          "sky": "#74809a"
+        },
+        {
+          "at": 60,
+          "sun": "#85806f",
+          "sky": "#7a7f90"
+        }
+      ],
+      "moon": {
+        "colour": "#1f2c48"
+      },
+      "longest": 4
     },
     "world2d": {
       "place": "lightlab.art",
       "layer": "place",
       "near": 0.3,
-      "bodies": { "player": {"turn": 1}, "person": {"turn": 1} },
-      "open": { "roof": {"hide": {}}, "near": {"hide": {}} },
-      "over": { "hide": {} },
-      "behind": { "window": {"radius": 30, "rim": 8} },
+      "bodies": {
+        "player": {
+          "turn": 1
+        },
+        "person": {
+          "turn": 1
+        }
+      },
+      "open": {
+        "roof": {
+          "hide": {}
+        },
+        "near": {
+          "hide": {}
+        }
+      },
+      "over": {
+        "hide": {}
+      },
+      "behind": {
+        "window": {
+          "radius": 30,
+          "rim": 8
+        }
+      },
       "ease": 0.35,
       "light": {
         "exposure": 0.5,
         "steps": 16,
         "dither": 0.2,
-        "day": { "sun": {"colour": "#fff4dc", "power": 2.6}, "sky": {"colour": "#cfe0f2", "power": 1.5} },
-        "night": { "sun": {"colour": "#8cadff", "power": 0.16}, "sky": {"colour": "#5a78b8", "power": 0.14} }
+        "sun": 2.6,
+        "sky": 1.5
       },
-      "lights": { "torch": {"colour": "#ffb060", "power": 3, "reach": 6.5, "decay": 1.6, "flicker": 0.25, "up": 0.1, "out": 0.38, "bone": "LeftHand", "fire": "bracket"} },
+      "lights": {
+        "torch": {
+          "colour": "#ffb060",
+          "power": 3,
+          "reach": 6.5,
+          "decay": 1.6,
+          "flicker": 0.25,
+          "up": 0.1,
+          "out": 0.38,
+          "bone": "LeftHand",
+          "fire": "bracket"
+        }
+      },
       "people": "person",
       "fires": {
         "fantasy/medieval/village/hearth/fire": "hearth",
         "fantasy/medieval/village/torch_bracket/fire": "bracket",
         "historical/old_west/saloon/hanging_lamp/burn": "wick"
       },
-      "mods": { "doors": "world3d", "over": ["item2d"], "burn": "particle2d", "hand": "motion2d" }
+      "mods": {
+        "sun": "sky2d",
+        "doors": "world3d",
+        "over": [
+          "item2d"
+        ],
+        "burn": "particle2d",
+        "hand": "motion2d"
+      }
     },
-    "particle2d": { "effects": "effects", "hold": 0.2 },
-    "item2d": { "items": {"torch": {"held": {"hero": "hero_torch"}}} },
-    "shapes2d": { "floor": 0, "near": 0, "kinds": {}, "mods": {"solids": ["world2d"]} },
+    "particle2d": {
+      "effects": "effects",
+      "hold": 0.2
+    },
+    "item2d": {
+      "items": {
+        "torch": {
+          "held": {
+            "hero": "hero_torch"
+          }
+        }
+      }
+    },
+    "shapes2d": {
+      "floor": 0,
+      "near": 0,
+      "kinds": {},
+      "mods": {
+        "solids": [
+          "world2d"
+        ]
+      }
+    },
     "motion2d": {
       "kinds": {
         "player": {
           "motion": "hero_motion",
-          "anywhere": ["walk"],
+          "anywhere": [
+            "walk"
+          ],
           "turn": 1,
-          "sheets": { "hero": "hero_moves" },
-          "body": { "radius": 0.24, "height": 1.7, "step": 0.35 },
-          "fall": { "gravity": 22, "most": 14 },
+          "sheets": {
+            "hero": "hero_moves"
+          },
+          "body": {
+            "radius": 0.24,
+            "height": 1.7,
+            "step": 0.35
+          },
+          "fall": {
+            "gravity": 22,
+            "most": 14
+          },
           "air": 14,
           "pace": 0.04
         },
         "farmer": {
           "motion": "people_motion",
-          "anywhere": ["walk"],
+          "anywhere": [
+            "walk"
+          ],
           "turn": 1,
-          "sheets": { "farmer": "farmer_moves" },
-          "body": { "radius": 0.24, "height": 1.7, "step": 0.35 },
-          "fall": { "gravity": 22, "most": 14 },
+          "sheets": {
+            "farmer": "farmer_moves"
+          },
+          "body": {
+            "radius": 0.24,
+            "height": 1.7,
+            "step": 0.35
+          },
+          "fall": {
+            "gravity": 22,
+            "most": 14
+          },
           "air": 14,
           "pace": 0.04
         },
         "oldwoman": {
           "motion": "people_motion",
-          "anywhere": ["walk"],
+          "anywhere": [
+            "walk"
+          ],
           "turn": 1,
-          "sheets": { "oldwoman": "oldwoman_moves" },
-          "body": { "radius": 0.24, "height": 1.7, "step": 0.35 },
-          "fall": { "gravity": 22, "most": 14 },
+          "sheets": {
+            "oldwoman": "oldwoman_moves"
+          },
+          "body": {
+            "radius": 0.24,
+            "height": 1.7,
+            "step": 0.35
+          },
+          "fall": {
+            "gravity": 22,
+            "most": 14
+          },
           "air": 14,
           "pace": 0.04
         },
         "blacksmith": {
           "motion": "people_motion",
-          "anywhere": ["walk"],
+          "anywhere": [
+            "walk"
+          ],
           "turn": 1,
-          "sheets": { "blacksmith": "blacksmith_moves" },
-          "body": { "radius": 0.24, "height": 1.7, "step": 0.35 },
-          "fall": { "gravity": 22, "most": 14 },
+          "sheets": {
+            "blacksmith": "blacksmith_moves"
+          },
+          "body": {
+            "radius": 0.24,
+            "height": 1.7,
+            "step": 0.35
+          },
+          "fall": {
+            "gravity": 22,
+            "most": 14
+          },
           "air": 14,
           "pace": 0.04
         },
         "person": {
           "motion": "people_motion",
-          "anywhere": ["walk"],
+          "anywhere": [
+            "walk"
+          ],
           "turn": 1,
-          "sheets": { "farmer": "farmer_moves", "oldwoman": "oldwoman_moves", "blacksmith": "blacksmith_moves" },
-          "body": { "radius": 0.24, "height": 1.7, "step": 0.35 },
-          "fall": { "gravity": 22, "most": 14 },
+          "sheets": {
+            "farmer": "farmer_moves",
+            "oldwoman": "oldwoman_moves",
+            "blacksmith": "blacksmith_moves"
+          },
+          "body": {
+            "radius": 0.24,
+            "height": 1.7,
+            "step": 0.35
+          },
+          "fall": {
+            "gravity": 22,
+            "most": 14
+          },
           "air": 14,
           "pace": 0.04
         }
       },
-      "mods": { "behaviors": ["shapes2d"], "spaces": ["shapes2d"], "faces": ["shapes2d"] }
+      "mods": {
+        "behaviors": [
+          "shapes2d"
+        ],
+        "spaces": [
+          "shapes2d"
+        ],
+        "faces": [
+          "shapes2d"
+        ]
+      }
     },
-    "nav3d": { "graphs": {"place": {"asset": "lightlab.art.nav"}} },
+    "nav3d": {
+      "graphs": {
+        "place": {
+          "asset": "lightlab.art.nav"
+        }
+      }
+    },
     "npc2d": {
       "kinds": {
         "farmer": {
-          "motion2d": { "run": "fast" },
+          "motion2d": {
+            "run": "fast"
+          },
           "graph": "place",
-          "sight": { "eye": 1.6, "at": 1.2, "cone": 150, "range": 7, "close": 1.5, "kinds": ["player", "person"] },
-          "notice": { "time": 0.3, "fall": 1 },
+          "sight": {
+            "eye": 1.6,
+            "at": 1.2,
+            "cone": 150,
+            "range": 7,
+            "close": 1.5,
+            "kinds": [
+              "player",
+              "person"
+            ]
+          },
+          "notice": {
+            "time": 0.3,
+            "fall": 1
+          },
           "memory": 3,
           "hearing": 1,
           "think": 1,
-          "react": [0.1, 0.4],
+          "react": [
+            0.1,
+            0.4
+          ],
           "arrive": 0.35,
           "apart": 0.7,
-          "lists": { "folk": ["player", "person"] },
-          "behaviors": { "chain": {"score": 1, "stay": [4, 9]}, "idle": {"score": 0.5, "rest": [2, 5]} }
+          "lists": {
+            "folk": [
+              "player",
+              "person"
+            ]
+          },
+          "behaviors": {
+            "chain": {
+              "score": 1,
+              "stay": [
+                4,
+                9
+              ]
+            },
+            "idle": {
+              "score": 0.5,
+              "rest": [
+                2,
+                5
+              ]
+            }
+          }
         },
         "oldwoman": {
-          "motion2d": { "run": "fast" },
+          "motion2d": {
+            "run": "fast"
+          },
           "graph": "place",
-          "sight": { "eye": 1.6, "at": 1.2, "cone": 150, "range": 7, "close": 1.5, "kinds": ["player", "person"] },
-          "notice": { "time": 0.3, "fall": 1 },
+          "sight": {
+            "eye": 1.6,
+            "at": 1.2,
+            "cone": 150,
+            "range": 7,
+            "close": 1.5,
+            "kinds": [
+              "player",
+              "person"
+            ]
+          },
+          "notice": {
+            "time": 0.3,
+            "fall": 1
+          },
           "memory": 3,
           "hearing": 1,
           "think": 1,
-          "react": [0.1, 0.4],
+          "react": [
+            0.1,
+            0.4
+          ],
           "arrive": 0.35,
           "apart": 0.7,
-          "lists": { "folk": ["player", "person"] },
-          "behaviors": { "chain": {"score": 1, "stay": [4, 9]}, "idle": {"score": 0.5, "rest": [2, 5]} }
+          "lists": {
+            "folk": [
+              "player",
+              "person"
+            ]
+          },
+          "behaviors": {
+            "chain": {
+              "score": 1,
+              "stay": [
+                4,
+                9
+              ]
+            },
+            "idle": {
+              "score": 0.5,
+              "rest": [
+                2,
+                5
+              ]
+            }
+          }
         },
         "blacksmith": {
-          "motion2d": { "run": "fast" },
+          "motion2d": {
+            "run": "fast"
+          },
           "graph": "place",
-          "sight": { "eye": 1.6, "at": 1.2, "cone": 150, "range": 7, "close": 1.5, "kinds": ["player", "person"] },
-          "notice": { "time": 0.3, "fall": 1 },
+          "sight": {
+            "eye": 1.6,
+            "at": 1.2,
+            "cone": 150,
+            "range": 7,
+            "close": 1.5,
+            "kinds": [
+              "player",
+              "person"
+            ]
+          },
+          "notice": {
+            "time": 0.3,
+            "fall": 1
+          },
           "memory": 3,
           "hearing": 1,
           "think": 1,
-          "react": [0.1, 0.4],
+          "react": [
+            0.1,
+            0.4
+          ],
           "arrive": 0.35,
           "apart": 0.7,
-          "lists": { "folk": ["player", "person"] },
-          "behaviors": { "chain": {"score": 1, "stay": [4, 9]}, "idle": {"score": 0.5, "rest": [2, 5]} }
+          "lists": {
+            "folk": [
+              "player",
+              "person"
+            ]
+          },
+          "behaviors": {
+            "chain": {
+              "score": 1,
+              "stay": [
+                4,
+                9
+              ]
+            },
+            "idle": {
+              "score": 0.5,
+              "rest": [
+                2,
+                5
+              ]
+            }
+          }
         }
       },
-      "mods": { "bodies": ["motion2d"], "sight": "shapes2d", "route": "nav3d", "behaviors": ["world2d"] }
+      "mods": {
+        "bodies": [
+          "motion2d"
+        ],
+        "sight": "shapes2d",
+        "route": "nav3d",
+        "behaviors": [
+          "world2d"
+        ]
+      }
     }
   },
-  "plugins": ["loader", "scenemanager", "player", "world2d", "particle2d", "render2d", "stats"],
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "sky2d",
+    "world2d",
+    "particle2d",
+    "render2d",
+    "stats"
+  ],
   "seats": 1,
   "prefabs": {
-    "engine": { "dt": 0.016666666666666666, "width": 480, "height": 270 },
-    "scenemanager": { "out": {} },
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 480,
+      "height": 270
+    },
+    "scenemanager": {
+      "out": {}
+    },
     "loader": {},
-    "particle2d": { "next": 1, "live": [] },
-    "start": { "slot": 0, "pos": [9.08, -4, 0] },
-    "world2d": { "things": null, "night": 0 },
+    "particle2d": {
+      "next": 1,
+      "live": []
+    },
+    "start": {
+      "slot": 0,
+      "pos": [
+        9.08,
+        -4,
+        0
+      ]
+    },
+    "world2d": {
+      "things": null
+    },
+    "sky2d": {
+      "t": 200,
+      "rate": 1,
+      "doy": 172,
+      "lat": 45,
+      "phase": 0.5
+    },
     "player": {
       "seat": 0,
       "stood": false,
-      "pos": [9.08, -4, 0],
-      "vel": [0, 0, 0],
+      "pos": [
+        9.08,
+        -4,
+        0
+      ],
+      "vel": [
+        0,
+        0,
+        0
+      ],
       "facing": 0.25,
       "on": null,
       "grounded": true,
@@ -395,12 +1431,23 @@
       "target": null,
       "down": 0,
       "stop": 0,
-      "stick": [0, 0],
+      "stick": [
+        0,
+        0
+      ],
       "run": false
     },
     "person": {
-      "pos": [9.08, -4, 0],
-      "vel": [0, 0, 0],
+      "pos": [
+        9.08,
+        -4,
+        0
+      ],
+      "vel": [
+        0,
+        0,
+        0
+      ],
       "facing": 0.25,
       "on": null,
       "grounded": true,
@@ -424,5 +1471,30 @@
       "path": []
     }
   },
-  "actors": [{"is": "scenemanager"}, {"is": "loader"}, {"is": "world2d"}, {"is": "particle2d"}, {"is": "start", "slot": 0, "pos": [9.08, -4, 0]}]
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "sky2d"
+    },
+    {
+      "is": "world2d"
+    },
+    {
+      "is": "particle2d"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "pos": [
+        9.08,
+        -4,
+        0
+      ]
+    }
+  ]
 }
