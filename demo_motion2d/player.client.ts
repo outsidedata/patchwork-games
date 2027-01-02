@@ -11,7 +11,7 @@ export function setup(row: Row, plugins: Plugins) {
   plugins.player.bind({
     press: {
       ...key(' ', 'Pad0')('jump'), ...key('e', 'Pad2')('use'), ...key('j', 'Mouse0', 'Pad5')('light'), ...key('k', 'Pad7')('heavy'), ...key('l', 'Pad1')('special'),
-      ...key('t', 'Pad15')('taunt'), ...key('h')('hit'), ...key('x')('die'), g: ['draw'], Pad11: ['draw'], q: ['next', 1], Pad3: ['next', 1], z: ['next', -1], Tab: ['go'], Pad8: ['go'],
+      ...key('t', 'Pad15')('taunt'), h: ['reel'], x: ['fall'], g: ['draw'], Pad11: ['draw'], q: ['next', 1], Pad3: ['next', 1], z: ['next', -1], Tab: ['go'], Pad8: ['go'],
     },
     hold: [{ keys: ['Shift', 'Pad10'], send: on => ['run', on] }, { keys: ['f', 'Mouse2', 'Pad4'], send: on => ['guard', on] }],
     stick: [{

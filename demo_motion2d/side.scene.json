@@ -346,6 +346,45 @@
       },
       "mods": { "behaviors": ["shapes2d"], "spaces": ["shapes2d"], "faces": ["shapes2d"] }
     },
+    "fight2d": {
+      "kinds": {
+        "player": {
+          "motion2d": { "hurt": "hit", "fall": "die", "rise": "rise" },
+          "team": "player",
+          "health": 6,
+          "body": { "tall": 1.7, "wide": 0.35 },
+          "drag": 8,
+          "down": { "from": 99, "knock": 0, "lie": 1.6, "rises": true },
+          "arms": {
+            "fists": { "reach": 0.55, "damage": 1, "knock": 0, "stop": 0.07 },
+            "greatsword": { "reach": 1.3, "damage": 1, "knock": 0, "stop": 0.07 },
+            "swordshield": { "reach": 1.0, "damage": 1, "knock": 0, "stop": 0.07 },
+            "sword": { "reach": 1.0, "damage": 1, "knock": 0, "stop": 0.07 },
+            "axe": { "reach": 1.0, "damage": 1, "knock": 0, "stop": 0.07 },
+            "crossbow": { "reach": 0.7, "damage": 1, "knock": 0, "stop": 0.07, "shot": "bolt", "from": "LeftHand" },
+            "handbow": { "reach": 0.5, "damage": 1, "knock": 0, "stop": 0.07, "shot": "bolt", "from": "RightHand" },
+            "bow": { "reach": 0.6, "damage": 1, "knock": 0, "stop": 0.07, "shot": "bolt", "from": "LeftHand" },
+            "torch": { "reach": 0.8, "damage": 1, "knock": 0, "stop": 0.07 },
+            "staff": { "reach": 0.6, "damage": 1, "knock": 0, "stop": 0.07, "shot": "spark", "from": "RightHand" }
+          }
+        },
+        "dummy": {
+          "motion2d": { "hurt": "hit", "fall": "die", "rise": "rise" },
+          "team": "dummy",
+          "health": 6,
+          "body": { "tall": 1.7, "wide": 0.35 },
+          "drag": 8,
+          "down": { "from": 99, "knock": 0, "lie": 1.6, "rises": true },
+          "arms": {}
+        }
+      },
+      "shots": {
+        "bolt": { "speed": 16, "life": 1.2, "damage": 1, "knock": 0, "stop": 0.05, "colour": "#e8dcc0", "long": 9, "thick": 1 },
+        "spark": { "speed": 9, "life": 1.2, "damage": 1, "knock": 0, "stop": 0.05, "colour": "#8fd8ff", "long": 4, "thick": 4 }
+      },
+      "mods": { "behaviors": ["motion2d"], "solid": "shapes2d" },
+      "layer": "bodies"
+    },
     "render2d": {
       "ground": [[34, 0], [0, 34]],
       "up": [0, -34],
@@ -425,7 +464,7 @@
       "shapes": ["level"]
     }
   },
-  "plugins": ["loader", "scenemanager", "player", "sprite2d", "shapes2d", "render2d", "stats"],
+  "plugins": ["loader", "scenemanager", "player", "sprite2d", "shapes2d", "fight2d", "render2d", "stats"],
   "seats": 1,
   "prefabs": {
     "engine": { "dt": 0.016666666666666666, "width": 480, "height": 270 },
@@ -446,13 +485,16 @@
       "markers": [],
       "windows": [],
       "stop": 0,
+      "health": 6,
+      "weapon": null,
+      "shove": null,
+      "down": 0,
+      "met": [],
       "stick": [0, 0],
       "run": false,
       "guard": false,
-      "weapon": null,
       "holding": [],
-      "target": null,
-      "struck": false
+      "target": null
     },
     "dummy": {
       "pos": [0, 0],
@@ -465,10 +507,14 @@
       "markers": [],
       "windows": [],
       "stop": 0,
-      "holding": [],
-      "health": 6
+      "health": 6,
+      "weapon": null,
+      "shove": null,
+      "down": 0,
+      "met": [],
+      "holding": []
     },
-    "shot": { "pos": [0, 0], "way": [1, 0], "look": "bolt", "age": 0 },
+    "shot": { "pos": [0, 0], "way": [1], "shot": "bolt", "by": 0, "team": "", "age": 0 },
     "crate": { "pos": [0, 0], "facing": 0 },
     "barrel": { "pos": [0, 0], "facing": 0 },
     "chair": { "pos": [0, 0], "facing": 0 },

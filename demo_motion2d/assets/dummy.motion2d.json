@@ -1,14 +1,14 @@
 {
   "clips": { "uahit": {"ms": 450}, "uadeath": {"ms": 1400}, "uagetup": {"ms": 2200} },
-  "buffer": { "hold": 0.1, "cancel": {"hit": {"hit": 0.1, "die": 0}, "die": {"*": "100%"}} },
+  "buffer": { "hold": 0.1, "cancel": {} },
   "activities": {
     "walk": {
       "motions": {
         "stand": { "clips": ["idle"], "when": ["ground"] },
         "fall": { "clips": ["idle"], "when": ["!ground"] },
-        "hit": { "clips": ["uahit"], "press": "hit" },
-        "die": { "clips": ["uadeath"], "press": "die", "then": "getup" },
-        "getup": { "clips": ["uagetup"], "from": ["die"] }
+        "hit": { "clips": ["uahit"], "press": "hit", "cuts": true },
+        "die": { "clips": ["uadeath"], "press": "die", "cuts": true, "stay": true },
+        "getup": { "clips": ["uagetup"], "press": "rise", "cuts": true }
       }
     }
   }

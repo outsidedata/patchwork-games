@@ -81,8 +81,7 @@
       "special": { "use": "strike", "*": "85%" },
       "use": { "*": "75%" },
       "draw": { "*": "60%" },
-      "hit": { "*": "70%", "die": 0 },
-      "die": { "*": "100%" }
+      "hit": { "*": "70%" }
     }
   },
   "activities": {
@@ -125,9 +124,9 @@
         "backstep": { "clips": ["uastepback"], "press": "use", "when": ["ground", "!near", "still"], "from": ["stand", "walk", "run", "guard"] },
         "taunt": { "clips": ["uataunt"], "press": "taunt", "when": ["ground", "!armed"], "from": ["stand", "walk", "run", "guard"] },
         "finisher": { "clips": ["uauppercut"], "press": "heavy", "when": ["ground", "!armed"], "from": ["light3"], "warp": {"until": "strike", "reach": 0.6, "short": 0.6} },
-        "hit": { "clips": ["uahit"], "press": "hit" },
-        "die": { "clips": ["uadeath"], "press": "die", "then": "getup" },
-        "getup": { "clips": ["uagetup"], "from": ["die"] }
+        "hit": { "clips": ["uahit"], "press": "hit", "cuts": true },
+        "die": { "clips": ["uadeath"], "press": "die", "cuts": true, "stay": true },
+        "getup": { "clips": ["uagetup"], "press": "rise", "cuts": true }
       }
     },
     "greatsword": {

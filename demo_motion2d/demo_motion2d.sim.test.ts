@@ -94,7 +94,7 @@ describe.each(['side', 'field'])('%s', scene => {
     keys.key('heavy')
     await run(1)
     expect(dummy.data.play.motion).toBe('die')
-    await run(5)
+    await run(6)
     expect(dummy.data.health).toBe(6)
   })
 

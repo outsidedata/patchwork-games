@@ -33,6 +33,7 @@ On the ledge, up climbs onto it and down lets go.
 - `assets/demo_motion2d.items.json`: every sheet, the hero's by weapon and what each holds, and the props.
   `yarn bake demo_motion2d` draws them into `assets/sheets/`.
 - `assets/side.shapes2d.json`, `assets/field.shapes2d.json`: the ground, the walls and the stations.
-- `player.sim.ts`: the weapons, where a blow lands and what a shot is.
+- `side.scene.json`, `field.scene.json`: `world.fight2d`, each weapon's reach and the shots.
+- `player.sim.ts`: the hero, its weapons and its keys.
 
 `yarn dev`, then `localhost:5173/games/demo_motion2d/index.html`, or `dev.html?scene=field` for the testbed.

@@ -2,10 +2,10 @@
 import type { Kind, Scene, Sim } from '#engine/engine.ts'
 import { scenemanager } from '#plugins/scenemanager/scenemanager.sim.ts'
 import { loader } from '#plugins/loader/loader.sim.ts'
+import { shot } from '#plugins/fight2d/fight2d.sim.ts'
 import { player } from './player.sim.ts'
 import { start } from './start.sim.ts'
 import { dummy } from './dummy.sim.ts'
-import { shot } from './shot.sim.ts'
 import { lift } from './lift.sim.ts'
 import file from './side.scene.json' with { type: 'json' }
 
