@@ -1,0 +1,28 @@
+// The seat's keys and its camera; sprite2d draws the hero and terrain2d the land.
+import type { Row } from '#engine/engine.ts'
+import type { Plugins } from '#engine/browser.ts'
+import type { Binds } from '#plugins/player/player.plugin.ts'
+import { def } from '#plugins/loader/loader.sim.ts'
+
+export function setup(row: Row, plugins: Plugins) {
+  if (!row.data.mine) return
+  const flat = row.data.view === 'hills'
+  plugins.player.bind({
+    press: { ' ': ['key', 'jump'], Pad0: ['key', 'jump'], e: ['key', 'roll'], Pad2: ['key', 'roll'], Tab: ['go'], Pad8: ['go'] },
+    hold: [{ keys: ['Shift', 'Pad10'], send: on => ['run', on] }],
+    stick: [{
+      keys: [['a', 'ArrowLeft', 'PadStickLeft'], ['d', 'ArrowRight', 'PadStickRight'], ['w', 'ArrowUp', 'PadStickUp'], ['s', 'ArrowDown', 'PadStickDown']],
+      send: (x, y) => ['move', ...(flat ? [x, y] : plugins.render2d.along([x, y]))] as [string, number, number],
+    }],
+  } satisfies Binds)
+}
+
+export function tick(row: Row, plugins: Plugins) {
+  if (!row.data.mine) return
+  const { pos, view } = row.data
+  plugins.render2d.look(view === 'hills' ? [pos[0], pos[1] - def(plugins.wire, 'camera').hills.up] : pos)
+}
+
+export function remove(plugins: Plugins) {
+  plugins.player.unbind()
+}

@@ -1,0 +1,796 @@
+{
+  "world": {
+    "seed": 8,
+    "defs": "demo_npc2d",
+    "loader": {
+      "assets": {
+        "demo_npc2d": { "type": "json", "url": "/games/demo_npc2d/assets/demo_npc2d.json", "preload": true },
+        "land": { "type": "json", "url": "/games/demo_npc2d/assets/village.terrain2d.json", "preload": true },
+        "effects": { "type": "json", "url": "/games/demo_npc2d/assets/village.effects.json", "preload": true },
+        "nav": { "type": "json", "url": "/games/demo_npc2d/assets/village.nav.json", "preload": true },
+        "hero_motion": { "type": "json", "url": "/games/demo_npc2d/assets/hero.motion2d.json", "preload": true },
+        "people_motion": { "type": "json", "url": "/games/demo_npc2d/assets/people.motion2d.json", "preload": true },
+        "guard_motion": { "type": "json", "url": "/games/demo_npc2d/assets/guard.motion2d.json", "preload": true },
+        "brute_motion": { "type": "json", "url": "/games/demo_npc2d/assets/brute.motion2d.json", "preload": true },
+        "hero_field": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/hero_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_moves": { "type": "json", "url": "/games/demo_npc2d/assets/sheets/hero_field.moves.json", "preload": true },
+        "hero_field_sword": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/hero_field_sword.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_shield": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/hero_field_shield.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_swordshield": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/hero_field_swordshield.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_swordshield_moves": { "type": "json", "url": "/games/demo_npc2d/assets/sheets/hero_field_swordshield.moves.json", "preload": true },
+        "hero_field_swordshield_sword": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/hero_field_swordshield_sword.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_swordshield_shield": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/hero_field_swordshield_shield.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "brute": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/brute.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "brute_moves": { "type": "json", "url": "/games/demo_npc2d/assets/sheets/brute.moves.json", "preload": true },
+        "guard": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/guard.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "guard_moves": { "type": "json", "url": "/games/demo_npc2d/assets/sheets/guard.moves.json", "preload": true },
+        "guard_sword": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/guard_sword.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "guard_shield": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/guard_shield.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "farmer": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/farmer.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "farmer_moves": { "type": "json", "url": "/games/demo_npc2d/assets/sheets/farmer.moves.json", "preload": true },
+        "farmer_torch": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/farmer_torch.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "oldwoman": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/oldwoman.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "oldwoman_moves": { "type": "json", "url": "/games/demo_npc2d/assets/sheets/oldwoman.moves.json", "preload": true },
+        "oldwoman_crook": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/oldwoman_crook.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "blacksmith": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/blacksmith.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "blacksmith_moves": { "type": "json", "url": "/games/demo_npc2d/assets/sheets/blacksmith.moves.json", "preload": true },
+        "blacksmith_hammer": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/blacksmith_hammer.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "cottage": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/cottage.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.25, "mirror": false }
+        },
+        "mushroom": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/mushroom.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.25, "mirror": false }
+        },
+        "well": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/well.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.25, "mirror": false }
+        },
+        "signpost": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/signpost.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.125, "mirror": false }
+        },
+        "barrel": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/barrel.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0, "mirror": false }
+        },
+        "crate": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/crate.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.25, "mirror": false }
+        },
+        "mailbox": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/mailbox.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.125, "mirror": false }
+        },
+        "turf": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/turf.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "earth": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/earth.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "sand": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/sand.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "cobbles": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/cobbles.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "rubble": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/rubble.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "tree_field": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/tree_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0, "mirror": false }
+        },
+        "juniper_field": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/juniper_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.5, "mirror": false }
+        },
+        "boulder_field": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/boulder_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.25, "mirror": false }
+        },
+        "flowers_field": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/flowers_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.5, "mirror": false }
+        },
+        "tuft_field": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/tuft_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.5, "mirror": false }
+        },
+        "reeds_field": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/reeds_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.5, "mirror": false }
+        },
+        "bell": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/bell.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.25, "mirror": false }
+        },
+        "campfire": {
+          "type": "sheet",
+          "url": "/games/demo_npc2d/assets/sheets/campfire.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0, "mirror": false }
+        }
+      }
+    },
+    "render2d": {
+      "ground": [[16, 8], [-16, 8]],
+      "up": [0, -19.6],
+      "zoom": 1,
+      "look": [0, 4, 0],
+      "layers": ["under", {"name": "things", "sort": true}, "bars"],
+      "background": "#27303a",
+      "fit": "integer"
+    },
+    "terrain2d": { "field": "land", "layers": {"under": "under", "things": "things"}, "near": 8.5, "every": 0.16, "budget": 12 },
+    "shapes2d": {
+      "floor": -500,
+      "near": 8.5,
+      "kinds": {
+        "cottage": { "shape": {"cylinder": {"radius": 2.5, "height": 4}} },
+        "mushroom": { "shape": {"cylinder": {"radius": 1.6, "height": 4}} },
+        "well": { "shape": {"cylinder": {"radius": 0.9, "height": 1}} },
+        "signpost": { "shape": {"cylinder": {"radius": 0.15, "height": 2}} },
+        "barrel": { "shape": {"cylinder": {"radius": 0.33, "height": 0.9}} },
+        "crate": { "shape": {"block": {"size": [0.8, 0.7], "height": 0.6}} },
+        "mailbox": { "shape": {"cylinder": {"radius": 0.15, "height": 1.4}} },
+        "bell": { "shape": {"cylinder": {"radius": 0.3, "height": 2}} },
+        "campfire": { "shape": {"cylinder": {"radius": 0.6, "height": 0.6}} }
+      },
+      "mods": { "solids": ["terrain2d"] }
+    },
+    "sprite2d": {
+      "kinds": {
+        "player": { "layer": "things", "turn": 1, "near": 8.5, "shadow": {"layer": "things", "size": [7, 3.5], "alpha": 0.35, "fade": 0.15} },
+        "farmer": { "layer": "things", "turn": 1, "near": 8.5, "shadow": {"layer": "things", "size": [7, 3.5], "alpha": 0.35, "fade": 0.15} },
+        "oldwoman": { "layer": "things", "turn": 1, "near": 8.5, "shadow": {"layer": "things", "size": [7, 3.5], "alpha": 0.35, "fade": 0.15} },
+        "blacksmith": { "layer": "things", "turn": 1, "near": 8.5, "shadow": {"layer": "things", "size": [7, 3.5], "alpha": 0.35, "fade": 0.15} },
+        "guard": { "layer": "things", "turn": 1, "near": 8.5, "shadow": {"layer": "things", "size": [7, 3.5], "alpha": 0.35, "fade": 0.15} },
+        "brute": { "layer": "things", "turn": 1, "near": 8.5, "shadow": {"layer": "things", "size": [7, 3.5], "alpha": 0.35, "fade": 0.15} }
+      },
+      "mods": { "kinds": ["item2d"], "over": ["item2d"], "land": "shapes2d" }
+    },
+    "item2d": {
+      "items": {
+        "cottage": { "sheet": "cottage" },
+        "mushroom": { "sheet": "mushroom" },
+        "well": { "sheet": "well" },
+        "signpost": { "sheet": "signpost" },
+        "barrel": { "sheet": "barrel" },
+        "crate": { "sheet": "crate" },
+        "mailbox": { "sheet": "mailbox" },
+        "bell": { "sheet": "bell" },
+        "campfire": { "sheet": "campfire" },
+        "sword": { "held": {"hero_field": "hero_field_sword", "hero_field_swordshield": "hero_field_swordshield_sword", "guard": "guard_sword"} },
+        "shield": { "held": {"hero_field": "hero_field_shield", "hero_field_swordshield": "hero_field_swordshield_shield", "guard": "guard_shield"} },
+        "torch": { "held": {"farmer": "farmer_torch"} },
+        "crook": { "held": {"oldwoman": "oldwoman_crook"} },
+        "hammer": { "held": {"blacksmith": "blacksmith_hammer"} }
+      },
+      "kinds": {
+        "cottage": { "item": "cottage", "layer": "things", "turn": 1, "near": 8.5 },
+        "mushroom": { "item": "mushroom", "layer": "things", "turn": 1, "near": 8.5 },
+        "well": { "item": "well", "layer": "things", "turn": 1, "near": 8.5 },
+        "signpost": { "item": "signpost", "layer": "things", "turn": 1, "near": 8.5 },
+        "barrel": { "item": "barrel", "layer": "things", "turn": 1, "near": 8.5 },
+        "crate": { "item": "crate", "layer": "things", "turn": 1, "near": 8.5 },
+        "mailbox": { "item": "mailbox", "layer": "things", "turn": 1, "near": 8.5 },
+        "bell": { "item": "bell", "layer": "things", "turn": 1, "near": 8.5 },
+        "campfire": { "item": "campfire", "layer": "things", "turn": 1, "near": 8.5 }
+      }
+    },
+    "motion2d": {
+      "kinds": {
+        "player": {
+          "motion": "hero_motion",
+          "anywhere": ["walk", "swordshield", "move"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "hero_field": "hero_field_moves", "hero_field_swordshield": "hero_field_swordshield_moves" },
+          "body": { "radius": 0.28, "height": 1.7, "step": 0.35 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 14,
+          "pace": 0.04
+        },
+        "farmer": {
+          "motion": "people_motion",
+          "anywhere": ["walk"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "farmer": "farmer_moves" },
+          "body": { "radius": 0.28, "height": 1.7, "step": 0.35 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 14,
+          "pace": 0.04
+        },
+        "oldwoman": {
+          "motion": "people_motion",
+          "anywhere": ["walk"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "oldwoman": "oldwoman_moves" },
+          "body": { "radius": 0.28, "height": 1.7, "step": 0.35 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 14,
+          "pace": 0.04
+        },
+        "blacksmith": {
+          "motion": "people_motion",
+          "anywhere": ["walk"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "blacksmith": "blacksmith_moves" },
+          "body": { "radius": 0.28, "height": 1.7, "step": 0.35 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 14,
+          "pace": 0.04
+        },
+        "guard": {
+          "motion": "guard_motion",
+          "anywhere": ["walk"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "guard": "guard_moves" },
+          "body": { "radius": 0.28, "height": 1.7, "step": 0.35 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 14,
+          "pace": 0.04
+        },
+        "brute": {
+          "motion": "brute_motion",
+          "anywhere": ["walk"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "brute": "brute_moves" },
+          "body": { "radius": 0.28, "height": 1.7, "step": 0.35 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 14,
+          "pace": 0.04
+        }
+      },
+      "mods": { "behaviors": ["shapes2d"], "spaces": ["shapes2d"], "faces": ["shapes2d"] }
+    },
+    "particle2d": { "effects": "effects", "hold": 0.2 },
+    "fight2d": {
+      "kinds": {
+        "player": {
+          "motion2d": { "hurt": "hurt", "fall": "down", "rise": "rise" },
+          "team": "hero",
+          "health": 20,
+          "body": { "tall": 1.7, "wide": 0.35 },
+          "arms": {
+            "fists": { "reach": 0.5, "damage": 1.5, "knock": 2.5, "stop": 0.07 },
+            "swordshield": {
+              "reach": 0.95,
+              "damage": 2.5,
+              "knock": 2.5,
+              "stop": 0.07,
+              "blows": { "swordshield_sshigh": {"damage": 4.5, "stop": 0.12}, "swordshield_sskick": {"reach": 0.5, "damage": 1, "knock": 7} }
+            }
+          },
+          "drag": 7,
+          "guard": { "share": 0.15, "arc": 150 },
+          "down": { "from": 4, "knock": 4, "lie": 1.6, "rises": true },
+          "blood": "blood",
+          "block": "dust"
+        },
+        "farmer": {
+          "motion2d": { "hurt": "hurt", "fall": "down", "rise": "rise" },
+          "team": "village",
+          "health": 4,
+          "body": { "tall": 1.7, "wide": 0.35 },
+          "arms": {},
+          "drag": 7,
+          "down": { "from": 4, "knock": 4, "lie": 3, "rises": true },
+          "blood": "blood",
+          "block": "dust"
+        },
+        "oldwoman": {
+          "motion2d": { "hurt": "hurt", "fall": "down", "rise": "rise" },
+          "team": "village",
+          "health": 4,
+          "body": { "tall": 1.7, "wide": 0.35 },
+          "arms": {},
+          "drag": 7,
+          "down": { "from": 4, "knock": 4, "lie": 3, "rises": true },
+          "blood": "blood",
+          "block": "dust"
+        },
+        "blacksmith": {
+          "motion2d": { "hurt": "hurt", "fall": "down", "rise": "rise" },
+          "team": "village",
+          "health": 4,
+          "body": { "tall": 1.7, "wide": 0.35 },
+          "arms": {},
+          "drag": 7,
+          "down": { "from": 4, "knock": 4, "lie": 3, "rises": true },
+          "blood": "blood",
+          "block": "dust"
+        },
+        "guard": {
+          "motion2d": { "hurt": "hurt", "fall": "down", "rise": "rise" },
+          "team": "village",
+          "health": 12,
+          "body": { "tall": 1.7, "wide": 0.35 },
+          "arms": { "sword": {"reach": 0.95, "damage": 2, "knock": 2.5, "stop": 0.07} },
+          "drag": 7,
+          "guard": { "share": 0.2, "arc": 140 },
+          "down": { "from": 4, "knock": 4, "lie": 5, "rises": true },
+          "blood": "blood",
+          "block": "dust"
+        },
+        "brute": {
+          "motion2d": { "hurt": "hurt", "fall": "down", "rise": "rise" },
+          "team": "bandits",
+          "health": 10,
+          "body": { "tall": 1.7, "wide": 0.35 },
+          "arms": { "fists": {"reach": 0.5, "damage": 2, "knock": 3.5, "stop": 0.08, "blows": {"uakick": {"damage": 4}}} },
+          "drag": 7,
+          "down": { "from": 4, "knock": 4, "lie": 1.6, "rises": false },
+          "blood": "blood",
+          "block": "dust"
+        }
+      },
+      "layer": "things",
+      "near": 8.5,
+      "bars": { "layer": "bars", "size": [22, 3], "over": 8, "hold": 4, "full": "#63c74d", "low": "#e43b44", "back": "#1a1c2c" },
+      "mods": { "behaviors": ["motion2d"], "effect": "particle2d", "solid": "shapes2d" }
+    },
+    "nav3d": { "graphs": {"village": {"asset": "nav"}} },
+    "npc2d": {
+      "kinds": {
+        "farmer": {
+          "motion2d": { "run": "fast" },
+          "graph": "village",
+          "sight": { "eye": 1.6, "at": 1.2, "cone": 150, "range": 8, "close": 1.6, "kinds": ["player", "brute", "oldwoman", "farmer", "blacksmith"] },
+          "notice": { "time": 0.5, "fall": 1.5 },
+          "memory": 9,
+          "hearing": 1,
+          "think": 0.7,
+          "react": [0.1, 0.4],
+          "arrive": 0.4,
+          "apart": 0.8,
+          "lists": { "fears": ["armed", "brute"], "minds": ["armed", "brute"], "folk": ["player", "farmer", "oldwoman", "blacksmith"] },
+          "behaviors": {
+            "wander": { "score": 1, "within": 6, "rest": [2, 5] },
+            "watch": { "score": 1.5, "at": "folk", "within": 1.8 },
+            "flee": { "score": 6, "from": "fears", "far": 9, "run": true }
+          }
+        },
+        "oldwoman": {
+          "motion2d": { "run": "fast" },
+          "graph": "village",
+          "sight": { "eye": 1.6, "at": 1.2, "cone": 150, "range": 8, "close": 1.6, "kinds": ["player", "brute", "oldwoman", "farmer", "blacksmith"] },
+          "notice": { "time": 0.5, "fall": 1.5 },
+          "memory": 9,
+          "hearing": 1,
+          "think": 0.7,
+          "react": [0.1, 0.4],
+          "arrive": 0.4,
+          "apart": 0.8,
+          "lists": { "fears": ["armed", "brute"], "minds": ["armed", "brute"], "folk": ["player", "farmer", "oldwoman", "blacksmith"] },
+          "behaviors": {
+            "wander": { "score": 1, "within": 5, "rest": [3, 7] },
+            "watch": { "score": 1.5, "at": "folk", "within": 1.8 },
+            "flee": { "score": 6, "from": "fears", "far": 9, "run": true }
+          }
+        },
+        "blacksmith": {
+          "motion2d": { "run": "fast" },
+          "graph": "village",
+          "sight": { "eye": 1.6, "at": 1.2, "cone": 150, "range": 8, "close": 1.6, "kinds": ["player", "brute", "oldwoman", "farmer", "blacksmith"] },
+          "notice": { "time": 0.5, "fall": 1.5 },
+          "memory": 9,
+          "hearing": 1,
+          "think": 0.7,
+          "react": [0.1, 0.4],
+          "arrive": 0.4,
+          "apart": 0.8,
+          "lists": { "fears": ["armed", "brute"], "minds": ["armed", "brute"], "folk": ["player", "farmer", "oldwoman", "blacksmith"] },
+          "behaviors": {
+            "wander": { "score": 1, "within": 3, "rest": [3, 8] },
+            "watch": { "score": 1.5, "at": "folk", "within": 1.8 },
+            "flee": { "score": 6, "from": "fears", "far": 9, "run": true }
+          }
+        },
+        "guard": {
+          "motion2d": { "run": "fast" },
+          "graph": "village",
+          "sight": { "eye": 1.6, "at": 1.2, "cone": 120, "range": 10, "close": 1.6, "kinds": ["player", "brute"] },
+          "notice": { "time": 0.5, "fall": 1.5 },
+          "memory": 9,
+          "hearing": 1,
+          "think": 0.7,
+          "react": [0.1, 0.4],
+          "arrive": 0.4,
+          "apart": 0.8,
+          "lists": { "foes": ["armed", "brute"], "minds": ["armed", "brute"], "calls": ["bell"] },
+          "behaviors": {
+            "patrol": { "score": 1, "rest": [1, 2.5] },
+            "fight": { "score": 6, "at": "foes", "near": 0.8, "far": 1.5, "run": true, "every": [0.9, 1.8], "chain": 0.6, "guards": 0.6, "key": "light" },
+            "look": { "as": "search", "score": 4, "at": "foes", "rest": [2, 3], "run": true },
+            "answer": { "as": "search", "score": 3, "at": "calls", "rest": [2, 3], "run": true }
+          }
+        },
+        "brute": {
+          "motion2d": { "run": "fast" },
+          "graph": "village",
+          "sight": { "eye": 1.6, "at": 1.2, "cone": 110, "range": 8, "close": 1.6, "kinds": ["player", "farmer", "oldwoman", "blacksmith", "guard"] },
+          "notice": { "time": 0.5, "fall": 1.5 },
+          "memory": 9,
+          "hearing": 1,
+          "think": 0.7,
+          "react": [0.1, 0.4],
+          "arrive": 0.4,
+          "apart": 0.8,
+          "lists": { "foes": ["player", "armed", "farmer", "oldwoman", "blacksmith", "guard"], "minds": ["player", "armed", "farmer", "oldwoman", "blacksmith", "guard"] },
+          "behaviors": {
+            "wander": { "score": 1, "within": 3, "rest": [2, 6] },
+            "raid": { "as": "patrol", "score": 2, "rest": [6, 12] },
+            "fight": { "score": 6, "at": "foes", "near": 0.7, "far": 1.3, "run": true, "every": [1.2, 2.2], "chain": 0.5, "guards": 0, "key": "light" },
+            "look": { "as": "search", "score": 4, "at": "foes", "rest": [1.5, 2.5], "run": false }
+          }
+        }
+      },
+      "marks": { "layer": "bars", "over": 2.1, "hold": 1.2, "seen": "#ffd23f", "lost": "#8fd8ff", "back": "#1a1c2c" },
+      "mods": { "bodies": ["motion2d"], "sight": "shapes2d", "route": "nav3d", "behaviors": ["fight2d"] }
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "sprite2d", "terrain2d", "fight2d", "npc2d", "particle2d", "render2d", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": { "dt": 0.016666666666666666, "width": 480, "height": 270 },
+    "scenemanager": { "out": {} },
+    "loader": {},
+    "particle2d": { "next": 1, "live": [] },
+    "start": { "slot": 0, "pos": [0, 0, 0] },
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stop": 0,
+      "holding": [],
+      "weapon": null,
+      "health": 20,
+      "shove": null,
+      "down": 0,
+      "met": [],
+      "guard": false,
+      "target": null,
+      "seems": "player",
+      "stick": [0, 0],
+      "run": false
+    },
+    "farmer": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stop": 0,
+      "holding": ["torch"],
+      "weapon": null,
+      "health": 4,
+      "shove": null,
+      "down": 0,
+      "met": [],
+      "guard": false,
+      "target": null,
+      "facts": {},
+      "noticing": {},
+      "doing": "",
+      "home": null,
+      "path": []
+    },
+    "oldwoman": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stop": 0,
+      "holding": ["crook"],
+      "weapon": null,
+      "health": 4,
+      "shove": null,
+      "down": 0,
+      "met": [],
+      "guard": false,
+      "target": null,
+      "facts": {},
+      "noticing": {},
+      "doing": "",
+      "home": null,
+      "path": []
+    },
+    "blacksmith": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stop": 0,
+      "holding": ["hammer"],
+      "weapon": null,
+      "health": 4,
+      "shove": null,
+      "down": 0,
+      "met": [],
+      "guard": false,
+      "target": null,
+      "facts": {},
+      "noticing": {},
+      "doing": "",
+      "home": null,
+      "path": []
+    },
+    "guard": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stop": 0,
+      "holding": ["sword", "shield"],
+      "weapon": "sword",
+      "health": 12,
+      "shove": null,
+      "down": 0,
+      "met": [],
+      "guard": false,
+      "target": null,
+      "facts": {},
+      "noticing": {},
+      "doing": "",
+      "home": null,
+      "path": []
+    },
+    "brute": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stop": 0,
+      "holding": [],
+      "weapon": null,
+      "health": 10,
+      "shove": null,
+      "down": 0,
+      "met": [],
+      "guard": false,
+      "target": null,
+      "facts": {},
+      "noticing": {},
+      "doing": "",
+      "home": null,
+      "path": []
+    },
+    "cottage": { "pos": [0, 0, 0], "facing": 0 },
+    "mushroom": { "pos": [0, 0, 0], "facing": 0 },
+    "well": { "pos": [0, 0, 0], "facing": 0 },
+    "signpost": { "pos": [0, 0, 0], "facing": 0 },
+    "barrel": { "pos": [0, 0, 0], "facing": 0 },
+    "crate": { "pos": [0, 0, 0], "facing": 0 },
+    "mailbox": { "pos": [0, 0, 0], "facing": 0 },
+    "bell": { "pos": [0, 0, 0], "facing": 0 },
+    "campfire": { "pos": [0, 0, 0], "facing": 0 },
+    "camp": { "wait": 25, "at": [[-16, -19, 1.6], [-18, -17, 1.6]], "path": [[-12, -8, 0], [-6, -2, 0], [-16, -18, 1.5]] }
+  },
+  "actors": [
+    { "is": "scenemanager" },
+    { "is": "loader" },
+    { "is": "particle2d" },
+    { "is": "start", "pos": [2, 5, 0.2] },
+    { "is": "camp" },
+    { "is": "cottage", "pos": [-6, -6.5, 0], "facing": 0.75 },
+    { "is": "mushroom", "pos": [6.5, -5.5, 0], "facing": 0.75 },
+    { "is": "cottage", "pos": [-9, 7, 0], "facing": 0 },
+    { "is": "well", "pos": [0.5, 0.5, 0], "facing": 0.875 },
+    { "is": "bell", "pos": [3.4, 3, 0], "facing": 0.875 },
+    { "is": "signpost", "pos": [-3.6, 4.2, 0], "facing": 0.75 },
+    { "is": "mailbox", "pos": [3.6, -3.2, 0], "facing": 0.875 },
+    { "is": "barrel", "pos": [-3, -6.6, 0] },
+    { "is": "barrel", "pos": [-2.4, -6, 0] },
+    { "is": "crate", "pos": [8.6, -3.4, 0], "facing": 0.875 },
+    { "is": "crate", "pos": [9.5, -3.6, 0], "facing": 0.625 },
+    { "is": "campfire", "pos": [-16, -18, 1.4] },
+    { "is": "crate", "pos": [-19, -19.5, 1.4], "facing": 0.875 },
+    { "is": "barrel", "pos": [-13.6, -20, 1.4] },
+    { "is": "farmer", "pos": [-4, 10, 0.2] },
+    { "is": "oldwoman", "pos": [-2, 2.5, 0.2] },
+    { "is": "blacksmith", "pos": [6, -1.5, 0.2] },
+    { "is": "guard", "pos": [3, -1, 0.2], "path": [[3, -1, 0], [12, 1, 0], [3, -1, 0], [-7, -2.5, 0], [-10, -6.5, 0]] },
+    { "is": "guard", "pos": [-3, 8, 0.2], "path": [[-3, 8, 0], [-12, 14.5, 0], [-3, 8, 0], [2, 6, 0]] },
+    { "is": "brute", "pos": [-16, -19.5, 1.6], "path": [[-12, -8, 0], [-6, -2, 0], [-16, -18, 1.5]] },
+    { "is": "brute", "pos": [-18, -17, 1.6], "path": [[-14, -16, 1.5], [-18, -20, 1.5]] }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "clips": {
+    "osoutward": { "ms": 850, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "osinward": { "ms": 800, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "sshit": { "ms": 420 },
+    "ssdeath": { "ms": 1200 },
+    "uagetup": { "ms": 1700 }
+  },
+  "buffer": { "hold": 0.2, "cancel": {"light": {"light": "strike+0.1", "*": "100%"}} },
+  "activities": {
+    "walk": {
+      "motions": {
+        "stand": { "clips": ["ssidle"], "when": ["ground", "still", "!guard"] },
+        "walk": { "clips": ["sswalk"], "when": ["ground", "pushed", "!guard"] },
+        "guard": { "clips": ["ssblock"], "when": ["ground", "guard"], "speed": 0 },
+        "fall": { "clips": ["ssidle"], "when": ["!ground"] },
+        "light1": {
+          "clips": ["osoutward"],
+          "press": "light",
+          "when": ["ground"],
+          "from": ["stand", "walk", "guard"],
+          "warp": { "until": "strike", "reach": 0.6, "short": 0.9 }
+        },
+        "light2": { "clips": ["osinward"], "press": "light", "when": ["ground"], "from": ["light1"], "warp": {"until": "strike", "reach": 0.6, "short": 0.9} },
+        "hurt": { "clips": ["sshit"], "press": "hurt", "cuts": true },
+        "down": { "clips": ["ssdeath"], "press": "down", "cuts": true, "stay": true },
+        "rise": { "clips": ["uagetup"], "press": "rise", "cuts": true }
+      }
+    }
+  }
+}

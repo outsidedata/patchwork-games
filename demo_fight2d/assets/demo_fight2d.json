@@ -1,0 +1,21 @@
+{
+  "player": {
+    "order": ["swordshield", "greatsword", "crossbow"],
+    "holds": { "swordshield": ["sword", "shield"], "greatsword": ["greatsword"], "crossbow": ["crossbow"] },
+    "lock": 3
+  },
+  "foe": {
+    "sees": 9,
+    "brute": { "near": 1.1, "far": 1.5, "every": [1.2, 2.4], "chain": 0.5, "guards": 0 },
+    "guard": { "near": 1.2, "far": 1.7, "every": [1, 2.2], "chain": 0.6, "guards": 0.6 },
+    "archer": { "near": 4, "far": 7, "every": [1.6, 2.8], "chain": 0, "guards": 0 }
+  },
+  "waves": {
+    "rest": 2.5,
+    "list": [["brute"], ["guard", "brute"], ["archer", "guard", "brute"], ["guard", "guard", "archer", "brute"]],
+    "holds": { "guard": ["sword", "shield"], "archer": ["bow"], "brute": [] },
+    "weapon": { "guard": "sword", "archer": "bow", "brute": null },
+    "health": { "guard": 8, "archer": 5, "brute": 10 }
+  },
+  "camera": { "side": {"up": 2.3, "low": -1.1} }
+}

@@ -1,0 +1,457 @@
+{
+  "world": {
+    "seed": 3,
+    "defs": "demo_fight2d",
+    "loader": {
+      "assets": {
+        "demo_fight2d": { "type": "json", "url": "/games/demo_fight2d/assets/demo_fight2d.json", "preload": true },
+        "land": { "type": "json", "url": "/games/demo_fight2d/assets/field.terrain2d.json", "preload": true },
+        "effects": { "type": "json", "url": "/games/demo_fight2d/assets/field.effects.json", "preload": true },
+        "hero": { "type": "json", "url": "/games/demo_fight2d/assets/hero.motion2d.json", "preload": true },
+        "brute": { "type": "json", "url": "/games/demo_fight2d/assets/brute.motion2d.json", "preload": true },
+        "guard": { "type": "json", "url": "/games/demo_fight2d/assets/guard.motion2d.json", "preload": true },
+        "archer": { "type": "json", "url": "/games/demo_fight2d/assets/archer.motion2d.json", "preload": true },
+        "hero_field": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/hero_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_moves": { "type": "json", "url": "/games/demo_fight2d/assets/sheets/hero_field.moves.json", "preload": true },
+        "hero_field_sword": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/hero_field_sword.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_shield": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/hero_field_shield.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_greatsword": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/hero_field_greatsword.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_crossbow": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/hero_field_crossbow.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_swordshield": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/hero_field_swordshield.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_swordshield_moves": { "type": "json", "url": "/games/demo_fight2d/assets/sheets/hero_field_swordshield.moves.json", "preload": true },
+        "hero_field_swordshield_sword": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/hero_field_swordshield_sword.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_swordshield_shield": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/hero_field_swordshield_shield.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_greatsword_moves": { "type": "json", "url": "/games/demo_fight2d/assets/sheets/hero_field_greatsword.moves.json", "preload": true },
+        "hero_field_greatsword_greatsword": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/hero_field_greatsword_greatsword.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "hero_field_crossbow_moves": { "type": "json", "url": "/games/demo_fight2d/assets/sheets/hero_field_crossbow.moves.json", "preload": true },
+        "hero_field_crossbow_crossbow": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/hero_field_crossbow_crossbow.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "brute_field": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/brute_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "brute_field_moves": { "type": "json", "url": "/games/demo_fight2d/assets/sheets/brute_field.moves.json", "preload": true },
+        "guard_field": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/guard_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "guard_field_moves": { "type": "json", "url": "/games/demo_fight2d/assets/sheets/guard_field.moves.json", "preload": true },
+        "guard_field_sword": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/guard_field_sword.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "guard_field_shield": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/guard_field_shield.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "archer_field": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/archer_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "archer_field_moves": { "type": "json", "url": "/games/demo_fight2d/assets/sheets/archer_field.moves.json", "preload": true },
+        "archer_field_bow": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/archer_field_bow.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "turf": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/turf.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "earth": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/earth.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "sand": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/sand.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "cobbles": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/cobbles.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "rubble": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/rubble.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "tree_field": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/tree_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0, "mirror": false }
+        },
+        "tuft_field": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/tuft_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.5, "mirror": false }
+        },
+        "boulder_field": {
+          "type": "sheet",
+          "url": "/games/demo_fight2d/assets/sheets/boulder_field.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.25, "mirror": false }
+        }
+      }
+    },
+    "render2d": {
+      "ground": [[16, 8], [-16, 8]],
+      "up": [0, -19.6],
+      "zoom": 1,
+      "look": [0, 0, 0],
+      "layers": ["under", {"name": "things", "sort": true}, "bars"],
+      "background": "#27303a",
+      "fit": "integer"
+    },
+    "terrain2d": { "field": "land", "layers": {"under": "under", "things": "things"}, "near": 8.5, "every": 0.16, "budget": 12 },
+    "shapes2d": { "kinds": {}, "mods": {"solids": ["terrain2d"]}, "floor": -500, "near": 8.5 },
+    "sprite2d": {
+      "kinds": {
+        "player": { "layer": "things", "turn": 1, "near": 8.5, "shadow": {"layer": "things", "size": [7, 3.5], "alpha": 0.35, "fade": 0.15} },
+        "brute": { "layer": "things", "turn": 1, "near": 8.5, "shadow": {"layer": "things", "size": [7, 3.5], "alpha": 0.35, "fade": 0.15} },
+        "guard": { "layer": "things", "turn": 1, "near": 8.5, "shadow": {"layer": "things", "size": [7, 3.5], "alpha": 0.35, "fade": 0.15} },
+        "archer": { "layer": "things", "turn": 1, "near": 8.5, "shadow": {"layer": "things", "size": [7, 3.5], "alpha": 0.35, "fade": 0.15} }
+      },
+      "mods": { "over": ["item2d"], "land": "shapes2d" }
+    },
+    "item2d": {
+      "items": {
+        "sword": { "held": {"hero_field": "hero_field_sword", "hero_field_swordshield": "hero_field_swordshield_sword", "guard_field": "guard_field_sword"} },
+        "shield": { "held": {"hero_field": "hero_field_shield", "hero_field_swordshield": "hero_field_swordshield_shield", "guard_field": "guard_field_shield"} },
+        "greatsword": { "held": {"hero_field": "hero_field_greatsword", "hero_field_greatsword": "hero_field_greatsword_greatsword"} },
+        "crossbow": { "held": {"hero_field": "hero_field_crossbow", "hero_field_crossbow": "hero_field_crossbow_crossbow"} },
+        "bow": { "held": {"archer_field": "archer_field_bow"} }
+      }
+    },
+    "motion2d": {
+      "kinds": {
+        "player": {
+          "motion": "hero",
+          "anywhere": ["walk", "swordshield", "greatsword", "crossbow", "move"],
+          "view": "field",
+          "turn": 1,
+          "sheets": {
+            "hero_field": "hero_field_moves",
+            "hero_field_swordshield": "hero_field_swordshield_moves",
+            "hero_field_greatsword": "hero_field_greatsword_moves",
+            "hero_field_crossbow": "hero_field_crossbow_moves"
+          },
+          "body": { "radius": 0.3, "height": 1.7, "step": 0.3 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 14,
+          "pace": 0.04
+        },
+        "brute": {
+          "motion": "brute",
+          "anywhere": ["walk"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "brute_field": "brute_field_moves" },
+          "body": { "radius": 0.3, "height": 1.7, "step": 0.3 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 14,
+          "pace": 0.04
+        },
+        "guard": {
+          "motion": "guard",
+          "anywhere": ["walk"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "guard_field": "guard_field_moves" },
+          "body": { "radius": 0.3, "height": 1.7, "step": 0.3 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 14,
+          "pace": 0.04
+        },
+        "archer": {
+          "motion": "archer",
+          "anywhere": ["walk"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "archer_field": "archer_field_moves" },
+          "body": { "radius": 0.3, "height": 1.7, "step": 0.3 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 14,
+          "pace": 0.04
+        }
+      },
+      "mods": { "behaviors": ["shapes2d"], "spaces": ["shapes2d"], "faces": ["shapes2d"] }
+    },
+    "particle2d": { "effects": "effects", "hold": 0.2 },
+    "fight2d": {
+      "kinds": {
+        "player": {
+          "motion2d": { "hurt": "hurt", "fall": "down", "rise": "rise" },
+          "team": "hero",
+          "health": 20,
+          "body": { "tall": 1.7, "wide": 0.35 },
+          "arms": {
+            "fists": {
+              "reach": 0.5,
+              "damage": 1.5,
+              "knock": 2.5,
+              "stop": 0.07,
+              "blows": { "uauppercut": {"damage": 4, "knock": 4, "stop": 0.12}, "uakick": {"damage": 2.5, "knock": 4}, "uammakick": {"damage": 2.5, "knock": 5} }
+            },
+            "swordshield": {
+              "reach": 0.95,
+              "damage": 2,
+              "knock": 2.5,
+              "stop": 0.07,
+              "blows": { "swordshield_sshigh": {"damage": 4, "stop": 0.12}, "swordshield_sskick": {"reach": 0.5, "damage": 1, "knock": 7} }
+            },
+            "greatsword": {
+              "reach": 1.2,
+              "damage": 3,
+              "knock": 4,
+              "stop": 0.1,
+              "blows": { "greatsword_gsspin": {"damage": 5, "knock": 6, "stop": 0.14}, "greatsword_gskick": {"reach": 0.5, "damage": 1.5, "knock": 7} }
+            },
+            "crossbow": { "reach": 0.6, "damage": 1.5, "knock": 3, "stop": 0.06, "shot": "bolt", "from": "LeftHand" }
+          },
+          "drag": 7,
+          "guard": { "share": 0.15, "arc": 150 },
+          "down": { "from": 4, "knock": 5, "lie": 1.2, "rises": true },
+          "blood": "blood",
+          "block": "dust"
+        },
+        "brute": {
+          "motion2d": { "hurt": "hurt", "fall": "down", "rise": "rise" },
+          "team": "foes",
+          "health": 10,
+          "body": { "tall": 1.7, "wide": 0.35 },
+          "arms": { "fists": {"reach": 0.5, "damage": 2, "knock": 4, "stop": 0.08, "blows": {"uakick": {"damage": 4}}} },
+          "drag": 7,
+          "down": { "from": 4, "knock": 5, "lie": 1.4, "rises": false },
+          "blood": "blood",
+          "block": "dust"
+        },
+        "guard": {
+          "motion2d": { "hurt": "hurt", "fall": "down", "rise": "rise" },
+          "team": "foes",
+          "health": 8,
+          "body": { "tall": 1.7, "wide": 0.35 },
+          "arms": { "sword": {"reach": 0.95, "damage": 2, "knock": 2.5, "stop": 0.07} },
+          "drag": 7,
+          "guard": { "share": 0.2, "arc": 140 },
+          "down": { "from": 4, "knock": 5, "lie": 1.4, "rises": false },
+          "blood": "blood",
+          "block": "dust"
+        },
+        "archer": {
+          "motion2d": { "hurt": "hurt", "fall": "down", "rise": "rise" },
+          "team": "foes",
+          "health": 5,
+          "body": { "tall": 1.7, "wide": 0.35 },
+          "arms": { "bow": {"reach": 0, "damage": 0, "knock": 0, "stop": 0, "shot": "arrow", "from": "LeftHand"} },
+          "drag": 7,
+          "down": { "from": 4, "knock": 5, "lie": 1.4, "rises": false },
+          "blood": "blood",
+          "block": "dust"
+        }
+      },
+      "shots": {
+        "bolt": { "speed": 17, "life": 1.4, "damage": 3, "knock": 3, "stop": 0.05, "colour": "#f2e6c8", "long": 9, "thick": 1 },
+        "arrow": { "speed": 12, "life": 1.6, "damage": 1.5, "knock": 1.5, "stop": 0.04, "drop": 0.5, "colour": "#e9c58a", "long": 10, "thick": 1 }
+      },
+      "layer": "things",
+      "near": 8.5,
+      "bars": { "layer": "bars", "size": [22, 3], "over": 8, "hold": 4, "full": "#63c74d", "low": "#e43b44", "back": "#1a1c2c" },
+      "mods": { "behaviors": ["motion2d"], "effect": "particle2d", "solid": "shapes2d" }
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "sprite2d", "terrain2d", "fight2d", "particle2d", "render2d", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": { "dt": 0.016666666666666666, "width": 480, "height": 270 },
+    "scenemanager": { "out": {} },
+    "loader": {},
+    "particle2d": { "next": 1, "live": [] },
+    "start": { "slot": 0, "pos": [0, 0, 0] },
+    "player": {
+      "seat": 0,
+      "view": "field",
+      "stood": false,
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stop": 0,
+      "holding": [],
+      "weapon": null,
+      "health": 20,
+      "shove": null,
+      "down": 0,
+      "met": [],
+      "guard": false,
+      "target": null,
+      "stick": [0, 0],
+      "run": false
+    },
+    "brute": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stop": 0,
+      "holding": [],
+      "weapon": null,
+      "health": 10,
+      "shove": null,
+      "down": 0,
+      "met": [],
+      "guard": false,
+      "target": null,
+      "wait": 1.0
+    },
+    "guard": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stop": 0,
+      "holding": [],
+      "weapon": null,
+      "health": 10,
+      "shove": null,
+      "down": 0,
+      "met": [],
+      "guard": false,
+      "target": null,
+      "wait": 1.0
+    },
+    "archer": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stop": 0,
+      "holding": [],
+      "weapon": null,
+      "health": 10,
+      "shove": null,
+      "down": 0,
+      "met": [],
+      "guard": false,
+      "target": null,
+      "wait": 1.0
+    },
+    "shot": { "pos": [0, 0, 0], "way": [1], "shot": "bolt", "by": 0, "team": "", "age": 0 },
+    "waves": { "nth": 0, "rest": 1.5, "at": [[6, 1, 0], [1, -5, 0], [-4, 4, 0], [5, 6, 0]] }
+  },
+  "actors": [{"is": "scenemanager"}, {"is": "loader"}, {"is": "particle2d"}, {"is": "start", "pos": [1, 1, 0.1]}, {"is": "waves"}]
+}

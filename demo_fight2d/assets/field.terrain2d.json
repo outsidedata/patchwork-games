@@ -1,0 +1,32 @@
+{
+  "view": "field",
+  "at": [-14, -14],
+  "size": [28, 28],
+  "seed": 11,
+  "materials": {
+    "turf": { "sheet": "turf", "metre": 22.67, "rank": 4, "vary": {"size": 3.5, "by": 0.07} },
+    "earth": { "sheet": "earth", "metre": 22.67, "rank": 2, "vary": {"size": 2, "by": 0.06} },
+    "sand": { "sheet": "sand", "metre": 22.67, "rank": 1, "vary": {"size": 2.5, "by": 0.05} },
+    "cobbles": { "sheet": "cobbles", "metre": 22.67, "rank": 3 },
+    "rubble": { "sheet": "rubble", "metre": 22.67, "rank": 0 }
+  },
+  "base": "turf",
+  "rise": [
+    { "by": 1.6, "box": [-14, -14, 28, 4] },
+    { "by": 1.6, "box": [-14, -14, 4, 28] },
+    { "by": 0.8, "box": [9, -10, 5, 5] },
+    { "ramp": {"from": [6.9, -8, 0], "to": [9.1, -8, 0.8], "width": 2} }
+  ],
+  "paint": [
+    { "material": "earth", "path": [[1, 1]], "radius": 7.6, "rough": 0.5 },
+    { "material": "sand", "path": [[1, 1]], "radius": 6.6, "rough": 0.35 },
+    { "material": "cobbles", "path": [[1, 8], [1, 14]], "radius": 1.1, "rough": 0.25 },
+    { "material": "earth", "foot": 0.3, "rough": 0.2 }
+  ],
+  "cliff": { "material": "rubble", "lip": 0.28, "right": 0.66, "left": 0.84 },
+  "scatter": [
+    { "item": "tree_field", "on": ["turf"], "every": 3.4, "chance": 0.3, "solid": {"radius": 0.3, "height": 3} },
+    { "item": "boulder_field", "on": ["turf", "earth"], "every": 4, "chance": 0.18, "ways": 4, "solid": {"radius": 0.6, "height": 0.7} },
+    { "item": "tuft_field", "on": ["turf"], "every": 0.9, "chance": 0.25, "ways": 2 }
+  ]
+}

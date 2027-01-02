@@ -1,0 +1,207 @@
+{
+  "clips": {
+    "uajab": { "ms": 600, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "uacross": { "ms": 600, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "uahook": { "ms": 780, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "uakick": { "ms": 900, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "uammakick": { "ms": 1000, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "uauppercut": { "ms": 800, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "swordshield_ssslash3": { "ms": 600, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "swordshield_ssslash4": { "ms": 600, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "swordshield_sscombo": { "ms": 780, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "swordshield_sshigh": { "ms": 900, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "swordshield_sskick": { "ms": 1000, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "greatsword_gsslash1": { "ms": 600, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "greatsword_gscombo": { "ms": 600, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "greatsword_gsslash2": { "ms": 780, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "greatsword_gsspin": { "ms": 900, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "greatsword_gskick": { "ms": 1000, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "crossbow_rfbutt": { "ms": 1000, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "crossbow_rfstab": { "ms": 900, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "crossbow_rffire": { "ms": 450, "markers": {"loose": "10%"} },
+    "uaroll": { "ms": 650, "markers": {} },
+    "uahit": { "ms": 420, "markers": {} },
+    "uadeath": { "ms": 1100, "markers": {} },
+    "uagetup": { "ms": 1300, "markers": {} }
+  },
+  "buffer": {
+    "hold": 0.3,
+    "cancel": {
+      "*": { "*": "85%" },
+      "light": { "light": "strike+0.1", "heavy": "strike+0.1", "roll": "strike", "*": "80%" },
+      "heavy": { "roll": "strike", "*": "80%" },
+      "special": { "roll": "strike", "*": "85%" },
+      "roll": { "*": "75%" },
+      "hurt": { "*": "70%" },
+      "down": { "*": "100%" },
+      "rise": { "*": "100%" }
+    }
+  },
+  "activities": {
+    "walk": {
+      "motions": {
+        "stand": { "clips": ["idle"], "when": ["ground", "still", "!guard", "!armed"] },
+        "walk": { "clips": ["walk"], "when": ["ground", "pushed", "!fast", "!guard", "!armed"] },
+        "run": { "clips": ["run"], "when": ["ground", "pushed", "fast", "!guard", "!armed"] },
+        "guard": { "clips": ["uaguard"], "when": ["ground", "guard", "!armed"], "speed": 0 },
+        "light1": {
+          "clips": ["uajab"],
+          "press": "light",
+          "when": ["ground", "!armed"],
+          "from": ["stand", "walk", "run", "guard"],
+          "warp": { "until": "strike", "reach": 0.7, "short": 0.75 }
+        },
+        "light2": { "clips": ["uacross"], "press": "light", "when": ["ground", "!armed"], "from": ["light1"], "warp": {"until": "strike", "reach": 0.7, "short": 0.75} },
+        "light3": { "clips": ["uahook"], "press": "light", "when": ["ground", "!armed"], "from": ["light2"], "warp": {"until": "strike", "reach": 0.7, "short": 0.75} },
+        "heavy": {
+          "clips": ["uakick"],
+          "press": "heavy",
+          "when": ["ground", "!armed"],
+          "from": ["stand", "walk", "run", "guard", "light1", "light2", "light3"],
+          "warp": { "until": "strike", "reach": 1, "short": 0.75 }
+        },
+        "special": {
+          "clips": ["uammakick"],
+          "press": "special",
+          "when": ["ground", "!armed"],
+          "from": ["stand", "walk", "run", "guard"],
+          "warp": { "until": "strike", "reach": 1.1, "short": 0.75 }
+        },
+        "fall": { "clips": ["fall"], "when": ["!ground"], "speed": 2.5 },
+        "finisher": { "clips": ["uauppercut"], "press": "heavy", "when": ["ground", "!armed"], "from": ["light3"], "warp": {"until": "strike", "reach": 0.7, "short": 0.7} }
+      }
+    },
+    "swordshield": {
+      "motions": {
+        "stand": { "clips": ["swordshield_ssidle"], "when": ["ground", "still", "!guard", "swordshield"] },
+        "walk": { "clips": ["swordshield_sswalk"], "when": ["ground", "pushed", "!fast", "!guard", "swordshield"] },
+        "run": { "clips": ["swordshield_ssrun"], "when": ["ground", "pushed", "fast", "!guard", "swordshield"] },
+        "guard": { "clips": ["swordshield_ssblock"], "when": ["ground", "guard", "swordshield"], "speed": 0 },
+        "light1": {
+          "clips": ["swordshield_ssslash3"],
+          "press": "light",
+          "when": ["ground", "swordshield"],
+          "from": ["stand", "walk", "run", "guard"],
+          "warp": { "until": "strike", "reach": 0.7, "short": 1.1 }
+        },
+        "light2": {
+          "clips": ["swordshield_ssslash4"],
+          "press": "light",
+          "when": ["ground", "swordshield"],
+          "from": ["light1"],
+          "warp": { "until": "strike", "reach": 0.7, "short": 1.1 }
+        },
+        "light3": {
+          "clips": ["swordshield_sscombo"],
+          "press": "light",
+          "when": ["ground", "swordshield"],
+          "from": ["light2"],
+          "warp": { "until": "strike", "reach": 0.7, "short": 1.1 }
+        },
+        "heavy": {
+          "clips": ["swordshield_sshigh"],
+          "press": "heavy",
+          "when": ["ground", "swordshield"],
+          "from": ["stand", "walk", "run", "guard", "light1", "light2", "light3"],
+          "warp": { "until": "strike", "reach": 1, "short": 1.1 }
+        },
+        "special": {
+          "clips": ["swordshield_sskick"],
+          "press": "special",
+          "when": ["ground", "swordshield"],
+          "from": ["stand", "walk", "run", "guard"],
+          "warp": { "until": "strike", "reach": 1.1, "short": 1.1 }
+        }
+      }
+    },
+    "greatsword": {
+      "motions": {
+        "stand": { "clips": ["greatsword_gsidle"], "when": ["ground", "still", "!guard", "greatsword"] },
+        "walk": { "clips": ["greatsword_gswalk"], "when": ["ground", "pushed", "!fast", "!guard", "greatsword"] },
+        "run": { "clips": ["greatsword_gsrun"], "when": ["ground", "pushed", "fast", "!guard", "greatsword"] },
+        "guard": { "clips": ["greatsword_gsblock"], "when": ["ground", "guard", "greatsword"], "speed": 0 },
+        "light1": {
+          "clips": ["greatsword_gsslash1"],
+          "press": "light",
+          "when": ["ground", "greatsword"],
+          "from": ["stand", "walk", "run", "guard"],
+          "warp": { "until": "strike", "reach": 0.7, "short": 1.3 }
+        },
+        "light2": {
+          "clips": ["greatsword_gscombo"],
+          "press": "light",
+          "when": ["ground", "greatsword"],
+          "from": ["light1"],
+          "warp": { "until": "strike", "reach": 0.7, "short": 1.3 }
+        },
+        "light3": {
+          "clips": ["greatsword_gsslash2"],
+          "press": "light",
+          "when": ["ground", "greatsword"],
+          "from": ["light2"],
+          "warp": { "until": "strike", "reach": 0.7, "short": 1.3 }
+        },
+        "heavy": {
+          "clips": ["greatsword_gsspin"],
+          "press": "heavy",
+          "when": ["ground", "greatsword"],
+          "from": ["stand", "walk", "run", "guard", "light1", "light2", "light3"],
+          "warp": { "until": "strike", "reach": 1, "short": 1.3 }
+        },
+        "special": {
+          "clips": ["greatsword_gskick"],
+          "press": "special",
+          "when": ["ground", "greatsword"],
+          "from": ["stand", "walk", "run", "guard"],
+          "warp": { "until": "strike", "reach": 1.1, "short": 1.3 }
+        }
+      }
+    },
+    "crossbow": {
+      "motions": {
+        "shoot": { "clips": ["crossbow_rffire"], "press": "light", "when": ["ground", "guard", "crossbow"], "from": ["guard"] },
+        "stand": { "clips": ["crossbow_rfidle"], "when": ["ground", "still", "!guard", "crossbow"] },
+        "walk": { "clips": ["crossbow_riflewalk"], "when": ["ground", "pushed", "!fast", "!guard", "crossbow"] },
+        "run": { "clips": ["crossbow_rfsprint"], "when": ["ground", "pushed", "fast", "!guard", "crossbow"] },
+        "guard": { "clips": ["crossbow_rifleidle"], "when": ["ground", "guard", "crossbow"], "speed": 0 },
+        "light1": {
+          "clips": ["crossbow_rfbutt"],
+          "press": "light",
+          "when": ["ground", "crossbow"],
+          "from": ["stand", "walk", "run", "guard"],
+          "warp": { "until": "strike", "reach": 0.7, "short": 0.9 }
+        },
+        "light2": {
+          "clips": ["crossbow_rfstab"],
+          "press": "light",
+          "when": ["ground", "crossbow"],
+          "from": ["light1"],
+          "warp": { "until": "strike", "reach": 0.7, "short": 0.9 }
+        },
+        "heavy": {
+          "clips": ["crossbow_rfstab"],
+          "press": "heavy",
+          "when": ["ground", "crossbow"],
+          "from": ["stand", "walk", "run", "guard", "light1", "light2"],
+          "warp": { "until": "strike", "reach": 1, "short": 0.9 }
+        },
+        "special": {
+          "clips": ["crossbow_rfbutt"],
+          "press": "special",
+          "when": ["ground", "crossbow"],
+          "from": ["stand", "walk", "run", "guard"],
+          "warp": { "until": "strike", "reach": 1.1, "short": 0.9 }
+        }
+      }
+    },
+    "move": {
+      "motions": {
+        "jump": { "clips": ["jump"], "press": "jump", "when": ["ground"], "from": ["stand", "walk", "run", "guard"], "speed": 2, "leap": 1.3, "until": ["ground"] },
+        "roll": { "clips": ["uaroll"], "press": "roll", "when": ["ground"], "from": ["stand", "walk", "run", "guard", "light1", "light2", "light3"] },
+        "hurt": { "clips": ["uahit"], "press": "hurt", "cuts": true },
+        "down": { "clips": ["uadeath"], "press": "down", "cuts": true, "stay": true },
+        "rise": { "clips": ["uagetup"], "press": "rise", "cuts": true }
+      }
+    }
+  }
+}

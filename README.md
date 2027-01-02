@@ -31,6 +31,7 @@ what it needs).
   door, a pendulum, a sprung plank and a welded chain, with a ball to fire and an explosion.
 - **demo_clouds3d**: clouds3d's clouds over hills and mountains: a small jet to fly through them, and the ground to
   look up at them from.
+- **demo_fight2d**: a hero on fight2d against waves of brutes, guards and archers, in a street side-on and a ring from above.
 - **demo_gamepads**: what the player plugin reads of every gamepad, drawn live.
 - **demo_gameui**: the conventions of the `ui` plugin, each shown by a kind of its own, and two finished
   designs to copy, a rally game's and a hotel mystery's, each a menu and a screen where a map is picked.
@@ -41,6 +42,8 @@ what it needs).
 - **demo_motion3d**: an X Bot on motion3d over a checkerboard yard: zones where the use key plays
   each zone's clip, a wall's lip to hang from, shimmy along, climb up or drop from, and a chair to
   sit in.
+- **demo_npc2d**: an isometric village on npc2d: villagers who run from a drawn sword, guards on their rounds who fight, a bell
+  that calls them, and bandits who raid from a hill.
 - **demo_npc3d**: NPCs on npc3d that see, notice, remember, hear and choose what to do: sentries,
   guards hunting intruders through a town, people running from the shots, and walkers taking
   nav3d's baked routes round a wall.
@@ -57,6 +60,7 @@ what it needs).
 - **demo_shapes2d**: every shape of shapes2d walked among, side-on and isometric: slopes, steps, one-way platforms, a Tiled
   map's ground, lifts and a raft.
 - **demo_skydome3d**: the sky, the weather and the clouds over flat sand.
+- **demo_terrain2d**: terrain2d's land in an isometric valley and in hills side-on: cliffs, ramps, water to wade, a cave.
 - **demo_terrain3d**: a valley drawn by terrain3d at three tiers, uhd, hd and lofi.
 - **demo_walker**: an X Bot on walker over a checkerboard course of stairs, ramps, a pond, a ladder
   and a parkour yard, and the game's own plugins that extend walker with climbing, sitting, cover,

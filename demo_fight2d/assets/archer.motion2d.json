@@ -1,0 +1,18 @@
+{
+  "clips": { "bwrecoil": {"ms": 500, "markers": {"loose": "strike"}}, "bwhit": {"ms": 420}, "bwdeath": {"ms": 1200}, "uagetup": {"ms": 1700} },
+  "buffer": { "hold": 0.2, "cancel": {"light": {"light": "strike+0.1", "*": "100%"}} },
+  "activities": {
+    "walk": {
+      "motions": {
+        "stand": { "clips": ["bwidle"], "when": ["ground", "still", "!guard"] },
+        "walk": { "clips": ["bwwalk"], "when": ["ground", "pushed", "!guard"] },
+        "guard": { "clips": ["bwaim"], "when": ["ground", "guard"], "speed": 0 },
+        "fall": { "clips": ["bwidle"], "when": ["!ground"] },
+        "light1": { "clips": ["bwrecoil"], "press": "light", "when": ["ground"], "from": ["stand", "walk", "guard"] },
+        "hurt": { "clips": ["bwhit"], "press": "hurt", "cuts": true },
+        "down": { "clips": ["bwdeath"], "press": "down", "cuts": true, "stay": true },
+        "rise": { "clips": ["uagetup"], "press": "rise", "cuts": true }
+      }
+    }
+  }
+}

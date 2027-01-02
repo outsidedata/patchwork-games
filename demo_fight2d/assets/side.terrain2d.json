@@ -1,0 +1,46 @@
+{
+  "view": "side",
+  "seed": 4,
+  "materials": {
+    "turf": { "sheet": "turf_side", "metre": 33.71, "rank": 3, "vary": {"size": 2, "by": 0.07} },
+    "soil": { "sheet": "soil_side", "metre": 33.71, "rank": 2 },
+    "rubble": { "sheet": "rubble_side", "metre": 33.71, "rank": 1, "vary": {"size": 1.6, "by": 0.08} },
+    "cobbles": { "sheet": "cobbles_side", "metre": 33.71, "rank": 3 }
+  },
+  "lands": [
+    {
+      "top": [[-16, -3], [-12, -3], [-11.98, 0]],
+      "bottom": 6,
+      "layers": [{"material": "turf", "deep": 0}, {"material": "soil", "deep": 0.2, "rough": 0.1}, {"material": "rubble", "deep": 1.6, "rough": 0.5}],
+      "blades": { "material": "turf", "high": 0.16 }
+    },
+    {
+      "top": [[-11.98, 0], [-7, 0]],
+      "bottom": 6,
+      "layers": [{"material": "turf", "deep": 0}, {"material": "soil", "deep": 0.2, "rough": 0.1}, {"material": "rubble", "deep": 1.6, "rough": 0.5}],
+      "blades": { "material": "turf", "high": 0.16 }
+    },
+    {
+      "top": [[-7, 0], [7, 0]],
+      "bottom": 6,
+      "layers": [{"material": "cobbles", "deep": 0}, {"material": "soil", "deep": 0.35, "rough": 0.06}, {"material": "rubble", "deep": 1.6, "rough": 0.5}]
+    },
+    {
+      "top": [[7, 0], [10, -0.4], [12, -1.2], [15, -1.2], [17, 0], [20, 0]],
+      "bottom": 6,
+      "layers": [{"material": "turf", "deep": 0}, {"material": "soil", "deep": 0.2, "rough": 0.1}, {"material": "rubble", "deep": 1.6, "rough": 0.5}],
+      "blades": { "material": "turf", "high": 0.16 }
+    },
+    {
+      "top": [[20, 0], [20.02, -3], [24, -3]],
+      "bottom": 6,
+      "layers": [{"material": "turf", "deep": 0}, {"material": "soil", "deep": 0.2, "rough": 0.1}, {"material": "rubble", "deep": 1.6, "rough": 0.5}],
+      "blades": { "material": "turf", "high": 0.16 }
+    }
+  ],
+  "scatter": [
+    { "item": "tree_side", "on": ["turf"], "every": 5, "chance": 0.5 },
+    { "item": "juniper_side", "on": ["turf"], "every": 4, "chance": 0.4, "ways": 2 },
+    { "item": "tuft_side", "on": ["turf"], "every": 0.8, "chance": 0.4, "ways": 2 }
+  ]
+}

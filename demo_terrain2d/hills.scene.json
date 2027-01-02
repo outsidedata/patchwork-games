@@ -1,0 +1,136 @@
+{
+  "world": {
+    "defs": "demo_terrain2d",
+    "loader": {
+      "assets": {
+        "demo_terrain2d": { "type": "json", "url": "/games/demo_terrain2d/assets/demo_terrain2d.json", "preload": true },
+        "hero": { "type": "json", "url": "/games/demo_terrain2d/assets/hero.motion2d.json", "preload": true },
+        "land": { "type": "json", "url": "/games/demo_terrain2d/assets/hills.terrain2d.json", "preload": true },
+        "hero_side_moves": { "type": "json", "url": "/games/demo_terrain2d/assets/sheets/hero_side.moves.json", "preload": true },
+        "hero_side": {
+          "type": "sheet",
+          "url": "/games/demo_terrain2d/assets/sheets/hero_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": true }
+        },
+        "turf_side": {
+          "type": "sheet",
+          "url": "/games/demo_terrain2d/assets/sheets/turf_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "soil_side": {
+          "type": "sheet",
+          "url": "/games/demo_terrain2d/assets/sheets/soil_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "rubble_side": {
+          "type": "sheet",
+          "url": "/games/demo_terrain2d/assets/sheets/rubble_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "sand_side": {
+          "type": "sheet",
+          "url": "/games/demo_terrain2d/assets/sheets/sand_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0, "mirror": false }
+        },
+        "tree_side": {
+          "type": "sheet",
+          "url": "/games/demo_terrain2d/assets/sheets/tree_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.75, "step": 0, "mirror": false }
+        },
+        "tuft_side": {
+          "type": "sheet",
+          "url": "/games/demo_terrain2d/assets/sheets/tuft_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.75, "step": 0.5, "mirror": false }
+        },
+        "flowers_side": {
+          "type": "sheet",
+          "url": "/games/demo_terrain2d/assets/sheets/flowers_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.75, "step": 0.5, "mirror": false }
+        },
+        "boulder_side": {
+          "type": "sheet",
+          "url": "/games/demo_terrain2d/assets/sheets/boulder_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.75, "step": 0.25, "mirror": false }
+        },
+        "juniper_side": {
+          "type": "sheet",
+          "url": "/games/demo_terrain2d/assets/sheets/juniper_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.75, "step": 0.5, "mirror": false }
+        }
+      }
+    },
+    "render2d": {
+      "ground": [[34, 0], [0, 34]],
+      "up": [0, -34],
+      "zoom": 1,
+      "look": [0, 0],
+      "layers": ["backs", "lands", "bodies", "water"],
+      "background": "#9cc3dc",
+      "fit": "integer"
+    },
+    "terrain2d": { "field": "land", "layers": {"backs": "backs", "lands": "lands", "water": "water"}, "every": 0.16, "budget": 12 },
+    "shapes2d": { "kinds": {}, "mods": {"solids": ["terrain2d"]} },
+    "sprite2d": { "kinds": {"player": {"layer": "bodies", "turn": 1}} },
+    "motion2d": {
+      "kinds": {
+        "player": {
+          "motion": "hero",
+          "anywhere": ["walk"],
+          "view": "side",
+          "turn": 1,
+          "sheets": { "hero_side": "hero_side_moves" },
+          "body": { "width": 0.5, "height": 1.7, "step": 0.3 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 14,
+          "pace": 0.05
+        }
+      },
+      "mods": { "behaviors": ["shapes2d"], "spaces": ["shapes2d"], "faces": ["shapes2d"] }
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "sprite2d", "terrain2d", "render2d", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": { "dt": 0.016666666666666666, "width": 480, "height": 270 },
+    "scenemanager": { "out": {} },
+    "loader": {},
+    "start": { "slot": 0, "pos": [0, 0] },
+    "player": {
+      "seat": 0,
+      "view": "hills",
+      "stood": false,
+      "pos": [0, 0],
+      "vel": [0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stick": [0, 0],
+      "run": false
+    }
+  },
+  "actors": [{"is": "scenemanager"}, {"is": "loader"}, {"is": "start", "pos": [0, 0]}]
+}

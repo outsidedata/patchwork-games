@@ -1,0 +1,16 @@
+{
+  "clips": { "uahit": {"ms": 420}, "uadeath": {"ms": 1200}, "uagetup": {"ms": 1700} },
+  "buffer": { "hold": 0.2, "cancel": {} },
+  "activities": {
+    "walk": {
+      "motions": {
+        "stand": { "clips": ["idle"], "when": ["still"] },
+        "walk": { "clips": ["walk"], "when": ["pushed", "!fast"] },
+        "run": { "clips": ["run"], "when": ["pushed", "fast"] },
+        "hurt": { "clips": ["uahit"], "press": "hurt", "cuts": true },
+        "down": { "clips": ["uadeath"], "press": "down", "cuts": true, "stay": true },
+        "rise": { "clips": ["uagetup"], "press": "rise", "cuts": true }
+      }
+    }
+  }
+}

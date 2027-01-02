@@ -1,0 +1,973 @@
+{
+ "items": {
+  "hero_field": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "clip": "Male Locomotion Pack 30FPS/standard run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "jump": {
+      "clip": "mixamo-motions/Jumping Up (2)",
+      "frames": 4,
+      "loop": false,
+      "rise": "game"
+     },
+     "fall": {
+      "clip": "mixamo-motions/Falling Idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "game"
+     },
+     "uaroll": {
+      "clip": "mixamo-motions/Quick Roll To Run",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uahit": {
+      "clip": "Boxing/Head Hit",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uadeath": {
+      "clip": "mixamo-motions/Dying Backwards",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uagetup": {
+      "clip": "mixamo-motions/Getting Up (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uaguard": {
+      "clip": "mixamo-motions/Center Block",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "uajab": {
+      "clip": "mixamo-motions/Lead Jab (4)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uacross": {
+      "clip": "mixamo-motions/Cross Punch",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uahook": {
+      "clip": "mixamo-motions/Hook Punch",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uauppercut": {
+      "clip": "mixamo-motions/Uppercut",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uakick": {
+      "clip": "mixamo-motions/Roundhouse Kick",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uammakick": {
+      "clip": "mixamo-motions/Mma Kick",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     56
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "sword": {
+      "item": "fantasy/rpg_weapons/swords_1h/arming_sword",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "shield": {
+      "item": "fantasy/rpg_weapons/shields/heater_shield",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.4,
+       0.085,
+       -0.015
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     }
+    }
+   }
+  },
+  "hero_field_swordshield": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "swordshield_ssidle": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield idle (4)",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "swordshield_sswalk": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "swordshield_ssrun": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "swordshield_ssblock": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield block idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "swordshield_ssslash3": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield slash",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_ssslash4": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield slash (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_sscombo": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield slash (4)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_sshigh": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield attack",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_sskick": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield kick",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_ssdraw": {
+      "clip": "Pro Sword and Shield Pack 30FPS/draw sword 1",
+      "frames": 4,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     72
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "sword": {
+      "item": "fantasy/rpg_weapons/swords_1h/arming_sword",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "swordshield_ssidle",
+       "swordshield_sswalk",
+       "swordshield_ssrun",
+       "swordshield_ssblock",
+       "swordshield_ssslash3",
+       "swordshield_ssslash4",
+       "swordshield_sscombo",
+       "swordshield_sshigh",
+       "swordshield_sskick",
+       "swordshield_ssdraw"
+      ]
+     },
+     "shield": {
+      "item": "fantasy/rpg_weapons/shields/heater_shield",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.4,
+       0.085,
+       -0.015
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "swordshield_ssidle",
+       "swordshield_sswalk",
+       "swordshield_ssrun",
+       "swordshield_ssblock",
+       "swordshield_ssslash3",
+       "swordshield_ssslash4",
+       "swordshield_sscombo",
+       "swordshield_sshigh",
+       "swordshield_sskick",
+       "swordshield_ssdraw"
+      ]
+     }
+    }
+   }
+  },
+  "brute": {
+   "kind": "sprites/character",
+   "keys": {
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     72,
+     64
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Character": "mixamo/Skeletonzombie T Avelange",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "uahit": {
+      "clip": "Boxing/Head Hit",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uadeath": {
+      "clip": "mixamo-motions/Dying Backwards",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uagetup": {
+      "clip": "mixamo-motions/Getting Up (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uacross": {
+      "clip": "mixamo-motions/Cross Punch",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uahook": {
+      "clip": "mixamo-motions/Hook Punch",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uakick": {
+      "clip": "mixamo-motions/Roundhouse Kick",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "run": {
+      "clip": "Male Locomotion Pack 30FPS/standard run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     }
+    },
+    "Holds": {}
+   }
+  },
+  "guard": {
+   "kind": "sprites/character",
+   "keys": {
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     72,
+     64
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Character": "mixamo/Vanguard By T. Choonyung",
+    "Clips": {
+     "ssidle": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield idle (4)",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "sswalk": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "ssblock": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield block idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "osoutward": {
+      "clip": "mixamo-motions/Stable Sword Outward Slash",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "osinward": {
+      "clip": "mixamo-motions/Stable Sword Inward Slash",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "sshit": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield impact (3)",
+      "frames": 6,
+      "loop": false,
+      "rise": "picture"
+     },
+     "ssdeath": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield death",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uagetup": {
+      "clip": "mixamo-motions/Getting Up (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "ssrun": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     }
+    },
+    "Holds": {
+     "sword": {
+      "item": "fantasy/rpg_weapons/swords_1h/arming_sword",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "ssidle",
+       "sswalk",
+       "ssblock",
+       "osoutward",
+       "osinward",
+       "sshit",
+       "ssdeath",
+       "uagetup",
+       "ssrun"
+      ]
+     },
+     "shield": {
+      "item": "fantasy/rpg_weapons/shields/heater_shield",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.4,
+       0.085,
+       -0.015
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "ssidle",
+       "sswalk",
+       "ssblock",
+       "osoutward",
+       "osinward",
+       "sshit",
+       "ssdeath",
+       "uagetup",
+       "ssrun"
+      ]
+     }
+    }
+   }
+  },
+  "farmer": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/farmer_man",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "clip": "Male Locomotion Pack 30FPS/standard run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "uahit": {
+      "clip": "Boxing/Head Hit",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uadeath": {
+      "clip": "mixamo-motions/Dying Backwards",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uagetup": {
+      "clip": "mixamo-motions/Getting Up (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 41,
+    "Cell": [
+     64,
+     64
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "torch": {
+      "item": "fantasy/mmo/weapons/torch_club",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.12,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "idle",
+       "walk",
+       "run",
+       "uahit"
+      ]
+     }
+    }
+   }
+  },
+  "oldwoman": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/old_woman_quest_mixamo",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "clip": "Male Locomotion Pack 30FPS/standard run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "uahit": {
+      "clip": "Boxing/Head Hit",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uadeath": {
+      "clip": "mixamo-motions/Dying Backwards",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uagetup": {
+      "clip": "mixamo-motions/Getting Up (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 40,
+    "Cell": [
+     64,
+     64
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "crook": {
+      "item": "fantasy/rpg_weapons/staffs/lantern_crook",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.95,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "idle",
+       "walk",
+       "run",
+       "uahit"
+      ]
+     }
+    }
+   }
+  },
+  "blacksmith": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/Blacksmith",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "clip": "Male Locomotion Pack 30FPS/standard run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "uahit": {
+      "clip": "Boxing/Head Hit",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uadeath": {
+      "clip": "mixamo-motions/Dying Backwards",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uagetup": {
+      "clip": "mixamo-motions/Getting Up (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 41,
+    "Cell": [
+     64,
+     64
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "hammer": {
+      "item": "fantasy/rpg_weapons/maces/war_hammer",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.35,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "idle",
+       "walk",
+       "run",
+       "uahit"
+      ]
+     }
+    }
+   }
+  },
+  "cottage": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/houses/cottage",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "mushroom": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/houses/mushroom_house",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "well": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/street/well",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "signpost": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/street/signpost",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 8,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "barrel": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/barrel",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "crate": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/crate",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "mailbox": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "modern/colonial/yard/curbside_mailbox",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 8,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "turf": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "gd_turf",
+    "Across": 6,
+    "Wall": false,
+    "Metre": 22.67,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "earth": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "packed_earth",
+    "Across": 6,
+    "Wall": false,
+    "Metre": 22.67,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "sand": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "sand",
+    "Across": 6,
+    "Wall": false,
+    "Metre": 22.67,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "cobbles": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "mv_cobbles",
+    "Across": 6,
+    "Wall": false,
+    "Metre": 22.67,
+    "Colours": 10,
+    "Seam": 1.0
+   }
+  },
+  "rubble": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "rubble",
+    "Across": 6,
+    "Wall": true,
+    "Metre": 22.67,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "tree_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/ground/round_tree",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "juniper_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "nature/moab/plants/common_juniper",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "boulder_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/ground/rounded_boulder",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "flowers_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/ground/flower_patch",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "tuft_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/ground/grass_tuft",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "reeds_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "historical/egypt/river/reed_bed",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "bell": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/village_terrain3d/village/notice_post",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "campfire": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mmo/camp/campfire",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  }
+ }
+}

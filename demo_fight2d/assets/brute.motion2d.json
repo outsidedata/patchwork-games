@@ -1,0 +1,32 @@
+{
+  "clips": {
+    "uahook": { "ms": 1000, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "uacross": { "ms": 800, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "uakick": { "ms": 1000, "markers": {"blow": ["strike-0.1", "strike+0.07"]} },
+    "uahit": { "ms": 420 },
+    "uadeath": { "ms": 1200 },
+    "uagetup": { "ms": 1700 }
+  },
+  "buffer": { "hold": 0.2, "cancel": {"light": {"light": "strike+0.1", "*": "100%"}} },
+  "activities": {
+    "walk": {
+      "motions": {
+        "stand": { "clips": ["idle"], "when": ["ground", "still", "!guard"] },
+        "walk": { "clips": ["walk"], "when": ["ground", "pushed", "!guard"] },
+        "fall": { "clips": ["idle"], "when": ["!ground"] },
+        "light1": {
+          "clips": ["uahook"],
+          "press": "light",
+          "when": ["ground"],
+          "from": ["stand", "walk", "guard"],
+          "warp": { "until": "strike", "reach": 0.6, "short": 0.9 }
+        },
+        "light2": { "clips": ["uacross"], "press": "light", "when": ["ground"], "from": ["light1"], "warp": {"until": "strike", "reach": 0.6, "short": 0.9} },
+        "light3": { "clips": ["uakick"], "press": "light", "when": ["ground"], "from": ["light2"], "warp": {"until": "strike", "reach": 0.6, "short": 0.9} },
+        "hurt": { "clips": ["uahit"], "press": "hurt", "cuts": true },
+        "down": { "clips": ["uadeath"], "press": "down", "cuts": true, "stay": true },
+        "rise": { "clips": ["uagetup"], "press": "rise", "cuts": true }
+      }
+    }
+  }
+}
