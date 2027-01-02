@@ -1,0 +1,612 @@
+{
+ "items": {
+  "camel": {
+   "kind": "sprites/plane",
+   "faces": true,
+   "deep": true,
+   "keys": {
+    "Plane": "camel",
+    "Keys": {
+     "Paint": "yellow"
+    },
+    "Step": 15,
+    "Directions": 32,
+    "Metre": 8.485,
+    "Colours": 24,
+    "Shades": 1
+   }
+  },
+  "camel_red": {
+   "kind": "sprites/plane",
+   "faces": true,
+   "deep": true,
+   "keys": {
+    "Plane": "camel",
+    "Keys": {
+     "Paint": "red"
+    },
+    "Step": 15,
+    "Directions": 32,
+    "Metre": 8.485,
+    "Colours": 24,
+    "Shades": 1
+   }
+  },
+  "mustang": {
+   "kind": "sprites/plane",
+   "faces": true,
+   "deep": true,
+   "keys": {
+    "Plane": "p51d",
+    "Keys": {
+     "Paint": "silver"
+    },
+    "Step": 15,
+    "Directions": 32,
+    "Metre": 8.485,
+    "Colours": 24,
+    "Shades": 1
+   }
+  },
+  "mustang_navy": {
+   "kind": "sprites/plane",
+   "faces": true,
+   "deep": true,
+   "keys": {
+    "Plane": "p51d",
+    "Keys": {
+     "Paint": "navy"
+    },
+    "Step": 15,
+    "Directions": 32,
+    "Metre": 8.485,
+    "Colours": 24,
+    "Shades": 1
+   }
+  },
+  "turf": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "gd_turf",
+    "Across": 16,
+    "Wall": false,
+    "Metre": 8.485,
+    "Colours": 8,
+    "Seam": 2
+   }
+  },
+  "pasture": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "farm_pasture",
+    "Across": 16,
+    "Wall": false,
+    "Metre": 8.485,
+    "Colours": 8,
+    "Seam": 2
+   }
+  },
+  "earth": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "dug_earth",
+    "Across": 16,
+    "Wall": false,
+    "Metre": 8.485,
+    "Colours": 7,
+    "Seam": 2
+   }
+  },
+  "hay": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "farm_hay",
+    "Across": 16,
+    "Wall": false,
+    "Metre": 8.485,
+    "Colours": 7,
+    "Seam": 2
+   }
+  },
+  "dirt": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "farm_dirt",
+    "Across": 16,
+    "Wall": false,
+    "Metre": 8.485,
+    "Colours": 7,
+    "Seam": 2
+   }
+  },
+  "tarmac": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "rt_asphalt",
+    "Across": 16,
+    "Wall": false,
+    "Metre": 8.485,
+    "Colours": 5,
+    "Seam": 2
+   }
+  },
+  "paint": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "rt_line_white",
+    "Across": 16,
+    "Wall": false,
+    "Metre": 8.485,
+    "Colours": 4,
+    "Seam": 2
+   }
+  },
+  "sand": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "sand",
+    "Across": 16,
+    "Wall": false,
+    "Metre": 8.485,
+    "Colours": 6,
+    "Seam": 2
+   }
+  },
+  "rubble": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "rubble",
+    "Across": 16,
+    "Wall": true,
+    "Metre": 8.485,
+    "Colours": 8,
+    "Seam": 2
+   }
+  },
+  "moss": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "moss_soft",
+    "Across": 16,
+    "Wall": false,
+    "Metre": 8.485,
+    "Colours": 7,
+    "Seam": 2
+   }
+  },
+  "oak": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/oak_tree",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 3,
+    "Facing": 315,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "oak_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/oak_tree",
+    "Keys": {},
+    "Elevation": 60,
+    "Directions": 3,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "pine": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/pine_tree",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "pine_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/pine_tree",
+    "Keys": {},
+    "Elevation": 60,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "birch": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/birch_tree",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "birch_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/birch_tree",
+    "Keys": {},
+    "Elevation": 60,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "poplar": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/poplar_tree",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "poplar_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/poplar_tree",
+    "Keys": {},
+    "Elevation": 60,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "bush": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/bush",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "bush_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/bush",
+    "Keys": {},
+    "Elevation": 60,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "boulder": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/boulder",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "boulder_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/boulder",
+    "Keys": {},
+    "Elevation": 60,
+    "Directions": 4,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "hangar": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/military/airbase/military_hangar",
+    "Keys": {
+     "Width": 30,
+     "Depth": 24
+    },
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 225,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "hangar_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/military/airbase/military_hangar",
+    "Keys": {
+     "Width": 30,
+     "Depth": 24
+    },
+    "Elevation": 60,
+    "Directions": 1,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "tower": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/military/airbase/military_control_tower",
+    "Keys": {
+     "Height": 10
+    },
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 225,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "tower_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/military/airbase/military_control_tower",
+    "Keys": {
+     "Height": 10
+    },
+    "Elevation": 60,
+    "Directions": 1,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "windsock": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/military/airbase/military_windsock",
+    "Keys": {
+     "Height": 6
+    },
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "windsock_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/military/airbase/military_windsock",
+    "Keys": {
+     "Height": 6
+    },
+    "Elevation": 60,
+    "Directions": 1,
+    "Facing": 0,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "fuel": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/military/airbase/fuel_bowser",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "fuel_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/military/airbase/fuel_bowser",
+    "Keys": {},
+    "Elevation": 60,
+    "Directions": 1,
+    "Facing": 0,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "balloon": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/military/aaa/barrage_balloon",
+    "Keys": {
+     "Height": 20
+    },
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 225,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "balloon_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/military/aaa/barrage_balloon",
+    "Keys": {
+     "Height": 20
+    },
+    "Elevation": 60,
+    "Directions": 1,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "barn": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/buildings/barn",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 225,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "barn_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/buildings/barn",
+    "Keys": {},
+    "Elevation": 60,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "house": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/buildings/house",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 225,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "house_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/buildings/house",
+    "Keys": {},
+    "Elevation": 60,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "ranch": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/buildings/ranch_house",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 225,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "ranch_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/buildings/ranch_house",
+    "Keys": {},
+    "Elevation": 60,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "silo": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/buildings/silo",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 225,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "silo_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/buildings/silo",
+    "Keys": {},
+    "Elevation": 60,
+    "Directions": 1,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "church": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/buildings/church",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 225,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "church_t": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/buildings/church",
+    "Keys": {},
+    "Elevation": 60,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 8.485,
+    "Colours": 20,
+    "Shades": 4
+   }
+  }
+ }
+}

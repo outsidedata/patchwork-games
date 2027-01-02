@@ -35,6 +35,8 @@ what it needs).
 - **demo_gamepads**: what the player plugin reads of every gamepad, drawn live.
 - **demo_gameui**: the conventions of the `ui` plugin, each shown by a kind of its own, and two finished
   designs to copy, a rally game's and a hotel mystery's, each a menu and a screen where a map is picked.
+- **demo_flight2d**: planes on flight2d under sky2d's sun and clouds2d's clouds: an airfield seen isometrically, with a course of hoops and a runway to land on, and a front seen from above, with waves of planes and
+  balloons to bring down.
 - **demo_item2d**: an isometric yard of kit items drawn as sprite sheets, houses, an airplane, a mailbox, and people
   holding and wearing them, with a wrench, a torch and a sword to pick up.
 - **demo_motion2d**: a hero on motion2d in a side-on yard and an isometric one: nine weapons with chained blows, a ledge, a

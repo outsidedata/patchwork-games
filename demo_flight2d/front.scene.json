@@ -1,0 +1,316 @@
+{
+  "world": {
+    "defs": "demo_flight2d",
+    "here": "front",
+    "next": "airfield",
+    "seed": 4,
+    "loader": {
+      "assets": {
+        "demo_flight2d": {"type": "json", "url": "/games/demo_flight2d/assets/demo_flight2d.json", "preload": true},
+        "planes": {"type": "json", "url": "/games/demo_flight2d/assets/planes.json", "preload": true},
+        "effects": {"type": "json", "url": "/games/demo_flight2d/assets/effects.json", "preload": true},
+        "land": {"type": "json", "url": "/games/demo_flight2d/assets/front.terrain2d.json", "preload": true},
+        "buildings": {"type": "json", "url": "/games/demo_flight2d/assets/front.shapes2d.json", "preload": true},
+        "camel": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/camel.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0.03125, "mirror": false}
+        },
+        "camel.faces": {"type": "texture", "url": "/games/demo_flight2d/assets/sheets/camel.faces.png", "preload": true},
+        "camel.deep": {"type": "texture", "url": "/games/demo_flight2d/assets/sheets/camel.deep.png", "preload": true},
+        "camel_red": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/camel_red.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0.03125, "mirror": false}
+        },
+        "camel_red.faces": {"type": "texture", "url": "/games/demo_flight2d/assets/sheets/camel_red.faces.png", "preload": true},
+        "camel_red.deep": {"type": "texture", "url": "/games/demo_flight2d/assets/sheets/camel_red.deep.png", "preload": true},
+        "mustang": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/mustang.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0.03125, "mirror": false}
+        },
+        "mustang.faces": {"type": "texture", "url": "/games/demo_flight2d/assets/sheets/mustang.faces.png", "preload": true},
+        "mustang.deep": {"type": "texture", "url": "/games/demo_flight2d/assets/sheets/mustang.deep.png", "preload": true},
+        "mustang_navy": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/mustang_navy.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0.03125, "mirror": false}
+        },
+        "mustang_navy.faces": {"type": "texture", "url": "/games/demo_flight2d/assets/sheets/mustang_navy.faces.png", "preload": true},
+        "mustang_navy.deep": {"type": "texture", "url": "/games/demo_flight2d/assets/sheets/mustang_navy.deep.png", "preload": true},
+        "turf": {"type": "sheet", "url": "/games/demo_flight2d/assets/sheets/turf.sheet.json", "preload": true, "nearest": true},
+        "pasture": {"type": "sheet", "url": "/games/demo_flight2d/assets/sheets/pasture.sheet.json", "preload": true, "nearest": true},
+        "earth": {"type": "sheet", "url": "/games/demo_flight2d/assets/sheets/earth.sheet.json", "preload": true, "nearest": true},
+        "hay": {"type": "sheet", "url": "/games/demo_flight2d/assets/sheets/hay.sheet.json", "preload": true, "nearest": true},
+        "dirt": {"type": "sheet", "url": "/games/demo_flight2d/assets/sheets/dirt.sheet.json", "preload": true, "nearest": true},
+        "tarmac": {"type": "sheet", "url": "/games/demo_flight2d/assets/sheets/tarmac.sheet.json", "preload": true, "nearest": true},
+        "paint": {"type": "sheet", "url": "/games/demo_flight2d/assets/sheets/paint.sheet.json", "preload": true, "nearest": true},
+        "sand": {"type": "sheet", "url": "/games/demo_flight2d/assets/sheets/sand.sheet.json", "preload": true, "nearest": true},
+        "rubble": {"type": "sheet", "url": "/games/demo_flight2d/assets/sheets/rubble.sheet.json", "preload": true, "nearest": true},
+        "moss": {"type": "sheet", "url": "/games/demo_flight2d/assets/sheets/moss.sheet.json", "preload": true, "nearest": true},
+        "oak_t": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/oak_t.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.3333333333333333, "mirror": false}
+        },
+        "pine_t": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/pine_t.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.5, "mirror": false}
+        },
+        "birch_t": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/birch_t.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.5, "mirror": false}
+        },
+        "poplar_t": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/poplar_t.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.5, "mirror": false}
+        },
+        "bush_t": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/bush_t.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.5, "mirror": false}
+        },
+        "boulder_t": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/boulder_t.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.25, "mirror": false}
+        },
+        "barn_t": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/barn_t.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.5, "mirror": false}
+        },
+        "house_t": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/house_t.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.5, "mirror": false}
+        },
+        "ranch_t": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/ranch_t.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.5, "mirror": false}
+        },
+        "silo_t": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/silo_t.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0, "mirror": false}
+        },
+        "church_t": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/church_t.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0, "mirror": false}
+        },
+        "balloon_t": {
+          "type": "sheet",
+          "url": "/games/demo_flight2d/assets/sheets/balloon_t.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0, "mirror": false}
+        }
+      }
+    },
+    "render2d": {
+      "mode": "topdown",
+      "ground": [[8.485, 0], [0, 7.348]],
+      "up": [0, -4.2425],
+      "zoom": 1.7,
+      "look": [0, 0, 0],
+      "background": "#4f6b3a",
+      "fit": "contain",
+      "layers": ["under", "marks", "shadows", {"name": "things", "sort": true}, "shade", {"name": "air", "sort": true}, "dark"]
+    },
+    "sky2d": {
+      "day": 720,
+      "look": [
+        {"at": -18, "sun": "#000000", "sky": "#18203f"},
+        {"at": -9, "sun": "#000000", "sky": "#262e58"},
+        {"at": -3, "sun": "#341a20", "sky": "#464468"},
+        {"at": 0, "sun": "#74341f", "sky": "#575070"},
+        {"at": 5, "sun": "#a55c30", "sky": "#5b5a7c"},
+        {"at": 14, "sun": "#9a7850", "sky": "#69708c"},
+        {"at": 32, "sun": "#8b7f66", "sky": "#74809a"},
+        {"at": 60, "sun": "#85806f", "sky": "#7a7f90"}
+      ],
+      "moon": {"colour": "#1f2c48"},
+      "longest": 3.5,
+      "shadows": {"layer": "shadows", "dark": 0.62}
+    },
+    "terrain2d": {"field": "land", "layers": {"under": "under", "things": "things"}, "near": 12.73, "every": 0.16, "budget": 8, "mods": {"behaviors": ["sky2d"]}},
+    "shapes2d": {"kinds": {}, "shapes": ["buildings"], "floor": -500, "near": 12.73, "mods": {"solids": ["terrain2d"]}},
+    "sprite2d": {
+      "kinds": {
+        "prop": {
+          "layer": "things",
+          "turn": 1,
+          "near": 12.73,
+          "clip": "still",
+          "shadow": {"layer": "shadows", "size": [80, 40], "alpha": 0.6, "fade": 0, "tall": 12}
+        },
+        "balloon": {
+          "layer": "things",
+          "turn": 1,
+          "near": 12.73,
+          "sheet": "balloon_t",
+          "clip": "still",
+          "facing": 0.75,
+          "shadow": {"layer": "shadows", "size": [40, 20], "alpha": 0.6, "fade": 0, "tall": 18}
+        }
+      },
+      "mods": {"land": "shapes2d", "sun": "sky2d"}
+    },
+    "flight2d": {
+      "over": 26,
+      "planes": "planes",
+      "rounds": {
+        "vickers": {"speed": 170, "life": 1, "damage": 1, "stray": 1.2, "colour": "#ffe08a", "long": 3.5, "help": {"cone": 16, "range": 120}},
+        "browning": {"speed": 210, "life": 1, "damage": 1, "stray": 1.4, "colour": "#ffd060", "long": 4.5, "help": {"cone": 13, "range": 140}}
+      },
+      "stunts": {
+        "loop": {"from": 26, "steps": [{"seconds": 2.1, "pitch": 360}]},
+        "roll": {"from": 20, "steps": [{"seconds": 0.9, "bank": 360}]},
+        "immelmann": {"from": 26, "steps": [{"seconds": 1.1, "pitch": 180}, {"seconds": 0.5, "bank": 180}]},
+        "split": {"from": 18, "steps": [{"seconds": 0.45, "bank": 180}, {"seconds": 1.1, "pitch": -180}]}
+      },
+      "pilots": {
+        "tourer": {"sees": 0, "hidden": 1, "low": 14, "throttle": 0.7, "gain": 1.6, "shoots": {"cone": 0, "range": 0}, "breaks": 0, "away": 0, "dodges": 0},
+        "green": {
+          "sees": 240,
+          "hidden": 7,
+          "low": 11,
+          "throttle": 0.75,
+          "gain": 1.7,
+          "shoots": {"cone": 7, "range": 75},
+          "breaks": 26,
+          "away": 2.6,
+          "dodges": 2
+        },
+        "ace": {
+          "sees": 300,
+          "hidden": 9,
+          "low": 9,
+          "throttle": 0.85,
+          "gain": 2.6,
+          "shoots": {"cone": 8, "range": 100},
+          "breaks": 24,
+          "away": 1.8,
+          "dodges": 6
+        }
+      },
+      "hits": {"player": {"radius": 3.2, "up": 0}, "pilot": {"radius": 3.8, "up": 0}, "balloon": {"radius": 7, "up": 20}},
+      "effects": {"crash": "crash", "smoke": "smoke", "burn": "burn", "hit": "hit", "dirt": "dirt"},
+      "camera": {"ahead": 0.6, "most": 34, "rise": 0.6, "zoom": [1.7, 1], "heights": [4, 48], "follows": 0.7, "zooms": 0.3},
+      "draw": {
+        "layers": {"things": "things", "air": "air"},
+        "near": 12.73,
+        "shades": 6,
+        "dark": 0.55,
+        "bright": 1.15,
+        "shadow": {"dark": 0.62, "fades": 90},
+        "flash": "#ffffff",
+        "disc": {"colour": "#d8d2c2", "alpha": 0.22},
+        "plumb": {"colour": "#f4f1e8", "every": 2}
+      },
+      "mods": {"stand": "shapes2d", "stop": "shapes2d", "depth": "terrain2d", "effect": "particle2d", "hides": "clouds2d", "sun": "sky2d"}
+    },
+    "clouds2d": {
+      "size": 95,
+      "wide": [36, 78],
+      "tall": 12,
+      "base": [32, 44],
+      "puffs": 34,
+      "shapes": 8,
+      "seed": 3,
+      "wind": [2.2, 0.7],
+      "draw": {"layer": "air", "near": 12.73, "colour": "#ffffff", "steps": 6, "alpha": 0.94},
+      "thin": {"radius": 10, "alpha": 0.34},
+      "shade": {"layer": "shade", "ground": 0, "dark": 0.85, "steps": 4},
+      "mods": {"sun": "sky2d", "bodies": ["flight2d"]}
+    },
+    "particle2d": {"effects": "effects", "hold": 0.25, "near": 12.73, "mods": {"solids": ["shapes2d"]}},
+    "light2d": {
+      "layer": "dark",
+      "kinds": {},
+      "budget": 24,
+      "falloff": {"size": 64, "core": 0.15, "power": 1.8},
+      "flicker": {"rate": 8, "depth": 0.3},
+      "mods": {"ambient": "sky2d", "lights": ["particle2d", "flight2d"]}
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "sky2d", "terrain2d", "sprite2d", "flight2d", "clouds2d", "particle2d", "light2d", "render2d", "ui", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666, "width": 1280, "height": 720},
+    "scenemanager": {"out": {}},
+    "loader": {},
+    "sky2d": {"t": 555.0, "rate": 1, "doy": 150, "lat": 48, "phase": 0.5},
+    "clouds2d": {"t": 0, "cover": 0.35},
+    "particle2d": {"next": 0, "live": []},
+    "start": {"slot": 0, "pos": [0, 0, 0], "yaw": 0, "air": null},
+    "prop": {"pos": [0, 0, 0], "sheet": null, "facing": 0},
+    "player": {"seat": 0, "team": "blue", "plane": "camel", "health": null, "lit": false, "lever": 0, "lies": 0},
+    "pilot": {
+      "team": "blue",
+      "plane": "camel",
+      "pilot": "tourer",
+      "health": null,
+      "pos": [0, 0, 0],
+      "yaw": 0,
+      "route": [],
+      "leg": 0,
+      "after": null,
+      "lost": 0,
+      "off": 0,
+      "lies": 0
+    },
+    "balloon": {"team": "red", "pos": [0, 0, 0], "taken": 0},
+    "battle": {"wave": -1, "wait": 4, "downed": 0, "best": 0, "counted": []}
+  },
+  "actors": [
+    {"is": "scenemanager"},
+    {"is": "loader"},
+    {"is": "sky2d"},
+    {"is": "clouds2d"},
+    {"is": "particle2d"},
+    {"is": "start", "slot": 0, "pos": [0, 150, 0], "yaw": 1.5708, "air": 34},
+    {"is": "prop", "pos": [-34, 140, 0.5], "sheet": "church_t", "facing": 0.75},
+    {"is": "battle"},
+    {"is": "balloon", "pos": [-150, -96, 0.5]},
+    {"is": "balloon", "pos": [30, -100, 0.5]},
+    {"is": "balloon", "pos": [210, -88, 0.5]},
+    {"is": "balloon", "pos": [-330, -94, 0.5]}
+  ]
+}
