@@ -1,0 +1,1016 @@
+{
+ "items": {
+  "wolf_side": {
+   "kind": "sprites/animal",
+   "keys": {
+    "Animal": "wolf",
+    "Clips": {
+     "idle": {
+      "verb": "idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "verb": "walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "stalk": {
+      "verb": "walk_slow",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "verb": "run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "bite": {
+      "verb": "run_attack",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture",
+      "strike": 0.4
+     },
+     "hurt": {
+      "verb": "hit_left",
+      "frames": 5,
+      "loop": false,
+      "rise": "picture"
+     },
+     "die": {
+      "verb": "die_left",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     },
+     "dead": {
+      "verb": "dead_left",
+      "frames": 1,
+      "loop": true,
+      "rise": "picture"
+     },
+     "liedown": {
+      "verb": "idle_to_lie",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     },
+     "lie": {
+      "verb": "lie",
+      "frames": 4,
+      "loop": true,
+      "rise": "picture"
+     },
+     "getup": {
+      "verb": "lie_to_idle",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Front": "RigHead",
+    "Back": "RigPelvis",
+    "Feet": [
+     "RigLBLegDigit11",
+     "RigLFLegDigit11",
+     "RigRBLegDigit11",
+     "RigRFLegDigit11"
+    ],
+    "Planted": 0.018,
+    "Elevation": 0,
+    "Directions": 1,
+    "Metre": 45.25,
+    "Colours": 24,
+    "Shades": 3
+   }
+  },
+  "doe_side": {
+   "kind": "sprites/animal",
+   "keys": {
+    "Animal": "doe",
+    "Clips": {
+     "idle": {
+      "verb": "idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "verb": "walk_3",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "verb": "run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "hurt": {
+      "verb": "hit_left",
+      "frames": 5,
+      "loop": false,
+      "rise": "picture"
+     },
+     "die": {
+      "verb": "die_right",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     },
+     "dead": {
+      "verb": "dead_right",
+      "frames": 1,
+      "loop": true,
+      "rise": "picture"
+     },
+     "liedown": {
+      "verb": "idle_to_lie",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     },
+     "lie": {
+      "verb": "lie",
+      "frames": 4,
+      "loop": true,
+      "rise": "picture"
+     },
+     "getup": {
+      "verb": "lie_to_idle",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Front": "RigHead",
+    "Back": "RigPelvis",
+    "Feet": [
+     "RigLBLegAnkle",
+     "RigLFLegAnkle",
+     "RigRBLegAnkle",
+     "RigRFLegAnkle"
+    ],
+    "Planted": 0.018,
+    "Elevation": 0,
+    "Directions": 1,
+    "Metre": 45.25,
+    "Colours": 24,
+    "Shades": 3
+   }
+  },
+  "bear_side": {
+   "kind": "sprites/animal",
+   "keys": {
+    "Animal": "bear",
+    "Clips": {
+     "idle": {
+      "verb": "idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "verb": "walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "verb": "run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "paddle": {
+      "verb": "swim",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture",
+      "speed": 0.8,
+      "water": 0.8
+     },
+     "float": {
+      "verb": "swim_idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture",
+      "speed": 0,
+      "water": 0.8
+     },
+     "swipe": {
+      "verb": "attack_paw",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "hurt": {
+      "verb": "hit",
+      "frames": 5,
+      "loop": false,
+      "rise": "picture"
+     },
+     "die": {
+      "verb": "die_right",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     },
+     "dead": {
+      "verb": "dead_right",
+      "frames": 1,
+      "loop": true,
+      "rise": "picture"
+     },
+     "sitdown": {
+      "verb": "idle_to_sit",
+      "frames": 6,
+      "loop": false,
+      "rise": "picture"
+     },
+     "sit": {
+      "verb": "sit",
+      "frames": 4,
+      "loop": true,
+      "rise": "picture"
+     },
+     "situp": {
+      "verb": "sit_to_idle",
+      "frames": 6,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Front": "RigHead",
+    "Back": "RigPelvis",
+    "Feet": [
+     "RigLBLegDigit11",
+     "RigLFLegDigit11",
+     "RigRBLegDigit11",
+     "RigRFLegDigit11"
+    ],
+    "Planted": 0.023,
+    "Elevation": 0,
+    "Directions": 1,
+    "Metre": 45.25,
+    "Colours": 24,
+    "Shades": 3
+   }
+  },
+  "duck_side": {
+   "kind": "sprites/animal",
+   "keys": {
+    "Animal": "duck",
+    "Clips": {
+     "idle": {
+      "verb": "idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "verb": "walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "paddle": {
+      "verb": "swim",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture",
+      "speed": 0.6,
+      "water": 0.1
+     },
+     "fly": {
+      "verb": "fly",
+      "frames": 8,
+      "loop": true,
+      "rise": "game",
+      "part": [
+       0,
+       0.3333
+      ],
+      "speed": 6
+     },
+     "float": {
+      "verb": "swim",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture",
+      "speed": 0,
+      "water": 0.1
+     },
+     "runup": {
+      "verb": "take_off_run",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture",
+      "speed": 2
+     },
+     "leave": {
+      "verb": "take_off",
+      "frames": 8,
+      "loop": false,
+      "rise": "game",
+      "speed": 4
+     },
+     "approach": {
+      "verb": "land_approach",
+      "frames": 4,
+      "loop": false,
+      "rise": "game",
+      "speed": 4
+     },
+     "land": {
+      "verb": "land",
+      "frames": 10,
+      "loop": false,
+      "rise": "game",
+      "speed": 1
+     },
+     "graze": {
+      "verb": "graze",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     }
+    },
+    "Front": "Head",
+    "Back": "Pelvis",
+    "Feet": [
+     "LegLDigit11",
+     "LegLDigit32",
+     "LegRDigit11",
+     "LegRDigit32"
+    ],
+    "Planted": 0.007,
+    "Elevation": 0,
+    "Directions": 1,
+    "Metre": 45.25,
+    "Colours": 24,
+    "Shades": 3
+   }
+  },
+  "wolf": {
+   "kind": "sprites/animal",
+   "keys": {
+    "Animal": "wolf",
+    "Clips": {
+     "idle": {
+      "verb": "idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "verb": "walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "stalk": {
+      "verb": "walk_slow",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "verb": "run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "bite": {
+      "verb": "run_attack",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture",
+      "strike": 0.4
+     },
+     "hurt": {
+      "verb": "hit_left",
+      "frames": 5,
+      "loop": false,
+      "rise": "picture"
+     },
+     "die": {
+      "verb": "die_left",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     },
+     "dead": {
+      "verb": "dead_left",
+      "frames": 1,
+      "loop": true,
+      "rise": "picture"
+     },
+     "liedown": {
+      "verb": "idle_to_lie",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     },
+     "lie": {
+      "verb": "lie",
+      "frames": 4,
+      "loop": true,
+      "rise": "picture"
+     },
+     "getup": {
+      "verb": "lie_to_idle",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Front": "RigHead",
+    "Back": "RigPelvis",
+    "Feet": [
+     "RigLBLegDigit11",
+     "RigLFLegDigit11",
+     "RigRBLegDigit11",
+     "RigRFLegDigit11"
+    ],
+    "Planted": 0.018,
+    "Elevation": 30,
+    "Directions": 8,
+    "Metre": 45.25,
+    "Colours": 24,
+    "Shades": 3
+   }
+  },
+  "doe": {
+   "kind": "sprites/animal",
+   "keys": {
+    "Animal": "doe",
+    "Clips": {
+     "idle": {
+      "verb": "idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "verb": "walk_3",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "verb": "run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "hurt": {
+      "verb": "hit_left",
+      "frames": 5,
+      "loop": false,
+      "rise": "picture"
+     },
+     "die": {
+      "verb": "die_right",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     },
+     "dead": {
+      "verb": "dead_right",
+      "frames": 1,
+      "loop": true,
+      "rise": "picture"
+     },
+     "liedown": {
+      "verb": "idle_to_lie",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     },
+     "lie": {
+      "verb": "lie",
+      "frames": 4,
+      "loop": true,
+      "rise": "picture"
+     },
+     "getup": {
+      "verb": "lie_to_idle",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Front": "RigHead",
+    "Back": "RigPelvis",
+    "Feet": [
+     "RigLBLegAnkle",
+     "RigLFLegAnkle",
+     "RigRBLegAnkle",
+     "RigRFLegAnkle"
+    ],
+    "Planted": 0.018,
+    "Elevation": 30,
+    "Directions": 8,
+    "Metre": 45.25,
+    "Colours": 24,
+    "Shades": 3
+   }
+  },
+  "bear": {
+   "kind": "sprites/animal",
+   "keys": {
+    "Animal": "bear",
+    "Clips": {
+     "idle": {
+      "verb": "idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "verb": "walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "verb": "run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "paddle": {
+      "verb": "swim",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture",
+      "speed": 0.8,
+      "water": 0.8
+     },
+     "float": {
+      "verb": "swim_idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture",
+      "speed": 0,
+      "water": 0.8
+     },
+     "swipe": {
+      "verb": "attack_paw",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "hurt": {
+      "verb": "hit",
+      "frames": 5,
+      "loop": false,
+      "rise": "picture"
+     },
+     "die": {
+      "verb": "die_right",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     },
+     "dead": {
+      "verb": "dead_right",
+      "frames": 1,
+      "loop": true,
+      "rise": "picture"
+     },
+     "sitdown": {
+      "verb": "idle_to_sit",
+      "frames": 6,
+      "loop": false,
+      "rise": "picture"
+     },
+     "sit": {
+      "verb": "sit",
+      "frames": 4,
+      "loop": true,
+      "rise": "picture"
+     },
+     "situp": {
+      "verb": "sit_to_idle",
+      "frames": 6,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Front": "RigHead",
+    "Back": "RigPelvis",
+    "Feet": [
+     "RigLBLegDigit11",
+     "RigLFLegDigit11",
+     "RigRBLegDigit11",
+     "RigRFLegDigit11"
+    ],
+    "Planted": 0.023,
+    "Elevation": 30,
+    "Directions": 8,
+    "Metre": 45.25,
+    "Colours": 24,
+    "Shades": 3
+   }
+  },
+  "duck": {
+   "kind": "sprites/animal",
+   "keys": {
+    "Animal": "duck",
+    "Clips": {
+     "idle": {
+      "verb": "idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "verb": "walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "paddle": {
+      "verb": "swim",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture",
+      "speed": 0.6,
+      "water": 0.1
+     },
+     "fly": {
+      "verb": "fly",
+      "frames": 8,
+      "loop": true,
+      "rise": "game",
+      "part": [
+       0,
+       0.3333
+      ],
+      "speed": 6
+     },
+     "float": {
+      "verb": "swim",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture",
+      "speed": 0,
+      "water": 0.1
+     },
+     "runup": {
+      "verb": "take_off_run",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture",
+      "speed": 2
+     },
+     "leave": {
+      "verb": "take_off",
+      "frames": 8,
+      "loop": false,
+      "rise": "game",
+      "speed": 4
+     },
+     "approach": {
+      "verb": "land_approach",
+      "frames": 4,
+      "loop": false,
+      "rise": "game",
+      "speed": 4
+     },
+     "land": {
+      "verb": "land",
+      "frames": 10,
+      "loop": false,
+      "rise": "game",
+      "speed": 1
+     },
+     "graze": {
+      "verb": "graze",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     }
+    },
+    "Front": "Head",
+    "Back": "Pelvis",
+    "Feet": [
+     "LegLDigit11",
+     "LegLDigit32",
+     "LegRDigit11",
+     "LegRDigit32"
+    ],
+    "Planted": 0.007,
+    "Elevation": 30,
+    "Directions": 8,
+    "Metre": 45.25,
+    "Colours": 24,
+    "Shades": 3
+   }
+  },
+  "oak": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/oak_tree",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 3,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "pine": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/pine_tree",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "birch": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/birch_tree",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "bush": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/bush",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "boulder": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/boulder",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "tuft": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/grass_tuft",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "flower": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/flower",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "reeds": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "historical/egypt/river/reed_bed",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "oak_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/oak_tree",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 3,
+    "Facing": 270,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "pine_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/pine_tree",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "birch_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/birch_tree",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "bush_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/bush",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "boulder_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/boulder",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 4,
+    "Facing": 270,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "tuft_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/grass_tuft",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "flower_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/flower",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 1,
+    "Facing": 270,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "reeds_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "historical/egypt/river/reed_bed",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 45.25,
+    "Colours": 20,
+    "Shades": 4
+   }
+  },
+  "turf": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "gd_turf",
+    "Across": 6,
+    "Wall": false,
+    "Metre": 22.67,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "earth": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "packed_earth",
+    "Across": 6,
+    "Wall": false,
+    "Metre": 22.67,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "sand": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "sand",
+    "Across": 6,
+    "Wall": false,
+    "Metre": 22.67,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "rubble": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "rubble",
+    "Across": 6,
+    "Wall": true,
+    "Metre": 22.67,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "turf_side": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "gd_turf",
+    "Across": 4,
+    "Wall": false,
+    "Metre": 33.71,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "soil_side": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "dug_earth",
+    "Across": 6,
+    "Wall": true,
+    "Metre": 33.71,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "sand_side": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "sand",
+    "Across": 4,
+    "Wall": false,
+    "Metre": 33.71,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "rubble_side": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "rubble",
+    "Across": 6,
+    "Wall": true,
+    "Metre": 33.71,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  }
+ }
+}

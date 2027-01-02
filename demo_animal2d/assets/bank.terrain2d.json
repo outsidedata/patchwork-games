@@ -1,0 +1,319 @@
+{
+ "seed": 9,
+ "materials": {
+  "turf": {
+   "sheet": "turf_side",
+   "metre": 45.33,
+   "rank": 4,
+   "vary": {
+    "size": 3.5,
+    "by": 0.07
+   }
+  },
+  "earth": {
+   "sheet": "soil_side",
+   "metre": 45.33,
+   "rank": 2,
+   "vary": {
+    "size": 2,
+    "by": 0.06
+   }
+  },
+  "sand": {
+   "sheet": "sand_side",
+   "metre": 45.33,
+   "rank": 1
+  },
+  "rubble": {
+   "sheet": "rubble_side",
+   "metre": 45.33,
+   "rank": 0
+  }
+ },
+ "lands": [
+  {
+   "top": [
+    [
+     -38,
+     -9
+    ],
+    [
+     -34.02,
+     -9
+    ],
+    [
+     -34,
+     -2.5
+    ],
+    [
+     -30,
+     -1.2
+    ],
+    [
+     -24,
+     -0.6
+    ],
+    [
+     -16,
+     -0.1
+    ],
+    [
+     -8,
+     -0.3
+    ],
+    [
+     -2,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     8,
+     0.15
+    ]
+   ],
+   "bottom": 8,
+   "layers": [
+    {
+     "material": "turf",
+     "deep": 0
+    },
+    {
+     "material": "earth",
+     "deep": 0.22,
+     "rough": 0.12
+    },
+    {
+     "material": "rubble",
+     "deep": 1.7,
+     "rough": 0.6
+    }
+   ],
+   "blades": {
+    "material": "turf",
+    "high": 0.14
+   }
+  },
+  {
+   "top": [
+    [
+     8,
+     0.15
+    ],
+    [
+     10,
+     0.9
+    ],
+    [
+     12,
+     1.9
+    ],
+    [
+     15,
+     2.6
+    ],
+    [
+     19,
+     2.4
+    ],
+    [
+     21.5,
+     1.4
+    ],
+    [
+     23.5,
+     0.15
+    ]
+   ],
+   "bottom": 8,
+   "layers": [
+    {
+     "material": "sand",
+     "deep": 0
+    },
+    {
+     "material": "earth",
+     "deep": 0.5,
+     "rough": 0.15
+    },
+    {
+     "material": "rubble",
+     "deep": 1.5,
+     "rough": 0.5
+    }
+   ]
+  },
+  {
+   "top": [
+    [
+     23.5,
+     0.15
+    ],
+    [
+     26,
+     -0.5
+    ],
+    [
+     30,
+     -1.4
+    ],
+    [
+     34,
+     -1.9
+    ],
+    [
+     40,
+     -2
+    ],
+    [
+     46,
+     -1.5
+    ],
+    [
+     52,
+     -2.4
+    ],
+    [
+     56,
+     -3.5
+    ],
+    [
+     56.02,
+     -10
+    ],
+    [
+     60,
+     -10
+    ]
+   ],
+   "bottom": 8,
+   "layers": [
+    {
+     "material": "turf",
+     "deep": 0
+    },
+    {
+     "material": "earth",
+     "deep": 0.22,
+     "rough": 0.12
+    },
+    {
+     "material": "rubble",
+     "deep": 1.7,
+     "rough": 0.6
+    }
+   ],
+   "blades": {
+    "material": "turf",
+    "high": 0.14
+   }
+  }
+ ],
+ "backs": [],
+ "water": {
+  "deep": 1.6,
+  "colours": [
+   "#6fb0a0",
+   "#4a8f98",
+   "#377386",
+   "#2c5a72"
+  ],
+  "foam": "#dfeee6",
+  "glint": "#b5dcd4",
+  "alpha": 0.6,
+  "level": 0,
+  "boxes": [
+   [
+    8.2,
+    0.2,
+    15.1,
+    2.6
+   ]
+  ]
+ },
+ "scatter": [
+  {
+   "name": "trees",
+   "items": {
+    "oak_side": {
+     "weight": 2,
+     "ways": 3
+    },
+    "pine_side": {
+     "weight": 2,
+     "ways": 2
+    },
+    "birch_side": {
+     "weight": 1,
+     "ways": 2
+    }
+   },
+   "on": [
+    "turf"
+   ],
+   "every": 3,
+   "chance": 0.8,
+   "areas": [
+    {
+     "box": [
+      -34,
+      -9,
+      12,
+      14
+     ],
+     "fade": 7
+    },
+    {
+     "box": [
+      36,
+      -9,
+      16,
+      14
+     ],
+     "fade": 5
+    }
+   ]
+  },
+  {
+   "item": "bush_side",
+   "ways": 2,
+   "on": [
+    "turf"
+   ],
+   "every": 4,
+   "chance": 0.35
+  },
+  {
+   "item": "tuft_side",
+   "ways": 2,
+   "on": [
+    "turf"
+   ],
+   "every": 0.9,
+   "chance": 0.4
+  },
+  {
+   "item": "flower_side",
+   "on": [
+    "turf"
+   ],
+   "every": 1,
+   "chance": 0.25
+  },
+  {
+   "item": "reeds_side",
+   "ways": 2,
+   "every": 1.2,
+   "chance": 0.5,
+   "rules": [
+    {
+     "q": "water",
+     "lo": 0.3,
+     "hi": 0.05
+    }
+   ]
+  }
+ ]
+}

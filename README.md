@@ -51,6 +51,8 @@ what it needs).
 - **demo_motion3d**: an X Bot on motion3d over a checkerboard yard: zones where the use key plays
   each zone's clip, a wall's lip to hang from, shimmy along, climb up or drop from, and a chair to
   sit in.
+- **demo_animal2d**: the library's animals as pixel art on animal2d and npc2d, a meadow isometric and straight on from above, and a bank from the side: wolves that
+  hunt, does that bolt, ducks on the pond, a bear, and the seat as any of the four.
 - **demo_npc2d**: an isometric village on npc2d: villagers who run from a drawn sword, guards on their rounds who fight, a bell
   that calls them, and bandits who raid from a hill.
 - **demo_npc3d**: NPCs on npc3d that see, notice, remember, hear and choose what to do: sentries,

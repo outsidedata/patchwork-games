@@ -1,0 +1,1191 @@
+{
+  "world": {
+    "seed": 8,
+    "defs": "demo_animal2d",
+    "loader": {
+      "assets": {
+        "demo_animal2d": {
+          "type": "json",
+          "url": "/games/demo_animal2d/assets/demo_animal2d.json",
+          "preload": true
+        },
+        "land": {
+          "type": "json",
+          "url": "/games/demo_animal2d/assets/bank.terrain2d.json",
+          "preload": true
+        },
+        "effects": {
+          "type": "json",
+          "url": "/games/demo_animal2d/assets/demo_animal2d.effects.json",
+          "preload": true
+        },
+        "wolf_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/wolf_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": true
+          }
+        },
+        "wolf_side_moves": {
+          "type": "json",
+          "url": "/games/demo_animal2d/assets/sheets/wolf_side.moves.json",
+          "preload": true
+        },
+        "doe_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/doe_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": true
+          }
+        },
+        "doe_side_moves": {
+          "type": "json",
+          "url": "/games/demo_animal2d/assets/sheets/doe_side.moves.json",
+          "preload": true
+        },
+        "bear_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/bear_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": true
+          }
+        },
+        "bear_side_moves": {
+          "type": "json",
+          "url": "/games/demo_animal2d/assets/sheets/bear_side.moves.json",
+          "preload": true
+        },
+        "duck_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/duck_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": true
+          }
+        },
+        "duck_side_moves": {
+          "type": "json",
+          "url": "/games/demo_animal2d/assets/sheets/duck_side.moves.json",
+          "preload": true
+        },
+        "oak_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/oak_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.75,
+            "step": 0.3333333333333333,
+            "mirror": false
+          }
+        },
+        "pine_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/pine_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.75,
+            "step": 0.5,
+            "mirror": false
+          }
+        },
+        "birch_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/birch_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.75,
+            "step": 0.5,
+            "mirror": false
+          }
+        },
+        "bush_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/bush_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.75,
+            "step": 0.5,
+            "mirror": false
+          }
+        },
+        "boulder_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/boulder_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.75,
+            "step": 0.25,
+            "mirror": false
+          }
+        },
+        "tuft_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/tuft_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.75,
+            "step": 0.5,
+            "mirror": false
+          }
+        },
+        "flower_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/flower_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.75,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "reeds_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/reeds_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.75,
+            "step": 0.5,
+            "mirror": false
+          }
+        },
+        "turf_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/turf_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "soil_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/soil_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "sand_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/sand_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "rubble_side": {
+          "type": "sheet",
+          "url": "/games/demo_animal2d/assets/sheets/rubble_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        }
+      }
+    },
+    "render2d": {
+      "mode": "side",
+      "ground": [
+        [
+          45.25,
+          0
+        ],
+        [
+          0,
+          45.25
+        ]
+      ],
+      "up": [
+        0,
+        -45.25
+      ],
+      "layers": [
+        "backs",
+        "lands",
+        "bodies",
+        "water",
+        "bars"
+      ],
+      "zoom": 1,
+      "look": [
+        3,
+        -0.5
+      ],
+      "background": "#9cc3dc",
+      "fit": "integer"
+    },
+    "terrain2d": {
+      "field": "land",
+      "layers": {
+        "backs": "backs",
+        "lands": "lands",
+        "water": "water"
+      },
+      "every": 0.16,
+      "budget": 12
+    },
+    "shapes2d": {
+      "floor": -500,
+      "near": 17,
+      "kinds": {},
+      "mods": {
+        "solids": [
+          "terrain2d"
+        ]
+      }
+    },
+    "sprite2d": {
+      "kinds": {
+        "wolf": {
+          "layer": "bodies",
+          "turn": 1
+        },
+        "doe": {
+          "layer": "bodies",
+          "turn": 1
+        },
+        "bear": {
+          "layer": "bodies",
+          "turn": 1
+        },
+        "duck": {
+          "layer": "bodies",
+          "turn": 1
+        },
+        "player": {
+          "layer": "bodies",
+          "turn": 1
+        }
+      },
+      "mods": {}
+    },
+    "animal2d": {
+      "slots": {
+        "walk": "move",
+        "stalk": "move",
+        "run": "move",
+        "stand": "stand",
+        "paddle": "paddle",
+        "float": "float",
+        "fly": "fly",
+        "takeoff": "takeoff",
+        "land": "land",
+        "bite": "once",
+        "hurt": "once",
+        "lie": "state",
+        "die": "state"
+      },
+      "kinds": {
+        "wolf": {
+          "sheet": "wolf_side",
+          "moves": "wolf_side_moves",
+          "slots": {
+            "walk": "walk",
+            "stalk": "stalk",
+            "run": "run",
+            "stand": "idle",
+            "bite": "bite",
+            "hurt": "hurt",
+            "lie": {
+              "in": "liedown",
+              "hold": "lie",
+              "out": "getup"
+            },
+            "die": {
+              "in": "die",
+              "hold": "dead"
+            }
+          },
+          "turn": 400,
+          "body": {
+            "width": 0.9,
+            "height": 0.9,
+            "step": 0.35
+          },
+          "fall": {
+            "gravity": 22,
+            "most": 14
+          },
+          "water": {
+            "wade": 0.45,
+            "climb": 1,
+            "shows": 0.45
+          },
+          "tilt": {
+            "along": 0.5,
+            "ease": 8
+          }
+        },
+        "doe": {
+          "sheet": "doe_side",
+          "moves": "doe_side_moves",
+          "slots": {
+            "walk": "walk",
+            "run": "run",
+            "stand": "idle",
+            "hurt": "hurt",
+            "lie": {
+              "in": "liedown",
+              "hold": "lie",
+              "out": "getup"
+            },
+            "die": {
+              "in": "die",
+              "hold": "dead"
+            }
+          },
+          "turn": 400,
+          "body": {
+            "width": 0.9,
+            "height": 1.1,
+            "step": 0.35
+          },
+          "fall": {
+            "gravity": 22,
+            "most": 14
+          },
+          "water": {
+            "wade": 0.5,
+            "climb": 1,
+            "shows": 0.45
+          },
+          "tilt": {
+            "along": 0.5,
+            "ease": 8
+          }
+        },
+        "bear": {
+          "sheet": "bear_side",
+          "moves": "bear_side_moves",
+          "slots": {
+            "walk": "walk",
+            "run": "run",
+            "stand": "idle",
+            "paddle": "paddle",
+            "float": "float",
+            "bite": "swipe",
+            "hurt": "hurt",
+            "lie": {
+              "in": "sitdown",
+              "hold": "sit",
+              "out": "situp"
+            },
+            "die": {
+              "in": "die",
+              "hold": "dead"
+            }
+          },
+          "turn": 300,
+          "body": {
+            "width": 1.4,
+            "height": 1.3,
+            "step": 0.35
+          },
+          "fall": {
+            "gravity": 22,
+            "most": 14
+          },
+          "water": {
+            "wade": 0.7,
+            "climb": 1,
+            "shows": 0.45
+          },
+          "tilt": {
+            "along": 0.7,
+            "ease": 8
+          }
+        },
+        "duck": {
+          "sheet": "duck_side",
+          "moves": "duck_side_moves",
+          "slots": {
+            "walk": "walk",
+            "stand": "idle",
+            "paddle": "paddle",
+            "float": "float",
+            "fly": "fly",
+            "takeoff": [
+              "runup",
+              "leave"
+            ],
+            "land": [
+              "approach",
+              "land"
+            ],
+            "lie": {
+              "hold": "graze"
+            }
+          },
+          "turn": 240,
+          "body": {
+            "width": 0.3,
+            "height": 0.35,
+            "step": 0.3
+          },
+          "fall": {
+            "gravity": 22,
+            "most": 14
+          },
+          "water": {
+            "wade": 0.07,
+            "climb": 1,
+            "shows": 0.45
+          },
+          "air": {
+            "climb": 2,
+            "gravity": 9.8,
+            "lift": 9.3,
+            "flap": 11.8,
+            "sag": 0.6,
+            "floor": 1,
+            "reach": 2,
+            "launch": 4
+          },
+          "tilt": {
+            "along": 0.15,
+            "ease": 8
+          }
+        }
+      },
+      "animals": [
+        "wolf",
+        "doe",
+        "bear",
+        "duck"
+      ],
+      "mods": {
+        "behaviors": [
+          "shapes2d"
+        ],
+        "under": "shapes2d",
+        "surface": "terrain2d"
+      }
+    },
+    "fight2d": {
+      "kinds": {
+        "wolf": {
+          "animal2d": {
+            "strikes": [
+              "bite"
+            ],
+            "hurt": "hurt",
+            "fall": "die"
+          },
+          "team": "wolf",
+          "health": 6,
+          "body": {
+            "tall": 0.9,
+            "wide": 0.45
+          },
+          "arms": {
+            "fists": {
+              "reach": 0.7,
+              "damage": 2,
+              "knock": 2,
+              "stop": 0.08
+            }
+          },
+          "drag": 7,
+          "down": {
+            "from": 99,
+            "knock": 1.5,
+            "lie": 7,
+            "rises": false
+          },
+          "blood": "blood"
+        },
+        "doe": {
+          "animal2d": {
+            "strikes": [],
+            "hurt": "hurt",
+            "fall": "die"
+          },
+          "team": "doe",
+          "health": 4,
+          "body": {
+            "tall": 1.1,
+            "wide": 0.45
+          },
+          "arms": {
+            "fists": {
+              "reach": 0.7,
+              "damage": 2,
+              "knock": 2,
+              "stop": 0.08
+            }
+          },
+          "drag": 7,
+          "down": {
+            "from": 99,
+            "knock": 1.5,
+            "lie": 7,
+            "rises": false
+          },
+          "blood": "blood"
+        },
+        "bear": {
+          "animal2d": {
+            "strikes": [
+              "bite"
+            ],
+            "hurt": "hurt",
+            "fall": "die"
+          },
+          "team": "bear",
+          "health": 16,
+          "body": {
+            "tall": 1.3,
+            "wide": 0.7
+          },
+          "arms": {
+            "fists": {
+              "reach": 0.9,
+              "damage": 4,
+              "knock": 4,
+              "stop": 0.08
+            }
+          },
+          "drag": 7,
+          "down": {
+            "from": 99,
+            "knock": 1.5,
+            "lie": 7,
+            "rises": false
+          },
+          "blood": "blood"
+        },
+        "duck": {
+          "animal2d": {
+            "strikes": []
+          },
+          "team": "duck",
+          "health": 1,
+          "body": {
+            "tall": 0.5,
+            "wide": 0.25
+          },
+          "arms": {
+            "fists": {
+              "reach": 0.7,
+              "damage": 2,
+              "knock": 2,
+              "stop": 0.08
+            }
+          },
+          "drag": 7,
+          "down": {
+            "from": 99,
+            "knock": 1.5,
+            "lie": 0.1,
+            "rises": false
+          },
+          "blood": "blood"
+        }
+      },
+      "mods": {
+        "behaviors": [
+          "animal2d"
+        ],
+        "effect": "particle2d"
+      }
+    },
+    "npc2d": {
+      "kinds": {
+        "wolf": {
+          "animal2d": {
+            "walk": "walk",
+            "run": "run"
+          },
+          "sight": {
+            "eye": 0.8,
+            "at": 0.4,
+            "cone": 200,
+            "range": 11,
+            "close": 3,
+            "kinds": [
+              "player",
+              "doe",
+              "bear"
+            ]
+          },
+          "notice": {
+            "time": 0.4,
+            "fall": 1.5
+          },
+          "memory": 6,
+          "hearing": 1,
+          "think": 0.8,
+          "react": [
+            0.1,
+            0.4
+          ],
+          "arrive": 0.5,
+          "apart": 1.2,
+          "lists": {
+            "prey": [
+              "doe"
+            ],
+            "minds": [
+              "doe"
+            ],
+            "fears": [
+              "bear"
+            ]
+          },
+          "behaviors": {
+            "wander": {
+              "score": 1,
+              "within": 11,
+              "rest": [
+                1,
+                3
+              ]
+            },
+            "rest": {
+              "score": 1.2,
+              "slot": "lie",
+              "rest": [
+                6,
+                12
+              ]
+            },
+            "bite": {
+              "score": 5,
+              "at": "prey",
+              "range": 10,
+              "gaits": [
+                {
+                  "within": 3.5,
+                  "slot": "run"
+                },
+                {
+                  "within": 6,
+                  "slot": "walk"
+                },
+                {
+                  "slot": "stalk"
+                }
+              ],
+              "reach": 1.5,
+              "strike": {
+                "slots": [
+                  "bite"
+                ],
+                "damage": 2,
+                "knock": 1.5,
+                "stop": 0.08,
+                "slack": 0.5
+              },
+              "wait": [
+                6,
+                12
+              ]
+            },
+            "bolt": {
+              "score": 6,
+              "from": "fears",
+              "range": 3,
+              "slot": "run",
+              "safe": 7
+            }
+          }
+        },
+        "doe": {
+          "animal2d": {
+            "walk": "walk",
+            "run": "run"
+          },
+          "sight": {
+            "eye": 0.8,
+            "at": 0.4,
+            "cone": 200,
+            "range": 11,
+            "close": 3,
+            "kinds": [
+              "player",
+              "wolf",
+              "bear",
+              "doe"
+            ]
+          },
+          "notice": {
+            "time": 0.4,
+            "fall": 1.5
+          },
+          "memory": 6,
+          "hearing": 1,
+          "think": 0.8,
+          "react": [
+            0.1,
+            0.4
+          ],
+          "arrive": 0.5,
+          "apart": 1.2,
+          "lists": {
+            "fears": [
+              "wolf",
+              "bear"
+            ],
+            "minds": [
+              "wolf",
+              "bear"
+            ]
+          },
+          "behaviors": {
+            "wander": {
+              "score": 1,
+              "within": 7,
+              "rest": [
+                3,
+                8
+              ]
+            },
+            "bolt": {
+              "score": 6,
+              "from": "fears",
+              "range": 6,
+              "slot": "run",
+              "safe": 12
+            }
+          }
+        },
+        "bear": {
+          "animal2d": {
+            "walk": "walk",
+            "run": "run"
+          },
+          "sight": {
+            "eye": 0.8,
+            "at": 0.4,
+            "cone": 200,
+            "range": 11,
+            "close": 3,
+            "kinds": [
+              "player"
+            ]
+          },
+          "notice": {
+            "time": 0.4,
+            "fall": 1.5
+          },
+          "memory": 6,
+          "hearing": 1,
+          "think": 0.8,
+          "react": [
+            0.1,
+            0.4
+          ],
+          "arrive": 0.5,
+          "lists": {},
+          "behaviors": {
+            "wander": {
+              "score": 1,
+              "within": 13,
+              "rest": [
+                1,
+                3
+              ]
+            }
+          }
+        },
+        "duck": {
+          "animal2d": {
+            "walk": "walk",
+            "run": "walk"
+          },
+          "sight": {
+            "eye": 0.8,
+            "at": 0.4,
+            "cone": 200,
+            "range": 11,
+            "close": 3,
+            "kinds": [
+              "player",
+              "wolf",
+              "bear"
+            ]
+          },
+          "notice": {
+            "time": 0.4,
+            "fall": 1.5
+          },
+          "memory": 6,
+          "hearing": 1,
+          "think": 0.8,
+          "react": [
+            0.1,
+            0.4
+          ],
+          "arrive": 0.5,
+          "lists": {
+            "fears": [
+              "wolf",
+              "bear"
+            ]
+          },
+          "behaviors": {
+            "wander": {
+              "score": 1,
+              "within": 4,
+              "rest": [
+                1,
+                4
+              ]
+            },
+            "perch": {
+              "score": 7,
+              "within": 6,
+              "height": [
+                2.5,
+                4
+              ],
+              "near": 2,
+              "rest": [
+                4,
+                9
+              ]
+            }
+          }
+        }
+      },
+      "marks": {
+        "layer": "bars",
+        "over": 1.5,
+        "hold": 1,
+        "seen": "#ffd23f",
+        "lost": "#8fd8ff",
+        "back": "#1a1c2c"
+      },
+      "mods": {
+        "bodies": [
+          "animal2d"
+        ],
+        "sight": "shapes2d",
+        "behaviors": [
+          "animal2d"
+        ]
+      }
+    },
+    "particle2d": {
+      "effects": "effects",
+      "hold": 0.2,
+      "near": 17,
+      "mods": {
+        "solids": [
+          "shapes2d"
+        ]
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "sprite2d",
+    "terrain2d",
+    "npc2d",
+    "particle2d",
+    "render2d",
+    "stats"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 640,
+      "height": 360
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "particle2d": {
+      "next": 1,
+      "live": []
+    },
+    "start": {
+      "slot": 0,
+      "pos": [
+        0,
+        0
+      ]
+    },
+    "den": {
+      "of": "",
+      "at": [],
+      "wait": 0
+    },
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "as": "wolf",
+      "seems": "wolf",
+      "pos": [
+        0,
+        0
+      ],
+      "vel": [
+        0,
+        0
+      ],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "mode": null,
+      "go": [
+        0,
+        0
+      ],
+      "gait": null,
+      "rise": 0,
+      "look": null,
+      "press": null,
+      "act": null,
+      "health": 6,
+      "weapon": null,
+      "shove": null,
+      "down": 0,
+      "met": [],
+      "target": null,
+      "facts": {}
+    },
+    "wolf": {
+      "pos": [
+        0,
+        0
+      ],
+      "vel": [
+        0,
+        0
+      ],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "mode": null,
+      "go": [
+        0,
+        0
+      ],
+      "gait": null,
+      "rise": 0,
+      "look": null,
+      "press": null,
+      "act": null,
+      "facts": {},
+      "noticing": {},
+      "doing": "",
+      "home": null,
+      "path": [],
+      "health": 6,
+      "weapon": null,
+      "shove": null,
+      "down": 0,
+      "met": []
+    },
+    "doe": {
+      "pos": [
+        0,
+        0
+      ],
+      "vel": [
+        0,
+        0
+      ],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "mode": null,
+      "go": [
+        0,
+        0
+      ],
+      "gait": null,
+      "rise": 0,
+      "look": null,
+      "press": null,
+      "act": null,
+      "facts": {},
+      "noticing": {},
+      "doing": "",
+      "home": null,
+      "path": [],
+      "health": 4,
+      "weapon": null,
+      "shove": null,
+      "down": 0,
+      "met": []
+    },
+    "bear": {
+      "pos": [
+        0,
+        0
+      ],
+      "vel": [
+        0,
+        0
+      ],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "mode": null,
+      "go": [
+        0,
+        0
+      ],
+      "gait": null,
+      "rise": 0,
+      "look": null,
+      "press": null,
+      "act": null,
+      "facts": {},
+      "noticing": {},
+      "doing": "",
+      "home": null,
+      "path": [],
+      "health": 16,
+      "weapon": null,
+      "shove": null,
+      "down": 0,
+      "met": []
+    },
+    "duck": {
+      "pos": [
+        0,
+        0
+      ],
+      "vel": [
+        0,
+        0
+      ],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "mode": null,
+      "go": [
+        0,
+        0
+      ],
+      "gait": null,
+      "rise": 0,
+      "look": null,
+      "press": null,
+      "act": null,
+      "facts": {},
+      "noticing": {},
+      "doing": "",
+      "home": null,
+      "path": [],
+      "health": 1,
+      "weapon": null,
+      "shove": null,
+      "down": 0,
+      "met": []
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "particle2d"
+    },
+    {
+      "is": "start",
+      "pos": [
+        3,
+        -0.5
+      ]
+    },
+    {
+      "is": "den",
+      "of": "doe",
+      "at": [
+        [
+          -22,
+          -1
+        ]
+      ]
+    },
+    {
+      "is": "doe",
+      "pos": [
+        -12,
+        -1
+      ]
+    },
+    {
+      "is": "doe",
+      "pos": [
+        -15,
+        -1
+      ],
+      "facing": 0.5
+    },
+    {
+      "is": "wolf",
+      "pos": [
+        40,
+        -3
+      ]
+    },
+    {
+      "is": "bear",
+      "pos": [
+        28,
+        -3
+      ]
+    },
+    {
+      "is": "duck",
+      "pos": [
+        14,
+        0
+      ]
+    },
+    {
+      "is": "duck",
+      "pos": [
+        17,
+        0
+      ],
+      "facing": 0.5
+    }
+  ]
+}
