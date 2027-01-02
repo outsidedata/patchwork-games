@@ -1,0 +1,18 @@
+{
+  "shelf": {
+    "hold": 0.4,
+    "drive": { "pressure": {"low": 0.5, "high": 1.1, "period": 3} },
+    "exhibits": [
+      { "effect": "torch", "at": [80, 620, 44], "stream": true },
+      { "effect": "sparks", "at": [230, 620, 44], "stream": true, "floor": 0 },
+      { "effect": "smoke", "at": [380, 620, 44], "stream": true },
+      { "effect": "vortex", "at": [530, 620, 220], "stream": true },
+      { "effect": "fountain", "at": [750, 620, 44], "stream": true, "floor": 0 },
+      { "effect": "firework", "at": [900, 620, 320], "every": 2.2 },
+      { "effect": "storm", "at": [1050, 620, 380], "stream": true },
+      { "effect": "blast", "at": [1200, 620, 44], "every": 3, "floor": 0 }
+    ]
+  },
+  "kite": { "centre": [640, 230], "radius": 150, "speed": 0.9, "effect": "comet", "size": 6, "colour": 16777215, "layer": "things" },
+  "bouncer": { "at": [640, 620], "up": [0, -1], "gravity": 900, "bounce": 520, "dust": "dust" }
+}

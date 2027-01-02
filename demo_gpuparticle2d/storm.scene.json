@@ -1,0 +1,45 @@
+{
+  "world": {
+    "seed": 1,
+    "defs": "storm",
+    "gpuparticle2d": {"effects": "effects", "hold": 0.1, "near": 17},
+    "gpgpu2d": {"reach": 24, "mods": {"things": ["shapes2d"], "behaviors": ["shapes2d"]}},
+    "shapes2d": {"kinds": {}, "shapes": ["stage"], "near": 17},
+    "light2d": {
+      "layer": "dark",
+      "ambient": {"colour": 11122918, "level": 1},
+      "kinds": {},
+      "budget": 16,
+      "falloff": {"size": 256, "core": 0.1, "power": 1.6},
+      "flicker": {"rate": 8, "depth": 0},
+      "mods": {"lights": ["gpuparticle2d"]}
+    },
+    "loader": {
+      "assets": {
+        "storm": {"type": "json", "url": "/games/demo_gpuparticle2d/assets/storm.json", "preload": true},
+        "effects": {"type": "json", "url": "/games/demo_gpuparticle2d/assets/storm.effects.json", "preload": true},
+        "stage": {"type": "json", "url": "/games/demo_gpuparticle2d/assets/storm.shapes2d.json", "preload": true}
+      }
+    },
+    "render2d": {
+      "mode": "isometric",
+      "ground": [[32, 16], [-32, 16]],
+      "up": [0, -39.2],
+      "zoom": 1,
+      "look": [0, 0, 0.6],
+      "background": "#2a3346",
+      "layers": ["floor", "marks", {"name": "things", "sort": true}, "dark"]
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "shapes2d", "gpgpu2d", "gpuparticle2d", "light2d", "render2d", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666, "width": 1280, "height": 720},
+    "scenemanager": {"out": {}},
+    "loader": {},
+    "gpuparticle2d": {"next": 1, "live": []},
+    "player": {"seat": 0, "next": "main", "throws": {"effect": "burst", "at": [0, 0, 0.2]}},
+    "squall": {"t": 0, "held": {}}
+  },
+  "actors": [{"is": "scenemanager"}, {"is": "loader"}, {"is": "gpuparticle2d"}, {"is": "squall"}]
+}

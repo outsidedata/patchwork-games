@@ -1,0 +1,20 @@
+{
+  "player": {},
+  "shelf": {
+    "hold": 0.4,
+    "drive": { "pressure": {"low": 0.5, "high": 1.1, "period": 3} },
+    "exhibits": [
+      { "effect": "torch", "at": [-6, -6, 0.8], "stream": true },
+      { "effect": "fountain", "at": [0, -6, 0.8], "stream": true },
+      { "effect": "sparks", "at": [4, -5.5, 0.8], "stream": true },
+      { "effect": "vortex", "at": [-5.5, 0, 0], "stream": true },
+      { "effect": "smoke", "at": [-6, 6, 0.8], "stream": true },
+      { "effect": "blast", "at": [0, 0, 0.3], "every": 3 },
+      { "effect": "storm", "at": [5.5, -0.5, 4.5], "stream": true },
+      { "effect": "firework", "at": [5.5, 5.5, 5], "every": 2.2 }
+    ]
+  },
+  "kite": { "layer": "air", "centre": [0, 0, 3], "radius": 6.5, "speed": 0.9, "effect": "comet", "size": 0.13, "colour": 16777215 },
+  "bouncer": { "at": [2.5, 6], "up": [0, 0, 1], "gravity": 14, "bounce": 8, "dust": "dust" },
+  "cart": { "centre": [0, 0], "radius": 4, "speed": 0.7, "effect": "track" }
+}

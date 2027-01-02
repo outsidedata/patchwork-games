@@ -1,0 +1,46 @@
+{
+  "world": {
+    "seed": 1,
+    "defs": "court",
+    "gpuparticle2d": {"effects": "effects", "hold": 0.1, "near": 17},
+    "shapes2d": {
+      "kinds": {
+        "bouncer": {"shape": {"cylinder": {"radius": 0.35, "height": 0.5}}, "look": {"layer": "things", "colour": "#dd5333"}},
+        "cart": {"shape": {"block": {"size": [0.9, 0.55], "height": 0.4}}, "look": {"layer": "things", "colour": "#4f8f6a", "edge": "#234232"}}
+      },
+      "shapes": ["court_shapes"],
+      "near": 17
+    },
+    "loader": {
+      "assets": {
+        "court": {"type": "json", "url": "/games/demo_gpuparticle2d/assets/court.json", "preload": true},
+        "court_shapes": {"type": "json", "url": "/games/demo_gpuparticle2d/assets/court.shapes2d.json", "preload": true},
+        "effects": {"type": "json", "url": "/games/demo_gpuparticle2d/assets/court.effects.json", "preload": true}
+      }
+    },
+    "render2d": {
+      "mode": "topdown",
+      "ground": [[45.25, 0], [0, 32]],
+      "up": [0, -32],
+      "zoom": 1,
+      "look": [0, 0, 0.8],
+      "background": "#0b0d14",
+      "layers": ["floor", "marks", {"name": "things", "sort": true}, "air"]
+    },
+    "gpgpu2d": {"reach": 24, "mods": {"things": ["shapes2d"], "behaviors": ["shapes2d"]}}
+  },
+  "plugins": ["loader", "scenemanager", "player", "shapes2d", "gpgpu2d", "gpuparticle2d", "render2d", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666, "width": 1280, "height": 720},
+    "scenemanager": {"out": {}},
+    "loader": {},
+    "gpuparticle2d": {"next": 1, "live": []},
+    "player": {"seat": 0, "next": "storm", "throws": {"effect": "blast", "at": [0, 0, 0.2]}},
+    "shelf": {"t": 0, "held": {}},
+    "kite": {"pos": [0, 0, 3], "angle": 0, "trail": 0},
+    "bouncer": {"pos": [2.5, 6, 1.5], "was": null, "y": 1.5, "vy": 0, "bounces": 0},
+    "cart": {"pos": [4, 0, 0], "rot": [0, 1], "was": null, "angle": 0, "trail": 0}
+  },
+  "actors": [{"is": "scenemanager"}, {"is": "loader"}, {"is": "gpuparticle2d"}, {"is": "shelf"}, {"is": "kite"}, {"is": "bouncer"}, {"is": "cart"}]
+}
