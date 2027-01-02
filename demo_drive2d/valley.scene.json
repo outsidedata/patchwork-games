@@ -1,0 +1,794 @@
+{
+  "world": {
+    "defs": "demo_drive2d",
+    "here": "valley",
+    "next": "circuit",
+    "loader": {
+      "assets": {
+        "demo_drive2d": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/demo_drive2d.json",
+          "preload": true
+        },
+        "cars": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/cars.json",
+          "preload": true
+        },
+        "land": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/valley.terrain2d.json",
+          "preload": true
+        },
+        "golf_gti_mk1": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "golf_gti_mk1.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1.faces.png",
+          "preload": true
+        },
+        "golf_gti_mk1.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1.deep.png",
+          "preload": true
+        },
+        "golf_gti_mk1_wheels": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_wheels.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "golf_gti_mk1_wheels.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_wheels.faces.png",
+          "preload": true
+        },
+        "golf_gti_mk1_wheels.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_wheels.deep.png",
+          "preload": true
+        },
+        "golf_gti_mk1_brake": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_brake.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "golf_gti_mk1_brake.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_brake.faces.png",
+          "preload": true
+        },
+        "golf_gti_mk1_brake.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_brake.deep.png",
+          "preload": true
+        },
+        "golf_gti_mk1_reverse": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_reverse.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "golf_gti_mk1_reverse.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_reverse.faces.png",
+          "preload": true
+        },
+        "golf_gti_mk1_reverse.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_reverse.deep.png",
+          "preload": true
+        },
+        "golf_gti_mk1_lamps": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_lamps.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "golf_gti_mk1_lamps.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_lamps.faces.png",
+          "preload": true
+        },
+        "golf_gti_mk1_lamps.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_lamps.deep.png",
+          "preload": true
+        },
+        "ae86": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/ae86.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "ae86.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86.faces.png",
+          "preload": true
+        },
+        "ae86.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86.deep.png",
+          "preload": true
+        },
+        "ae86_wheels": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_wheels.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "ae86_wheels.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_wheels.faces.png",
+          "preload": true
+        },
+        "ae86_wheels.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_wheels.deep.png",
+          "preload": true
+        },
+        "ae86_brake": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_brake.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "ae86_brake.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_brake.faces.png",
+          "preload": true
+        },
+        "ae86_brake.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_brake.deep.png",
+          "preload": true
+        },
+        "ae86_reverse": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_reverse.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "ae86_reverse.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_reverse.faces.png",
+          "preload": true
+        },
+        "ae86_reverse.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_reverse.deep.png",
+          "preload": true
+        },
+        "ae86_lamps": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_lamps.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "ae86_lamps.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_lamps.faces.png",
+          "preload": true
+        },
+        "ae86_lamps.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_lamps.deep.png",
+          "preload": true
+        },
+        "vaz2108": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "vaz2108.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108.faces.png",
+          "preload": true
+        },
+        "vaz2108.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108.deep.png",
+          "preload": true
+        },
+        "vaz2108_wheels": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_wheels.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "vaz2108_wheels.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_wheels.faces.png",
+          "preload": true
+        },
+        "vaz2108_wheels.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_wheels.deep.png",
+          "preload": true
+        },
+        "vaz2108_brake": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_brake.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "vaz2108_brake.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_brake.faces.png",
+          "preload": true
+        },
+        "vaz2108_brake.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_brake.deep.png",
+          "preload": true
+        },
+        "vaz2108_reverse": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_reverse.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "vaz2108_reverse.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_reverse.faces.png",
+          "preload": true
+        },
+        "vaz2108_reverse.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_reverse.deep.png",
+          "preload": true
+        },
+        "vaz2108_lamps": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_lamps.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "vaz2108_lamps.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_lamps.faces.png",
+          "preload": true
+        },
+        "vaz2108_lamps.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_lamps.deep.png",
+          "preload": true
+        },
+        "skyline_gtr": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "skyline_gtr.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr.faces.png",
+          "preload": true
+        },
+        "skyline_gtr.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr.deep.png",
+          "preload": true
+        },
+        "skyline_gtr_wheels": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_wheels.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "skyline_gtr_wheels.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_wheels.faces.png",
+          "preload": true
+        },
+        "skyline_gtr_wheels.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_wheels.deep.png",
+          "preload": true
+        },
+        "skyline_gtr_brake": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_brake.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "skyline_gtr_brake.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_brake.faces.png",
+          "preload": true
+        },
+        "skyline_gtr_brake.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_brake.deep.png",
+          "preload": true
+        },
+        "skyline_gtr_reverse": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_reverse.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "skyline_gtr_reverse.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_reverse.faces.png",
+          "preload": true
+        },
+        "skyline_gtr_reverse.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_reverse.deep.png",
+          "preload": true
+        },
+        "skyline_gtr_lamps": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_lamps.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "skyline_gtr_lamps.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_lamps.faces.png",
+          "preload": true
+        },
+        "skyline_gtr_lamps.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_lamps.deep.png",
+          "preload": true
+        },
+        "turf": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/turf.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "dirt": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/dirt.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "gravel": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/gravel.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "tarmac": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/tarmac.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "rubble": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/rubble.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "paint": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/paint.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "oak": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/oak.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.875,
+            "step": 0.3333333333333333,
+            "mirror": false
+          }
+        },
+        "pine": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/pine.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.875,
+            "step": 0.5,
+            "mirror": false
+          }
+        },
+        "birch": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/birch.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.875,
+            "step": 0.5,
+            "mirror": false
+          }
+        },
+        "boulder": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/boulder.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.875,
+            "step": 0.25,
+            "mirror": false
+          }
+        },
+        "bush": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/bush.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.875,
+            "step": 0.5,
+            "mirror": false
+          }
+        },
+        "tuft": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/tuft.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.875,
+            "step": 0.5,
+            "mirror": false
+          }
+        },
+        "flower": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/flower.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.875,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "rock": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/rock.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.875,
+            "step": 0.25,
+            "mirror": false
+          }
+        }
+      }
+    },
+    "render2d": {
+      "ground": [
+        [
+          12,
+          6
+        ],
+        [
+          -12,
+          6
+        ]
+      ],
+      "up": [
+        0,
+        -14.6969
+      ],
+      "zoom": 2,
+      "look": [
+        0,
+        0,
+        0
+      ],
+      "background": "#1d2a22",
+      "fit": "contain",
+      "layers": [
+        "under",
+        {
+          "name": "things",
+          "sort": true
+        }
+      ]
+    },
+    "terrain2d": {
+      "field": "land",
+      "layers": {
+        "under": "under",
+        "things": "things"
+      },
+      "near": 6.4,
+      "every": 0.16,
+      "budget": 9
+    },
+    "shapes2d": {
+      "kinds": {},
+      "mods": {
+        "solids": [
+          "terrain2d"
+        ]
+      }
+    },
+    "drive2d": {
+      "mods": {
+        "stand": "shapes2d",
+        "stop": "shapes2d",
+        "surface": "terrain2d"
+      },
+      "cars": "cars",
+      "surfaces": {
+        "turf": {
+          "grip": 0.72,
+          "top": 0.7,
+          "loose": 0.8
+        },
+        "dirt": {
+          "grip": 0.88,
+          "top": 0.92,
+          "loose": 0.65
+        },
+        "gravel": {
+          "grip": 0.78,
+          "top": 0.85,
+          "loose": 1
+        },
+        "tarmac": {
+          "grip": 1,
+          "top": 1,
+          "loose": 0
+        },
+        "rubble": {
+          "grip": 0.6,
+          "top": 0.6,
+          "loose": 0.6
+        },
+        "paint": {
+          "grip": 1,
+          "top": 1,
+          "loose": 0
+        }
+      },
+      "camera": {
+        "ahead": 0.75,
+        "most": 24,
+        "zoom": [
+          2,
+          1
+        ],
+        "speeds": [
+          4,
+          36
+        ],
+        "follows": 0.8,
+        "zooms": 0.35
+      },
+      "draw": {
+        "layer": "things",
+        "near": 6.4,
+        "shadow": 0.38,
+        "light": {
+          "way": [
+            -0.45,
+            0.65,
+            0.61
+          ],
+          "shades": 5,
+          "dark": 0.6,
+          "bright": 1.1
+        },
+        "flame": [
+          "#ffffff",
+          "#9fe8ff",
+          "#35a8ff",
+          "#2b5cff"
+        ],
+        "budget": 4
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "terrain2d",
+    "drive2d",
+    "render2d",
+    "ui",
+    "stats"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "start": {
+      "slot": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "player": {
+      "seat": 0,
+      "car": "rally",
+      "track": null,
+      "throttle": 0,
+      "brake": 0,
+      "handbrake": 0,
+      "boost": 0,
+      "steer": 0,
+      "cut": -1,
+      "surface": null,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "lit": false,
+      "lights": [],
+      "holding": []
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "start",
+      "pos": [
+        -24,
+        46,
+        2
+      ],
+      "yaw": 0
+    }
+  ]
+}

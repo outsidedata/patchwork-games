@@ -12,6 +12,7 @@
 !/demo_bugs3d/
 !/demo_clothes3d/
 !/demo_crowd3d/
+!/demo_drive2d/
 !/demo_drive3d/
 !/demo_drone3d/
 !/demo_fabric3d/
@@ -78,6 +79,11 @@
 !/demo_world2d/assets/lab3d/*.scene.json
 !/demo_world2d/assets/lab3d/*.field.json
 !/demo_world2d/assets/lab3d/*.overrides.json
+# demo_drive2d's town in 3D, which only its bake opens, baked again by `yarn bake demo_drive2d town`; its scene and its field are kept
+/demo_drive2d/assets/town3d/*
+!/demo_drive2d/assets/town3d/*.sim.ts
+!/demo_drive2d/assets/town3d/*.scene.json
+!/demo_drive2d/assets/town3d/*.field.json
 # demo_closeup3d's tavern, baked again by `yarn bake demo_closeup3d`; only its field and overrides file are kept
 /demo_closeup3d/assets/tavern/*
 !/demo_closeup3d/assets/tavern/*.field.json
