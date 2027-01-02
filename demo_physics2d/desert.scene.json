@@ -1,0 +1,904 @@
+{
+  "world": {
+    "defs": "demo_physics2d",
+    "here": "desert",
+    "next": "yard",
+    "loader": {
+      "assets": {
+        "demo_physics2d": {
+          "type": "json",
+          "url": "/games/demo_physics2d/assets/demo_physics2d.json",
+          "preload": true
+        },
+        "land": {
+          "type": "json",
+          "url": "/games/demo_physics2d/assets/desert.terrain2d.json",
+          "preload": true
+        },
+        "effects": {
+          "type": "json",
+          "url": "/games/demo_physics2d/assets/desert.effects.json",
+          "preload": true
+        },
+        "jeep": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/jeep.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "jeep_wheels": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/jeep_wheels.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "jeep_brake": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/jeep_brake.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "jeep.faces": {
+          "type": "texture",
+          "url": "/games/demo_physics2d/assets/sheets/jeep.faces.png",
+          "preload": true
+        },
+        "jeep.deep": {
+          "type": "texture",
+          "url": "/games/demo_physics2d/assets/sheets/jeep.deep.png",
+          "preload": true
+        },
+        "jeep_wheels.faces": {
+          "type": "texture",
+          "url": "/games/demo_physics2d/assets/sheets/jeep_wheels.faces.png",
+          "preload": true
+        },
+        "jeep_wheels.deep": {
+          "type": "texture",
+          "url": "/games/demo_physics2d/assets/sheets/jeep_wheels.deep.png",
+          "preload": true
+        },
+        "jeep_brake.faces": {
+          "type": "texture",
+          "url": "/games/demo_physics2d/assets/sheets/jeep_brake.faces.png",
+          "preload": true
+        },
+        "jeep_brake.deep": {
+          "type": "texture",
+          "url": "/games/demo_physics2d/assets/sheets/jeep_brake.deep.png",
+          "preload": true
+        },
+        "sand": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/sand.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "rock": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/rock.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "planks": {
+          "type": "texture",
+          "url": "/games/demo_physics2d/assets/sheets/planks.png",
+          "preload": true
+        },
+        "dude_motion": {
+          "type": "json",
+          "url": "/games/demo_physics2d/assets/dude.motion2d.json",
+          "preload": true
+        },
+        "dune": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/dune.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "oak": {
+          "type": "texture",
+          "url": "/games/demo_physics2d/assets/sheets/oak.png",
+          "preload": true
+        },
+        "saguaro": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/saguaro.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.875,
+            "step": 0.25,
+            "mirror": false
+          }
+        },
+        "barrel_cactus": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/barrel_cactus.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.875,
+            "step": 0.5,
+            "mirror": false
+          }
+        },
+        "dead_tree": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/dead_tree.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.875,
+            "step": 0.25,
+            "mirror": false
+          }
+        },
+        "boulder": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/boulder.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.875,
+            "step": 0.25,
+            "mirror": false
+          }
+        },
+        "aloe": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/aloe.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0.875,
+            "step": 0.5,
+            "mirror": false
+          }
+        },
+        "farmer": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/farmer.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.125,
+            "mirror": false
+          }
+        },
+        "farmer_moves": {
+          "type": "json",
+          "url": "/games/demo_physics2d/assets/sheets/farmer.moves.json",
+          "preload": true
+        },
+        "smith": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/smith.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.125,
+            "mirror": false
+          }
+        },
+        "smith_moves": {
+          "type": "json",
+          "url": "/games/demo_physics2d/assets/sheets/smith.moves.json",
+          "preload": true
+        },
+        "zombie": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/zombie.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.125,
+            "mirror": false
+          }
+        },
+        "zombie_moves": {
+          "type": "json",
+          "url": "/games/demo_physics2d/assets/sheets/zombie.moves.json",
+          "preload": true
+        }
+      }
+    },
+    "render2d": {
+      "mode": "isometric",
+      "ground": [[16, 8], [-16, 8]],
+      "up": [0, -19.6],
+      "zoom": 1.3,
+      "look": [0, 0, 0],
+      "background": "#d9c08f",
+      "fit": "contain",
+      "layers": [
+        "under",
+        "marks",
+        {
+          "name": "things",
+          "sort": true
+        },
+        "over"
+      ]
+    },
+    "terrain2d": {
+      "field": "land",
+      "layers": {
+        "under": "under",
+        "things": "things"
+      },
+      "near": 8.5,
+      "every": 0.16,
+      "budget": 10
+    },
+    "shapes2d": {
+      "kinds": {},
+      "floor": -500,
+      "near": 8.5,
+      "mods": {
+        "solids": ["terrain2d"]
+      }
+    },
+    "physics2d": {
+      "gravity": 9.8,
+      "engine": {
+        "subStepCount": 4,
+        "enableSleep": true
+      },
+      "kinds": {
+        "crate": {
+          "shape": {
+            "box": {
+              "size": [1, 1, 1]
+            }
+          },
+          "surface": {
+            "density": 55,
+            "friction": 0.5,
+            "restitution": 0.05
+          },
+          "look": {
+            "layer": "things",
+            "colour": "#ffffff",
+            "edge": "#7a5a36",
+            "picture": "planks",
+            "metre": 22.63
+          }
+        },
+        "barrel": {
+          "shape": {
+            "cylinder": {
+              "radius": 0.36,
+              "height": 1.05
+            }
+          },
+          "surface": {
+            "density": 110,
+            "friction": 0.5,
+            "restitution": 0.05,
+            "rollingResistance": 0.01
+          },
+          "look": {
+            "layer": "things",
+            "colour": "#d8472f",
+            "second": "#f2ead8"
+          }
+        },
+        "bigball": {
+          "shape": {
+            "ball": {
+              "radius": 1.1
+            }
+          },
+          "surface": {
+            "density": 12,
+            "friction": 0.6,
+            "restitution": 0.55,
+            "rollingResistance": 0.01
+          },
+          "look": {
+            "layer": "things",
+            "colour": "#f4c52f",
+            "second": "#e0553a"
+          }
+        },
+        "log": {
+          "shape": {
+            "cylinder": {
+              "radius": 0.42,
+              "height": 4
+            }
+          },
+          "surface": {
+            "density": 120,
+            "friction": 0.6,
+            "rollingResistance": 0.02
+          },
+          "look": {
+            "layer": "things",
+            "colour": "#b98a58",
+            "second": "#a87a4a",
+            "edge": "#6b4a2a"
+          }
+        },
+        "cactus": {
+          "shape": {
+            "cylinder": {
+              "radius": 0.24,
+              "height": 2.3
+            }
+          },
+          "surface": {
+            "density": 90,
+            "friction": 0.7,
+            "rollingResistance": 0.05
+          },
+          "look": {
+            "layer": "things",
+            "colour": "#3f9a4b",
+            "second": "#4db45a",
+            "edge": "#2c7038"
+          }
+        },
+        "ramp": {
+          "shape": {
+            "hull": {
+              "points": [[-5.2, -2, -1.9], [-5.2, 2, -1.9], [3.2, -2, -1.9], [3.2, 2, -1.9], [3.2, -2, 1.7], [3.2, 2, 1.7], [-5.2, -2, -0.61], [-5.2, 2, -0.61]]
+            }
+          },
+          "body": {
+            "type": "static"
+          },
+          "surface": {
+            "friction": 1
+          },
+          "look": {
+            "layer": "things",
+            "colour": "#ffffff",
+            "edge": "#6b4a2a",
+            "picture": "planks",
+            "metre": 22.63
+          }
+        }
+      },
+      "cars": {
+        "jeep": {
+          "body": {
+            "length": 3.7,
+            "width": 1.42,
+            "height": 0.55,
+            "mass": 900,
+            "center": [0.05, -0.18, 0],
+            "friction": 0.3,
+            "cabin": {
+              "at": -0.55,
+              "length": 1.9,
+              "width": 1.35,
+              "top": 1.5,
+              "topWidth": 1.2,
+              "height": 0.6
+            }
+          },
+          "bodies": {
+            "enableContactRecycling": false
+          },
+          "axles": [
+            {
+              "at": 1.19,
+              "track": 1.486,
+              "mount": 0.2,
+              "wheel": {
+                "radius": 0.356,
+                "width": 0.234,
+                "mass": 22,
+                "friction": 1.15,
+                "rollingResistance": 0.005
+              },
+              "spring": {
+                "stiffness": 24000,
+                "length": 0.55,
+                "travel": 0.32,
+                "sag": 0.1
+              },
+              "damper": {
+                "bump": 1500,
+                "rebound": 2600
+              },
+              "bumpStop": {
+                "length": 0.07,
+                "stiffness": 40000
+              },
+              "antiRoll": 9000,
+              "driven": true,
+              "steered": true
+            },
+            {
+              "at": -1.19,
+              "track": 1.486,
+              "mount": 0.2,
+              "wheel": {
+                "radius": 0.356,
+                "width": 0.234,
+                "mass": 22,
+                "friction": 1.15,
+                "rollingResistance": 0.005
+              },
+              "spring": {
+                "stiffness": 24000,
+                "length": 0.55,
+                "travel": 0.32,
+                "sag": 0.1
+              },
+              "damper": {
+                "bump": 1500,
+                "rebound": 2600
+              },
+              "bumpStop": {
+                "length": 0.07,
+                "stiffness": 40000
+              },
+              "antiRoll": 9000,
+              "driven": true,
+              "steered": false
+            }
+          ],
+          "engine": {
+            "spinSpeed": 75,
+            "spinTorque": 520,
+            "brakeTorque": 900,
+            "coastTorque": 25
+          },
+          "steering": {
+            "angle": 0.52,
+            "hertz": 8,
+            "dampingRatio": 1,
+            "maxTorque": 10000,
+            "ackermann": 1
+          },
+          "limits": {
+            "pitch": 0.61,
+            "roll": 0.44,
+            "hertz": 4,
+            "rate": 4
+          },
+          "look": {
+            "layer": "things",
+            "sheet": "jeep",
+            "steers": 3
+          }
+        }
+      },
+      "ground": {
+        "friction": 0.9
+      },
+      "chunk": {
+        "size": 16,
+        "reach": 5
+      },
+      "near": 8.5,
+      "light": {
+        "way": [-0.5, 1, 1.3],
+        "dark": 0.55,
+        "bright": 1.12,
+        "shades": 6,
+        "shadow": 0.34
+      },
+      "mods": {
+        "solids": ["shapes2d"],
+        "land": "shapes2d"
+      }
+    },
+    "particle2d": {
+      "effects": "effects",
+      "hold": 0.25,
+      "near": 8.5,
+      "mods": {
+        "sources": ["physics2d"],
+        "solids": ["shapes2d"]
+      },
+      "attach": [
+        {
+          "on": "wheel",
+          "effect": "sand",
+          "when": "grounded and (slide > 2.5 or speed > 7)"
+        },
+        {
+          "on": "wheel",
+          "effect": "track",
+          "when": "grounded and speed > 0.5"
+        }
+      ]
+    },
+    "motion2d": {
+      "kinds": {
+        "farmer": {
+          "motion": "dude_motion",
+          "anywhere": ["walk"],
+          "turn": 1,
+          "sheets": {
+            "farmer": "farmer_moves"
+          },
+          "body": {
+            "radius": 0.28,
+            "height": 1.7,
+            "step": 0.45
+          },
+          "fall": {
+            "gravity": 14,
+            "most": 25
+          },
+          "air": 14,
+          "pace": 0.05
+        },
+        "smith": {
+          "motion": "dude_motion",
+          "anywhere": ["walk"],
+          "turn": 1,
+          "sheets": {
+            "smith": "smith_moves"
+          },
+          "body": {
+            "radius": 0.28,
+            "height": 1.7,
+            "step": 0.45
+          },
+          "fall": {
+            "gravity": 14,
+            "most": 25
+          },
+          "air": 14,
+          "pace": 0.05
+        },
+        "zombie": {
+          "motion": "dude_motion",
+          "anywhere": ["walk"],
+          "turn": 1,
+          "sheets": {
+            "zombie": "zombie_moves"
+          },
+          "body": {
+            "radius": 0.28,
+            "height": 1.7,
+            "step": 0.45
+          },
+          "fall": {
+            "gravity": 14,
+            "most": 25
+          },
+          "air": 14,
+          "pace": 0.05
+        }
+      },
+      "mods": {
+        "behaviors": ["shapes2d"],
+        "spaces": ["shapes2d"],
+        "faces": ["shapes2d"]
+      }
+    },
+    "npc2d": {
+      "kinds": {
+        "farmer": {
+          "motion2d": {
+            "run": "fast"
+          },
+          "sight": {
+            "eye": 1.6,
+            "at": 1.2,
+            "cone": 200,
+            "range": 16,
+            "close": 6,
+            "kinds": ["player"]
+          },
+          "notice": {
+            "time": 0.3,
+            "fall": 1.5
+          },
+          "memory": 5,
+          "hearing": 1,
+          "think": 0.5,
+          "react": [0.1, 0.5],
+          "arrive": 0.5,
+          "lists": {
+            "fears": ["player"],
+            "minds": ["player"]
+          },
+          "behaviors": {
+            "wander": {
+              "score": 1,
+              "within": 5,
+              "rest": [1, 4]
+            },
+            "flee": {
+              "score": 6,
+              "from": "fears",
+              "far": 16,
+              "run": true
+            }
+          }
+        },
+        "smith": {
+          "motion2d": {
+            "run": "fast"
+          },
+          "sight": {
+            "eye": 1.6,
+            "at": 1.2,
+            "cone": 200,
+            "range": 16,
+            "close": 6,
+            "kinds": ["player"]
+          },
+          "notice": {
+            "time": 0.3,
+            "fall": 1.5
+          },
+          "memory": 5,
+          "hearing": 1,
+          "think": 0.5,
+          "react": [0.1, 0.5],
+          "arrive": 0.5,
+          "lists": {
+            "fears": ["player"],
+            "minds": ["player"]
+          },
+          "behaviors": {
+            "wander": {
+              "score": 1,
+              "within": 5,
+              "rest": [1, 4]
+            },
+            "flee": {
+              "score": 6,
+              "from": "fears",
+              "far": 16,
+              "run": true
+            }
+          }
+        },
+        "zombie": {
+          "motion2d": {
+            "run": "fast"
+          },
+          "sight": {
+            "eye": 1.6,
+            "at": 1.2,
+            "cone": 200,
+            "range": 16,
+            "close": 6,
+            "kinds": ["player"]
+          },
+          "notice": {
+            "time": 0.3,
+            "fall": 1.5
+          },
+          "memory": 5,
+          "hearing": 1,
+          "think": 0.5,
+          "react": [0.1, 0.5],
+          "arrive": 0.5,
+          "lists": {
+            "fears": ["player"],
+            "minds": ["player"]
+          },
+          "behaviors": {
+            "wander": {
+              "score": 1,
+              "within": 5,
+              "rest": [1, 4]
+            },
+            "flee": {
+              "score": 6,
+              "from": "fears",
+              "far": 16,
+              "run": true
+            }
+          }
+        }
+      },
+      "marks": {
+        "layer": "over",
+        "over": 2.1,
+        "hold": 1.2,
+        "seen": "#ffd23f",
+        "lost": "#8fd8ff",
+        "back": "#1a1c2c"
+      },
+      "mods": {
+        "bodies": ["motion2d"],
+        "sight": "shapes2d"
+      }
+    },
+    "sprite2d": {
+      "kinds": {
+        "farmer": {
+          "layer": "things",
+          "turn": 1,
+          "near": 8.5,
+          "shadow": {
+            "layer": "things",
+            "size": [7, 3.5],
+            "alpha": 0.35,
+            "fade": 0.1
+          }
+        },
+        "smith": {
+          "layer": "things",
+          "turn": 1,
+          "near": 8.5,
+          "shadow": {
+            "layer": "things",
+            "size": [7, 3.5],
+            "alpha": 0.35,
+            "fade": 0.1
+          }
+        },
+        "zombie": {
+          "layer": "things",
+          "turn": 1,
+          "near": 8.5,
+          "shadow": {
+            "layer": "things",
+            "size": [7, 3.5],
+            "alpha": 0.35,
+            "fade": 0.1
+          }
+        }
+      },
+      "mods": {
+        "land": "shapes2d"
+      }
+    },
+    "seed": 5
+  },
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "particle2d": {
+      "next": 1,
+      "live": []
+    },
+    "start": {
+      "slot": 0,
+      "pos": [0, 0, 0],
+      "yaw": 0
+    },
+    "player": {
+      "seat": 0,
+      "car": "jeep",
+      "throttle": 0,
+      "brake": 0,
+      "steer": 0,
+      "stood": false,
+      "pos": [0, 0, 0],
+      "yaw": 0,
+      "speed": 0
+    },
+    "crate": {
+      "pos": [0, 0, 0]
+    },
+    "barrel": {
+      "pos": [0, 0, 0]
+    },
+    "bigball": {
+      "pos": [0, 0, 0]
+    },
+    "log": {
+      "pos": [0, 0, 0]
+    },
+    "cactus": {
+      "pos": [0, 0, 0]
+    },
+    "ramp": {
+      "pos": [0, 0, 0]
+    },
+    "farmer": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stop": 0,
+      "facts": {},
+      "noticing": {},
+      "doing": "",
+      "home": null,
+      "path": [],
+      "thrown": null,
+      "down": 0
+    },
+    "smith": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stop": 0,
+      "facts": {},
+      "noticing": {},
+      "doing": "",
+      "home": null,
+      "path": [],
+      "thrown": null,
+      "down": 0
+    },
+    "zombie": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stop": 0,
+      "facts": {},
+      "noticing": {},
+      "doing": "",
+      "home": null,
+      "path": [],
+      "thrown": null,
+      "down": 0
+    },
+    "camps": {
+      "out": {}
+    }
+  },
+  "actors": [
+    { "is": "scenemanager" },
+    { "is": "loader" },
+    { "is": "particle2d" },
+    { "is": "camps" },
+    { "is": "start", "pos": [0, 0, 6], "yaw": -0.6 }
+  ],
+  "plugins": ["loader", "scenemanager", "player", "sprite2d", "terrain2d", "physics2d", "npc2d", "particle2d", "render2d", "ui", "stats"],
+  "seats": 1
+}

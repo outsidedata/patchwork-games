@@ -53,6 +53,8 @@ what it needs).
   containers that ride the waves and are shoved about, breakers on the sand, and a storm to raise.
 - **demo_particle2d**: particle2d's effects running on their own in a flat hall: a row of exhibits
   on plinths, a kite with a trail and a ball that throws up dust where it lands.
+- **demo_physics2d**: physics2d three ways: a concrete yard of crates, barrels, balls and ramps from above by two cameras, a hill with a rope bridge and a tower from the side, and a desert with no end,
+  with a jeep to drive through all of it, and people who fly when it hits them.
 - **demo_particle3d**: particle3d's effects fired from a craft you fly over a yard at dusk: a blast,
   sparks, smoke, a gun's tracer, a laser, lit flares, a comet and a rocket.
 - **demo_postprocess3d**: postprocess3d's effects over an avenue of lamps, each turned on and off with a
@@ -64,7 +66,7 @@ what it needs).
 - **demo_shapes2d**: every shape of shapes2d walked among, side-on and isometric: slopes, steps, one-way platforms, a Tiled
   map's ground, lifts and a raft.
 - **demo_skydome3d**: the sky, the weather and the clouds over flat sand.
-- **demo_terrain2d**: terrain2d's land in an isometric valley and in hills side-on: cliffs, ramps, water to wade, a cave.
+- **demo_terrain2d**: terrain2d's land in an isometric valley, in hills side-on, and on ground with no end: cliffs, ramps, water to wade, a cave.
 - **demo_terrain3d**: a valley drawn by terrain3d at three tiers, uhd, hd and lofi.
 - **demo_walker**: an X Bot on walker over a checkerboard course of stairs, ramps, a pond, a ladder
   and a parkour yard, and the game's own plugins that extend walker with climbing, sitting, cover,

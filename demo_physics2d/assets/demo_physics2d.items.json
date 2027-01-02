@@ -1,0 +1,393 @@
+{
+ "items": {
+  "jeep": {
+   "kind": "sprites/car",
+   "faces": true,
+   "deep": true,
+   "keys": {
+    "Car": "jeep_tj",
+    "Paint": "red",
+    "Lock": 30,
+    "Steers": 3,
+    "Loose": true,
+    "Colours": 24,
+    "Shades": 1,
+    "Elevation": 30,
+    "Directions": 32,
+    "Metre": 22.63
+   }
+  },
+  "jeep_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/automobiles/cars/jeep_tj/jeep_tj",
+    "Keys": {
+     "Paint": "red",
+     "Wheels": false
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Facing": 0,
+    "Metre": 34,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "jeep_side_wheel": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/automobiles/parts/wheel",
+    "Keys": {
+     "Radius": 0.356,
+     "Width": 0.234,
+     "Hand": 1,
+     "Rim": 0.57,
+     "Spokes": 0,
+     "Holes": 10,
+     "Paint": "silver",
+     "Lip": "silver"
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Facing": 0,
+    "Metre": 34,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "concrete": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "cl_concrete",
+    "Across": 6,
+    "Wall": false,
+    "Metre": 22.63,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "sand": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "sand",
+    "Across": 6,
+    "Wall": false,
+    "Metre": 22.63,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "dune": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "gd_sand",
+    "Across": 6,
+    "Wall": false,
+    "Metre": 22.63,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "rock": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "rubble",
+    "Across": 6,
+    "Wall": true,
+    "Metre": 22.63,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "turf_side": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "gd_turf",
+    "Across": 4,
+    "Wall": false,
+    "Metre": 34,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "soil_side": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "dug_earth",
+    "Across": 6,
+    "Wall": true,
+    "Metre": 34,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "rubble_side": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "rubble",
+    "Across": 6,
+    "Wall": true,
+    "Metre": 34,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "planks": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "crate_pine",
+    "Across": 2,
+    "Wall": true,
+    "Metre": 22.63,
+    "Colours": 8,
+    "Seam": 0.25
+   }
+  },
+  "planks_side": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "crate_pine",
+    "Across": 2,
+    "Wall": true,
+    "Metre": 34,
+    "Colours": 8,
+    "Seam": 0.25
+   }
+  },
+  "oak": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "bathhouse_barrel",
+    "Across": 2,
+    "Wall": true,
+    "Metre": 22.63,
+    "Colours": 8,
+    "Seam": 0.25
+   }
+  },
+  "farmer": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/farmer_man",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "clip": "Male Locomotion Pack 30FPS/standard run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "fall": {
+      "clip": "mixamo-motions/Falling Idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "game"
+     },
+     "uadeath": {
+      "clip": "mixamo-motions/Dying Backwards",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uagetup": {
+      "clip": "mixamo-motions/Getting Up (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     72,
+     64
+    ],
+    "Colours": 24,
+    "Shades": 3
+   }
+  },
+  "smith": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/Blacksmith",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "clip": "Male Locomotion Pack 30FPS/standard run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "fall": {
+      "clip": "mixamo-motions/Falling Idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "game"
+     },
+     "uadeath": {
+      "clip": "mixamo-motions/Dying Backwards",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uagetup": {
+      "clip": "mixamo-motions/Getting Up (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     72,
+     64
+    ],
+    "Colours": 24,
+    "Shades": 3
+   }
+  },
+  "zombie": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "mixamo/Skeletonzombie T Avelange",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "clip": "Male Locomotion Pack 30FPS/standard run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "fall": {
+      "clip": "mixamo-motions/Falling Idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "game"
+     },
+     "uadeath": {
+      "clip": "mixamo-motions/Dying Backwards",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uagetup": {
+      "clip": "mixamo-motions/Getting Up (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     72,
+     64
+    ],
+    "Colours": 24,
+    "Shades": 3
+   }
+  },
+  "saguaro": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/saguaro",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 22.63,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "barrel_cactus": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/barrel_cactus",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 22.63,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "dead_tree": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/dead_tree",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 22.63,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "boulder": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/rock_pile",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 22.63,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "aloe": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "lowpoly/nature/aloe",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 22.63,
+    "Colours": 16,
+    "Shades": 4
+   }
+  }
+ }
+}

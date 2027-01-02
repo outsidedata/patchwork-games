@@ -1,0 +1,47 @@
+{
+  "clips": {
+    "uadeath": {
+      "ms": 900
+    },
+    "uagetup": {
+      "ms": 1500
+    }
+  },
+  "buffer": {
+    "hold": 0.3,
+    "cancel": {}
+  },
+  "activities": {
+    "walk": {
+      "motions": {
+        "stand": {
+          "clips": ["idle"],
+          "when": ["ground", "still"]
+        },
+        "walk": {
+          "clips": ["walk"],
+          "when": ["ground", "pushed", "!fast"]
+        },
+        "run": {
+          "clips": ["run"],
+          "when": ["ground", "pushed", "fast"]
+        },
+        "fall": {
+          "clips": ["fall"],
+          "when": ["!ground"]
+        },
+        "down": {
+          "clips": ["uadeath"],
+          "press": "down",
+          "cuts": true,
+          "stay": true
+        },
+        "rise": {
+          "clips": ["uagetup"],
+          "press": "rise",
+          "cuts": true
+        }
+      }
+    }
+  }
+}

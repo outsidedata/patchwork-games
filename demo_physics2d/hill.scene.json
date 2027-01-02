@@ -1,0 +1,494 @@
+{
+  "world": {
+    "defs": "demo_physics2d",
+    "here": "hill",
+    "next": "desert",
+    "loader": {
+      "assets": {
+        "demo_physics2d": {
+          "type": "json",
+          "url": "/games/demo_physics2d/assets/demo_physics2d.json",
+          "preload": true
+        },
+        "land": {
+          "type": "json",
+          "url": "/games/demo_physics2d/assets/hill.terrain2d.json",
+          "preload": true
+        },
+        "effects": {
+          "type": "json",
+          "url": "/games/demo_physics2d/assets/side.effects.json",
+          "preload": true
+        },
+        "turf_side": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/turf_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "soil_side": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/soil_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "rubble_side": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/rubble_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "jeep_side": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/jeep_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "jeep_side_wheel": {
+          "type": "sheet",
+          "url": "/games/demo_physics2d/assets/sheets/jeep_side_wheel.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0,
+            "mirror": false
+          }
+        },
+        "planks": {
+          "type": "texture",
+          "url": "/games/demo_physics2d/assets/sheets/planks_side.png",
+          "preload": true
+        }
+      }
+    },
+    "render2d": {
+      "mode": "side",
+      "ground": [[34, 0], [0, 34]],
+      "up": [0, -34],
+      "zoom": 1,
+      "look": [0, 0],
+      "background": "#9fd0ea",
+      "fit": "contain",
+      "layers": ["land", "things", "over"]
+    },
+    "terrain2d": {
+      "field": "land",
+      "layers": {
+        "backs": "land",
+        "lands": "land",
+        "water": "over"
+      },
+      "every": 0.16,
+      "budget": 9
+    },
+    "shapes2d": {
+      "kinds": {},
+      "mods": {
+        "solids": ["terrain2d"]
+      }
+    },
+    "physics2d": {
+      "gravity": 9.8,
+      "engine": {
+        "subStepCount": 4,
+        "enableSleep": true
+      },
+      "kinds": {
+        "crate": {
+          "shape": {
+            "box": {
+              "size": [1, 1]
+            }
+          },
+          "surface": {
+            "density": 60,
+            "friction": 0.6,
+            "restitution": 0.05
+          },
+          "look": {
+            "layer": "things",
+            "colour": "#ffffff",
+            "edge": "#7a5a36",
+            "picture": "planks",
+            "metre": 34
+          }
+        },
+        "beam": {
+          "shape": {
+            "box": {
+              "size": [0.3, 2.4]
+            }
+          },
+          "surface": {
+            "density": 60,
+            "friction": 0.7
+          },
+          "look": {
+            "layer": "things",
+            "colour": "#e8c794",
+            "edge": "#7a5a36",
+            "picture": "planks",
+            "metre": 34
+          }
+        },
+        "deck": {
+          "shape": {
+            "box": {
+              "size": [3.4, 0.3]
+            }
+          },
+          "surface": {
+            "density": 60,
+            "friction": 0.7
+          },
+          "look": {
+            "layer": "things",
+            "colour": "#c89a62",
+            "edge": "#7a5a36",
+            "picture": "planks",
+            "metre": 34
+          }
+        },
+        "ball": {
+          "shape": {
+            "ball": {
+              "radius": 0.5
+            }
+          },
+          "surface": {
+            "density": 20,
+            "friction": 0.6,
+            "restitution": 0.5,
+            "rollingResistance": 0.01
+          },
+          "look": {
+            "layer": "things",
+            "colour": "#f6f1e4",
+            "second": "#2f7fd1",
+            "edge": "#8a8f98"
+          }
+        },
+        "boulder": {
+          "shape": {
+            "ball": {
+              "radius": 1
+            }
+          },
+          "surface": {
+            "density": 25,
+            "friction": 0.8,
+            "rollingResistance": 0.02
+          },
+          "look": {
+            "layer": "things",
+            "colour": "#9a948c",
+            "second": "#8a847c",
+            "edge": "#5d5850"
+          }
+        },
+        "plank": {
+          "shape": {
+            "box": {
+              "size": [0.9, 0.14]
+            }
+          },
+          "surface": {
+            "density": 90,
+            "friction": 0.9
+          },
+          "body": {
+            "angularDamping": 1
+          },
+          "look": {
+            "layer": "things",
+            "colour": "#c89a62",
+            "edge": "#6b4a2a",
+            "picture": "planks",
+            "metre": 34
+          }
+        },
+        "post": {
+          "shape": {
+            "box": {
+              "size": [0.3, 1.6]
+            }
+          },
+          "body": {
+            "type": "static"
+          },
+          "look": {
+            "layer": "things",
+            "colour": "#8a6238",
+            "edge": "#4f371f"
+          }
+        }
+      },
+      "joints": {
+        "hinge": {
+          "type": "revolute",
+          "localFrameA": {
+            "pos": [0.45, 0],
+            "rot": [1, 0]
+          },
+          "localFrameB": {
+            "pos": [-0.45, 0],
+            "rot": [1, 0]
+          },
+          "enableSpring": true,
+          "hertz": 1,
+          "dampingRatio": 0.8
+        }
+      },
+      "cars": {
+        "jeep": {
+          "body": {
+            "length": 3.7,
+            "width": 1.42,
+            "height": 0.55,
+            "mass": 900,
+            "center": [0.05, -0.18, 0],
+            "friction": 0.3,
+            "cabin": {
+              "at": -0.55,
+              "length": 1.9,
+              "width": 1.35,
+              "top": 1.5,
+              "topWidth": 1.2,
+              "height": 0.6
+            }
+          },
+          "bodies": {
+            "enableContactRecycling": false
+          },
+          "axles": [
+            {
+              "at": 1.19,
+              "track": 1.486,
+              "mount": 0.2,
+              "wheel": {
+                "radius": 0.356,
+                "width": 0.234,
+                "mass": 22,
+                "friction": 1.15,
+                "rollingResistance": 0.005
+              },
+              "spring": {
+                "stiffness": 24000,
+                "length": 0.55,
+                "travel": 0.32,
+                "sag": 0.1
+              },
+              "damper": {
+                "bump": 1500,
+                "rebound": 2600
+              },
+              "bumpStop": {
+                "length": 0.07,
+                "stiffness": 40000
+              },
+              "antiRoll": 9000,
+              "driven": true,
+              "steered": true
+            },
+            {
+              "at": -1.19,
+              "track": 1.486,
+              "mount": 0.2,
+              "wheel": {
+                "radius": 0.356,
+                "width": 0.234,
+                "mass": 22,
+                "friction": 1.15,
+                "rollingResistance": 0.005
+              },
+              "spring": {
+                "stiffness": 24000,
+                "length": 0.55,
+                "travel": 0.32,
+                "sag": 0.1
+              },
+              "damper": {
+                "bump": 1500,
+                "rebound": 2600
+              },
+              "bumpStop": {
+                "length": 0.07,
+                "stiffness": 40000
+              },
+              "antiRoll": 9000,
+              "driven": true,
+              "steered": false
+            }
+          ],
+          "engine": {
+            "spinSpeed": 62,
+            "spinTorque": 420,
+            "brakeTorque": 900,
+            "coastTorque": 25
+          },
+          "steering": {
+            "angle": 0.52,
+            "hertz": 8,
+            "dampingRatio": 1,
+            "maxTorque": 10000,
+            "ackermann": 1
+          },
+          "limits": {
+            "pitch": 1.0,
+            "roll": 0.44,
+            "hertz": 3,
+            "rate": 4
+          },
+          "look": {
+            "layer": "things",
+            "sheet": "jeep_side",
+            "wheel": "jeep_side_wheel"
+          }
+        }
+      },
+      "ground": {
+        "friction": 0.95
+      },
+      "chunk": {
+        "size": 20,
+        "reach": 4
+      },
+      "mods": {
+        "solids": ["shapes2d"]
+      }
+    },
+    "particle2d": {
+      "effects": "effects",
+      "hold": 0.25,
+      "mods": {
+        "sources": ["physics2d"],
+        "solids": ["shapes2d"]
+      },
+      "attach": [
+        {
+          "on": "wheel",
+          "effect": "dust",
+          "when": "grounded and slide > 2"
+        }
+      ]
+    }
+  },
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "particle2d": {
+      "next": 1,
+      "live": []
+    },
+    "start": {
+      "slot": 0,
+      "pos": [0, 0],
+      "yaw": 0
+    },
+    "bridge": {
+      "from": [0, 0],
+      "to": [1, 0],
+      "hung": false
+    },
+    "hinge": {},
+    "player": {
+      "seat": 0,
+      "car": "jeep",
+      "throttle": 0,
+      "brake": 0,
+      "steer": 0,
+      "stood": false,
+      "pos": [0, 0],
+      "yaw": 0,
+      "speed": 0
+    },
+    "crate": {
+      "pos": [0, 0]
+    },
+    "beam": {
+      "pos": [0, 0]
+    },
+    "deck": {
+      "pos": [0, 0]
+    },
+    "ball": {
+      "pos": [0, 0]
+    },
+    "boulder": {
+      "pos": [0, 0]
+    },
+    "plank": {
+      "pos": [0, 0]
+    },
+    "post": {
+      "pos": [0, 0]
+    }
+  },
+  "actors": [
+    { "is": "scenemanager" },
+    { "is": "loader" },
+    { "is": "particle2d" },
+    { "is": "start", "pos": [-6, 0] },
+    { "is": "ball", "pos": [22, -1.62] },
+    { "is": "ball", "pos": [23.2, -1.45] },
+    { "is": "ball", "pos": [24.4, -1.17] },
+    { "is": "boulder", "pos": [196, -1.1] },
+    { "is": "bridge", "from": [76, 0], "to": [94, 0] },
+    { "is": "beam", "pos": [202.5, -1.2] },
+    { "is": "beam", "pos": [205.5, -1.2] },
+    { "is": "deck", "pos": [204, -2.55] },
+    { "is": "crate", "pos": [204, -0.5] },
+    { "is": "beam", "pos": [202.5, -3.9] },
+    { "is": "beam", "pos": [205.5, -3.9] },
+    { "is": "deck", "pos": [204, -5.25] },
+    { "is": "crate", "pos": [204, -3.2] },
+    { "is": "beam", "pos": [202.5, -6.6] },
+    { "is": "beam", "pos": [205.5, -6.6] },
+    { "is": "deck", "pos": [204, -7.95] },
+    { "is": "crate", "pos": [204, -5.9] },
+    { "is": "beam", "pos": [202.5, -9.3] },
+    { "is": "beam", "pos": [205.5, -9.3] },
+    { "is": "deck", "pos": [204, -10.65] },
+    { "is": "crate", "pos": [204, -8.6] },
+    { "is": "crate", "pos": [214.0, -0.5] },
+    { "is": "crate", "pos": [215.03, -0.5] },
+    { "is": "crate", "pos": [216.06, -0.5] },
+    { "is": "crate", "pos": [217.09, -0.5] },
+    { "is": "crate", "pos": [214.51, -1.501] },
+    { "is": "crate", "pos": [215.54, -1.501] },
+    { "is": "crate", "pos": [216.57, -1.501] },
+    { "is": "crate", "pos": [215.03, -2.502] },
+    { "is": "crate", "pos": [216.06, -2.502] },
+    { "is": "crate", "pos": [215.54, -3.503] }
+  ],
+  "plugins": ["loader", "scenemanager", "player", "terrain2d", "physics2d", "particle2d", "render2d", "ui", "stats"],
+  "seats": 1
+}
