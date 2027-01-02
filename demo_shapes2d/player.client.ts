@@ -5,12 +5,13 @@ import type { Row } from '#engine/engine.ts'
 import type { Plugins } from '#engine/browser.ts'
 import type { Binds } from '#plugins/player/player.plugin.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
+import { modeOf } from '#plugins/render2d/render2d.sim.ts'
 
 let body: PIXI.Graphics | undefined, sight: PIXI.Graphics, shadow: PIXI.Graphics
 
 export function setup(row: Row, plugins: Plugins) {
   if (!row.data.mine) return
-  const flat = row.data.view === 'side'
+  const flat = modeOf(plugins.wire.scene.world!) === 'side'
   plugins.player.bind({
     press: { ' ': ['jump'], Pad0: ['jump'], Tab: ['go'], Pad8: ['go'] },
     stick: [{
@@ -22,8 +23,8 @@ export function setup(row: Row, plugins: Plugins) {
 
 export function tick(row: Row, plugins: Plugins) {
   const { render2d } = plugins, { Graphics } = render2d.PIXI as typeof PIXI
-  const d = row.data, { look, eye, sight: far, [d.view]: is } = def(plugins.wire, row.kind)
-  const flat = d.view === 'side', wide = flat ? is.size.width : is.size.radius * 2
+  const d = row.data, { look, eye, sight: far, [render2d.mode]: is } = def(plugins.wire, row.kind)
+  const flat = render2d.mode === 'side', wide = flat ? is.size.width : is.size.radius * 2
   const unit = Math.hypot(...(render2d.ground()[0] as [number, number])), up = -render2d.place([0, 0, 1])[1]
   const layer = render2d.layer(flat ? 'bodies' : 'things')
   if (!body) {

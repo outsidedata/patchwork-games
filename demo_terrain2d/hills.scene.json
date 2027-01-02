@@ -97,7 +97,6 @@
         "player": {
           "motion": "hero",
           "anywhere": ["walk"],
-          "view": "side",
           "turn": 1,
           "sheets": { "hero_side": "hero_side_moves" },
           "body": { "width": 0.5, "height": 1.7, "step": 0.3 },
@@ -118,7 +117,7 @@
     "start": { "slot": 0, "pos": [0, 0] },
     "player": {
       "seat": 0,
-      "view": "hills",
+      "next": "valley",
       "stood": false,
       "pos": [0, 0],
       "vel": [0, 0],

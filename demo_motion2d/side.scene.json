@@ -311,7 +311,6 @@
         "player": {
           "motion": "hero",
           "anywhere": ["walk", "move", "greatsword", "swordshield", "sword", "axe", "crossbow", "handbow", "bow", "torch", "staff", "vaultover", "climbup"],
-          "view": "side",
           "turn": 1,
           "sheets": {
             "hero_side_base": "hero_side_base_moves",
@@ -335,7 +334,6 @@
         "dummy": {
           "motion": "dummy",
           "anywhere": ["walk"],
-          "view": "side",
           "turn": 1,
           "sheets": { "dummy_side": "dummy_side_moves" },
           "body": { "width": 0.5, "height": 1.7, "step": 0.3 },
@@ -474,7 +472,7 @@
     "start": { "slot": 0, "pos": [0, 0] },
     "player": {
       "seat": 0,
-      "view": "side",
+      "next": "field",
       "stood": false,
       "pos": [0, 0],
       "vel": [0, 0],

@@ -1,20 +1,21 @@
 // The seat's hero: on foot and in the water motion2d moves it, over terrain2d's land, along the jetty and the decks of what floats, and through ocean2d's sea. `use` beside the speedboat
 // takes its wheel: then `helm` is the boat's id, the hero sits at it and its keys drive the boat; `use` again leaves it, standing on the deck. `stick` is the way its keys
-// point in the world, and `keys` as they are pressed, x to the right and y down. `view` is how its scene is seen.
+// point in the world, and `keys` as they are pressed, x to the right and y down. `next` is the scene its `go` goes to.
 import type { Kind, Row, W } from '#engine/engine.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
+import { modeOf } from '#plugins/render2d/render2d.sim.ts'
 import * as math from '#plugins/math/math.sim.ts'
 import { drive, queue } from '#plugins/motion2d/motion2d.sim.ts'
 
 const boatOf = (me: Row, w: W): Row | undefined => w.all('speedboat').find(b => b.id === me.data.helm)
 // The seat of a boat in the world, and the height of its deck there.
 function seatOf(w: W, { kind, data: { pos, rot: [c, s], tilt, facing } }: Row): number[] {
-  const { seat } = def(w, kind)
-  if (pos.length === 2) {
-    const x = seat.side[0] * (facing === 0.5 ? -1 : 1), y = seat.side[1]
+  const mode = modeOf(w.world), seat = def(w, kind).seat[mode]
+  if (mode === 'side') {
+    const x = seat[0] * (facing === 0.5 ? -1 : 1), y = seat[1]
     return [pos[0] + x * c - y * s, pos[1] + x * s + y * c]
   }
-  const [f, r, h] = seat.field
+  const [f, r, h] = seat
   return [pos[0] + f * c - r * s, pos[1] + f * s + r * c, pos[2] + h + tilt[0] * f + tilt[1] * r]
 }
 
@@ -24,8 +25,8 @@ export const player: Kind = {
     if (!d.stood) Object.assign(d, { pos: w.find('start', s => s.data.slot === d.seat).data.pos, stood: true })
     const boat = boatOf(me, w)
     if (!boat) { drive(me, w, dt, d.stick, d.run ? ['fast'] : []); return }
-    const [x, y] = d.keys
-    w.call(boat, 'drive', d.seat, d.view === 'side' ? x : -y, d.view === 'side' ? 0 : x)
+    const [x, y] = d.keys, flat = modeOf(w.world) === 'side'
+    w.call(boat, 'drive', d.seat, flat ? x : -y, flat ? 0 : x)
   },
   // once the boat has moved, the one at its wheel is where its seat is
   after(me, dt, w) {
@@ -35,7 +36,7 @@ export const player: Kind = {
     d.sat = ((d.sat ?? 0) + (dt * 1000) / ms) % 1
     Object.assign(d, {
       pos: seatOf(w, boat), vel: d.pos.map(() => 0), on: boat.id, grounded: true, play: null, queued: [], sheet, clip, frame: Math.floor(d.sat * frames),
-      facing: d.view === 'side' ? boat.data.facing : ((-math.atan2(s, c) / (2 * Math.PI)) % 1 + 1) % 1,
+      facing: modeOf(w.world) === 'side' ? boat.data.facing : ((-math.atan2(s, c) / (2 * Math.PI)) % 1 + 1) % 1,
     })
   },
   acts: {
@@ -60,6 +61,6 @@ export const player: Kind = {
       d.helm = near.id
     },
     storm(me, w, seat) { const sea = w.find('ocean2d'); w.call(sea, 'raise', seat, sea.data.to > 1 ? 1 : def(w, me.kind).storm) },
-    go(me, w, seat) { w.call(w.find('scenemanager'), 'go', seat, me.data.view === 'side' ? 'island' : 'coast') },
+    go(me, w, seat) { w.call(w.find('scenemanager'), 'go', seat, me.data.next) },
   },
 }

@@ -33,7 +33,7 @@ export const player: Kind = {
       Object.assign(me.data, { weapon: out ? 'swordshield' : null, holding: out ? ['sword', 'shield'] : [], seems: out ? 'armed' : 'player' })
     },
     ring(me, w) {
-      const { ring, loud } = def(w, me.kind), bell = w.all('bell').find(b => far(b.data.pos, me.data.pos) < ring)
+      const { ring, loud } = def(w, me.kind), bell = w.all('bell').find(b => far(w, b.data.pos, me.data.pos) < ring)
       if (bell) raise(w, me, 'bell', bell.data.pos, loud)
     },
   },

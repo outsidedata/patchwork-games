@@ -216,7 +216,6 @@
         "player": {
           "motion": "hero",
           "anywhere": ["walk", "swordshield", "greatsword", "crossbow", "move"],
-          "view": "side",
           "turn": 1,
           "sheets": {
             "hero_side": "hero_side_moves",
@@ -232,7 +231,6 @@
         "brute": {
           "motion": "brute",
           "anywhere": ["walk"],
-          "view": "side",
           "turn": 1,
           "sheets": { "brute_side": "brute_side_moves" },
           "body": { "width": 0.5, "height": 1.7, "step": 0.3 },
@@ -243,7 +241,6 @@
         "guard": {
           "motion": "guard",
           "anywhere": ["walk"],
-          "view": "side",
           "turn": 1,
           "sheets": { "guard_side": "guard_side_moves" },
           "body": { "width": 0.5, "height": 1.7, "step": 0.3 },
@@ -254,7 +251,6 @@
         "archer": {
           "motion": "archer",
           "anywhere": ["walk"],
-          "view": "side",
           "turn": 1,
           "sheets": { "archer_side": "archer_side_moves" },
           "body": { "width": 0.5, "height": 1.7, "step": 0.3 },
@@ -357,7 +353,7 @@
     "start": { "slot": 0, "pos": [0, 0] },
     "player": {
       "seat": 0,
-      "view": "side",
+      "next": "field",
       "stood": false,
       "pos": [0, 0],
       "vel": [0, 0],

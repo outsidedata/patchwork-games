@@ -6,9 +6,10 @@ import * as PIXI from 'pixi.js'
 import { boot, type Row, type Scene, type Truth } from '#engine/engine.ts'
 import { accept, link, load, manager, view } from '#addons/scenemanager/scenemanager.addon.ts'
 import { loopback } from '#addons/loopback/loopback.addon.ts'
-import { far } from '#plugins/npc2d/npc2d.sim.ts'
 import { sim } from './demo_npc2d.sim.ts'
 import file from './demo_npc2d.scene.json' with { type: 'json' }
+
+const far = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1])
 
 // The page binds its keys, and node has none. Nor has it pictures: each is a blank one.
 globalThis.addEventListener = () => {}

@@ -33,6 +33,6 @@ export const player: Kind = {
       me.data.weapon = order[at] ?? null
       me.data.holding = me.data.weapon ? [...holds[me.data.weapon]] : []
     },
-    go(me, w, seat) { w.call(w.find('scenemanager'), 'go', seat, me.data.view === 'side' ? 'field' : 'side') },
+    go(me, w, seat) { w.call(w.find('scenemanager'), 'go', seat, me.data.next) },
   },
 }

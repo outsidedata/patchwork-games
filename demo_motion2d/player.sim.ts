@@ -3,13 +3,14 @@
 // `holding` is the items of it, which item2d draws. Every other key goes into motion2d's buffer as it is.
 import type { Kind, Row, W } from '#engine/engine.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
+import { modeOf } from '#plugins/render2d/render2d.sim.ts'
 import * as math from '#plugins/math/math.sim.ts'
 import { able, foe, settle, strike, wound, type Blow } from '#plugins/fight2d/fight2d.sim.ts'
 import { drive, queue } from '#plugins/motion2d/motion2d.sim.ts'
 
 const KEYS = ['jump', 'use', 'light', 'heavy', 'special', 'taunt']
-// A blow from nobody, to see it reel, and one it does not get up from at once.
-const blow = (me: Row, damage: number): Blow => ({ by: me.id, at: me.data.pos, way: me.data.pos.length === 2 ? [0] : [0, 0], damage, knock: 0, stop: 0, weapon: 'fists' })
+// A blow from nobody, to see it reel, and one it does not get up from at once. It goes no way: a way along the ground is one number from the side.
+const blow = (w: W, me: Row, damage: number): Blow => ({ by: me.id, at: me.data.pos, way: modeOf(w.world) === 'side' ? [0] : [0, 0], damage, knock: 0, stop: 0, weapon: 'fists' })
 
 function arm(me: Row, w: W, weapon: string | null) {
   me.data.weapon = weapon
@@ -28,8 +29,8 @@ export const player: Kind = {
   },
   acts: {
     hit: (me, w, _seat, struck) => wound(w, me, struck),
-    reel(me, w) { wound(w, me, blow(me, 0)) },
-    fall(me, w) { wound(w, me, blow(me, me.data.health)) },
+    reel(me, w) { wound(w, me, blow(w, me, 0)) },
+    fall(me, w) { wound(w, me, blow(w, me, me.data.health)) },
     move(me, _w, _seat, x: unknown, y: unknown) {
       if (typeof x !== 'number' || typeof y !== 'number' || !Number.isFinite(x) || !Number.isFinite(y)) return
       const l = Math.max(1, math.hypot(x, y))
@@ -47,6 +48,6 @@ export const player: Kind = {
       const { order } = def(w, me.kind), step = by === -1 ? -1 : 1, at = order.indexOf(me.data.weapon)
       arm(me, w, order[(at + step + order.length) % order.length])
     },
-    go(me, w, seat) { w.call(w.find('scenemanager'), 'go', seat, me.data.view === 'side' ? 'field' : 'side') },
+    go(me, w, seat) { w.call(w.find('scenemanager'), 'go', seat, me.data.next) },
   },
 }

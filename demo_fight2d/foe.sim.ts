@@ -6,6 +6,7 @@ import { def } from '#plugins/loader/loader.sim.ts'
 import * as math from '#plugins/math/math.sim.ts'
 import { able, foe as nearest, settle, strike, wound } from '#plugins/fight2d/fight2d.sim.ts'
 import { drive, queue } from '#plugins/motion2d/motion2d.sim.ts'
+import { modeOf } from '#plugins/render2d/render2d.sim.ts'
 
 export const foe: Kind = {
   tick(me, dt, w) {
@@ -14,7 +15,7 @@ export const foe: Kind = {
     let stick = [0, 0]
     d.target = hero?.data.pos ?? null
     if (hero) {
-      const to = d.pos.length === 2 ? [hero.data.pos[0] - d.pos[0], 0] : [hero.data.pos[0] - d.pos[0], hero.data.pos[1] - d.pos[1]], l = math.hypot(to[0], to[1]) || 1
+      const to = [hero.data.pos[0] - d.pos[0], modeOf(w.world) === 'side' ? 0 : hero.data.pos[1] - d.pos[1]], l = math.hypot(to[0], to[1]) || 1
       const idle = ['stand', 'walk', 'guard'].includes(d.play?.motion)
       if (l > far) stick = [to[0] / l, to[1] / l]
       else if (l < near * 0.6) stick = [-to[0] / l, -to[1] / l]

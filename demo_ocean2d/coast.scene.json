@@ -163,7 +163,6 @@
     },
     "terrain2d": {"field": "land", "layers": {"backs": "backs", "lands": "lands", "water": "lands"}, "every": 1, "budget": 12},
     "ocean2d": {
-      "view": "side",
       "level": 0,
       "depth": 9,
       "trains": [
@@ -268,7 +267,6 @@
         "player": {
           "motion": "sailor",
           "anywhere": ["walk", "move", "swim"],
-          "view": "side",
           "turn": 1,
           "sheets": {"sailor_side": "sailor_side_moves"},
           "body": {"width": 0.5, "height": 1.7, "step": 0.4},
@@ -293,7 +291,7 @@
     "start": {"slot": 0, "pos": [0, 0]},
     "player": {
       "seat": 0,
-      "view": "side",
+      "next": "island",
       "stood": false,
       "pos": [0, 0],
       "vel": [0, 0],

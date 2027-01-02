@@ -3,10 +3,11 @@ import type { Row } from '#engine/engine.ts'
 import type { Plugins } from '#engine/browser.ts'
 import type { Binds } from '#plugins/player/player.plugin.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
+import { modeOf } from '#plugins/render2d/render2d.sim.ts'
 
 export function setup(row: Row, plugins: Plugins) {
   if (!row.data.mine) return
-  const flat = row.data.view === 'side'
+  const flat = modeOf(plugins.wire.scene.world!) === 'side'
   const key = (act: string, ...names: string[]) => Object.fromEntries(names.map(n => [n, ['key', act]])) as Record<string, [string, string]>
   plugins.player.bind({
     press: { ...key('jump', ' ', 'Pad0'), ...key('roll', 'e', 'Pad2'), ...key('light', 'j', 'Mouse0', 'Pad5'), ...key('heavy', 'k', 'Pad7'), ...key('special', 'l', 'Pad1'), q: ['next'], Pad3: ['next'], Tab: ['go'], Pad8: ['go'] },
@@ -20,8 +21,8 @@ export function setup(row: Row, plugins: Plugins) {
 
 export function tick(row: Row, plugins: Plugins) {
   if (!row.data.mine) return
-  const { pos, view } = row.data, { side } = def(plugins.wire, 'camera')
-  plugins.render2d.look(view === 'side' ? [pos[0], Math.min(pos[1] - side.up, side.low)] : pos)
+  const { pos } = row.data, { side } = def(plugins.wire, 'camera')
+  plugins.render2d.look(plugins.render2d.mode === 'side' ? [pos[0], Math.min(pos[1] - side.up, side.low)] : pos)
 }
 
 export function remove(plugins: Plugins) {

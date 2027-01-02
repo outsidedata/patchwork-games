@@ -3,10 +3,11 @@ import type { Row } from '#engine/engine.ts'
 import type { Plugins } from '#engine/browser.ts'
 import type { Binds } from '#plugins/player/player.plugin.ts'
 import { def } from '#plugins/loader/loader.sim.ts'
+import { modeOf } from '#plugins/render2d/render2d.sim.ts'
 
 export function setup(row: Row, plugins: Plugins) {
   if (!row.data.mine) return
-  const flat = row.data.view === 'side'
+  const flat = modeOf(plugins.wire.scene.world!) === 'side'
   const key = (...names: string[]) => (act: string) => Object.fromEntries(names.map(n => [n, ['key', act]]))
   plugins.player.bind({
     press: {
@@ -23,8 +24,8 @@ export function setup(row: Row, plugins: Plugins) {
 
 export function tick(row: Row, plugins: Plugins) {
   if (!row.data.mine) return
-  const { pos, view } = row.data, { side } = def(plugins.wire, 'camera')
-  plugins.render2d.look(view === 'side' ? [pos[0], Math.min(pos[1] - side.up, side.low)] : [pos[0], pos[1], pos[2]])
+  const { pos } = row.data, { side } = def(plugins.wire, 'camera')
+  plugins.render2d.look(plugins.render2d.mode === 'side' ? [pos[0], Math.min(pos[1] - side.up, side.low)] : [pos[0], pos[1], pos[2]])
 }
 
 export function remove(plugins: Plugins) {

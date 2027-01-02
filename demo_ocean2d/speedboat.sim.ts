@@ -2,11 +2,12 @@
 // side it has no wheel to turn: `throttle` is the way it goes, left or right, and it turns to face it.
 import type { Kind } from '#engine/engine.ts'
 import { collide, float } from '#plugins/ocean2d/ocean2d.sim.ts'
+import { modeOf } from '#plugins/render2d/render2d.sim.ts'
 
 export const speedboat: Kind = {
   tick(me, dt, w) {
     const d = me.data
-    if (d.pos.length === 2 && d.helm.throttle) d.facing = d.helm.throttle > 0 ? 0 : 0.5
+    if (modeOf(w.world) === 'side' && d.helm.throttle) d.facing = d.helm.throttle > 0 ? 0 : 0.5
     float(w, me, dt, d.helm)
   },
   after(me, _dt, w) { collide(w, me) },
