@@ -1,0 +1,462 @@
+{
+ "item": "loader_suit",
+ "kind": "lowpoly/robots/loader_suit/loader_suit",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_black",
+  "lowpoly_robot_chrome",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_dark",
+  "lowpoly_robot_void",
+  "lowpoly_robot_seat",
+  "lowpoly_robot_glow_orange",
+  "lowpoly_robot_lamp",
+  "lowpoly_robot_hazard"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "loader_suit",
+    "bone": "waist",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm shoulder x right",
+    "joint": 2,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm shoulder y right",
+    "joint": 3,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -120,
+     12
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm shoulder along right",
+    "joint": 4,
+    "axis": [
+     0.13507984578609467,
+     -0.9905789494514465,
+     0.022509975358843803
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm elbow right",
+    "joint": 5,
+    "axis": [
+     0.9721099734306335,
+     0.12809999287128448,
+     -0.19644999504089355
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm wrist along right",
+    "joint": 6,
+    "axis": [
+     0.01199999451637268,
+     -0.8637195825576782,
+     -0.5038297772407532
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm wrist x right",
+    "joint": 7,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm wrist y right",
+    "joint": 8,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm jaw 1 right",
+    "joint": 9,
+    "axis": [
+     0,
+     -0.5038697719573975,
+     0.863779604434967
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm jaw 2 right",
+    "joint": 10,
+    "axis": [
+     0,
+     0.5038697719573975,
+     -0.863779604434967
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm shoulder x left",
+    "joint": 11,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm shoulder y left",
+    "joint": 12,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -120,
+     12
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm shoulder along left",
+    "joint": 13,
+    "axis": [
+     0.13507984578609467,
+     0.9905789494514465,
+     -0.022509975358843803
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm elbow left",
+    "joint": 14,
+    "axis": [
+     0.9721099734306335,
+     -0.12809999287128448,
+     0.19644999504089355
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm wrist along left",
+    "joint": 15,
+    "axis": [
+     0.01199999451637268,
+     0.8637195825576782,
+     0.5038297772407532
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm wrist x left",
+    "joint": 16,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm wrist y left",
+    "joint": 17,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm jaw 1 left",
+    "joint": 18,
+    "axis": [
+     0,
+     0.5038697719573975,
+     -0.863779604434967
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "arm jaw 2 left",
+    "joint": 19,
+    "axis": [
+     0,
+     -0.5038697719573975,
+     0.863779604434967
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "leg hip z right",
+    "joint": 20,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "leg hip y right",
+    "joint": 21,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "leg hip x right",
+    "joint": 22,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "leg knee right",
+    "joint": 23,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "leg ankle x right",
+    "joint": 24,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "leg ankle y right",
+    "joint": 25,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "leg hip z left",
+    "joint": 26,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "leg hip y left",
+    "joint": 27,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "leg hip x left",
+    "joint": 28,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "leg knee left",
+    "joint": 29,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "leg ankle x left",
+    "joint": 30,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "loader_suit",
+    "bone": "leg ankle y left",
+    "joint": 31,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

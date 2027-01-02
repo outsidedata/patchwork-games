@@ -1,0 +1,613 @@
+{
+ "item": "pipe_fitter",
+ "kind": "lowpoly/robots/pipe_fitter/pipe_fitter",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_white",
+  "lowpoly_robot_grey_light",
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_silver",
+  "lowpoly_robot_copper",
+  "lowpoly_robot_tan",
+  "lowpoly_robot_teal",
+  "lowpoly_robot_red",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_dark",
+  "lowpoly_robot_void",
+  "lowpoly_robot_rubber",
+  "lowpoly_robot_lamp_red",
+  "lowpoly_robot_lamp_green",
+  "lowpoly_robot_sky",
+  "lowpoly_robot_hazard",
+  "lowpoly_robot_brass",
+  "lowpoly_robot_enamel_red",
+  "lowpoly_robot_glow_yellow"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "pipe_fitter",
+    "bone": "waist",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "head z",
+    "joint": 2,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "head x",
+    "joint": 3,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "leg hip z right",
+    "joint": 4,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "leg hip y right",
+    "joint": 5,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "leg hip x right",
+    "joint": 6,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "leg knee right",
+    "joint": 7,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "leg ankle x right",
+    "joint": 8,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "leg ankle y right",
+    "joint": 9,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "leg hip z left",
+    "joint": 10,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "leg hip y left",
+    "joint": 11,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "leg hip x left",
+    "joint": 12,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "leg knee left",
+    "joint": 13,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "leg ankle x left",
+    "joint": 14,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "leg ankle y left",
+    "joint": 15,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "wrench arm shoulder x",
+    "joint": 16,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "wrench arm shoulder y",
+    "joint": 17,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -120,
+     12
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "wrench arm shoulder along",
+    "joint": 18,
+    "axis": [
+     0.08786018937826157,
+     -0.9957021474838257,
+     0.029290063306689262
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "wrench arm elbow",
+    "joint": 19,
+    "axis": [
+     0.9446450471878052,
+     0.07395039498806,
+     -0.31965172290802
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "wrench arm wrist along",
+    "joint": 20,
+    "axis": [
+     0.017579933628439903,
+     -0.9842762351036072,
+     -0.17575933039188385
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "wrench arm wrist x",
+    "joint": 21,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "wrench arm wrist y",
+    "joint": 22,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "wrench arm jaw 1",
+    "joint": 23,
+    "axis": [
+     0,
+     -0.17578959465026855,
+     0.984427809715271
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "wrench arm jaw 2",
+    "joint": 24,
+    "axis": [
+     0,
+     0.17578959465026855,
+     -0.984427809715271
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm shoulder x",
+    "joint": 25,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm shoulder y",
+    "joint": 26,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -12,
+     120
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm shoulder along",
+    "joint": 27,
+    "axis": [
+     -0.08786018937826157,
+     -0.9957021474838257,
+     0.029290063306689262
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm elbow",
+    "joint": 28,
+    "axis": [
+     0.9446450471878052,
+     -0.07395039498806,
+     0.31965172290802
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm wrist along",
+    "joint": 29,
+    "axis": [
+     -0.017579933628439903,
+     -0.9842762351036072,
+     -0.17575933039188385
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm wrist x",
+    "joint": 30,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm wrist y",
+    "joint": 31,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm finger 1",
+    "joint": 32,
+    "axis": [
+     0,
+     -0.17578959465026855,
+     0.984427809715271
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm finger 1 tip",
+    "joint": 33,
+    "axis": [
+     0,
+     -0.17578959465026855,
+     0.984427809715271
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 32,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm finger 2",
+    "joint": 34,
+    "axis": [
+     0,
+     -0.17578959465026855,
+     0.984427809715271
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm finger 2 tip",
+    "joint": 35,
+    "axis": [
+     0,
+     -0.17578959465026855,
+     0.984427809715271
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 34,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm finger 3",
+    "joint": 36,
+    "axis": [
+     0,
+     -0.17578959465026855,
+     0.984427809715271
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm finger 3 tip",
+    "joint": 37,
+    "axis": [
+     0,
+     -0.17578959465026855,
+     0.984427809715271
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 36,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm finger 4",
+    "joint": 38,
+    "axis": [
+     0,
+     -0.17578959465026855,
+     0.984427809715271
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm finger 4 tip",
+    "joint": 39,
+    "axis": [
+     0,
+     -0.17578959465026855,
+     0.984427809715271
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 38,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "pipe_fitter",
+    "bone": "arm thumb",
+    "joint": 40,
+    "axis": [
+     0.011470005847513676,
+     0.5090502500534058,
+     0.8606604337692261
+    ],
+    "range": [
+     -10,
+     75
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

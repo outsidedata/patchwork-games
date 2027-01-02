@@ -1,0 +1,43 @@
+{
+ "joints": {
+  "quad_mech": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "quad_mech/turret": {"parent": "quad_mech", "at": [0, 3.78, 0.18], "axis": [0, 1, 0]},
+  "quad_mech/gun": {"parent": "quad_mech/turret", "at": [0, 0.48, -0.78], "axis": [1, 0, 0], "range": [-10.0, 40.0]},
+  "quad_mech/fore leg hip z right": {"parent": "quad_mech", "at": [1.14, 3, -1.32], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "quad_mech/fore leg hip hinge right": {"parent": "quad_mech/fore leg hip z right", "at": [0, 0, 0], "axis": [-0.55922, -2e-05, -0.82902], "range": [-50.0, 50.0]},
+  "quad_mech/fore leg knee right": {"parent": "quad_mech/fore leg hip hinge right", "at": [0.8481, 0.66, -0.5721], "axis": [-0.55922, -2e-05, -0.82902], "range": [-60.0, 70.0]},
+  "quad_mech/fore leg ankle x right": {"parent": "quad_mech/fore leg knee right", "at": [0.6939, -3.18, -0.468], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "quad_mech/fore leg ankle y right": {"parent": "quad_mech/fore leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "quad_mech/fore leg hip z left": {"parent": "quad_mech", "at": [-1.14, 3, -1.32], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "quad_mech/fore leg hip hinge left": {"parent": "quad_mech/fore leg hip z left", "at": [0, 0, 0], "axis": [-0.55922, 2e-05, 0.82902], "range": [-50.0, 50.0]},
+  "quad_mech/fore leg knee left": {"parent": "quad_mech/fore leg hip hinge left", "at": [-0.8481, 0.66, -0.5721], "axis": [-0.55922, 2e-05, 0.82902], "range": [-60.0, 70.0]},
+  "quad_mech/fore leg ankle x left": {"parent": "quad_mech/fore leg knee left", "at": [-0.6939, -3.18, -0.468], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "quad_mech/fore leg ankle y left": {"parent": "quad_mech/fore leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-45.0, 45.0]},
+  "quad_mech/hind leg hip z right": {"parent": "quad_mech", "at": [1.14, 3, 1.5], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "quad_mech/hind leg hip hinge right": {"parent": "quad_mech/hind leg hip z right", "at": [0, 0, 0], "axis": [0.55922, 2e-05, -0.82902], "range": [-50.0, 50.0]},
+  "quad_mech/hind leg knee right": {"parent": "quad_mech/hind leg hip hinge right", "at": [0.8481, 0.66, 0.5721], "axis": [0.55922, 2e-05, -0.82902], "range": [-60.0, 70.0]},
+  "quad_mech/hind leg ankle x right": {"parent": "quad_mech/hind leg knee right", "at": [0.6939, -3.18, 0.468], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "quad_mech/hind leg ankle y right": {"parent": "quad_mech/hind leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "quad_mech/hind leg hip z left": {"parent": "quad_mech", "at": [-1.14, 3, 1.5], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "quad_mech/hind leg hip hinge left": {"parent": "quad_mech/hind leg hip z left", "at": [0, 0, 0], "axis": [0.55922, -2e-05, 0.82902], "range": [-50.0, 50.0]},
+  "quad_mech/hind leg knee left": {"parent": "quad_mech/hind leg hip hinge left", "at": [-0.8481, 0.66, 0.5721], "axis": [0.55922, -2e-05, 0.82902], "range": [-60.0, 70.0]},
+  "quad_mech/hind leg ankle x left": {"parent": "quad_mech/hind leg knee left", "at": [-0.6939, -3.18, 0.468], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "quad_mech/hind leg ankle y left": {"parent": "quad_mech/hind leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-45.0, 45.0]}
+ },
+ "limbs": {
+  "fore leg right": {"joints": ["quad_mech/fore leg hip z right", "quad_mech/fore leg hip hinge right", "quad_mech/fore leg knee right", "quad_mech/fore leg ankle x right", "quad_mech/fore leg ankle y right"], "tip": {"joint": "quad_mech/fore leg ankle y right", "at": [0, -0.48, 0]}, "walk": {"home": [-2.682, 2.3601], "sole": 0.48}},
+  "fore leg left": {"joints": ["quad_mech/fore leg hip z left", "quad_mech/fore leg hip hinge left", "quad_mech/fore leg knee left", "quad_mech/fore leg ankle x left", "quad_mech/fore leg ankle y left"], "tip": {"joint": "quad_mech/fore leg ankle y left", "at": [0, -0.48, 0]}, "walk": {"home": [2.682, 2.3601], "sole": 0.48}},
+  "hind leg right": {"joints": ["quad_mech/hind leg hip z right", "quad_mech/hind leg hip hinge right", "quad_mech/hind leg knee right", "quad_mech/hind leg ankle x right", "quad_mech/hind leg ankle y right"], "tip": {"joint": "quad_mech/hind leg ankle y right", "at": [0, -0.48, 0]}, "walk": {"home": [-2.682, -2.5401], "sole": 0.48}},
+  "hind leg left": {"joints": ["quad_mech/hind leg hip z left", "quad_mech/hind leg hip hinge left", "quad_mech/hind leg knee left", "quad_mech/hind leg ankle x left", "quad_mech/hind leg ankle y left"], "tip": {"joint": "quad_mech/hind leg ankle y left", "at": [0, -0.48, 0]}, "walk": {"home": [2.682, -2.5401], "sole": 0.48}},
+  "aim": {"joints": ["quad_mech/turret", "quad_mech/gun"], "tip": {"joint": "quad_mech/gun", "at": [0, 0, -2.4]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "quad_mech", "joint": "quad_mech"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 1.0591, "air": 0.25, "phase": [0.25, 0.75, 0, 0.5], "lift": 0.2991, "bob": 0.0698, "crouch": 0.09, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0598}, {"speed": 2.5, "period": 0.3578, "air": 0.25, "phase": [0.25, 0.75, 0, 0.5], "lift": 0.3989, "bob": 0.0698, "crouch": 0.09, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0598}, {"speed": 7, "period": 0.5128, "air": 0.5, "phase": [0, 0.5, 0.5, 0], "lift": 0.6481, "bob": 0.0698, "crouch": 0.09, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0598}], "pivot": {"spin": 2, "period": 0.9003, "lift": 0.2991}, "reach": 2.2256, "settle": 0.2742, "square": 0.2, "still": 0.1258, "climb": 0.78, "tilt": 1, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ },
+ "body": {
+  "collapse": {"drop": 1.8, "fall": 0.8, "splay": 0.6}
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "joints": {
+  "sniper_tripod": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "sniper_tripod/turn": {"parent": "sniper_tripod", "at": [0, 1.2, 0], "axis": [0, 1, 0]},
+  "sniper_tripod/cradle": {"parent": "sniper_tripod/turn", "at": [0, 0.16, 0], "axis": [1, 0, 0], "range": [-30.0, 40.0]},
+  "sniper_tripod/leg hip z 1": {"parent": "sniper_tripod", "at": [0, 1.08, -0.12], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "sniper_tripod/leg hip x 1": {"parent": "sniper_tripod/leg hip z 1", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "sniper_tripod/leg knee 1": {"parent": "sniper_tripod/leg hip x 1", "at": [0, 0.12, -0.28], "axis": [-1, 0, 0], "range": [-60.0, 70.0]},
+  "sniper_tripod/leg hip z 2": {"parent": "sniper_tripod", "at": [-0.1039, 1.08, 0.06], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "sniper_tripod/leg hip x 2": {"parent": "sniper_tripod/leg hip z 2", "at": [0, 0, 0], "axis": [-0.5, 0, -0.86603], "range": [-60.0, 60.0]},
+  "sniper_tripod/leg knee 2": {"parent": "sniper_tripod/leg hip x 2", "at": [-0.2425, 0.12, 0.14], "axis": [0.5, 0, 0.86603], "range": [-60.0, 70.0]},
+  "sniper_tripod/leg hip z 3": {"parent": "sniper_tripod", "at": [0.1039, 1.08, 0.06], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "sniper_tripod/leg hip x 3": {"parent": "sniper_tripod/leg hip z 3", "at": [0, 0, 0], "axis": [-0.5, 0, 0.86603], "range": [-60.0, 60.0]},
+  "sniper_tripod/leg knee 3": {"parent": "sniper_tripod/leg hip x 3", "at": [0.2425, 0.12, 0.14], "axis": [0.5, 0, -0.86603], "range": [-60.0, 70.0]}
+ },
+ "limbs": {
+  "leg 1": {"joints": ["sniper_tripod/leg hip z 1", "sniper_tripod/leg hip x 1", "sniper_tripod/leg knee 1"], "tip": {"joint": "sniper_tripod/leg knee 1", "at": [0, -1.2, -0.24]}, "walk": {"home": [0, 0.64]}},
+  "leg 2": {"joints": ["sniper_tripod/leg hip z 2", "sniper_tripod/leg hip x 2", "sniper_tripod/leg knee 2"], "tip": {"joint": "sniper_tripod/leg knee 2", "at": [-0.20786, -1.2, 0.12]}, "walk": {"home": [0.55426, -0.32]}},
+  "leg 3": {"joints": ["sniper_tripod/leg hip z 3", "sniper_tripod/leg hip x 3", "sniper_tripod/leg knee 3"], "tip": {"joint": "sniper_tripod/leg knee 3", "at": [0.20786, -1.2, 0.12]}, "walk": {"home": [-0.55426, -0.32]}},
+  "aim": {"joints": ["sniper_tripod/turn", "sniper_tripod/cradle"], "tip": {"joint": "sniper_tripod/cradle", "at": [0, 0.02, -1.2]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "sniper_tripod", "joint": "sniper_tripod"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.5864, "air": 0.3, "phase": [0, 0.3333, 0.6667], "lift": 0.0917, "bob": 0.0214, "crouch": 0.0324, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0183}, {"speed": 0.7, "period": 0.3706, "air": 0.3072, "phase": [0, 0.3333, 0.6667], "lift": 0.1223, "bob": 0.0214, "crouch": 0.0324, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0183}, {"speed": 2, "period": 0.2334, "air": 0.3207, "phase": [0, 0.3333, 0.6667], "lift": 0.1987, "bob": 0.0214, "crouch": 0.0324, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0183}], "pivot": {"spin": 2, "period": 0.4985, "lift": 0.0917}, "reach": 0.6131, "settle": 0.0841, "square": 0.2, "still": 0.0697, "climb": 0.2808, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ },
+ "body": {
+  "collapse": {"drop": 0.6, "fall": 0.5, "splay": 0.15}
+ }
+}

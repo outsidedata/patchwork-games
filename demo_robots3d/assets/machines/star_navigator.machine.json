@@ -1,0 +1,21 @@
+{
+ "joints": {
+  "star_navigator": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "star_navigator/head": {"parent": "star_navigator", "at": [0, 1.02, 0], "axis": [0, 1, 0]},
+  "star_navigator/arm shoulder x": {"parent": "star_navigator", "at": [0.13, 0.84, -0.02], "axis": [1, 0, 0], "range": [-80.0, 160.0]},
+  "star_navigator/arm shoulder y": {"parent": "star_navigator/arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-110.0, 20.0]},
+  "star_navigator/arm elbow": {"parent": "star_navigator/arm shoulder y", "at": [0.1, -0.14, 0.04], "axis": [0.82139, 0.56554, -0.07406], "range": [-50.0, 120.0]},
+  "star_navigator/arm wrist along": {"parent": "star_navigator/arm elbow", "at": [-0.03, 0.02, -0.18], "axis": [-0.16342, 0.10895, -0.98052], "range": [-90.0, 90.0]},
+  "star_navigator/arm wrist hinge": {"parent": "star_navigator/arm wrist along", "at": [0, 0, 0], "axis": [0.82139, 0.56554, -0.07406], "range": [-60.0, 60.0]}
+ },
+ "limbs": {
+  "arm": {"joints": ["star_navigator/arm shoulder x", "star_navigator/arm shoulder y", "star_navigator/arm elbow", "star_navigator/arm wrist along", "star_navigator/arm wrist hinge"], "tip": {"joint": "star_navigator/arm wrist hinge", "at": [-0.0036, 0.0024, -0.02157]}, "reach": {"speed": 1, "spin": 5, "ease": 0.3}},
+  "turning": {"joints": ["star_navigator/head"], "tip": {"joint": "star_navigator/head", "at": [0, 0.15, 0]}, "spin": {"rate": 0.5}}
+ },
+ "skins": {
+  "skin": {"item": "star_navigator", "joint": "star_navigator"}
+ },
+ "body": {
+  "hover": {"bob": 0.03, "period": 4, "lean": 0.06, "bank": 0.05, "rate": 4}
+ }
+}

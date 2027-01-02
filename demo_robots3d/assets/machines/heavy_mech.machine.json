@@ -1,0 +1,57 @@
+{
+ "joints": {
+  "heavy_mech": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "heavy_mech/turn": {"parent": "heavy_mech", "at": [0, 4.576, 0], "axis": [0, 1, 0], "range": [-100.0, 100.0]},
+  "heavy_mech/cannon arm shoulder x": {"parent": "heavy_mech/turn", "at": [2.464, 2.112, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "heavy_mech/cannon arm shoulder y": {"parent": "heavy_mech/cannon arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-120.0, 12.0]},
+  "heavy_mech/cannon arm shoulder along": {"parent": "heavy_mech/cannon arm shoulder y", "at": [0, 0, 0], "axis": [0.08301, -0.99616, 0.02767], "range": [-90.0, 90.0]},
+  "heavy_mech/cannon arm elbow": {"parent": "heavy_mech/cannon arm shoulder along", "at": [0.132, -1.584, 0.044], "axis": [0.9851, 0.07783, -0.15334], "range": [-14.0, 130.0]},
+  "heavy_mech/cannon arm wrist along": {"parent": "heavy_mech/cannon arm elbow", "at": [0.022, -1.232, -0.484], "axis": [0.01662, -0.93062, -0.3656], "range": [-100.0, 100.0]},
+  "heavy_mech/cannon arm wrist x": {"parent": "heavy_mech/cannon arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "heavy_mech/cannon arm wrist y": {"parent": "heavy_mech/cannon arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "heavy_mech/arm shoulder x": {"parent": "heavy_mech/turn", "at": [-2.464, 2.112, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "heavy_mech/arm shoulder y": {"parent": "heavy_mech/arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-12.0, 120.0]},
+  "heavy_mech/arm shoulder along": {"parent": "heavy_mech/arm shoulder y", "at": [0, 0, 0], "axis": [-0.08301, -0.99616, 0.02767], "range": [-90.0, 90.0]},
+  "heavy_mech/arm elbow": {"parent": "heavy_mech/arm shoulder along", "at": [-0.132, -1.584, 0.044], "axis": [0.9851, -0.07783, 0.15334], "range": [-14.0, 130.0]},
+  "heavy_mech/arm wrist along": {"parent": "heavy_mech/arm elbow", "at": [-0.022, -1.232, -0.484], "axis": [-0.01662, -0.93062, -0.3656], "range": [-100.0, 100.0]},
+  "heavy_mech/arm wrist x": {"parent": "heavy_mech/arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "heavy_mech/arm wrist y": {"parent": "heavy_mech/arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "heavy_mech/arm finger 1": {"parent": "heavy_mech/arm wrist y", "at": [-0.0132, -0.83688, -0.04136], "axis": [0, -0.36565, 0.93075], "range": [-10.0, 90.0], "drives": {"heavy_mech/arm finger 1 tip": 1}},
+  "heavy_mech/arm finger 1 tip": {"parent": "heavy_mech/arm finger 1", "at": [-0.0066, -0.35772, -0.1408], "axis": [0, -0.36565, 0.93075], "range": [-10.0, 90.0]},
+  "heavy_mech/arm finger 2": {"parent": "heavy_mech/arm wrist y", "at": [-0.0132, -0.7392, -0.2904], "axis": [0, -0.36565, 0.93075], "range": [-10.0, 90.0], "drives": {"heavy_mech/arm finger 2 tip": 1}},
+  "heavy_mech/arm finger 2 tip": {"parent": "heavy_mech/arm finger 2", "at": [-0.00704, -0.40436, -0.15884], "axis": [0, -0.36565, 0.93075], "range": [-10.0, 90.0]},
+  "heavy_mech/arm finger 3": {"parent": "heavy_mech/arm wrist y", "at": [-0.0132, -0.64108, -0.53944], "axis": [0, -0.36565, 0.93075], "range": [-10.0, 90.0], "drives": {"heavy_mech/arm finger 3 tip": 1}},
+  "heavy_mech/arm finger 3 tip": {"parent": "heavy_mech/arm finger 3", "at": [-0.0066, -0.35816, -0.14036], "axis": [0, -0.36565, 0.93075], "range": [-10.0, 90.0]},
+  "heavy_mech/arm thumb": {"parent": "heavy_mech/arm wrist y", "at": [0.0462, -0.36256, 0.23496], "axis": [0.01084, 0.33017, 0.94386], "range": [-10.0, 75.0]},
+  "heavy_mech/leg hip z right": {"parent": "heavy_mech", "at": [1.056, 4.048, 0], "axis": [0, 1, 0], "range": [-45.0, 45.0]},
+  "heavy_mech/leg hip y right": {"parent": "heavy_mech/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-40.0, 25.0]},
+  "heavy_mech/leg hip x right": {"parent": "heavy_mech/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "heavy_mech/leg knee right": {"parent": "heavy_mech/leg hip x right", "at": [0.066, -1.76, -0.308], "axis": [-0.99916, -0.03944, 0.01127], "range": [-8.0, 140.0]},
+  "heavy_mech/leg ankle x right": {"parent": "heavy_mech/leg knee right", "at": [0.066, -1.584, 0.308], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "heavy_mech/leg ankle y right": {"parent": "heavy_mech/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-28.0, 28.0]},
+  "heavy_mech/leg hip z left": {"parent": "heavy_mech", "at": [-1.056, 4.048, 0], "axis": [0, -1, 0], "range": [-45.0, 45.0]},
+  "heavy_mech/leg hip y left": {"parent": "heavy_mech/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-40.0, 25.0]},
+  "heavy_mech/leg hip x left": {"parent": "heavy_mech/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "heavy_mech/leg knee left": {"parent": "heavy_mech/leg hip x left", "at": [-0.066, -1.76, -0.308], "axis": [-0.99916, 0.03944, -0.01127], "range": [-8.0, 140.0]},
+  "heavy_mech/leg ankle x left": {"parent": "heavy_mech/leg knee left", "at": [-0.066, -1.584, 0.308], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "heavy_mech/leg ankle y left": {"parent": "heavy_mech/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-28.0, 28.0]}
+ },
+ "limbs": {
+  "cannon arm": {"joints": ["heavy_mech/cannon arm shoulder x", "heavy_mech/cannon arm shoulder y", "heavy_mech/cannon arm shoulder along", "heavy_mech/cannon arm elbow", "heavy_mech/cannon arm wrist along", "heavy_mech/cannon arm wrist x", "heavy_mech/cannon arm wrist y"], "tip": {"joint": "heavy_mech/cannon arm wrist y", "at": [0.03071, -1.71979, -0.67563]}, "reach": {"speed": 5, "spin": 6, "ease": 0.25}},
+  "arm": {"joints": ["heavy_mech/arm shoulder x", "heavy_mech/arm shoulder y", "heavy_mech/arm shoulder along", "heavy_mech/arm elbow", "heavy_mech/arm wrist along", "heavy_mech/arm wrist x", "heavy_mech/arm wrist y"], "tip": {"joint": "heavy_mech/arm wrist y", "at": [0.13432, -0.43788, -0.17202]}, "reach": {"speed": 5, "spin": 6, "ease": 0.25}},
+  "arm hand": {"joints": ["heavy_mech/arm finger 1", "heavy_mech/arm finger 1 tip", "heavy_mech/arm finger 2", "heavy_mech/arm finger 2 tip", "heavy_mech/arm finger 3", "heavy_mech/arm finger 3 tip", "heavy_mech/arm thumb"], "tip": {"joint": "heavy_mech/arm wrist y", "at": [0.13432, -0.43788, -0.17202]}, "grip": {"arm": "arm", "out": [-0.01662, -0.93062, -0.3656], "up": [0, -0.36565, 0.93075], "in": [0.99986, -0.01547, -0.00608], "palm": true, "clear": 0.6, "time": 0.7, "fingers": [{"joint": "heavy_mech/arm finger 1", "open": 4, "shut": 82, "pads": [{"joint": "heavy_mech/arm finger 1", "at": [-0.00319, -0.17898, -0.0703], "round": 0.0836}, {"joint": "heavy_mech/arm finger 1 tip", "at": [0.00021, -0.0002, 0.0002], "round": 0.0836}, {"joint": "heavy_mech/arm finger 1 tip", "at": [-0.00362, -0.21493, -0.08416], "round": 0.07524}]}, {"joint": "heavy_mech/arm finger 2", "open": 4, "shut": 82, "pads": [{"joint": "heavy_mech/arm finger 2", "at": [-0.00361, -0.20218, -0.07943], "round": 0.0836}, {"joint": "heavy_mech/arm finger 2 tip", "at": [-0.00018, -0.0001, -6e-05], "round": 0.0836}, {"joint": "heavy_mech/arm finger 2 tip", "at": [-0.00452, -0.24284, -0.09542], "round": 0.07524}]}, {"joint": "heavy_mech/arm finger 3", "open": 4, "shut": 82, "pads": [{"joint": "heavy_mech/arm finger 3", "at": [-0.00319, -0.17914, -0.07021], "round": 0.0836}, {"joint": "heavy_mech/arm finger 3 tip", "at": [0.00021, 8e-05, -0.00015], "round": 0.0836}, {"joint": "heavy_mech/arm finger 3 tip", "at": [-0.00362, -0.21465, -0.08451], "round": 0.07524}]}, {"joint": "heavy_mech/arm thumb", "open": 0, "shut": 58, "pads": [{"joint": "heavy_mech/arm thumb", "at": [0.07083, -0.22235, 0.07681], "round": 0.0836}, {"joint": "heavy_mech/arm thumb", "at": [0.13172, -0.41294, 0.14278], "round": 0.06688}]}], "carry": {"at": [1.76, 5.28, 2.2], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "leg right": {"joints": ["heavy_mech/leg hip z right", "heavy_mech/leg hip y right", "heavy_mech/leg hip x right", "heavy_mech/leg knee right", "heavy_mech/leg ankle x right", "heavy_mech/leg ankle y right"], "tip": {"joint": "heavy_mech/leg ankle y right", "at": [0, -0.704, 0]}, "walk": {"home": [-1.188, 0], "sole": 0.748}},
+  "leg left": {"joints": ["heavy_mech/leg hip z left", "heavy_mech/leg hip y left", "heavy_mech/leg hip x left", "heavy_mech/leg knee left", "heavy_mech/leg ankle x left", "heavy_mech/leg ankle y left"], "tip": {"joint": "heavy_mech/leg ankle y left", "at": [0, -0.704, 0]}, "walk": {"home": [1.188, 0], "sole": 0.748}},
+  "turret": {"joints": ["heavy_mech/turn"], "tip": {"joint": "heavy_mech/turn", "at": [0, 1.32, -2.2]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "heavy_mech", "joint": "heavy_mech"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.9613, "air": 0.4, "phase": [0, 0.5], "lift": 0.2464, "bob": 0.0575, "crouch": 0.1214, "lean": 0, "sway": 0.02, "shift": 0.3564, "stomp": 0.0493}, {"speed": 3, "period": 0.9406, "air": 0.5261, "phase": [0, 0.5], "lift": 0.3286, "bob": 0.0575, "crouch": 0.2507, "lean": 0, "sway": 0.02, "shift": 0.3564, "stomp": 0.0493}, {"speed": 8, "period": 0.5544, "air": 0.6, "phase": [0, 0.5], "lift": 0.5339, "bob": 0.0575, "crouch": 0.3266, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0493}], "pivot": {"spin": 2, "period": 0.8171, "lift": 0.2464}, "reach": 1.8334, "settle": 0.2259, "square": 0.2, "still": 0.1142, "climb": 1.0525, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}, "toe": 14}
+ },
+ "body": {
+  "kneel": {"drop": 1.2},
+  "collapse": {"drop": 2.2, "fall": 0.9, "splay": 0.5}
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "joints": {
+  "gun_turret": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "gun_turret/ring": {"parent": "gun_turret", "at": [0, 0.6, 0], "axis": [0, 1, 0]},
+  "gun_turret/cradle": {"parent": "gun_turret/ring", "at": [0, 0.46, 0], "axis": [1, 0, 0], "range": [-25.0, 60.0]}
+ },
+ "limbs": {
+  "aim": {"joints": ["gun_turret/ring", "gun_turret/cradle"], "tip": {"joint": "gun_turret/cradle", "at": [0, 0.02, -0.6]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "gun_turret", "joint": "gun_turret"}
+ }
+}

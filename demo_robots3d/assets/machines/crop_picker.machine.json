@@ -1,0 +1,66 @@
+{
+ "joints": {
+  "crop_picker": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "crop_picker/fore leg hip z right": {"parent": "crop_picker", "at": [0.2, 1.4, -0.3], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "crop_picker/fore leg hip hinge right": {"parent": "crop_picker/fore leg hip z right", "at": [0, 0, 0], "axis": [-0.46928, 0.0001, -0.88305], "range": [-50.0, 50.0]},
+  "crop_picker/fore leg knee right": {"parent": "crop_picker/fore leg hip hinge right", "at": [0.204, 0.1, -0.1084], "axis": [-0.46928, 0.0001, -0.88305], "range": [-60.0, 70.0]},
+  "crop_picker/fore leg ankle x right": {"parent": "crop_picker/fore leg knee right", "at": [0.1668, -1.42, -0.0888], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "crop_picker/fore leg ankle y right": {"parent": "crop_picker/fore leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "crop_picker/fore leg hip z left": {"parent": "crop_picker", "at": [-0.2, 1.4, -0.3], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "crop_picker/fore leg hip hinge left": {"parent": "crop_picker/fore leg hip z left", "at": [0, 0, 0], "axis": [-0.46928, -0.0001, 0.88305], "range": [-50.0, 50.0]},
+  "crop_picker/fore leg knee left": {"parent": "crop_picker/fore leg hip hinge left", "at": [-0.204, 0.1, -0.1084], "axis": [-0.46928, -0.0001, 0.88305], "range": [-60.0, 70.0]},
+  "crop_picker/fore leg ankle x left": {"parent": "crop_picker/fore leg knee left", "at": [-0.1668, -1.42, -0.0888], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "crop_picker/fore leg ankle y left": {"parent": "crop_picker/fore leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-45.0, 45.0]},
+  "crop_picker/hind leg hip z right": {"parent": "crop_picker", "at": [0.2, 1.4, 0.34], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "crop_picker/hind leg hip hinge right": {"parent": "crop_picker/hind leg hip z right", "at": [0, 0, 0], "axis": [0.46928, -0.0001, -0.88305], "range": [-50.0, 50.0]},
+  "crop_picker/hind leg knee right": {"parent": "crop_picker/hind leg hip hinge right", "at": [0.204, 0.1, 0.1084], "axis": [0.46928, -0.0001, -0.88305], "range": [-60.0, 70.0]},
+  "crop_picker/hind leg ankle x right": {"parent": "crop_picker/hind leg knee right", "at": [0.1668, -1.42, 0.0888], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "crop_picker/hind leg ankle y right": {"parent": "crop_picker/hind leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "crop_picker/hind leg hip z left": {"parent": "crop_picker", "at": [-0.2, 1.4, 0.34], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "crop_picker/hind leg hip hinge left": {"parent": "crop_picker/hind leg hip z left", "at": [0, 0, 0], "axis": [0.46928, 0.0001, 0.88305], "range": [-50.0, 50.0]},
+  "crop_picker/hind leg knee left": {"parent": "crop_picker/hind leg hip hinge left", "at": [-0.204, 0.1, 0.1084], "axis": [0.46928, 0.0001, 0.88305], "range": [-60.0, 70.0]},
+  "crop_picker/hind leg ankle x left": {"parent": "crop_picker/hind leg knee left", "at": [-0.1668, -1.42, 0.0888], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "crop_picker/hind leg ankle y left": {"parent": "crop_picker/hind leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-45.0, 45.0]},
+  "crop_picker/arm shoulder x right": {"parent": "crop_picker", "at": [0.18, 1.36, -0.38], "axis": [1, 0, 0], "range": [-80.0, 130.0]},
+  "crop_picker/arm shoulder y right": {"parent": "crop_picker/arm shoulder x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-90.0, 40.0]},
+  "crop_picker/arm shoulder along right": {"parent": "crop_picker/arm shoulder y right", "at": [0, 0, 0], "axis": [0.36515, -0.91287, -0.18257], "range": [-90.0, 90.0]},
+  "crop_picker/arm elbow right": {"parent": "crop_picker/arm shoulder along right", "at": [0.12, -0.3, -0.06], "axis": [0.85166, 0.40676, -0.33049], "range": [-50.0, 110.0]},
+  "crop_picker/arm wrist along right": {"parent": "crop_picker/arm elbow right", "at": [-0.08, -0.06, -0.28], "axis": [-0.26907, -0.2018, -0.94174], "range": [-170.0, 170.0]},
+  "crop_picker/arm wrist hinge right": {"parent": "crop_picker/arm wrist along right", "at": [0, 0, 0], "axis": [0.85166, 0.40676, -0.33049], "range": [-70.0, 70.0]},
+  "crop_picker/arm wrist side right": {"parent": "crop_picker/arm wrist hinge right", "at": [0, 0, 0], "axis": [-0.44976, 0.89097, -0.06242], "range": [-40.0, 40.0]},
+  "crop_picker/arm jaw 1 right": {"parent": "crop_picker/arm wrist side right", "at": [-0.037, -0.0044, -0.0204], "axis": [0, -0.9778, 0.20953], "range": [-32.0, 34.0]},
+  "crop_picker/arm jaw 2 right": {"parent": "crop_picker/arm wrist side right", "at": [-0.0081, 0.0233, -0.0345], "axis": [-0.96312, 0.05638, 0.2631], "range": [-32.0, 34.0]},
+  "crop_picker/arm jaw 3 right": {"parent": "crop_picker/arm wrist side right", "at": [0.0208, -0.0077, -0.0361], "axis": [0, 0.9778, -0.20953], "range": [-32.0, 34.0]},
+  "crop_picker/arm jaw 4 right": {"parent": "crop_picker/arm wrist side right", "at": [-0.0081, -0.0354, -0.022], "axis": [0.96312, -0.05638, -0.2631], "range": [-32.0, 34.0]},
+  "crop_picker/arm shoulder x left": {"parent": "crop_picker", "at": [-0.18, 1.36, -0.38], "axis": [1, 0, 0], "range": [-80.0, 130.0]},
+  "crop_picker/arm shoulder y left": {"parent": "crop_picker/arm shoulder x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-90.0, 40.0]},
+  "crop_picker/arm shoulder along left": {"parent": "crop_picker/arm shoulder y left", "at": [0, 0, 0], "axis": [0.36515, 0.91287, 0.18257], "range": [-90.0, 90.0]},
+  "crop_picker/arm elbow left": {"parent": "crop_picker/arm shoulder along left", "at": [-0.12, -0.3, -0.06], "axis": [0.85166, -0.40676, 0.33049], "range": [-50.0, 110.0]},
+  "crop_picker/arm wrist along left": {"parent": "crop_picker/arm elbow left", "at": [0.08, -0.06, -0.28], "axis": [-0.26907, 0.2018, 0.94174], "range": [-170.0, 170.0]},
+  "crop_picker/arm wrist hinge left": {"parent": "crop_picker/arm wrist along left", "at": [0, 0, 0], "axis": [0.85166, -0.40676, 0.33049], "range": [-70.0, 70.0]},
+  "crop_picker/arm wrist side left": {"parent": "crop_picker/arm wrist hinge left", "at": [0, 0, 0], "axis": [-0.44976, -0.89097, 0.06242], "range": [-40.0, 40.0]},
+  "crop_picker/arm jaw 1 left": {"parent": "crop_picker/arm wrist side left", "at": [0.037, -0.0044, -0.0204], "axis": [0, 0.9778, -0.20953], "range": [-32.0, 34.0]},
+  "crop_picker/arm jaw 2 left": {"parent": "crop_picker/arm wrist side left", "at": [0.0081, 0.0233, -0.0345], "axis": [-0.96312, -0.05638, -0.2631], "range": [-32.0, 34.0]},
+  "crop_picker/arm jaw 3 left": {"parent": "crop_picker/arm wrist side left", "at": [-0.0208, -0.0077, -0.0361], "axis": [0, -0.9778, 0.20953], "range": [-32.0, 34.0]},
+  "crop_picker/arm jaw 4 left": {"parent": "crop_picker/arm wrist side left", "at": [0.0081, -0.0354, -0.022], "axis": [0.96312, 0.05638, 0.2631], "range": [-32.0, 34.0]}
+ },
+ "limbs": {
+  "fore leg right": {"joints": ["crop_picker/fore leg hip z right", "crop_picker/fore leg hip hinge right", "crop_picker/fore leg knee right", "crop_picker/fore leg ankle x right", "crop_picker/fore leg ankle y right"], "tip": {"joint": "crop_picker/fore leg ankle y right", "at": [0, -0.08, 0]}, "walk": {"home": [-0.5708, 0.4972], "sole": 0.07}},
+  "fore leg left": {"joints": ["crop_picker/fore leg hip z left", "crop_picker/fore leg hip hinge left", "crop_picker/fore leg knee left", "crop_picker/fore leg ankle x left", "crop_picker/fore leg ankle y left"], "tip": {"joint": "crop_picker/fore leg ankle y left", "at": [0, -0.08, 0]}, "walk": {"home": [0.5708, 0.4972], "sole": 0.07}},
+  "hind leg right": {"joints": ["crop_picker/hind leg hip z right", "crop_picker/hind leg hip hinge right", "crop_picker/hind leg knee right", "crop_picker/hind leg ankle x right", "crop_picker/hind leg ankle y right"], "tip": {"joint": "crop_picker/hind leg ankle y right", "at": [0, -0.08, 0]}, "walk": {"home": [-0.5708, -0.5372], "sole": 0.07}},
+  "hind leg left": {"joints": ["crop_picker/hind leg hip z left", "crop_picker/hind leg hip hinge left", "crop_picker/hind leg knee left", "crop_picker/hind leg ankle x left", "crop_picker/hind leg ankle y left"], "tip": {"joint": "crop_picker/hind leg ankle y left", "at": [0, -0.08, 0]}, "walk": {"home": [0.5708, -0.5372], "sole": 0.07}},
+  "arm right": {"joints": ["crop_picker/arm shoulder x right", "crop_picker/arm shoulder y right", "crop_picker/arm shoulder along right", "crop_picker/arm elbow right", "crop_picker/arm wrist along right", "crop_picker/arm wrist hinge right", "crop_picker/arm wrist side right"], "tip": {"joint": "crop_picker/arm wrist side right", "at": [-0.03713, -0.02785, -0.12996]}, "reach": {"speed": 1.3, "spin": 6, "ease": 0.25}},
+  "arm right hand": {"joints": ["crop_picker/arm jaw 1 right", "crop_picker/arm jaw 2 right", "crop_picker/arm jaw 3 right", "crop_picker/arm jaw 4 right"], "tip": {"joint": "crop_picker/arm wrist side right", "at": [-0.03713, -0.02785, -0.12996]}, "grip": {"arm": "arm right", "out": [-0.26907, -0.2018, -0.94174], "up": [0, 0.9778, -0.20953], "in": [-0.26907, -0.2018, -0.94174], "clear": 0.14, "time": 0.5, "fingers": [{"joint": "crop_picker/arm jaw 1 right", "open": -14, "shut": 30, "pads": [{"joint": "crop_picker/arm jaw 1 right", "at": [-0.03016, -0.023, -0.10745], "round": 0.00525}]}, {"joint": "crop_picker/arm jaw 2 right", "open": -14, "shut": 30, "pads": [{"joint": "crop_picker/arm jaw 2 right", "at": [-0.03065, -0.02351, -0.10729], "round": 0.00525}]}, {"joint": "crop_picker/arm jaw 3 right", "open": -14, "shut": 30, "pads": [{"joint": "crop_picker/arm jaw 3 right", "at": [-0.03113, -0.02302, -0.10727], "round": 0.00525}]}, {"joint": "crop_picker/arm jaw 4 right", "open": -14, "shut": 30, "pads": [{"joint": "crop_picker/arm jaw 4 right", "at": [-0.03065, -0.0225, -0.10743], "round": 0.00525}]}], "carry": {"at": [-0.16, 1.2, 0.75], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "arm left": {"joints": ["crop_picker/arm shoulder x left", "crop_picker/arm shoulder y left", "crop_picker/arm shoulder along left", "crop_picker/arm elbow left", "crop_picker/arm wrist along left", "crop_picker/arm wrist hinge left", "crop_picker/arm wrist side left"], "tip": {"joint": "crop_picker/arm wrist side left", "at": [0.03713, -0.02785, -0.12996]}, "reach": {"speed": 1.3, "spin": 6, "ease": 0.25}},
+  "arm left hand": {"joints": ["crop_picker/arm jaw 1 left", "crop_picker/arm jaw 2 left", "crop_picker/arm jaw 3 left", "crop_picker/arm jaw 4 left"], "tip": {"joint": "crop_picker/arm wrist side left", "at": [0.03713, -0.02785, -0.12996]}, "grip": {"arm": "arm left", "out": [0.26907, -0.2018, -0.94174], "up": [0, 0.9778, -0.20953], "in": [0.26907, -0.2018, -0.94174], "clear": 0.14, "time": 0.5, "fingers": [{"joint": "crop_picker/arm jaw 1 left", "open": -14, "shut": 30, "pads": [{"joint": "crop_picker/arm jaw 1 left", "at": [0.03016, -0.023, -0.10745], "round": 0.00525}]}, {"joint": "crop_picker/arm jaw 2 left", "open": -14, "shut": 30, "pads": [{"joint": "crop_picker/arm jaw 2 left", "at": [0.03065, -0.02351, -0.10729], "round": 0.00525}]}, {"joint": "crop_picker/arm jaw 3 left", "open": -14, "shut": 30, "pads": [{"joint": "crop_picker/arm jaw 3 left", "at": [0.03113, -0.02302, -0.10727], "round": 0.00525}]}, {"joint": "crop_picker/arm jaw 4 left", "open": -14, "shut": 30, "pads": [{"joint": "crop_picker/arm jaw 4 left", "at": [0.03065, -0.0225, -0.10743], "round": 0.00525}]}], "carry": {"at": [0.16, 1.2, 0.75], "out": [0, 0, 1], "up": [0, 1, 0]}}}
+ },
+ "skins": {
+  "skin": {"item": "crop_picker", "joint": "crop_picker"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.63, "air": 0.25, "phase": [0.25, 0.75, 0, 0.5], "lift": 0.1059, "bob": 0.0247, "crouch": 0.042, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0212}, {"speed": 0.7, "period": 0.3102, "air": 0.25, "phase": [0.25, 0.75, 0, 0.5], "lift": 0.1411, "bob": 0.0247, "crouch": 0.042, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0212}, {"speed": 1.8, "period": 0.3778, "air": 0.3943, "phase": [0, 0.5, 0.5, 0], "lift": 0.2294, "bob": 0.0247, "crouch": 0.042, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0212}], "pivot": {"spin": 2, "period": 0.5355, "lift": 0.1059}, "reach": 0.6477, "settle": 0.097, "square": 0.2, "still": 0.0748, "climb": 0.364, "tilt": 1, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ },
+ "body": {
+  "collapse": {"drop": 0.7, "fall": 0.6, "splay": 0.15}
+ }
+}

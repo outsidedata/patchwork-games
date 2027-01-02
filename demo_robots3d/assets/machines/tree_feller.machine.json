@@ -1,0 +1,70 @@
+{
+ "joints": {
+  "tree_feller": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "tree_feller/leg a hip z right": {"parent": "tree_feller", "at": [0.34, 1.1, -0.34], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "tree_feller/leg a hip hinge right": {"parent": "tree_feller/leg a hip z right", "at": [0, 0, 0], "axis": [-0.57364, -3e-05, -0.81911], "range": [-50.0, 50.0]},
+  "tree_feller/leg a knee right": {"parent": "tree_feller/leg a hip hinge right", "at": [0.3514, 0.24, -0.2461], "axis": [-0.57364, -3e-05, -0.81911], "range": [-60.0, 70.0]},
+  "tree_feller/leg a ankle x right": {"parent": "tree_feller/leg a knee right", "at": [0.2875, -1.18, -0.2013], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "tree_feller/leg a ankle y right": {"parent": "tree_feller/leg a ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "tree_feller/leg a hip z left": {"parent": "tree_feller", "at": [-0.34, 1.1, -0.34], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "tree_feller/leg a hip hinge left": {"parent": "tree_feller/leg a hip z left", "at": [0, 0, 0], "axis": [-0.57364, 3e-05, 0.81911], "range": [-50.0, 50.0]},
+  "tree_feller/leg a knee left": {"parent": "tree_feller/leg a hip hinge left", "at": [-0.3514, 0.24, -0.2461], "axis": [-0.57364, 3e-05, 0.81911], "range": [-60.0, 70.0]},
+  "tree_feller/leg a ankle x left": {"parent": "tree_feller/leg a knee left", "at": [-0.2875, -1.18, -0.2013], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "tree_feller/leg a ankle y left": {"parent": "tree_feller/leg a ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-45.0, 45.0]},
+  "tree_feller/leg b hip z right": {"parent": "tree_feller", "at": [0.34, 1.1, 0.08], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "tree_feller/leg b hip hinge right": {"parent": "tree_feller/leg b hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-50.0, 50.0]},
+  "tree_feller/leg b knee right": {"parent": "tree_feller/leg b hip hinge right", "at": [0.429, 0.24, 0], "axis": [0, 0, -1], "range": [-60.0, 70.0]},
+  "tree_feller/leg b ankle x right": {"parent": "tree_feller/leg b knee right", "at": [0.351, -1.18, 0], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "tree_feller/leg b ankle y right": {"parent": "tree_feller/leg b ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "tree_feller/leg b hip z left": {"parent": "tree_feller", "at": [-0.34, 1.1, 0.08], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "tree_feller/leg b hip hinge left": {"parent": "tree_feller/leg b hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-50.0, 50.0]},
+  "tree_feller/leg b knee left": {"parent": "tree_feller/leg b hip hinge left", "at": [-0.429, 0.24, 0], "axis": [0, 0, 1], "range": [-60.0, 70.0]},
+  "tree_feller/leg b ankle x left": {"parent": "tree_feller/leg b knee left", "at": [-0.351, -1.18, 0], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "tree_feller/leg b ankle y left": {"parent": "tree_feller/leg b ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-45.0, 45.0]},
+  "tree_feller/leg c hip z right": {"parent": "tree_feller", "at": [0.34, 1.1, 0.5], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "tree_feller/leg c hip hinge right": {"parent": "tree_feller/leg c hip z right", "at": [0, 0, 0], "axis": [0.57364, 3e-05, -0.81911], "range": [-50.0, 50.0]},
+  "tree_feller/leg c knee right": {"parent": "tree_feller/leg c hip hinge right", "at": [0.3514, 0.24, 0.2461], "axis": [0.57364, 3e-05, -0.81911], "range": [-60.0, 70.0]},
+  "tree_feller/leg c ankle x right": {"parent": "tree_feller/leg c knee right", "at": [0.2875, -1.18, 0.2013], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "tree_feller/leg c ankle y right": {"parent": "tree_feller/leg c ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "tree_feller/leg c hip z left": {"parent": "tree_feller", "at": [-0.34, 1.1, 0.5], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "tree_feller/leg c hip hinge left": {"parent": "tree_feller/leg c hip z left", "at": [0, 0, 0], "axis": [0.57364, -3e-05, 0.81911], "range": [-50.0, 50.0]},
+  "tree_feller/leg c knee left": {"parent": "tree_feller/leg c hip hinge left", "at": [-0.3514, 0.24, 0.2461], "axis": [0.57364, -3e-05, 0.81911], "range": [-60.0, 70.0]},
+  "tree_feller/leg c ankle x left": {"parent": "tree_feller/leg c knee left", "at": [-0.2875, -1.18, 0.2013], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "tree_feller/leg c ankle y left": {"parent": "tree_feller/leg c ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-45.0, 45.0]},
+  "tree_feller/boom root z": {"parent": "tree_feller", "at": [0.24, 1.02, -0.5], "axis": [0, 1, 0], "range": [-70.0, 70.0]},
+  "tree_feller/boom root x": {"parent": "tree_feller/boom root z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 70.0]},
+  "tree_feller/boom elbow": {"parent": "tree_feller/boom root x", "at": [0.06, 0.48, -0.32], "axis": [-0.99463, 0.08776, -0.05485], "range": [-70.0, 60.0]},
+  "tree_feller/boom wrist along": {"parent": "tree_feller/boom elbow", "at": [0, -0.3, -0.48], "axis": [0, -0.53, -0.848], "range": [-170.0, 170.0]},
+  "tree_feller/boom wrist hinge": {"parent": "tree_feller/boom wrist along", "at": [0, 0, 0], "axis": [-0.99463, 0.08776, -0.05485], "range": [-80.0, 80.0]},
+  "tree_feller/boom blade": {"parent": "tree_feller/boom wrist hinge", "at": [0, -0.1325, -0.212], "axis": [0.76269, -0.54845, 0.34278]},
+  "tree_feller/grab root z": {"parent": "tree_feller", "at": [-0.24, 1.02, -0.5], "axis": [0, 1, 0], "range": [-70.0, 70.0]},
+  "tree_feller/grab root x": {"parent": "tree_feller/grab root z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 70.0]},
+  "tree_feller/grab elbow": {"parent": "tree_feller/grab root x", "at": [-0.08, 0.28, -0.24], "axis": [-0.97723, -0.15512, 0.14477], "range": [-70.0, 60.0]},
+  "tree_feller/grab wrist along": {"parent": "tree_feller/grab elbow", "at": [0, -0.28, -0.3], "axis": [0, -0.68232, -0.73106], "range": [-170.0, 170.0]},
+  "tree_feller/grab wrist hinge": {"parent": "tree_feller/grab wrist along", "at": [0, 0, 0], "axis": [-0.97723, -0.15512, 0.14477], "range": [-80.0, 80.0]},
+  "tree_feller/grab jaw 1": {"parent": "tree_feller/grab wrist hinge", "at": [0, -0.0806, -0.0028], "axis": [1, 0, 0], "range": [-32.0, 34.0]},
+  "tree_feller/grab jaw 2": {"parent": "tree_feller/grab wrist hinge", "at": [-0.0494, -0.0181, -0.0611], "axis": [-0.5, -0.63311, 0.59091], "range": [-32.0, 34.0]},
+  "tree_feller/grab jaw 3": {"parent": "tree_feller/grab wrist hinge", "at": [0.0494, -0.0181, -0.0611], "axis": [-0.5, 0.63311, -0.5909], "range": [-32.0, 34.0]}
+ },
+ "limbs": {
+  "leg a right": {"joints": ["tree_feller/leg a hip z right", "tree_feller/leg a hip hinge right", "tree_feller/leg a knee right", "tree_feller/leg a ankle x right", "tree_feller/leg a ankle y right"], "tip": {"joint": "tree_feller/leg a ankle y right", "at": [0, -0.16, 0]}, "walk": {"home": [-0.9789, 0.7874], "sole": 0.085}},
+  "leg a left": {"joints": ["tree_feller/leg a hip z left", "tree_feller/leg a hip hinge left", "tree_feller/leg a knee left", "tree_feller/leg a ankle x left", "tree_feller/leg a ankle y left"], "tip": {"joint": "tree_feller/leg a ankle y left", "at": [0, -0.16, 0]}, "walk": {"home": [0.9789, 0.7874], "sole": 0.085}},
+  "leg b right": {"joints": ["tree_feller/leg b hip z right", "tree_feller/leg b hip hinge right", "tree_feller/leg b knee right", "tree_feller/leg b ankle x right", "tree_feller/leg b ankle y right"], "tip": {"joint": "tree_feller/leg b ankle y right", "at": [0, -0.16, 0]}, "walk": {"home": [-1.12, -0.08], "sole": 0.085}},
+  "leg b left": {"joints": ["tree_feller/leg b hip z left", "tree_feller/leg b hip hinge left", "tree_feller/leg b knee left", "tree_feller/leg b ankle x left", "tree_feller/leg b ankle y left"], "tip": {"joint": "tree_feller/leg b ankle y left", "at": [0, -0.16, 0]}, "walk": {"home": [1.12, -0.08], "sole": 0.085}},
+  "leg c right": {"joints": ["tree_feller/leg c hip z right", "tree_feller/leg c hip hinge right", "tree_feller/leg c knee right", "tree_feller/leg c ankle x right", "tree_feller/leg c ankle y right"], "tip": {"joint": "tree_feller/leg c ankle y right", "at": [0, -0.16, 0]}, "walk": {"home": [-0.9789, -0.9474], "sole": 0.085}},
+  "leg c left": {"joints": ["tree_feller/leg c hip z left", "tree_feller/leg c hip hinge left", "tree_feller/leg c knee left", "tree_feller/leg c ankle x left", "tree_feller/leg c ankle y left"], "tip": {"joint": "tree_feller/leg c ankle y left", "at": [0, -0.16, 0]}, "walk": {"home": [0.9789, -0.9474], "sole": 0.085}},
+  "boom": {"joints": ["tree_feller/boom root z", "tree_feller/boom root x", "tree_feller/boom elbow", "tree_feller/boom wrist along", "tree_feller/boom wrist hinge"], "tip": {"joint": "tree_feller/boom wrist hinge", "at": [0, -0.2385, -0.3816]}, "reach": {"speed": 1.2, "spin": 4, "ease": 0.3}},
+  "grab": {"joints": ["tree_feller/grab root z", "tree_feller/grab root x", "tree_feller/grab elbow", "tree_feller/grab wrist along", "tree_feller/grab wrist hinge"], "tip": {"joint": "tree_feller/grab wrist hinge", "at": [0, -0.1789, -0.19168]}, "reach": {"speed": 1.2, "spin": 4, "ease": 0.3}},
+  "grab hand": {"joints": ["tree_feller/grab jaw 1", "tree_feller/grab jaw 2", "tree_feller/grab jaw 3"], "tip": {"joint": "tree_feller/grab wrist hinge", "at": [0, -0.1789, -0.19168]}, "grip": {"arm": "grab", "out": [0, -0.68232, -0.73106], "up": [-1, 0, 0], "in": [0, -0.68232, -0.73106], "clear": 0.2, "time": 0.6, "fingers": [{"joint": "tree_feller/grab jaw 1", "open": -14, "shut": 30, "pads": [{"joint": "tree_feller/grab jaw 1", "at": [0, -0.14706, -0.15897], "round": 0.00997}]}, {"joint": "tree_feller/grab jaw 2", "open": -14, "shut": 30, "pads": [{"joint": "tree_feller/grab jaw 2", "at": [0.00086, -0.14809, -0.15804], "round": 0.00997}]}, {"joint": "tree_feller/grab jaw 3", "open": -14, "shut": 30, "pads": [{"joint": "tree_feller/grab jaw 3", "at": [-0.00086, -0.14809, -0.15804], "round": 0.00997}]}], "carry": {"at": [-0.3, 1.1, 1.1], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "saw": {"joints": ["tree_feller/boom blade"], "tip": {"joint": "tree_feller/boom blade", "at": [0, 0.0325, 0.012]}, "spin": {"rate": 22}}
+ },
+ "skins": {
+  "skin": {"item": "tree_feller", "joint": "tree_feller"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.6508, "air": 0.42, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.113, "bob": 0.0264, "crouch": 0.033, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0226}, {"speed": 0.8, "period": 0.3071, "air": 0.4274, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.1506, "bob": 0.0264, "crouch": 0.033, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0226}, {"speed": 2, "period": 0.2033, "air": 0.4386, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.2447, "bob": 0.0264, "crouch": 0.033, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0226}], "pivot": {"spin": 2, "period": 0.5532, "lift": 0.113}, "reach": 0.3226, "settle": 0.1035, "square": 0.2, "still": 0.0773, "climb": 0.286, "tilt": 1, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ },
+ "body": {
+  "collapse": {"drop": 0.7, "fall": 0.6, "splay": 0.2}
+ }
+}

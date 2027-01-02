@@ -1,0 +1,30 @@
+{
+ "joints": {
+  "battery_walker": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "battery_walker/leg hip z right": {"parent": "battery_walker", "at": [0.13, 0.46, 0], "axis": [0, 1, 0], "range": [-45.0, 45.0]},
+  "battery_walker/leg hip y right": {"parent": "battery_walker/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-40.0, 25.0]},
+  "battery_walker/leg hip x right": {"parent": "battery_walker/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "battery_walker/leg knee right": {"parent": "battery_walker/leg hip x right", "at": [0, -0.19, -0.02], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "battery_walker/leg ankle x right": {"parent": "battery_walker/leg knee right", "at": [0, -0.18, 0.02], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "battery_walker/leg ankle y right": {"parent": "battery_walker/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-28.0, 28.0]},
+  "battery_walker/leg hip z left": {"parent": "battery_walker", "at": [-0.13, 0.46, 0], "axis": [0, -1, 0], "range": [-45.0, 45.0]},
+  "battery_walker/leg hip y left": {"parent": "battery_walker/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-40.0, 25.0]},
+  "battery_walker/leg hip x left": {"parent": "battery_walker/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "battery_walker/leg knee left": {"parent": "battery_walker/leg hip x left", "at": [0, -0.19, -0.02], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "battery_walker/leg ankle x left": {"parent": "battery_walker/leg knee left", "at": [0, -0.18, 0.02], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "battery_walker/leg ankle y left": {"parent": "battery_walker/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-28.0, 28.0]}
+ },
+ "limbs": {
+  "leg right": {"joints": ["battery_walker/leg hip z right", "battery_walker/leg hip y right", "battery_walker/leg hip x right", "battery_walker/leg knee right", "battery_walker/leg ankle x right", "battery_walker/leg ankle y right"], "tip": {"joint": "battery_walker/leg ankle y right", "at": [0, -0.09, 0]}, "walk": {"home": [-0.13, 0], "sole": 0.095}},
+  "leg left": {"joints": ["battery_walker/leg hip z left", "battery_walker/leg hip y left", "battery_walker/leg hip x left", "battery_walker/leg knee left", "battery_walker/leg ankle x left", "battery_walker/leg ankle y left"], "tip": {"joint": "battery_walker/leg ankle y left", "at": [0, -0.09, 0]}, "walk": {"home": [0.13, 0], "sole": 0.095}}
+ },
+ "skins": {
+  "skin": {"item": "battery_walker", "joint": "battery_walker"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.3225, "air": 0.4, "phase": [0, 0.5], "lift": 0.0277, "bob": 0.0065, "crouch": 0.0138, "lean": 0, "sway": 0.02, "shift": 0.039, "stomp": 0.0055}, {"speed": 0.5, "period": 0.3225, "air": 0.4627, "phase": [0, 0.5], "lift": 0.037, "bob": 0.0065, "crouch": 0.0208, "lean": 0, "sway": 0.02, "shift": 0.039, "stomp": 0.0055}, {"speed": 1.1, "period": 0.3164, "air": 0.5378, "phase": [0, 0.5], "lift": 0.0601, "bob": 0.0065, "crouch": 0.0349, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0055}], "pivot": {"spin": 2, "period": 0.2741, "lift": 0.0277}, "reach": 0.1854, "settle": 0.0254, "square": 0.2, "still": 0.0383, "climb": 0.1196, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}, "toe": 14}
+ },
+ "body": {
+  "kneel": {"drop": 0.12}
+ }
+}

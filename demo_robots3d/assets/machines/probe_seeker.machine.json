@@ -1,0 +1,63 @@
+{
+ "joints": {
+  "probe_seeker": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "probe_seeker/dome": {"parent": "probe_seeker", "at": [0, 1.9, 0], "axis": [0, 1, 0]},
+  "probe_seeker/fore arm root x right": {"parent": "probe_seeker", "at": [0.13, 1.6, -0.1], "axis": [1, 0, 0], "range": [-90.0, 90.0]},
+  "probe_seeker/fore arm root y right": {"parent": "probe_seeker/fore arm root x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-80.0, 60.0]},
+  "probe_seeker/fore arm root along right": {"parent": "probe_seeker/fore arm root y right", "at": [0, 0, 0], "axis": [0.30579, -0.91736, -0.25482], "range": [-90.0, 90.0]},
+  "probe_seeker/fore arm elbow right": {"parent": "probe_seeker/fore arm root along right", "at": [0.12, -0.36, -0.1], "axis": [-0.68681, -0.02718, -0.72633], "range": [-30.0, 110.0]},
+  "probe_seeker/fore arm wrist along right": {"parent": "probe_seeker/fore arm elbow right", "at": [-0.05, -0.34, 0.06], "axis": [-0.14333, -0.97462, 0.17199], "range": [-170.0, 170.0]},
+  "probe_seeker/fore arm wrist x right": {"parent": "probe_seeker/fore arm wrist along right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "probe_seeker/fore arm wrist y right": {"parent": "probe_seeker/fore arm wrist x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-50.0, 50.0]},
+  "probe_seeker/fore arm jaw 1 right": {"parent": "probe_seeker/fore arm wrist y right", "at": [-0.004, -0.0275, -0.0195], "axis": [-0.98936, 0.14549, 0], "range": [-32.0, 34.0]},
+  "probe_seeker/fore arm jaw 2 right": {"parent": "probe_seeker/fore arm wrist y right", "at": [0.0174, -0.0244, 0.0159], "axis": [0.47301, -0.22011, -0.85312], "range": [-32.0, 34.0]},
+  "probe_seeker/fore arm jaw 3 right": {"parent": "probe_seeker/fore arm wrist y right", "at": [-0.0237, -0.0183, 0.0159], "axis": [0.51635, 0.07462, 0.85312], "range": [-32.0, 34.0]},
+  "probe_seeker/fore arm root x left": {"parent": "probe_seeker", "at": [-0.13, 1.6, -0.1], "axis": [1, 0, 0], "range": [-90.0, 90.0]},
+  "probe_seeker/fore arm root y left": {"parent": "probe_seeker/fore arm root x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-80.0, 60.0]},
+  "probe_seeker/fore arm root along left": {"parent": "probe_seeker/fore arm root y left", "at": [0, 0, 0], "axis": [0.30579, 0.91736, 0.25482], "range": [-90.0, 90.0]},
+  "probe_seeker/fore arm elbow left": {"parent": "probe_seeker/fore arm root along left", "at": [-0.12, -0.36, -0.1], "axis": [-0.68681, 0.02718, 0.72633], "range": [-30.0, 110.0]},
+  "probe_seeker/fore arm wrist along left": {"parent": "probe_seeker/fore arm elbow left", "at": [0.05, -0.34, 0.06], "axis": [-0.14333, 0.97462, -0.17199], "range": [-170.0, 170.0]},
+  "probe_seeker/fore arm wrist x left": {"parent": "probe_seeker/fore arm wrist along left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "probe_seeker/fore arm wrist y left": {"parent": "probe_seeker/fore arm wrist x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-50.0, 50.0]},
+  "probe_seeker/fore arm jaw 1 left": {"parent": "probe_seeker/fore arm wrist y left", "at": [0.004, -0.0275, -0.0195], "axis": [-0.98936, -0.14549, 0], "range": [-32.0, 34.0]},
+  "probe_seeker/fore arm jaw 2 left": {"parent": "probe_seeker/fore arm wrist y left", "at": [-0.0174, -0.0244, 0.0159], "axis": [0.47301, 0.22011, 0.85312], "range": [-32.0, 34.0]},
+  "probe_seeker/fore arm jaw 3 left": {"parent": "probe_seeker/fore arm wrist y left", "at": [0.0237, -0.0183, 0.0159], "axis": [0.51635, -0.07462, -0.85312], "range": [-32.0, 34.0]},
+  "probe_seeker/aft arm root x right": {"parent": "probe_seeker", "at": [0.13, 1.6, 0.1], "axis": [1, 0, 0], "range": [-90.0, 90.0]},
+  "probe_seeker/aft arm root y right": {"parent": "probe_seeker/aft arm root x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-80.0, 60.0]},
+  "probe_seeker/aft arm root along right": {"parent": "probe_seeker/aft arm root y right", "at": [0, 0, 0], "axis": [0.30579, -0.91736, 0.25482], "range": [-90.0, 90.0]},
+  "probe_seeker/aft arm elbow right": {"parent": "probe_seeker/aft arm root along right", "at": [0.12, -0.36, 0.1], "axis": [0.68681, 0.02718, -0.72633], "range": [-30.0, 110.0]},
+  "probe_seeker/aft arm wrist along right": {"parent": "probe_seeker/aft arm elbow right", "at": [-0.05, -0.34, -0.06], "axis": [-0.14333, -0.97462, -0.17199], "range": [-170.0, 170.0]},
+  "probe_seeker/aft arm wrist x right": {"parent": "probe_seeker/aft arm wrist along right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "probe_seeker/aft arm wrist y right": {"parent": "probe_seeker/aft arm wrist x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-50.0, 50.0]},
+  "probe_seeker/aft arm jaw 1 right": {"parent": "probe_seeker/aft arm wrist y right", "at": [-0.0025, -0.0169, -0.0243], "axis": [-0.98936, 0.14549, 0], "range": [-32.0, 34.0]},
+  "probe_seeker/aft arm jaw 2 right": {"parent": "probe_seeker/aft arm wrist y right", "at": [-0.0035, -0.024, 0.0171], "axis": [0.98936, -0.14549, 0], "range": [-32.0, 34.0]},
+  "probe_seeker/aft arm root x left": {"parent": "probe_seeker", "at": [-0.13, 1.6, 0.1], "axis": [1, 0, 0], "range": [-90.0, 90.0]},
+  "probe_seeker/aft arm root y left": {"parent": "probe_seeker/aft arm root x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-80.0, 60.0]},
+  "probe_seeker/aft arm root along left": {"parent": "probe_seeker/aft arm root y left", "at": [0, 0, 0], "axis": [0.30579, 0.91736, -0.25482], "range": [-90.0, 90.0]},
+  "probe_seeker/aft arm elbow left": {"parent": "probe_seeker/aft arm root along left", "at": [-0.12, -0.36, 0.1], "axis": [0.68681, -0.02718, 0.72633], "range": [-30.0, 110.0]},
+  "probe_seeker/aft arm wrist along left": {"parent": "probe_seeker/aft arm elbow left", "at": [0.05, -0.34, -0.06], "axis": [-0.14333, 0.97462, 0.17199], "range": [-170.0, 170.0]},
+  "probe_seeker/aft arm wrist x left": {"parent": "probe_seeker/aft arm wrist along left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "probe_seeker/aft arm wrist y left": {"parent": "probe_seeker/aft arm wrist x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-50.0, 50.0]},
+  "probe_seeker/aft arm jaw 1 left": {"parent": "probe_seeker/aft arm wrist y left", "at": [0.0025, -0.0169, -0.0243], "axis": [-0.98936, -0.14549, 0], "range": [-32.0, 34.0]},
+  "probe_seeker/aft arm jaw 2 left": {"parent": "probe_seeker/aft arm wrist y left", "at": [0.0035, -0.024, 0.0171], "axis": [0.98936, 0.14549, 0], "range": [-32.0, 34.0]},
+  "probe_seeker/scanner 1": {"parent": "probe_seeker/dome", "at": [-0.17, 0.1473, -0.04], "axis": [0, 1, 0]},
+  "probe_seeker/scanner dish 1": {"parent": "probe_seeker/scanner 1", "at": [0, 0.09, 0], "axis": [1, 0, 0], "range": [-30.0, 80.0]}
+ },
+ "limbs": {
+  "fore arm right": {"joints": ["probe_seeker/fore arm root x right", "probe_seeker/fore arm root y right", "probe_seeker/fore arm root along right", "probe_seeker/fore arm elbow right", "probe_seeker/fore arm wrist along right", "probe_seeker/fore arm wrist x right", "probe_seeker/fore arm wrist y right"], "tip": {"joint": "probe_seeker/fore arm wrist y right", "at": [-0.01582, -0.1076, 0.01899]}, "reach": {"speed": 1.6, "spin": 6, "ease": 0.3}},
+  "fore arm right hand": {"joints": ["probe_seeker/fore arm jaw 1 right", "probe_seeker/fore arm jaw 2 right", "probe_seeker/fore arm jaw 3 right"], "tip": {"joint": "probe_seeker/fore arm wrist y right", "at": [-0.01582, -0.1076, 0.01899]}, "grip": {"arm": "fore arm right", "out": [-0.14333, -0.97462, 0.17199], "up": [0.98936, -0.14549, 0], "in": [-0.14333, -0.97462, 0.17199], "clear": 0.14, "time": 0.4, "fingers": [{"joint": "probe_seeker/fore arm jaw 1 right", "open": -14, "shut": 30, "pads": [{"joint": "probe_seeker/fore arm jaw 1 right", "at": [-0.0131, -0.08879, 0.01607], "round": 0.0042}]}, {"joint": "probe_seeker/fore arm jaw 2 right", "open": -14, "shut": 30, "pads": [{"joint": "probe_seeker/fore arm jaw 2 right", "at": [-0.0134, -0.08884, 0.01554], "round": 0.0042}]}, {"joint": "probe_seeker/fore arm jaw 3 right", "open": -14, "shut": 30, "pads": [{"joint": "probe_seeker/fore arm jaw 3 right", "at": [-0.01274, -0.08899, 0.01554], "round": 0.0042}]}], "carry": {"at": [-0.2, 1.3, 0.4], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "fore arm left": {"joints": ["probe_seeker/fore arm root x left", "probe_seeker/fore arm root y left", "probe_seeker/fore arm root along left", "probe_seeker/fore arm elbow left", "probe_seeker/fore arm wrist along left", "probe_seeker/fore arm wrist x left", "probe_seeker/fore arm wrist y left"], "tip": {"joint": "probe_seeker/fore arm wrist y left", "at": [0.01582, -0.1076, 0.01899]}, "reach": {"speed": 1.6, "spin": 6, "ease": 0.3}},
+  "fore arm left hand": {"joints": ["probe_seeker/fore arm jaw 1 left", "probe_seeker/fore arm jaw 2 left", "probe_seeker/fore arm jaw 3 left"], "tip": {"joint": "probe_seeker/fore arm wrist y left", "at": [0.01582, -0.1076, 0.01899]}, "grip": {"arm": "fore arm left", "out": [0.14333, -0.97462, 0.17199], "up": [-0.98936, -0.14549, 0], "in": [0.14333, -0.97462, 0.17199], "clear": 0.14, "time": 0.4, "fingers": [{"joint": "probe_seeker/fore arm jaw 1 left", "open": -14, "shut": 30, "pads": [{"joint": "probe_seeker/fore arm jaw 1 left", "at": [0.0131, -0.08879, 0.01607], "round": 0.0042}]}, {"joint": "probe_seeker/fore arm jaw 2 left", "open": -14, "shut": 30, "pads": [{"joint": "probe_seeker/fore arm jaw 2 left", "at": [0.0134, -0.08884, 0.01554], "round": 0.0042}]}, {"joint": "probe_seeker/fore arm jaw 3 left", "open": -14, "shut": 30, "pads": [{"joint": "probe_seeker/fore arm jaw 3 left", "at": [0.01274, -0.08899, 0.01554], "round": 0.0042}]}], "carry": {"at": [0.2, 1.3, 0.4], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "aft arm right": {"joints": ["probe_seeker/aft arm root x right", "probe_seeker/aft arm root y right", "probe_seeker/aft arm root along right", "probe_seeker/aft arm elbow right", "probe_seeker/aft arm wrist along right", "probe_seeker/aft arm wrist x right", "probe_seeker/aft arm wrist y right"], "tip": {"joint": "probe_seeker/aft arm wrist y right", "at": [-0.01385, -0.09415, -0.01661]}, "reach": {"speed": 1.6, "spin": 6, "ease": 0.3}},
+  "aft arm right hand": {"joints": ["probe_seeker/aft arm jaw 1 right", "probe_seeker/aft arm jaw 2 right"], "tip": {"joint": "probe_seeker/aft arm wrist y right", "at": [-0.01385, -0.09415, -0.01661]}, "grip": {"arm": "aft arm right", "out": [-0.14333, -0.97462, -0.17199], "up": [0.98936, -0.14549, 0], "in": [-0.14333, -0.97462, -0.17199], "clear": 0.14, "time": 0.4, "fingers": [{"joint": "probe_seeker/aft arm jaw 1 right", "open": -14, "shut": 30, "pads": [{"joint": "probe_seeker/aft arm jaw 1 right", "at": [-0.01143, -0.07783, -0.01338], "round": 0.00367}]}, {"joint": "probe_seeker/aft arm jaw 2 right", "open": -14, "shut": 30, "pads": [{"joint": "probe_seeker/aft arm jaw 2 right", "at": [-0.01146, -0.07776, -0.01409], "round": 0.00367}]}], "carry": {"at": [-0.2, 1.3, 0.4], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "aft arm left": {"joints": ["probe_seeker/aft arm root x left", "probe_seeker/aft arm root y left", "probe_seeker/aft arm root along left", "probe_seeker/aft arm elbow left", "probe_seeker/aft arm wrist along left", "probe_seeker/aft arm wrist x left", "probe_seeker/aft arm wrist y left"], "tip": {"joint": "probe_seeker/aft arm wrist y left", "at": [0.01385, -0.09415, -0.01661]}, "reach": {"speed": 1.6, "spin": 6, "ease": 0.3}},
+  "aft arm left hand": {"joints": ["probe_seeker/aft arm jaw 1 left", "probe_seeker/aft arm jaw 2 left"], "tip": {"joint": "probe_seeker/aft arm wrist y left", "at": [0.01385, -0.09415, -0.01661]}, "grip": {"arm": "aft arm left", "out": [0.14333, -0.97462, -0.17199], "up": [-0.98936, -0.14549, 0], "in": [0.14333, -0.97462, -0.17199], "clear": 0.14, "time": 0.4, "fingers": [{"joint": "probe_seeker/aft arm jaw 1 left", "open": -14, "shut": 30, "pads": [{"joint": "probe_seeker/aft arm jaw 1 left", "at": [0.01143, -0.07783, -0.01338], "round": 0.00367}]}, {"joint": "probe_seeker/aft arm jaw 2 left", "open": -14, "shut": 30, "pads": [{"joint": "probe_seeker/aft arm jaw 2 left", "at": [0.01146, -0.07776, -0.01409], "round": 0.00367}]}], "carry": {"at": [0.2, 1.3, 0.4], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "sweep": {"joints": ["probe_seeker/scanner 1"], "tip": {"joint": "probe_seeker/scanner 1", "at": [0.17, 0.1527, 0.04]}, "spin": {"rate": 2}}
+ },
+ "skins": {
+  "skin": {"item": "probe_seeker", "joint": "probe_seeker"}
+ },
+ "body": {
+  "hover": {"bob": 0.07, "period": 4.5, "lean": 0.05, "bank": 0.07, "rate": 3}
+ }
+}

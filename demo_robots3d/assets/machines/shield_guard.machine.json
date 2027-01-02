@@ -1,0 +1,50 @@
+{
+ "joints": {
+  "shield_guard": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "shield_guard/waist": {"parent": "shield_guard", "at": [0, 1.08, 0], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "shield_guard/head z": {"parent": "shield_guard/waist", "at": [0, 0.66, -0.05], "axis": [0, 1, 0], "range": [-60.0, 60.0]},
+  "shield_guard/head x": {"parent": "shield_guard/head z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-20.0, 20.0]},
+  "shield_guard/leg hip z right": {"parent": "shield_guard", "at": [0.16, 0.92, 0], "axis": [0, 1, 0], "range": [-45.0, 45.0]},
+  "shield_guard/leg hip y right": {"parent": "shield_guard/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-40.0, 25.0]},
+  "shield_guard/leg hip x right": {"parent": "shield_guard/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "shield_guard/leg knee right": {"parent": "shield_guard/leg hip x right", "at": [0, -0.42, -0.03], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "shield_guard/leg ankle x right": {"parent": "shield_guard/leg knee right", "at": [0, -0.38, 0.03], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "shield_guard/leg ankle y right": {"parent": "shield_guard/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-28.0, 28.0]},
+  "shield_guard/leg hip z left": {"parent": "shield_guard", "at": [-0.16, 0.92, 0], "axis": [0, -1, 0], "range": [-45.0, 45.0]},
+  "shield_guard/leg hip y left": {"parent": "shield_guard/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-40.0, 25.0]},
+  "shield_guard/leg hip x left": {"parent": "shield_guard/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "shield_guard/leg knee left": {"parent": "shield_guard/leg hip x left", "at": [0, -0.42, -0.03], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "shield_guard/leg ankle x left": {"parent": "shield_guard/leg knee left", "at": [0, -0.38, 0.03], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "shield_guard/leg ankle y left": {"parent": "shield_guard/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-28.0, 28.0]},
+  "shield_guard/maul arm shoulder x": {"parent": "shield_guard/waist", "at": [0.42, 0.5, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "shield_guard/maul arm shoulder y": {"parent": "shield_guard/maul arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-120.0, 12.0]},
+  "shield_guard/maul arm shoulder along": {"parent": "shield_guard/maul arm shoulder y", "at": [0, 0, 0], "axis": [0.08786, -0.9957, 0.02929], "range": [-90.0, 90.0]},
+  "shield_guard/maul arm elbow": {"parent": "shield_guard/maul arm shoulder along", "at": [0.03, -0.34, 0.01], "axis": [0.95212, 0.07529, -0.29632], "range": [-14.0, 130.0]},
+  "shield_guard/maul arm wrist along": {"parent": "shield_guard/maul arm elbow", "at": [0.005, -0.26, -0.05], "axis": [0.01888, -0.98183, -0.18881], "range": [-100.0, 100.0]},
+  "shield_guard/maul arm wrist x": {"parent": "shield_guard/maul arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "shield_guard/maul arm wrist y": {"parent": "shield_guard/maul arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "shield_guard/shield arm shoulder x": {"parent": "shield_guard/waist", "at": [-0.42, 0.5, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "shield_guard/shield arm shoulder y": {"parent": "shield_guard/shield arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-12.0, 120.0]},
+  "shield_guard/shield arm shoulder along": {"parent": "shield_guard/shield arm shoulder y", "at": [0, 0, 0], "axis": [-0.08786, -0.9957, 0.02929], "range": [-90.0, 90.0]},
+  "shield_guard/shield arm elbow": {"parent": "shield_guard/shield arm shoulder along", "at": [-0.03, -0.34, 0.01], "axis": [0.95212, -0.07529, 0.29632], "range": [-14.0, 130.0]},
+  "shield_guard/shield arm wrist along": {"parent": "shield_guard/shield arm elbow", "at": [-0.005, -0.26, -0.05], "axis": [-0.01888, -0.98183, -0.18881], "range": [-100.0, 100.0]},
+  "shield_guard/shield arm wrist x": {"parent": "shield_guard/shield arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "shield_guard/shield arm wrist y": {"parent": "shield_guard/shield arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]}
+ },
+ "limbs": {
+  "leg right": {"joints": ["shield_guard/leg hip z right", "shield_guard/leg hip y right", "shield_guard/leg hip x right", "shield_guard/leg knee right", "shield_guard/leg ankle x right", "shield_guard/leg ankle y right"], "tip": {"joint": "shield_guard/leg ankle y right", "at": [0, -0.12, 0]}, "walk": {"home": [-0.16, 0], "sole": 0.09}},
+  "leg left": {"joints": ["shield_guard/leg hip z left", "shield_guard/leg hip y left", "shield_guard/leg hip x left", "shield_guard/leg knee left", "shield_guard/leg ankle x left", "shield_guard/leg ankle y left"], "tip": {"joint": "shield_guard/leg ankle y left", "at": [0, -0.12, 0]}, "walk": {"home": [0.16, 0], "sole": 0.09}},
+  "maul arm": {"joints": ["shield_guard/maul arm shoulder x", "shield_guard/maul arm shoulder y", "shield_guard/maul arm shoulder along", "shield_guard/maul arm elbow", "shield_guard/maul arm wrist along", "shield_guard/maul arm wrist x", "shield_guard/maul arm wrist y"], "tip": {"joint": "shield_guard/maul arm wrist y", "at": [0, 0, 0]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "shield arm": {"joints": ["shield_guard/shield arm shoulder x", "shield_guard/shield arm shoulder y", "shield_guard/shield arm shoulder along", "shield_guard/shield arm elbow", "shield_guard/shield arm wrist along", "shield_guard/shield arm wrist x", "shield_guard/shield arm wrist y"], "tip": {"joint": "shield_guard/shield arm wrist y", "at": [0, 0, 0]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "look": {"joints": ["shield_guard/head z", "shield_guard/head x"], "tip": {"joint": "shield_guard/head x", "at": [0, 0.08, -0.25]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "shield_guard", "joint": "shield_guard"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.4555, "air": 0.4, "phase": [0, 0.5], "lift": 0.0553, "bob": 0.0129, "crouch": 0.0276, "lean": 0, "sway": 0.02, "shift": 0.048, "stomp": 0.0111}, {"speed": 0.9, "period": 0.4555, "air": 0.4798, "phase": [0, 0.5], "lift": 0.0738, "bob": 0.0129, "crouch": 0.0499, "lean": 0, "sway": 0.02, "shift": 0.048, "stomp": 0.0111}, {"speed": 2.4, "period": 0.415, "air": 0.6, "phase": [0, 0.5], "lift": 0.1199, "bob": 0.0129, "crouch": 0.0843, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0111}], "pivot": {"spin": 2, "period": 0.3872, "lift": 0.0553}, "reach": 0.4117, "settle": 0.0507, "square": 0.2, "still": 0.0541, "climb": 0.2392, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}, "toe": 14, "moves": [{"joint": "shield_guard/waist", "ahead": {"leg right": -11.9273, "leg left": 11.9273}}]}
+ },
+ "body": {
+  "kneel": {"drop": 0.3}
+ }
+}

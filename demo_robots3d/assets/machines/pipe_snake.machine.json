@@ -1,0 +1,24 @@
+{
+ "joints": {
+  "pipe_snake": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "pipe_snake/head z": {"parent": "pipe_snake", "at": [0, 0.075, -0.5], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "pipe_snake/head x": {"parent": "pipe_snake/head z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-35.0, 20.0]},
+  "pipe_snake/body joint 1": {"parent": "pipe_snake", "at": [0, 0.075, -0.46], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "pipe_snake/body joint 2": {"parent": "pipe_snake/body joint 1", "at": [0, 0, 0.16], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "pipe_snake/body joint 3": {"parent": "pipe_snake/body joint 2", "at": [0, 0, 0.16], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "pipe_snake/body joint 4": {"parent": "pipe_snake/body joint 3", "at": [0, 0, 0.16], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "pipe_snake/body joint 5": {"parent": "pipe_snake/body joint 4", "at": [0, -0.0017, 0.16], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "pipe_snake/body joint 6": {"parent": "pipe_snake/body joint 5", "at": [0, -0.0017, 0.16], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "pipe_snake/body joint 7": {"parent": "pipe_snake/body joint 6", "at": [0, -0.0017, 0.16], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "pipe_snake/body joint 8": {"parent": "pipe_snake/body joint 7", "at": [0, -0.0016, 0.16], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "pipe_snake/body joint 9": {"parent": "pipe_snake/body joint 8", "at": [0, -0.0017, 0.16], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "pipe_snake/body joint 10": {"parent": "pipe_snake/body joint 9", "at": [0, -0.0017, 0.16], "axis": [0, 1, 0], "range": [-40.0, 40.0]}
+ },
+ "limbs": {
+  "slither": {"joints": ["pipe_snake/body joint 1", "pipe_snake/body joint 2", "pipe_snake/body joint 3", "pipe_snake/body joint 4", "pipe_snake/body joint 5", "pipe_snake/body joint 6", "pipe_snake/body joint 7", "pipe_snake/body joint 8", "pipe_snake/body joint 9", "pipe_snake/body joint 10"], "tip": {"joint": "pipe_snake/body joint 10", "at": [0, -0.0199, 0.16]}, "slither": {"bend": 26, "wave": 0.9, "along": 0.13, "ease": 3}},
+  "look": {"joints": ["pipe_snake/head z", "pipe_snake/head x"], "tip": {"joint": "pipe_snake/head x", "at": [0, 0, -0.3]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "pipe_snake", "joint": "pipe_snake"}
+ }
+}

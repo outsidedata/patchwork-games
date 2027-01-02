@@ -1,0 +1,447 @@
+{
+ "item": "toy_dinosaur",
+ "kind": "lowpoly/robots/toy_dinosaur/toy_dinosaur",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_green_dim",
+  "lowpoly_robot_white",
+  "lowpoly_robot_black",
+  "lowpoly_robot_green",
+  "lowpoly_robot_red",
+  "lowpoly_robot_yellow",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_void",
+  "lowpoly_robot_glow_yellow"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "toy_dinosaur",
+    "bone": "neck z",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "neck x",
+    "joint": 2,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -25,
+     25
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "jaw",
+    "joint": 3,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -32,
+     0
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg hip z right",
+    "joint": 4,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -40,
+     40
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg hip y right",
+    "joint": 5,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -35,
+     25
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg hip x right",
+    "joint": 6,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -85,
+     95
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg knee right",
+    "joint": 7,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     100
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg hock right",
+    "joint": 8,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -75,
+     100
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg ankle x right",
+    "joint": 9,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg ankle y right",
+    "joint": 10,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg hip z left",
+    "joint": 11,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -40,
+     40
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg hip y left",
+    "joint": 12,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -35,
+     25
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg hip x left",
+    "joint": 13,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -85,
+     95
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg knee left",
+    "joint": 14,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     100
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg hock left",
+    "joint": 15,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -75,
+     100
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg ankle x left",
+    "joint": 16,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "leg ankle y left",
+    "joint": 17,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "arm shoulder x right",
+    "joint": 18,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -50,
+     70
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "arm shoulder y right",
+    "joint": 19,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -30,
+     20
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "arm elbow right",
+    "joint": 20,
+    "axis": [
+     0.9476977586746216,
+     0.30570927262306213,
+     -0.09170978516340256
+    ],
+    "range": [
+     -40,
+     60
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "arm jaw 1 right",
+    "joint": 21,
+    "axis": [
+     0,
+     -0.989949643611908,
+     -0.14141996204853058
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "arm jaw 2 right",
+    "joint": 22,
+    "axis": [
+     0,
+     0.989949643611908,
+     0.14141996204853058
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "arm shoulder x left",
+    "joint": 23,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -50,
+     70
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "arm shoulder y left",
+    "joint": 24,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -30,
+     20
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "arm elbow left",
+    "joint": 25,
+    "axis": [
+     0.9476977586746216,
+     -0.30570927262306213,
+     0.09170978516340256
+    ],
+    "range": [
+     -40,
+     60
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "arm jaw 1 left",
+    "joint": 26,
+    "axis": [
+     0,
+     0.989949643611908,
+     0.14141996204853058
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "arm jaw 2 left",
+    "joint": 27,
+    "axis": [
+     0,
+     -0.989949643611908,
+     -0.14141996204853058
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "tail root",
+    "joint": 28,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "tail one",
+    "joint": 29,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "toy_dinosaur",
+    "bone": "tail two",
+    "joint": 30,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

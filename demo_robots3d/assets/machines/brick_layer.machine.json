@@ -1,0 +1,49 @@
+{
+ "joints": {
+  "brick_layer": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "brick_layer/head": {"parent": "brick_layer", "at": [0, 0.94, -0.04], "axis": [0, 1, 0], "range": [-90.0, 90.0]},
+  "brick_layer/arm shoulder z": {"parent": "brick_layer", "at": [0.32, 0.82, 0], "axis": [0, 1, 0], "range": [-120.0, 120.0]},
+  "brick_layer/arm shoulder x": {"parent": "brick_layer/arm shoulder z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "brick_layer/arm elbow": {"parent": "brick_layer/arm shoulder x", "at": [0.04, 0.48, 0.1], "axis": [-0.99583, 0.08799, -0.024], "range": [-70.0, 70.0]},
+  "brick_layer/arm reach": {"parent": "brick_layer/arm elbow", "at": [0, -0.06, -0.22], "axis": [0, -0.26963, -0.96296], "slide": true, "range": [0, 0.38]},
+  "brick_layer/arm wrist along": {"parent": "brick_layer/arm reach", "at": [0, -0.14, -0.5], "axis": [0, -0.26963, -0.96296], "range": [-170.0, 170.0]},
+  "brick_layer/arm wrist hinge": {"parent": "brick_layer/arm wrist along", "at": [0, 0, 0], "axis": [-0.99583, 0.08799, -0.024], "range": [-90.0, 90.0]},
+  "brick_layer/arm jaw 1": {"parent": "brick_layer/arm wrist hinge", "at": [0, -0.0444, -0.025], "axis": [1, 0, 0], "range": [-32.0, 34.0]},
+  "brick_layer/arm jaw 2": {"parent": "brick_layer/arm wrist hinge", "at": [0, 0.025, -0.0444], "axis": [-1, 0, 0], "range": [-32.0, 34.0]},
+  "brick_layer/track front right": {"parent": "brick_layer", "at": [0.38, 0.154, -0.3676], "axis": [-1, 0, 0], "drives": {"brick_layer/track roller 1 right": 1.6129, "brick_layer/track roller 2 right": 1.6129, "brick_layer/track roller 3 right": 1.6129}},
+  "brick_layer/track back right": {"parent": "brick_layer", "at": [0.38, 0.154, 0.3676], "axis": [-1, 0, 0]},
+  "brick_layer/track roller 1 right": {"parent": "brick_layer", "at": [0.38, 0.1084, 0.1838], "axis": [-1, 0, 0]},
+  "brick_layer/track roller 2 right": {"parent": "brick_layer", "at": [0.38, 0.1084, 0], "axis": [-1, 0, 0]},
+  "brick_layer/track roller 3 right": {"parent": "brick_layer", "at": [0.38, 0.1084, -0.1838], "axis": [-1, 0, 0]},
+  "brick_layer/track front shoes right": {"parent": "brick_layer", "at": [0.38, 0.154, -0.3676], "axis": [-1, 0, 0], "range": [0.0, 36.0]},
+  "brick_layer/track back shoes right": {"parent": "brick_layer", "at": [0.38, 0.154, 0.3676], "axis": [-1, 0, 0], "range": [0.0, 36.0]},
+  "brick_layer/track top shoes right": {"parent": "brick_layer", "at": [0.38, 0.284, 0], "axis": [0, 0, -1], "slide": true, "range": [0, 0.08168]},
+  "brick_layer/track under shoes right": {"parent": "brick_layer", "at": [0.38, 0.024, 0], "axis": [0, 0, 1], "slide": true, "range": [0, 0.08168]},
+  "brick_layer/track front left": {"parent": "brick_layer", "at": [-0.38, 0.154, -0.3676], "axis": [1, 0, 0], "drives": {"brick_layer/track roller 1 left": 1.6129, "brick_layer/track roller 2 left": 1.6129, "brick_layer/track roller 3 left": 1.6129}},
+  "brick_layer/track back left": {"parent": "brick_layer", "at": [-0.38, 0.154, 0.3676], "axis": [1, 0, 0]},
+  "brick_layer/track roller 1 left": {"parent": "brick_layer", "at": [-0.38, 0.1084, 0.1838], "axis": [1, 0, 0]},
+  "brick_layer/track roller 2 left": {"parent": "brick_layer", "at": [-0.38, 0.1084, 0], "axis": [1, 0, 0]},
+  "brick_layer/track roller 3 left": {"parent": "brick_layer", "at": [-0.38, 0.1084, -0.1838], "axis": [1, 0, 0]},
+  "brick_layer/track front shoes left": {"parent": "brick_layer", "at": [-0.38, 0.154, -0.3676], "axis": [1, 0, 0], "range": [0.0, 36.0]},
+  "brick_layer/track back shoes left": {"parent": "brick_layer", "at": [-0.38, 0.154, 0.3676], "axis": [1, 0, 0], "range": [0.0, 36.0]},
+  "brick_layer/track top shoes left": {"parent": "brick_layer", "at": [-0.38, 0.284, 0], "axis": [0, 0, -1], "slide": true, "range": [0, 0.08168]},
+  "brick_layer/track under shoes left": {"parent": "brick_layer", "at": [-0.38, 0.024, 0], "axis": [0, 0, 1], "slide": true, "range": [0, 0.08168]}
+ },
+ "limbs": {
+  "arm": {"joints": ["brick_layer/arm shoulder z", "brick_layer/arm shoulder x", "brick_layer/arm elbow", "brick_layer/arm reach", "brick_layer/arm wrist along", "brick_layer/arm wrist hinge"], "tip": {"joint": "brick_layer/arm wrist hinge", "at": [0, -0.04465, -0.15947]}, "reach": {"speed": 1.1, "spin": 4, "ease": 0.3}},
+  "arm hand": {"joints": ["brick_layer/arm jaw 1", "brick_layer/arm jaw 2"], "tip": {"joint": "brick_layer/arm wrist hinge", "at": [0, -0.04465, -0.15947]}, "grip": {"arm": "arm", "out": [0, -0.26963, -0.96296], "up": [-1, 0, 0], "in": [0, -0.26963, -0.96296], "clear": 0.15, "time": 0.5, "fingers": [{"joint": "brick_layer/arm jaw 1", "open": -16, "shut": 30, "pads": [{"joint": "brick_layer/arm jaw 1", "at": [0, -0.03628, -0.13186], "round": 0.0063}]}, {"joint": "brick_layer/arm jaw 2", "open": -16, "shut": 30, "pads": [{"joint": "brick_layer/arm jaw 2", "at": [0, -0.0375, -0.13155], "round": 0.0063}]}], "carry": {"at": [-0.2, 0.8, 0.8], "out": [0, -1, 0], "up": [0, 0, 1]}}},
+  "track front right": {"joints": ["brick_layer/track front right"], "tip": {"joint": "brick_layer/track front right", "at": [0, 0, 3e-05]}, "roll": {"radius": 0.154}},
+  "track back right": {"joints": ["brick_layer/track back right"], "tip": {"joint": "brick_layer/track back right", "at": [0, 0, -3e-05]}, "roll": {"radius": 0.154}},
+  "track right": {"joints": ["brick_layer/track front shoes right", "brick_layer/track back shoes right", "brick_layer/track top shoes right", "brick_layer/track under shoes right"], "tip": {"joint": "brick_layer/track front shoes right", "at": [0, 0, 3e-05]}, "track": {"wheel": "brick_layer/track front right", "radius": 0.13, "pitch": 0.08168}},
+  "track front left": {"joints": ["brick_layer/track front left"], "tip": {"joint": "brick_layer/track front left", "at": [0, 0, 3e-05]}, "roll": {"radius": 0.154}},
+  "track back left": {"joints": ["brick_layer/track back left"], "tip": {"joint": "brick_layer/track back left", "at": [0, 0, -3e-05]}, "roll": {"radius": 0.154}},
+  "track left": {"joints": ["brick_layer/track front shoes left", "brick_layer/track back shoes left", "brick_layer/track top shoes left", "brick_layer/track under shoes left"], "tip": {"joint": "brick_layer/track front shoes left", "at": [0, 0, 3e-05]}, "track": {"wheel": "brick_layer/track front left", "radius": 0.13, "pitch": 0.08168}},
+  "look": {"joints": ["brick_layer/head"], "tip": {"joint": "brick_layer/head", "at": [0, 0.1, -0.26]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "slides": {"item": "brick_layer", "joint": "brick_layer"}
+ },
+ "words": {
+  "roll": {"climb": 0.14, "lie": 9}
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "joints": {
+  "factory_arm": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "factory_arm/arm base": {"parent": "factory_arm", "at": [0, 0.29, 0], "axis": [0, 1, 0], "range": [-170.0, 170.0]},
+  "factory_arm/arm shoulder": {"parent": "factory_arm/arm base", "at": [0, 0.15, 0], "axis": [1, 0, 0], "range": [-70.0, 95.0]},
+  "factory_arm/arm elbow": {"parent": "factory_arm/arm shoulder", "at": [0, 0.72, 0.2016], "axis": [-1, 0, 0], "range": [-60.0, 80.0]},
+  "factory_arm/arm wrist along": {"parent": "factory_arm/arm elbow", "at": [0, -0.07, -0.7], "axis": [0, -0.86824, -0.49614], "range": [-170.0, 170.0]},
+  "factory_arm/arm wrist hinge": {"parent": "factory_arm/arm wrist along", "at": [0, 0, 0], "axis": [-1, 0, 0], "range": [-100.0, 100.0]},
+  "factory_arm/arm flange": {"parent": "factory_arm/arm wrist hinge", "at": [0, -0.14, -0.08], "axis": [0, -0.86824, -0.49614], "range": [-170.0, 170.0]},
+  "factory_arm/arm jaw 1": {"parent": "factory_arm/arm flange", "at": [0, -0.0614, 0.0167], "axis": [1, 0, 0], "range": [-32.0, 34.0]},
+  "factory_arm/arm jaw 2": {"parent": "factory_arm/arm flange", "at": [-0.039, -0.0279, -0.0419], "axis": [-0.5, -0.42967, 0.75192], "range": [-32.0, 34.0]},
+  "factory_arm/arm jaw 3": {"parent": "factory_arm/arm flange", "at": [0.039, -0.0279, -0.0419], "axis": [-0.5, 0.42967, -0.75192], "range": [-32.0, 34.0]}
+ },
+ "limbs": {
+  "arm": {"joints": ["factory_arm/arm base", "factory_arm/arm shoulder", "factory_arm/arm elbow", "factory_arm/arm wrist along", "factory_arm/arm wrist hinge", "factory_arm/arm flange"], "tip": {"joint": "factory_arm/arm flange", "at": [0, -0.17973, -0.1027]}, "reach": {"speed": 1.6, "spin": 4, "ease": 0.25}},
+  "arm hand": {"joints": ["factory_arm/arm jaw 1", "factory_arm/arm jaw 2", "factory_arm/arm jaw 3"], "tip": {"joint": "factory_arm/arm flange", "at": [0, -0.17973, -0.1027]}, "grip": {"arm": "arm", "out": [0, -0.86824, -0.49614], "up": [-1, 0, 0], "in": [0, -0.86824, -0.49614], "clear": 0.2, "time": 0.5, "fingers": [{"joint": "factory_arm/arm jaw 1", "open": -14, "shut": 30, "pads": [{"joint": "factory_arm/arm jaw 1", "at": [0, -0.14809, -0.08545], "round": 0.00788}]}, {"joint": "factory_arm/arm jaw 2", "open": -14, "shut": 30, "pads": [{"joint": "factory_arm/arm jaw 2", "at": [0.00068, -0.14866, -0.08448], "round": 0.00788}]}, {"joint": "factory_arm/arm jaw 3", "open": -14, "shut": 30, "pads": [{"joint": "factory_arm/arm jaw 3", "at": [-0.00068, -0.14866, -0.08448], "round": 0.00788}]}], "carry": {"at": [0, 0.9, 0.75], "out": [0, -1, 0], "up": [0, 0, 1]}}}
+ },
+ "skins": {
+  "skin": {"item": "factory_arm", "joint": "factory_arm"}
+ }
+}

@@ -1,0 +1,6408 @@
+{
+ "world": {
+  "loader": {
+   "mods": {
+    "shaders": "render3d"
+   },
+   "assets": {
+    "robots": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/robots.json",
+     "preload": true
+    },
+    "looks": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/robots.looks.json",
+     "preload": true
+    },
+    "checker": {
+     "type": "texture",
+     "url": "/games/demo_robots3d/assets/checker.webp",
+     "preload": true,
+     "wrap": "repeat",
+     "anisotropy": 8
+    },
+    "pocket_beetle-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/pocket_beetle.glb",
+     "preload": true
+    },
+    "pocket_beetle-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/pocket_beetle.item.json",
+     "preload": true
+    },
+    "pocket_beetle-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/pocket_beetle.machine.json",
+     "preload": true
+    },
+    "robot_vacuum-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/robot_vacuum.glb",
+     "preload": true
+    },
+    "robot_vacuum-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/robot_vacuum.item.json",
+     "preload": true
+    },
+    "robot_vacuum-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/robot_vacuum.machine.json",
+     "preload": true
+    },
+    "pipe_snake-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/pipe_snake.glb",
+     "preload": true
+    },
+    "pipe_snake-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/pipe_snake.item.json",
+     "preload": true
+    },
+    "pipe_snake-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/pipe_snake.machine.json",
+     "preload": true
+    },
+    "corridor_runner-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/corridor_runner.glb",
+     "preload": true
+    },
+    "corridor_runner-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/corridor_runner.item.json",
+     "preload": true
+    },
+    "corridor_runner-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/corridor_runner.machine.json",
+     "preload": true
+    },
+    "hopping_lamp-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/hopping_lamp.glb",
+     "preload": true
+    },
+    "hopping_lamp-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/hopping_lamp.item.json",
+     "preload": true
+    },
+    "hopping_lamp-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/hopping_lamp.machine.json",
+     "preload": true
+    },
+    "toy_dinosaur-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/toy_dinosaur.glb",
+     "preload": true
+    },
+    "toy_dinosaur-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/toy_dinosaur.item.json",
+     "preload": true
+    },
+    "toy_dinosaur-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/toy_dinosaur.machine.json",
+     "preload": true
+    },
+    "courier_drone-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/courier_drone.glb",
+     "preload": true
+    },
+    "courier_drone-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/courier_drone.item.json",
+     "preload": true
+    },
+    "courier_drone-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/courier_drone.machine.json",
+     "preload": true
+    },
+    "recon_flyer-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/recon_flyer.glb",
+     "preload": true
+    },
+    "recon_flyer-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/recon_flyer.item.json",
+     "preload": true
+    },
+    "recon_flyer-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/recon_flyer.machine.json",
+     "preload": true
+    },
+    "hull_welder-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/hull_welder.glb",
+     "preload": true
+    },
+    "hull_welder-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/hull_welder.item.json",
+     "preload": true
+    },
+    "hull_welder-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/hull_welder.machine.json",
+     "preload": true
+    },
+    "bomb_tech-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/bomb_tech.glb",
+     "preload": true
+    },
+    "bomb_tech-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/bomb_tech.item.json",
+     "preload": true
+    },
+    "bomb_tech-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/bomb_tech.machine.json",
+     "preload": true
+    },
+    "cave_spider-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/cave_spider.glb",
+     "preload": true
+    },
+    "cave_spider-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/cave_spider.item.json",
+     "preload": true
+    },
+    "cave_spider-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/cave_spider.machine.json",
+     "preload": true
+    },
+    "ball_scout-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/ball_scout.glb",
+     "preload": true
+    },
+    "ball_scout-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/ball_scout.item.json",
+     "preload": true
+    },
+    "ball_scout-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/ball_scout.machine.json",
+     "preload": true
+    },
+    "battery_walker-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/battery_walker.glb",
+     "preload": true
+    },
+    "battery_walker-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/battery_walker.item.json",
+     "preload": true
+    },
+    "battery_walker-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/battery_walker.machine.json",
+     "preload": true
+    },
+    "fire_fighter-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/fire_fighter.glb",
+     "preload": true
+    },
+    "fire_fighter-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/fire_fighter.item.json",
+     "preload": true
+    },
+    "fire_fighter-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/fire_fighter.machine.json",
+     "preload": true
+    },
+    "dock_mechanic-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/dock_mechanic.glb",
+     "preload": true
+    },
+    "dock_mechanic-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/dock_mechanic.item.json",
+     "preload": true
+    },
+    "dock_mechanic-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/dock_mechanic.machine.json",
+     "preload": true
+    },
+    "war_hound-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/war_hound.glb",
+     "preload": true
+    },
+    "war_hound-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/war_hound.item.json",
+     "preload": true
+    },
+    "war_hound-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/war_hound.machine.json",
+     "preload": true
+    },
+    "schoolboy_robot-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/schoolboy_robot.glb",
+     "preload": true
+    },
+    "schoolboy_robot-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/schoolboy_robot.item.json",
+     "preload": true
+    },
+    "schoolboy_robot-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/schoolboy_robot.machine.json",
+     "preload": true
+    },
+    "star_navigator-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/star_navigator.glb",
+     "preload": true
+    },
+    "star_navigator-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/star_navigator.item.json",
+     "preload": true
+    },
+    "star_navigator-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/star_navigator.machine.json",
+     "preload": true
+    },
+    "gun_turret-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/gun_turret.glb",
+     "preload": true
+    },
+    "gun_turret-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/gun_turret.item.json",
+     "preload": true
+    },
+    "gun_turret-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/gun_turret.machine.json",
+     "preload": true
+    },
+    "factory_arm-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/factory_arm.glb",
+     "preload": true
+    },
+    "factory_arm-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/factory_arm.item.json",
+     "preload": true
+    },
+    "factory_arm-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/factory_arm.machine.json",
+     "preload": true
+    },
+    "field_surgeon-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/field_surgeon.glb",
+     "preload": true
+    },
+    "field_surgeon-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/field_surgeon.item.json",
+     "preload": true
+    },
+    "field_surgeon-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/field_surgeon.machine.json",
+     "preload": true
+    },
+    "brick_layer-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/brick_layer.glb",
+     "preload": true
+    },
+    "brick_layer-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/brick_layer.item.json",
+     "preload": true
+    },
+    "brick_layer-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/brick_layer.machine.json",
+     "preload": true
+    },
+    "tracked_sentry-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/tracked_sentry.glb",
+     "preload": true
+    },
+    "tracked_sentry-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/tracked_sentry.item.json",
+     "preload": true
+    },
+    "tracked_sentry-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/tracked_sentry.machine.json",
+     "preload": true
+    },
+    "road_sweeper-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/road_sweeper.glb",
+     "preload": true
+    },
+    "road_sweeper-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/road_sweeper.item.json",
+     "preload": true
+    },
+    "road_sweeper-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/road_sweeper.machine.json",
+     "preload": true
+    },
+    "lab_assistant-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/lab_assistant.glb",
+     "preload": true
+    },
+    "lab_assistant-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/lab_assistant.item.json",
+     "preload": true
+    },
+    "lab_assistant-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/lab_assistant.machine.json",
+     "preload": true
+    },
+    "sniper_tripod-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/sniper_tripod.glb",
+     "preload": true
+    },
+    "sniper_tripod-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/sniper_tripod.item.json",
+     "preload": true
+    },
+    "sniper_tripod-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/sniper_tripod.machine.json",
+     "preload": true
+    },
+    "cocktail_waiter-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/cocktail_waiter.glb",
+     "preload": true
+    },
+    "cocktail_waiter-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/cocktail_waiter.item.json",
+     "preload": true
+    },
+    "cocktail_waiter-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/cocktail_waiter.machine.json",
+     "preload": true
+    },
+    "kitchen_chef-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/kitchen_chef.glb",
+     "preload": true
+    },
+    "kitchen_chef-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/kitchen_chef.item.json",
+     "preload": true
+    },
+    "kitchen_chef-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/kitchen_chef.machine.json",
+     "preload": true
+    },
+    "probe_seeker-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/probe_seeker.glb",
+     "preload": true
+    },
+    "probe_seeker-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/probe_seeker.item.json",
+     "preload": true
+    },
+    "probe_seeker-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/probe_seeker.machine.json",
+     "preload": true
+    },
+    "tunnel_miner-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/tunnel_miner.glb",
+     "preload": true
+    },
+    "tunnel_miner-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/tunnel_miner.item.json",
+     "preload": true
+    },
+    "tunnel_miner-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/tunnel_miner.machine.json",
+     "preload": true
+    },
+    "house_android-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/house_android.glb",
+     "preload": true
+    },
+    "house_android-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/house_android.item.json",
+     "preload": true
+    },
+    "house_android-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/house_android.machine.json",
+     "preload": true
+    },
+    "protocol_envoy-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/protocol_envoy.glb",
+     "preload": true
+    },
+    "protocol_envoy-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/protocol_envoy.item.json",
+     "preload": true
+    },
+    "protocol_envoy-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/protocol_envoy.machine.json",
+     "preload": true
+    },
+    "pallet_loader-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/pallet_loader.glb",
+     "preload": true
+    },
+    "pallet_loader-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/pallet_loader.item.json",
+     "preload": true
+    },
+    "pallet_loader-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/pallet_loader.machine.json",
+     "preload": true
+    },
+    "shelf_tower-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/shelf_tower.glb",
+     "preload": true
+    },
+    "shelf_tower-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/shelf_tower.item.json",
+     "preload": true
+    },
+    "shelf_tower-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/shelf_tower.machine.json",
+     "preload": true
+    },
+    "line_trooper-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/line_trooper.glb",
+     "preload": true
+    },
+    "line_trooper-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/line_trooper.item.json",
+     "preload": true
+    },
+    "line_trooper-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/line_trooper.machine.json",
+     "preload": true
+    },
+    "chrome_dancer-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/chrome_dancer.glb",
+     "preload": true
+    },
+    "chrome_dancer-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/chrome_dancer.item.json",
+     "preload": true
+    },
+    "chrome_dancer-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/chrome_dancer.machine.json",
+     "preload": true
+    },
+    "blade_duelist-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/blade_duelist.glb",
+     "preload": true
+    },
+    "blade_duelist-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/blade_duelist.item.json",
+     "preload": true
+    },
+    "blade_duelist-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/blade_duelist.machine.json",
+     "preload": true
+    },
+    "crop_picker-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/crop_picker.glb",
+     "preload": true
+    },
+    "crop_picker-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/crop_picker.item.json",
+     "preload": true
+    },
+    "crop_picker-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/crop_picker.machine.json",
+     "preload": true
+    },
+    "clockwork_man-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/clockwork_man.glb",
+     "preload": true
+    },
+    "clockwork_man-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/clockwork_man.item.json",
+     "preload": true
+    },
+    "clockwork_man-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/clockwork_man.machine.json",
+     "preload": true
+    },
+    "deep_diver-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/deep_diver.glb",
+     "preload": true
+    },
+    "deep_diver-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/deep_diver.item.json",
+     "preload": true
+    },
+    "deep_diver-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/deep_diver.machine.json",
+     "preload": true
+    },
+    "tin_robot-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/tin_robot.glb",
+     "preload": true
+    },
+    "tin_robot-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/tin_robot.item.json",
+     "preload": true
+    },
+    "tin_robot-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/tin_robot.machine.json",
+     "preload": true
+    },
+    "patrol_officer-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/patrol_officer.glb",
+     "preload": true
+    },
+    "patrol_officer-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/patrol_officer.item.json",
+     "preload": true
+    },
+    "patrol_officer-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/patrol_officer.machine.json",
+     "preload": true
+    },
+    "scarecrow_robot-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/scarecrow_robot.glb",
+     "preload": true
+    },
+    "scarecrow_robot-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/scarecrow_robot.item.json",
+     "preload": true
+    },
+    "scarecrow_robot-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/scarecrow_robot.machine.json",
+     "preload": true
+    },
+    "pipe_fitter-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/pipe_fitter.glb",
+     "preload": true
+    },
+    "pipe_fitter-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/pipe_fitter.item.json",
+     "preload": true
+    },
+    "pipe_fitter-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/pipe_fitter.machine.json",
+     "preload": true
+    },
+    "shield_guard-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/shield_guard.glb",
+     "preload": true
+    },
+    "shield_guard-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/shield_guard.item.json",
+     "preload": true
+    },
+    "shield_guard-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/shield_guard.machine.json",
+     "preload": true
+    },
+    "radar_sweeper-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/radar_sweeper.glb",
+     "preload": true
+    },
+    "radar_sweeper-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/radar_sweeper.item.json",
+     "preload": true
+    },
+    "radar_sweeper-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/radar_sweeper.machine.json",
+     "preload": true
+    },
+    "tree_feller-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/tree_feller.glb",
+     "preload": true
+    },
+    "tree_feller-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/tree_feller.item.json",
+     "preload": true
+    },
+    "tree_feller-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/tree_feller.machine.json",
+     "preload": true
+    },
+    "siege_crab-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/siege_crab.glb",
+     "preload": true
+    },
+    "siege_crab-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/siege_crab.item.json",
+     "preload": true
+    },
+    "siege_crab-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/siege_crab.machine.json",
+     "preload": true
+    },
+    "archive_keeper-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/archive_keeper.glb",
+     "preload": true
+    },
+    "archive_keeper-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/archive_keeper.item.json",
+     "preload": true
+    },
+    "archive_keeper-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/archive_keeper.machine.json",
+     "preload": true
+    },
+    "scrap_magnet-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/scrap_magnet.glb",
+     "preload": true
+    },
+    "scrap_magnet-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/scrap_magnet.item.json",
+     "preload": true
+    },
+    "scrap_magnet-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/scrap_magnet.machine.json",
+     "preload": true
+    },
+    "loader_suit-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/loader_suit.glb",
+     "preload": true
+    },
+    "loader_suit-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/loader_suit.item.json",
+     "preload": true
+    },
+    "loader_suit-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/loader_suit.machine.json",
+     "preload": true
+    },
+    "racing_mech-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/racing_mech.glb",
+     "preload": true
+    },
+    "racing_mech-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/racing_mech.item.json",
+     "preload": true
+    },
+    "racing_mech-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/racing_mech.machine.json",
+     "preload": true
+    },
+    "scout_mech-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/scout_mech.glb",
+     "preload": true
+    },
+    "scout_mech-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/scout_mech.item.json",
+     "preload": true
+    },
+    "scout_mech-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/scout_mech.machine.json",
+     "preload": true
+    },
+    "quad_mech-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/quad_mech.glb",
+     "preload": true
+    },
+    "quad_mech-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/quad_mech.item.json",
+     "preload": true
+    },
+    "quad_mech-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/quad_mech.machine.json",
+     "preload": true
+    },
+    "artillery_mech-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/artillery_mech.glb",
+     "preload": true
+    },
+    "artillery_mech-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/artillery_mech.item.json",
+     "preload": true
+    },
+    "artillery_mech-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/artillery_mech.machine.json",
+     "preload": true
+    },
+    "mining_mech-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/mining_mech.glb",
+     "preload": true
+    },
+    "mining_mech-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/mining_mech.item.json",
+     "preload": true
+    },
+    "mining_mech-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/mining_mech.machine.json",
+     "preload": true
+    },
+    "hexapod_carrier-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/hexapod_carrier.glb",
+     "preload": true
+    },
+    "hexapod_carrier-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/hexapod_carrier.item.json",
+     "preload": true
+    },
+    "hexapod_carrier-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/hexapod_carrier.machine.json",
+     "preload": true
+    },
+    "heavy_mech-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/heavy_mech.glb",
+     "preload": true
+    },
+    "heavy_mech-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/heavy_mech.item.json",
+     "preload": true
+    },
+    "heavy_mech-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/heavy_mech.machine.json",
+     "preload": true
+    },
+    "knight_mech-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/knight_mech.glb",
+     "preload": true
+    },
+    "knight_mech-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/knight_mech.item.json",
+     "preload": true
+    },
+    "knight_mech-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/knight_mech.machine.json",
+     "preload": true
+    },
+    "giant_guardian-glb": {
+     "type": "binary",
+     "url": "/games/demo_robots3d/assets/items/giant_guardian.glb",
+     "preload": true
+    },
+    "giant_guardian-item": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/items/giant_guardian.item.json",
+     "preload": true
+    },
+    "giant_guardian-machine": {
+     "type": "json",
+     "url": "/games/demo_robots3d/assets/machines/giant_guardian.machine.json",
+     "preload": true
+    }
+   }
+  },
+  "supershader3d": {
+   "looks": "looks"
+  },
+  "item3d": {
+   "items": {
+    "pocket_beetle": {
+     "glb": "pocket_beetle-glb",
+     "file": "pocket_beetle-item"
+    },
+    "robot_vacuum": {
+     "glb": "robot_vacuum-glb",
+     "file": "robot_vacuum-item"
+    },
+    "pipe_snake": {
+     "glb": "pipe_snake-glb",
+     "file": "pipe_snake-item"
+    },
+    "corridor_runner": {
+     "glb": "corridor_runner-glb",
+     "file": "corridor_runner-item"
+    },
+    "hopping_lamp": {
+     "glb": "hopping_lamp-glb",
+     "file": "hopping_lamp-item"
+    },
+    "toy_dinosaur": {
+     "glb": "toy_dinosaur-glb",
+     "file": "toy_dinosaur-item"
+    },
+    "courier_drone": {
+     "glb": "courier_drone-glb",
+     "file": "courier_drone-item"
+    },
+    "recon_flyer": {
+     "glb": "recon_flyer-glb",
+     "file": "recon_flyer-item"
+    },
+    "hull_welder": {
+     "glb": "hull_welder-glb",
+     "file": "hull_welder-item"
+    },
+    "bomb_tech": {
+     "glb": "bomb_tech-glb",
+     "file": "bomb_tech-item"
+    },
+    "cave_spider": {
+     "glb": "cave_spider-glb",
+     "file": "cave_spider-item"
+    },
+    "ball_scout": {
+     "glb": "ball_scout-glb",
+     "file": "ball_scout-item"
+    },
+    "battery_walker": {
+     "glb": "battery_walker-glb",
+     "file": "battery_walker-item"
+    },
+    "fire_fighter": {
+     "glb": "fire_fighter-glb",
+     "file": "fire_fighter-item"
+    },
+    "dock_mechanic": {
+     "glb": "dock_mechanic-glb",
+     "file": "dock_mechanic-item"
+    },
+    "war_hound": {
+     "glb": "war_hound-glb",
+     "file": "war_hound-item"
+    },
+    "schoolboy_robot": {
+     "glb": "schoolboy_robot-glb",
+     "file": "schoolboy_robot-item"
+    },
+    "star_navigator": {
+     "glb": "star_navigator-glb",
+     "file": "star_navigator-item"
+    },
+    "gun_turret": {
+     "glb": "gun_turret-glb",
+     "file": "gun_turret-item"
+    },
+    "factory_arm": {
+     "glb": "factory_arm-glb",
+     "file": "factory_arm-item"
+    },
+    "field_surgeon": {
+     "glb": "field_surgeon-glb",
+     "file": "field_surgeon-item"
+    },
+    "brick_layer": {
+     "glb": "brick_layer-glb",
+     "file": "brick_layer-item"
+    },
+    "tracked_sentry": {
+     "glb": "tracked_sentry-glb",
+     "file": "tracked_sentry-item"
+    },
+    "road_sweeper": {
+     "glb": "road_sweeper-glb",
+     "file": "road_sweeper-item"
+    },
+    "lab_assistant": {
+     "glb": "lab_assistant-glb",
+     "file": "lab_assistant-item"
+    },
+    "sniper_tripod": {
+     "glb": "sniper_tripod-glb",
+     "file": "sniper_tripod-item"
+    },
+    "cocktail_waiter": {
+     "glb": "cocktail_waiter-glb",
+     "file": "cocktail_waiter-item"
+    },
+    "kitchen_chef": {
+     "glb": "kitchen_chef-glb",
+     "file": "kitchen_chef-item"
+    },
+    "probe_seeker": {
+     "glb": "probe_seeker-glb",
+     "file": "probe_seeker-item"
+    },
+    "tunnel_miner": {
+     "glb": "tunnel_miner-glb",
+     "file": "tunnel_miner-item"
+    },
+    "house_android": {
+     "glb": "house_android-glb",
+     "file": "house_android-item"
+    },
+    "protocol_envoy": {
+     "glb": "protocol_envoy-glb",
+     "file": "protocol_envoy-item"
+    },
+    "pallet_loader": {
+     "glb": "pallet_loader-glb",
+     "file": "pallet_loader-item"
+    },
+    "shelf_tower": {
+     "glb": "shelf_tower-glb",
+     "file": "shelf_tower-item"
+    },
+    "line_trooper": {
+     "glb": "line_trooper-glb",
+     "file": "line_trooper-item"
+    },
+    "chrome_dancer": {
+     "glb": "chrome_dancer-glb",
+     "file": "chrome_dancer-item"
+    },
+    "blade_duelist": {
+     "glb": "blade_duelist-glb",
+     "file": "blade_duelist-item"
+    },
+    "crop_picker": {
+     "glb": "crop_picker-glb",
+     "file": "crop_picker-item"
+    },
+    "clockwork_man": {
+     "glb": "clockwork_man-glb",
+     "file": "clockwork_man-item"
+    },
+    "deep_diver": {
+     "glb": "deep_diver-glb",
+     "file": "deep_diver-item"
+    },
+    "tin_robot": {
+     "glb": "tin_robot-glb",
+     "file": "tin_robot-item"
+    },
+    "patrol_officer": {
+     "glb": "patrol_officer-glb",
+     "file": "patrol_officer-item"
+    },
+    "scarecrow_robot": {
+     "glb": "scarecrow_robot-glb",
+     "file": "scarecrow_robot-item"
+    },
+    "pipe_fitter": {
+     "glb": "pipe_fitter-glb",
+     "file": "pipe_fitter-item"
+    },
+    "shield_guard": {
+     "glb": "shield_guard-glb",
+     "file": "shield_guard-item"
+    },
+    "radar_sweeper": {
+     "glb": "radar_sweeper-glb",
+     "file": "radar_sweeper-item"
+    },
+    "tree_feller": {
+     "glb": "tree_feller-glb",
+     "file": "tree_feller-item"
+    },
+    "siege_crab": {
+     "glb": "siege_crab-glb",
+     "file": "siege_crab-item"
+    },
+    "archive_keeper": {
+     "glb": "archive_keeper-glb",
+     "file": "archive_keeper-item"
+    },
+    "scrap_magnet": {
+     "glb": "scrap_magnet-glb",
+     "file": "scrap_magnet-item"
+    },
+    "loader_suit": {
+     "glb": "loader_suit-glb",
+     "file": "loader_suit-item"
+    },
+    "racing_mech": {
+     "glb": "racing_mech-glb",
+     "file": "racing_mech-item"
+    },
+    "scout_mech": {
+     "glb": "scout_mech-glb",
+     "file": "scout_mech-item"
+    },
+    "quad_mech": {
+     "glb": "quad_mech-glb",
+     "file": "quad_mech-item"
+    },
+    "artillery_mech": {
+     "glb": "artillery_mech-glb",
+     "file": "artillery_mech-item"
+    },
+    "mining_mech": {
+     "glb": "mining_mech-glb",
+     "file": "mining_mech-item"
+    },
+    "hexapod_carrier": {
+     "glb": "hexapod_carrier-glb",
+     "file": "hexapod_carrier-item"
+    },
+    "heavy_mech": {
+     "glb": "heavy_mech-glb",
+     "file": "heavy_mech-item"
+    },
+    "knight_mech": {
+     "glb": "knight_mech-glb",
+     "file": "knight_mech-item"
+    },
+    "giant_guardian": {
+     "glb": "giant_guardian-glb",
+     "file": "giant_guardian-item"
+    }
+   }
+  },
+  "shapes3d": {
+   "kinds": {
+    "floor": {
+     "shape": {
+      "plane": {
+       "size": [
+        321,
+        321
+       ]
+      }
+     },
+     "look": {
+      "colour": "#dfe2e6",
+      "roughness": 0.85,
+      "map": "checker",
+      "scale": 2,
+      "thick": 0.25
+     }
+    },
+    "hill": {
+     "shape": {
+      "plane": {
+       "size": [
+        5,
+        7
+       ],
+       "tilt": 0.24
+      }
+     },
+     "look": {
+      "colour": "#8fb07a",
+      "roughness": 0.85,
+      "map": "checker",
+      "scale": 2,
+      "thick": 0.15
+     }
+    },
+    "top": {
+     "shape": {
+      "box": {
+       "size": [
+        5,
+        1.68,
+        5
+       ]
+      }
+     },
+     "look": {
+      "colour": "#a9bd8c",
+      "roughness": 0.85,
+      "map": "checker",
+      "scale": 2
+     }
+    },
+    "step1": {
+     "shape": {
+      "box": {
+       "size": [
+        5,
+        1.44,
+        0.6
+       ]
+      }
+     },
+     "look": {
+      "colour": "#a89878",
+      "roughness": 0.85,
+      "map": "checker",
+      "scale": 2
+     }
+    },
+    "step2": {
+     "shape": {
+      "box": {
+       "size": [
+        5,
+        1.2,
+        0.6
+       ]
+      }
+     },
+     "look": {
+      "colour": "#b9a98c",
+      "roughness": 0.85,
+      "map": "checker",
+      "scale": 2
+     }
+    },
+    "step3": {
+     "shape": {
+      "box": {
+       "size": [
+        5,
+        0.96,
+        0.6
+       ]
+      }
+     },
+     "look": {
+      "colour": "#a89878",
+      "roughness": 0.85,
+      "map": "checker",
+      "scale": 2
+     }
+    },
+    "step4": {
+     "shape": {
+      "box": {
+       "size": [
+        5,
+        0.72,
+        0.6
+       ]
+      }
+     },
+     "look": {
+      "colour": "#b9a98c",
+      "roughness": 0.85,
+      "map": "checker",
+      "scale": 2
+     }
+    },
+    "step5": {
+     "shape": {
+      "box": {
+       "size": [
+        5,
+        0.48,
+        0.6
+       ]
+      }
+     },
+     "look": {
+      "colour": "#a89878",
+      "roughness": 0.85,
+      "map": "checker",
+      "scale": 2
+     }
+    },
+    "step6": {
+     "shape": {
+      "box": {
+       "size": [
+        5,
+        0.24,
+        0.6
+       ]
+      }
+     },
+     "look": {
+      "colour": "#b9a98c",
+      "roughness": 0.85,
+      "map": "checker",
+      "scale": 2
+     }
+    },
+    "post1": {
+     "shape": {
+      "box": {
+       "size": [
+        0.15,
+        0.45,
+        0.15
+       ]
+      }
+     },
+     "look": {
+      "colour": "#7d8a92",
+      "roughness": 0.8
+     }
+    },
+    "canister1": {
+     "shape": {
+      "cylinder": {
+       "radius": 0.03,
+       "height": 0.14
+      }
+     },
+     "look": {
+      "colour": "#dd7226",
+      "roughness": 0.5,
+      "sides": 16
+     }
+    },
+    "post2": {
+     "shape": {
+      "box": {
+       "size": [
+        0.17500000000000002,
+        0.75,
+        0.17500000000000002
+       ]
+      }
+     },
+     "look": {
+      "colour": "#7d8a92",
+      "roughness": 0.8
+     }
+    },
+    "canister2": {
+     "shape": {
+      "cylinder": {
+       "radius": 0.035,
+       "height": 0.16
+      }
+     },
+     "look": {
+      "colour": "#dd7226",
+      "roughness": 0.5,
+      "sides": 16
+     }
+    },
+    "post3": {
+     "shape": {
+      "box": {
+       "size": [
+        0.2,
+        1,
+        0.2
+       ]
+      }
+     },
+     "look": {
+      "colour": "#7d8a92",
+      "roughness": 0.8
+     }
+    },
+    "canister3": {
+     "shape": {
+      "cylinder": {
+       "radius": 0.04,
+       "height": 0.2
+      }
+     },
+     "look": {
+      "colour": "#dd7226",
+      "roughness": 0.5,
+      "sides": 16
+     }
+    },
+    "post4": {
+     "shape": {
+      "box": {
+       "size": [
+        0.25,
+        1.3,
+        0.25
+       ]
+      }
+     },
+     "look": {
+      "colour": "#7d8a92",
+      "roughness": 0.8
+     }
+    },
+    "canister4": {
+     "shape": {
+      "cylinder": {
+       "radius": 0.05,
+       "height": 0.24
+      }
+     },
+     "look": {
+      "colour": "#dd7226",
+      "roughness": 0.5,
+      "sides": 16
+     }
+    },
+    "post5": {
+     "shape": {
+      "box": {
+       "size": [
+        1,
+        3.2,
+        1
+       ]
+      }
+     },
+     "look": {
+      "colour": "#7d8a92",
+      "roughness": 0.8
+     }
+    },
+    "canister5": {
+     "shape": {
+      "cylinder": {
+       "radius": 0.2,
+       "height": 0.9
+      }
+     },
+     "look": {
+      "colour": "#dd7226",
+      "roughness": 0.5,
+      "sides": 16
+     }
+    }
+   },
+   "square": 2
+  },
+  "solids": {
+   "kinds": {},
+   "mods": {
+    "models": "shapes3d"
+   }
+  },
+  "walker": {
+   "kinds": {
+    "pocket_beetle": {
+     "radius": 0.069,
+     "height": 0.099,
+     "step": 0.0104,
+     "span": 0.013,
+     "probe": 0.018,
+     "accel": 3,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "robot_vacuum": {
+     "radius": 0.14,
+     "height": 0.118,
+     "step": 0.02,
+     "span": 0.025,
+     "probe": 0.035,
+     "accel": 3,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "pipe_snake": {
+     "radius": 0.055,
+     "height": 0.147,
+     "step": 0.029,
+     "span": 0.037,
+     "probe": 0.051,
+     "accel": 4.8,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "corridor_runner": {
+     "radius": 0.12,
+     "height": 0.278,
+     "step": 0.05,
+     "span": 0.064,
+     "probe": 0.089,
+     "accel": 18,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "hopping_lamp": {
+     "radius": 0.079,
+     "height": 0.538,
+     "step": 0.117,
+     "span": 0.079,
+     "probe": 0.109,
+     "accel": 3.6,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "toy_dinosaur": {
+     "radius": 0.103,
+     "height": 0.579,
+     "step": 0.078,
+     "span": 0.099,
+     "probe": 0.137,
+     "accel": 3,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "courier_drone": {
+     "radius": 0.558,
+     "height": 0.745,
+     "step": 0.149,
+     "span": 0.189,
+     "probe": 0.262,
+     "accel": 30,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "recon_flyer": {
+     "radius": 0.68,
+     "height": 0.787,
+     "step": 0.157,
+     "span": 0.199,
+     "probe": 0.276,
+     "accel": 42,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "hull_welder": {
+     "radius": 0.442,
+     "height": 0.87,
+     "step": 0.1092,
+     "span": 0.139,
+     "probe": 0.193,
+     "accel": 6,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "bomb_tech": {
+     "radius": 0.268,
+     "height": 0.904,
+     "step": 0.1,
+     "span": 0.127,
+     "probe": 0.176,
+     "accel": 6.6,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "cave_spider": {
+     "radius": 0.751,
+     "height": 0.997,
+     "step": 0.1508,
+     "span": 0.192,
+     "probe": 0.266,
+     "accel": 10.5,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "ball_scout": {
+     "radius": 0.243,
+     "height": 1.044,
+     "step": 0.14,
+     "span": 0.178,
+     "probe": 0.247,
+     "accel": 15,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "battery_walker": {
+     "radius": 0.21,
+     "height": 1.055,
+     "step": 0.1196,
+     "span": 0.152,
+     "probe": 0.211,
+     "accel": 3.3,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "fire_fighter": {
+     "radius": 0.52,
+     "height": 1.126,
+     "step": 0.2,
+     "span": 0.254,
+     "probe": 0.352,
+     "accel": 10.8,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "dock_mechanic": {
+     "radius": 0.236,
+     "height": 1.188,
+     "step": 0.09,
+     "span": 0.114,
+     "probe": 0.158,
+     "accel": 9.6,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "war_hound": {
+     "radius": 0.189,
+     "height": 1.201,
+     "step": 0.208,
+     "span": 0.189,
+     "probe": 0.262,
+     "accel": 21,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "schoolboy_robot": {
+     "radius": 0.15,
+     "height": 1.212,
+     "step": 0.1092,
+     "span": 0.139,
+     "probe": 0.193,
+     "accel": 8.4,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "star_navigator": {
+     "radius": 0.19,
+     "height": 1.22,
+     "step": 0.244,
+     "span": 0.19,
+     "probe": 0.263,
+     "accel": 7.8,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "gun_turret": {
+     "radius": 0.385,
+     "height": 1.244,
+     "step": 0.249,
+     "span": 0.316,
+     "probe": 0.438,
+     "accel": 3,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "factory_arm": {
+     "radius": 0.237,
+     "height": 1.26,
+     "step": 0.252,
+     "span": 0.237,
+     "probe": 0.328,
+     "accel": 3,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "field_surgeon": {
+     "radius": 0.191,
+     "height": 1.327,
+     "step": 0.265,
+     "span": 0.191,
+     "probe": 0.265,
+     "accel": 7.2,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "brick_layer": {
+     "radius": 0.384,
+     "height": 1.368,
+     "step": 0.14,
+     "span": 0.178,
+     "probe": 0.247,
+     "accel": 4.8,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "tracked_sentry": {
+     "radius": 0.444,
+     "height": 1.38,
+     "step": 0.16,
+     "span": 0.203,
+     "probe": 0.281,
+     "accel": 15,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "road_sweeper": {
+     "radius": 0.441,
+     "height": 1.424,
+     "step": 0.12,
+     "span": 0.152,
+     "probe": 0.211,
+     "accel": 6,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "lab_assistant": {
+     "radius": 0.222,
+     "height": 1.498,
+     "step": 0.06,
+     "span": 0.076,
+     "probe": 0.105,
+     "accel": 7.2,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "sniper_tripod": {
+     "radius": 0.456,
+     "height": 1.542,
+     "step": 0.2808,
+     "span": 0.357,
+     "probe": 0.494,
+     "accel": 6,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "cocktail_waiter": {
+     "radius": 0.277,
+     "height": 1.571,
+     "step": 0.1,
+     "span": 0.127,
+     "probe": 0.176,
+     "accel": 9,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "kitchen_chef": {
+     "radius": 0.253,
+     "height": 1.58,
+     "step": 0.1404,
+     "span": 0.178,
+     "probe": 0.247,
+     "accel": 5.4,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "probe_seeker": {
+     "radius": 0.276,
+     "height": 1.605,
+     "step": 0.321,
+     "span": 0.276,
+     "probe": 0.382,
+     "accel": 12,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "tunnel_miner": {
+     "radius": 0.508,
+     "height": 1.648,
+     "step": 0.18,
+     "span": 0.229,
+     "probe": 0.317,
+     "accel": 6,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "house_android": {
+     "radius": 0.116,
+     "height": 1.741,
+     "step": 0.2262,
+     "span": 0.116,
+     "probe": 0.161,
+     "accel": 9,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "protocol_envoy": {
+     "radius": 0.129,
+     "height": 1.779,
+     "step": 0.2288,
+     "span": 0.129,
+     "probe": 0.179,
+     "accel": 6.6,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "pallet_loader": {
+     "radius": 0.368,
+     "height": 1.799,
+     "step": 0.16,
+     "span": 0.203,
+     "probe": 0.281,
+     "accel": 10.5,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "shelf_tower": {
+     "radius": 0.32,
+     "height": 1.829,
+     "step": 0.08,
+     "span": 0.102,
+     "probe": 0.141,
+     "accel": 10.8,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "line_trooper": {
+     "radius": 0.1,
+     "height": 1.837,
+     "step": 0.2392,
+     "span": 0.1,
+     "probe": 0.139,
+     "accel": 10.8,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "chrome_dancer": {
+     "radius": 0.177,
+     "height": 1.89,
+     "step": 0.247,
+     "span": 0.177,
+     "probe": 0.245,
+     "accel": 7.8,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "blade_duelist": {
+     "radius": 0.27,
+     "height": 1.901,
+     "step": 0.2392,
+     "span": 0.27,
+     "probe": 0.374,
+     "accel": 12.6,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "crop_picker": {
+     "radius": 0.512,
+     "height": 1.902,
+     "step": 0.364,
+     "span": 0.462,
+     "probe": 0.64,
+     "accel": 5.4,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "clockwork_man": {
+     "radius": 0.194,
+     "height": 1.905,
+     "step": 0.2288,
+     "span": 0.194,
+     "probe": 0.269,
+     "accel": 6.6,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "deep_diver": {
+     "radius": 0.26,
+     "height": 1.951,
+     "step": 0.2184,
+     "span": 0.26,
+     "probe": 0.36,
+     "accel": 4.5,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "tin_robot": {
+     "radius": 0.229,
+     "height": 1.951,
+     "step": 0.1924,
+     "span": 0.229,
+     "probe": 0.317,
+     "accel": 6,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "patrol_officer": {
+     "radius": 0.143,
+     "height": 1.958,
+     "step": 0.2392,
+     "span": 0.143,
+     "probe": 0.198,
+     "accel": 9.6,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "scarecrow_robot": {
+     "radius": 0.234,
+     "height": 1.97,
+     "step": 0.234,
+     "span": 0.234,
+     "probe": 0.324,
+     "accel": 5.7,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "pipe_fitter": {
+     "radius": 0.213,
+     "height": 1.979,
+     "step": 0.2184,
+     "span": 0.213,
+     "probe": 0.295,
+     "accel": 4.8,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "shield_guard": {
+     "radius": 0.376,
+     "height": 1.99,
+     "step": 0.2392,
+     "span": 0.304,
+     "probe": 0.421,
+     "accel": 7.2,
+     "turnRate": 6,
+     "turnMax": 4,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "radar_sweeper": {
+     "radius": 0.495,
+     "height": 2.056,
+     "step": 0.3016,
+     "span": 0.383,
+     "probe": 0.53,
+     "accel": 6,
+     "turnRate": 6,
+     "turnMax": 3.945,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "tree_feller": {
+     "radius": 0.979,
+     "height": 2.114,
+     "step": 0.286,
+     "span": 0.363,
+     "probe": 0.503,
+     "accel": 6,
+     "turnRate": 6,
+     "turnMax": 3.891,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "siege_crab": {
+     "radius": 1.18,
+     "height": 2.214,
+     "step": 0.26,
+     "span": 0.33,
+     "probe": 0.457,
+     "accel": 5.4,
+     "turnRate": 6,
+     "turnMax": 3.802,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "archive_keeper": {
+     "radius": 0.216,
+     "height": 2.268,
+     "step": 0.454,
+     "span": 0.216,
+     "probe": 0.299,
+     "accel": 5.4,
+     "turnRate": 6,
+     "turnMax": 3.756,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "scrap_magnet": {
+     "radius": 0.292,
+     "height": 2.32,
+     "step": 0.2392,
+     "span": 0.292,
+     "probe": 0.404,
+     "accel": 4.5,
+     "turnRate": 6,
+     "turnMax": 3.714,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "loader_suit": {
+     "radius": 0.373,
+     "height": 3.187,
+     "step": 0.3588,
+     "span": 0.373,
+     "probe": 0.517,
+     "accel": 12,
+     "turnRate": 6,
+     "turnMax": 3.169,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "racing_mech": {
+     "radius": 0.565,
+     "height": 4.117,
+     "step": 0.7296,
+     "span": 0.565,
+     "probe": 0.783,
+     "accel": 51,
+     "turnRate": 6,
+     "turnMax": 2.788,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "scout_mech": {
+     "radius": 0.955,
+     "height": 5.699,
+     "step": 0.7436,
+     "span": 0.944,
+     "probe": 1.307,
+     "accel": 33,
+     "turnRate": 6,
+     "turnMax": 2.37,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "quad_mech": {
+     "radius": 2.522,
+     "height": 6.285,
+     "step": 0.78,
+     "span": 0.991,
+     "probe": 1.373,
+     "accel": 21,
+     "turnRate": 6,
+     "turnMax": 2.256,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "artillery_mech": {
+     "radius": 1.662,
+     "height": 6.566,
+     "step": 0.9682,
+     "span": 1.23,
+     "probe": 1.704,
+     "accel": 16.5,
+     "turnRate": 6,
+     "turnMax": 2.208,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "mining_mech": {
+     "radius": 1.877,
+     "height": 7.178,
+     "step": 0.8466,
+     "span": 1.075,
+     "probe": 1.489,
+     "accel": 15,
+     "turnRate": 6,
+     "turnMax": 2.111,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "hexapod_carrier": {
+     "radius": 4.476,
+     "height": 7.294,
+     "step": 0.9984,
+     "span": 1.268,
+     "probe": 1.756,
+     "accel": 15,
+     "turnRate": 6,
+     "turnMax": 2.095,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "heavy_mech": {
+     "radius": 1.362,
+     "height": 8.668,
+     "step": 1.0525,
+     "span": 1.337,
+     "probe": 1.852,
+     "accel": 24,
+     "turnRate": 6,
+     "turnMax": 1.921,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "knight_mech": {
+     "radius": 1.961,
+     "height": 9.95,
+     "step": 1.196,
+     "span": 1.519,
+     "probe": 2.104,
+     "accel": 30,
+     "turnRate": 6,
+     "turnMax": 1.793,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    },
+    "giant_guardian": {
+     "radius": 1.824,
+     "height": 16.17,
+     "step": 1.6598,
+     "span": 1.824,
+     "probe": 2.526,
+     "accel": 24,
+     "turnRate": 6,
+     "turnMax": 1.407,
+     "gravity": 14,
+     "jumpH": 0,
+     "maxSlope": 0.5,
+     "slopeBand": 0.05,
+     "slide": 2,
+     "wade": 1,
+     "seekSpeed": 1
+    }
+   },
+   "mods": {
+    "behaviors": "shapes3d"
+   }
+  },
+  "chasecamera3d": {
+   "radius": 0.1,
+   "step": 0.5,
+   "mods": {
+    "reach": [
+     "shapes3d"
+    ]
+   }
+  },
+  "mech3d": {
+   "kinds": {
+    "pocket_beetle": {
+     "machine": "pocket_beetle-machine"
+    },
+    "robot_vacuum": {
+     "machine": "robot_vacuum-machine"
+    },
+    "pipe_snake": {
+     "machine": "pipe_snake-machine"
+    },
+    "corridor_runner": {
+     "machine": "corridor_runner-machine"
+    },
+    "hopping_lamp": {
+     "machine": "hopping_lamp-machine"
+    },
+    "toy_dinosaur": {
+     "machine": "toy_dinosaur-machine"
+    },
+    "courier_drone": {
+     "machine": "courier_drone-machine"
+    },
+    "recon_flyer": {
+     "machine": "recon_flyer-machine"
+    },
+    "hull_welder": {
+     "machine": "hull_welder-machine"
+    },
+    "bomb_tech": {
+     "machine": "bomb_tech-machine"
+    },
+    "cave_spider": {
+     "machine": "cave_spider-machine"
+    },
+    "ball_scout": {
+     "machine": "ball_scout-machine"
+    },
+    "battery_walker": {
+     "machine": "battery_walker-machine"
+    },
+    "fire_fighter": {
+     "machine": "fire_fighter-machine"
+    },
+    "dock_mechanic": {
+     "machine": "dock_mechanic-machine"
+    },
+    "war_hound": {
+     "machine": "war_hound-machine"
+    },
+    "schoolboy_robot": {
+     "machine": "schoolboy_robot-machine"
+    },
+    "star_navigator": {
+     "machine": "star_navigator-machine"
+    },
+    "gun_turret": {
+     "machine": "gun_turret-machine"
+    },
+    "factory_arm": {
+     "machine": "factory_arm-machine"
+    },
+    "field_surgeon": {
+     "machine": "field_surgeon-machine"
+    },
+    "brick_layer": {
+     "machine": "brick_layer-machine"
+    },
+    "tracked_sentry": {
+     "machine": "tracked_sentry-machine"
+    },
+    "road_sweeper": {
+     "machine": "road_sweeper-machine"
+    },
+    "lab_assistant": {
+     "machine": "lab_assistant-machine"
+    },
+    "sniper_tripod": {
+     "machine": "sniper_tripod-machine"
+    },
+    "cocktail_waiter": {
+     "machine": "cocktail_waiter-machine"
+    },
+    "kitchen_chef": {
+     "machine": "kitchen_chef-machine"
+    },
+    "probe_seeker": {
+     "machine": "probe_seeker-machine"
+    },
+    "tunnel_miner": {
+     "machine": "tunnel_miner-machine"
+    },
+    "house_android": {
+     "machine": "house_android-machine"
+    },
+    "protocol_envoy": {
+     "machine": "protocol_envoy-machine"
+    },
+    "pallet_loader": {
+     "machine": "pallet_loader-machine"
+    },
+    "shelf_tower": {
+     "machine": "shelf_tower-machine"
+    },
+    "line_trooper": {
+     "machine": "line_trooper-machine"
+    },
+    "chrome_dancer": {
+     "machine": "chrome_dancer-machine"
+    },
+    "blade_duelist": {
+     "machine": "blade_duelist-machine"
+    },
+    "crop_picker": {
+     "machine": "crop_picker-machine"
+    },
+    "clockwork_man": {
+     "machine": "clockwork_man-machine"
+    },
+    "deep_diver": {
+     "machine": "deep_diver-machine"
+    },
+    "tin_robot": {
+     "machine": "tin_robot-machine"
+    },
+    "patrol_officer": {
+     "machine": "patrol_officer-machine"
+    },
+    "scarecrow_robot": {
+     "machine": "scarecrow_robot-machine"
+    },
+    "pipe_fitter": {
+     "machine": "pipe_fitter-machine"
+    },
+    "shield_guard": {
+     "machine": "shield_guard-machine"
+    },
+    "radar_sweeper": {
+     "machine": "radar_sweeper-machine"
+    },
+    "tree_feller": {
+     "machine": "tree_feller-machine"
+    },
+    "siege_crab": {
+     "machine": "siege_crab-machine"
+    },
+    "archive_keeper": {
+     "machine": "archive_keeper-machine"
+    },
+    "scrap_magnet": {
+     "machine": "scrap_magnet-machine"
+    },
+    "loader_suit": {
+     "machine": "loader_suit-machine"
+    },
+    "racing_mech": {
+     "machine": "racing_mech-machine"
+    },
+    "scout_mech": {
+     "machine": "scout_mech-machine"
+    },
+    "quad_mech": {
+     "machine": "quad_mech-machine"
+    },
+    "artillery_mech": {
+     "machine": "artillery_mech-machine"
+    },
+    "mining_mech": {
+     "machine": "mining_mech-machine"
+    },
+    "hexapod_carrier": {
+     "machine": "hexapod_carrier-machine"
+    },
+    "heavy_mech": {
+     "machine": "heavy_mech-machine"
+    },
+    "knight_mech": {
+     "machine": "knight_mech-machine"
+    },
+    "giant_guardian": {
+     "machine": "giant_guardian-machine"
+    }
+   },
+   "things": {
+    "canister1": {
+     "cylinder": {
+      "radius": 0.03,
+      "height": 0.14
+     },
+     "hold": [
+      0,
+      0.07,
+      0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    },
+    "canister2": {
+     "cylinder": {
+      "radius": 0.035,
+      "height": 0.16
+     },
+     "hold": [
+      0,
+      0.08,
+      0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    },
+    "canister3": {
+     "cylinder": {
+      "radius": 0.04,
+      "height": 0.2
+     },
+     "hold": [
+      0,
+      0.1,
+      0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    },
+    "canister4": {
+     "cylinder": {
+      "radius": 0.05,
+      "height": 0.24
+     },
+     "hold": [
+      0,
+      0.12,
+      0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    },
+    "canister5": {
+     "cylinder": {
+      "radius": 0.2,
+      "height": 0.9
+     },
+     "hold": [
+      0,
+      0.45,
+      0
+     ],
+     "up": [
+      0,
+      1,
+      0
+     ]
+    }
+   },
+   "mods": {
+    "behaviors": [
+     "mech3d",
+     "robot3d"
+    ],
+    "skins": [
+     "item3d",
+     "robot3d"
+    ],
+    "land": "shapes3d",
+    "grasps": [
+     "shapes3d"
+    ]
+   }
+  }
+ },
+ "plugins": [
+  "loader",
+  "scenemanager",
+  "player",
+  "supershader3d",
+  "item3d",
+  "solids",
+  "robot3d",
+  "mech3d",
+  "environment3d",
+  "render3d",
+  "chasecamera3d",
+  "stats"
+ ],
+ "seats": 1,
+ "prefabs": {
+  "engine": {
+   "dt": 0.016666666666666666,
+   "width": 1280,
+   "height": 720
+  },
+  "scenemanager": {
+   "out": {}
+  },
+  "render3d": {
+   "camera": {
+    "fov": 50,
+    "near": 0.05,
+    "far": 400,
+    "at": [
+     0,
+     3,
+     8
+    ],
+    "look": [
+     0,
+     1,
+     0
+    ]
+   },
+   "pixelRatio": 1,
+   "tone": "neutral",
+   "exposure": 1,
+   "shadows": "soft",
+   "background": "#b9cfe2"
+  },
+  "environment3d": {
+   "sun": {
+    "at": [
+     40,
+     70,
+     50
+    ],
+    "color": "#fff1dc",
+    "power": 2.8,
+    "shadow": {
+     "map": 4096,
+     "half": 16,
+     "near": 1,
+     "far": 200,
+     "distance": 80,
+     "bias": -0.0004,
+     "normalBias": 0.02
+    }
+   },
+   "sky": {
+    "color": "#cfe0f2",
+    "ground": "#a8a296",
+    "power": 2.2
+   }
+  },
+  "player": {
+   "seat": 0,
+   "drives": "tin_robot",
+   "taken": false,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "orbit": [
+    0,
+    0
+   ],
+   "heading": 0,
+   "pitch": 0,
+   "round": 0,
+   "far": 2.6,
+   "lift": 1,
+   "look": {
+    "yaw": 0,
+    "pitch": 0,
+    "dist": 4
+   }
+  },
+  "floor": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "hill": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "top": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "step1": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "step2": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "step3": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "step4": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "step5": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "step6": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "post1": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "canister1": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "post2": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "canister2": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "post3": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "canister3": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "post4": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "canister4": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "post5": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "canister5": {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  "pocket_beetle": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "robot_vacuum": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "pipe_snake": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "corridor_runner": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "hopping_lamp": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "toy_dinosaur": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "courier_drone": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "recon_flyer": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "hull_welder": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "bomb_tech": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "cave_spider": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "ball_scout": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "battery_walker": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "fire_fighter": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "dock_mechanic": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "war_hound": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "schoolboy_robot": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "star_navigator": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "gun_turret": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "factory_arm": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "field_surgeon": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "brick_layer": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "tracked_sentry": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "road_sweeper": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "lab_assistant": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "sniper_tripod": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "cocktail_waiter": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "kitchen_chef": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "probe_seeker": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "tunnel_miner": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "house_android": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "protocol_envoy": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "pallet_loader": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "shelf_tower": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "line_trooper": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "chrome_dancer": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "blade_duelist": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "crop_picker": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "clockwork_man": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "deep_diver": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "tin_robot": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "patrol_officer": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "scarecrow_robot": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "pipe_fitter": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "shield_guard": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "radar_sweeper": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "tree_feller": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "siege_crab": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "archive_keeper": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "scrap_magnet": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "loader_suit": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "racing_mech": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "scout_mech": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "quad_mech": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "artillery_mech": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "mining_mech": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "hexapod_carrier": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "heavy_mech": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "knight_mech": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  },
+  "giant_guardian": {
+   "driven": false,
+   "t": 0,
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0,
+   "vel": [
+    0,
+    0,
+    0
+   ],
+   "want": [
+    0,
+    0
+   ],
+   "face": null,
+   "jump": false,
+   "grounded": true,
+   "sliding": false,
+   "speed": 0,
+   "stick": [
+    0,
+    0
+   ],
+   "run": false,
+   "heading": 0,
+   "pitch": 0,
+   "kneeling": false,
+   "kneel": 0,
+   "collapsed": false,
+   "limbs": {},
+   "home": null
+  }
+ },
+ "actors": [
+  {
+   "is": "scenemanager"
+  },
+  {
+   "is": "loader"
+  },
+  {
+   "is": "floor",
+   "pos": [
+    0,
+    0,
+    -130.328
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "hill",
+   "pos": [
+    -14,
+    0.84,
+    9
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "top",
+   "pos": [
+    -14,
+    0,
+    14.9
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "step1",
+   "pos": [
+    -14,
+    0,
+    18
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "step2",
+   "pos": [
+    -14,
+    0,
+    18.6
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "step3",
+   "pos": [
+    -14,
+    0,
+    19.2
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "step4",
+   "pos": [
+    -14,
+    0,
+    19.8
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "step5",
+   "pos": [
+    -14,
+    0,
+    20.4
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "step6",
+   "pos": [
+    -14,
+    0,
+    21
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post1",
+   "pos": [
+    4,
+    0,
+    6
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister1",
+   "pos": [
+    4,
+    0.45,
+    6
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post1",
+   "pos": [
+    4,
+    0,
+    9
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister1",
+   "pos": [
+    4,
+    0.45,
+    9
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post1",
+   "pos": [
+    4,
+    0,
+    12
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister1",
+   "pos": [
+    4,
+    0.45,
+    12
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post2",
+   "pos": [
+    7,
+    0,
+    6
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister2",
+   "pos": [
+    7,
+    0.75,
+    6
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post2",
+   "pos": [
+    7,
+    0,
+    9
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister2",
+   "pos": [
+    7,
+    0.75,
+    9
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post2",
+   "pos": [
+    7,
+    0,
+    12
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister2",
+   "pos": [
+    7,
+    0.75,
+    12
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post3",
+   "pos": [
+    10,
+    0,
+    6
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister3",
+   "pos": [
+    10,
+    1,
+    6
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post3",
+   "pos": [
+    10,
+    0,
+    9
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister3",
+   "pos": [
+    10,
+    1,
+    9
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post3",
+   "pos": [
+    10,
+    0,
+    12
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister3",
+   "pos": [
+    10,
+    1,
+    12
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post4",
+   "pos": [
+    13,
+    0,
+    6
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister4",
+   "pos": [
+    13,
+    1.3,
+    6
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post4",
+   "pos": [
+    13,
+    0,
+    9
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister4",
+   "pos": [
+    13,
+    1.3,
+    9
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post4",
+   "pos": [
+    13,
+    0,
+    12
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister4",
+   "pos": [
+    13,
+    1.3,
+    12
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post5",
+   "pos": [
+    19,
+    0,
+    6
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister5",
+   "pos": [
+    19,
+    3.2,
+    6
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post5",
+   "pos": [
+    19,
+    0,
+    9
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister5",
+   "pos": [
+    19,
+    3.2,
+    9
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "post5",
+   "pos": [
+    19,
+    0,
+    12
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "canister5",
+   "pos": [
+    19,
+    3.2,
+    12
+   ],
+   "yaw": 0
+  },
+  {
+   "is": "pocket_beetle",
+   "pos": [
+    -22.296,
+    0,
+    -0.495
+   ],
+   "yaw": 0,
+   "home": [
+    -22.296,
+    0,
+    -0.704
+   ]
+  },
+  {
+   "is": "robot_vacuum",
+   "pos": [
+    -20.63,
+    0,
+    -0.575
+   ],
+   "yaw": 0,
+   "home": [
+    -20.63,
+    0,
+    -0.961
+   ]
+  },
+  {
+   "is": "pipe_snake",
+   "pos": [
+    -16.325,
+    0,
+    -1.32
+   ],
+   "yaw": 0,
+   "home": [
+    -16.325,
+    0,
+    -3.344
+   ]
+  },
+  {
+   "is": "corridor_runner",
+   "pos": [
+    -10.664,
+    0,
+    -0.667
+   ],
+   "yaw": 0,
+   "home": [
+    -10.664,
+    0,
+    -2.317
+   ]
+  },
+  {
+   "is": "hopping_lamp",
+   "pos": [
+    -7.23,
+    0,
+    -0.567
+   ],
+   "yaw": 0,
+   "home": [
+    -7.23,
+    0,
+    -1.117
+   ]
+  },
+  {
+   "is": "toy_dinosaur",
+   "pos": [
+    -4.472,
+    0,
+    -0.787
+   ],
+   "yaw": 0,
+   "home": [
+    -4.472,
+    0,
+    -1.64
+   ]
+  },
+  {
+   "is": "courier_drone",
+   "pos": [
+    2.686,
+    0,
+    -1.118
+   ],
+   "yaw": 0,
+   "home": [
+    2.686,
+    0,
+    -5.518
+   ]
+  },
+  {
+   "is": "recon_flyer",
+   "pos": [
+    15.36,
+    0,
+    -1.656
+   ],
+   "yaw": 0,
+   "home": [
+    15.36,
+    0,
+    -7.156
+   ]
+  },
+  {
+   "is": "hull_welder",
+   "pos": [
+    -20.443,
+    0,
+    -15.387
+   ],
+   "yaw": 0,
+   "home": [
+    -20.443,
+    0,
+    -16.87
+   ]
+  },
+  {
+   "is": "bomb_tech",
+   "pos": [
+    -15.768,
+    0,
+    -15.25
+   ],
+   "yaw": 0,
+   "home": [
+    -15.768,
+    0,
+    -16.431
+   ]
+  },
+  {
+   "is": "cave_spider",
+   "pos": [
+    -9.672,
+    0,
+    -15.831
+   ],
+   "yaw": 0,
+   "home": [
+    -9.672,
+    0,
+    -18.291
+   ]
+  },
+  {
+   "is": "ball_scout",
+   "pos": [
+    -3.23,
+    0,
+    -15.016
+   ],
+   "yaw": 0,
+   "home": [
+    -3.23,
+    0,
+    -16.776
+   ]
+  },
+  {
+   "is": "battery_walker",
+   "pos": [
+    0.519,
+    0,
+    -14.99
+   ],
+   "yaw": 0,
+   "home": [
+    0.519,
+    0,
+    -15.599
+   ]
+  },
+  {
+   "is": "fire_fighter",
+   "pos": [
+    5.258,
+    0,
+    -15.667
+   ],
+   "yaw": 0,
+   "home": [
+    5.258,
+    0,
+    -17.766
+   ]
+  },
+  {
+   "is": "dock_mechanic",
+   "pos": [
+    10.772,
+    0,
+    -15.053
+   ],
+   "yaw": 0,
+   "home": [
+    10.772,
+    0,
+    -16.373
+   ]
+  },
+  {
+   "is": "war_hound",
+   "pos": [
+    16.373,
+    0,
+    -15.694
+   ],
+   "yaw": 0,
+   "home": [
+    16.373,
+    0,
+    -17.853
+   ]
+  },
+  {
+   "is": "schoolboy_robot",
+   "pos": [
+    -21.285,
+    0,
+    -22.884
+   ],
+   "yaw": 0,
+   "home": [
+    -21.285,
+    0,
+    -23.984
+   ]
+  },
+  {
+   "is": "star_navigator",
+   "pos": [
+    -17.826,
+    0,
+    -22.913
+   ],
+   "yaw": 0,
+   "home": [
+    -17.826,
+    0,
+    -24.013
+   ]
+  },
+  {
+   "is": "gun_turret",
+   "pos": [
+    -15.176,
+    0,
+    -23.175
+   ],
+   "yaw": 0,
+   "home": [
+    -15.176,
+    0,
+    -23.175
+   ]
+  },
+  {
+   "is": "factory_arm",
+   "pos": [
+    -13.344,
+    0,
+    -23.196
+   ],
+   "yaw": 0,
+   "home": [
+    -13.344,
+    0,
+    -23.196
+   ]
+  },
+  {
+   "is": "field_surgeon",
+   "pos": [
+    -10.539,
+    0,
+    -23.047
+   ],
+   "yaw": 0,
+   "home": [
+    -10.539,
+    0,
+    -24.147
+   ]
+  },
+  {
+   "is": "brick_layer",
+   "pos": [
+    -6.143,
+    0,
+    -23.331
+   ],
+   "yaw": 0,
+   "home": [
+    -6.143,
+    0,
+    -24.787
+   ]
+  },
+  {
+   "is": "tracked_sentry",
+   "pos": [
+    -0.933,
+    0,
+    -23.311
+   ],
+   "yaw": 0,
+   "home": [
+    -0.933,
+    0,
+    -24.961
+   ]
+  },
+  {
+   "is": "road_sweeper",
+   "pos": [
+    4.605,
+    0,
+    -23.433
+   ],
+   "yaw": 0,
+   "home": [
+    4.605,
+    0,
+    -25.115
+   ]
+  },
+  {
+   "is": "lab_assistant",
+   "pos": [
+    9.229,
+    0,
+    -22.946
+   ],
+   "yaw": 0,
+   "home": [
+    9.229,
+    0,
+    -24.046
+   ]
+  },
+  {
+   "is": "sniper_tripod",
+   "pos": [
+    14.191,
+    0,
+    -23.539
+   ],
+   "yaw": 0,
+   "home": [
+    14.191,
+    0,
+    -25.453
+   ]
+  },
+  {
+   "is": "cocktail_waiter",
+   "pos": [
+    19.563,
+    0,
+    -23.028
+   ],
+   "yaw": 0,
+   "home": [
+    19.563,
+    0,
+    -24.458
+   ]
+  },
+  {
+   "is": "kitchen_chef",
+   "pos": [
+    -21.346,
+    0,
+    -29.41
+   ],
+   "yaw": 0,
+   "home": [
+    -21.346,
+    0,
+    -30.29
+   ]
+  },
+  {
+   "is": "probe_seeker",
+   "pos": [
+    -17.403,
+    0,
+    -29.387
+   ],
+   "yaw": 0,
+   "home": [
+    -17.403,
+    0,
+    -30.927
+   ]
+  },
+  {
+   "is": "tunnel_miner",
+   "pos": [
+    -12.378,
+    0,
+    -29.766
+   ],
+   "yaw": 0,
+   "home": [
+    -12.378,
+    0,
+    -31.371
+   ]
+  },
+  {
+   "is": "house_android",
+   "pos": [
+    -7.745,
+    0,
+    -29.325
+   ],
+   "yaw": 0,
+   "home": [
+    -7.745,
+    0,
+    -30.535
+   ]
+  },
+  {
+   "is": "protocol_envoy",
+   "pos": [
+    -4.189,
+    0,
+    -29.304
+   ],
+   "yaw": 0,
+   "home": [
+    -4.189,
+    0,
+    -30.294
+   ]
+  },
+  {
+   "is": "pallet_loader",
+   "pos": [
+    1.382,
+    0,
+    -30.135
+   ],
+   "yaw": 0,
+   "home": [
+    1.382,
+    0,
+    -32.551
+   ]
+  },
+  {
+   "is": "shelf_tower",
+   "pos": [
+    7.736,
+    0,
+    -29.537
+   ],
+   "yaw": 0,
+   "home": [
+    7.736,
+    0,
+    -31.077
+   ]
+  },
+  {
+   "is": "line_trooper",
+   "pos": [
+    12.171,
+    0,
+    -29.311
+   ],
+   "yaw": 0,
+   "home": [
+    12.171,
+    0,
+    -30.631
+   ]
+  },
+  {
+   "is": "chrome_dancer",
+   "pos": [
+    15.927,
+    0,
+    -29.299
+   ],
+   "yaw": 0,
+   "home": [
+    15.927,
+    0,
+    -30.399
+   ]
+  },
+  {
+   "is": "blade_duelist",
+   "pos": [
+    19.879,
+    0,
+    -29.396
+   ],
+   "yaw": 0,
+   "home": [
+    19.879,
+    0,
+    -30.826
+   ]
+  },
+  {
+   "is": "crop_picker",
+   "pos": [
+    -20.23,
+    0,
+    -37.606
+   ],
+   "yaw": 0,
+   "home": [
+    -20.23,
+    0,
+    -39.235
+   ]
+  },
+  {
+   "is": "clockwork_man",
+   "pos": [
+    -15.799,
+    0,
+    -37.137
+   ],
+   "yaw": 0,
+   "home": [
+    -15.799,
+    0,
+    -38.127
+   ]
+  },
+  {
+   "is": "deep_diver",
+   "pos": [
+    -12.25,
+    0,
+    -37.329
+   ],
+   "yaw": 0,
+   "home": [
+    -12.25,
+    0,
+    -38.351
+   ]
+  },
+  {
+   "is": "tin_robot",
+   "pos": [
+    -8.557,
+    0,
+    -37.304
+   ],
+   "yaw": 0,
+   "home": [
+    -8.557,
+    0,
+    -38.271
+   ]
+  },
+  {
+   "is": "patrol_officer",
+   "pos": [
+    -4.748,
+    0,
+    -37.257
+   ],
+   "yaw": 0,
+   "home": [
+    -4.748,
+    0,
+    -38.467
+   ]
+  },
+  {
+   "is": "scarecrow_robot",
+   "pos": [
+    -1.112,
+    0,
+    -37.218
+   ],
+   "yaw": 0,
+   "home": [
+    -1.112,
+    0,
+    -38.098
+   ]
+  },
+  {
+   "is": "pipe_fitter",
+   "pos": [
+    2.633,
+    0,
+    -37.4
+   ],
+   "yaw": 0,
+   "home": [
+    2.633,
+    0,
+    -38.577
+   ]
+  },
+  {
+   "is": "shield_guard",
+   "pos": [
+    7.061,
+    0,
+    -37.463
+   ],
+   "yaw": 0,
+   "home": [
+    7.061,
+    0,
+    -38.78
+   ]
+  },
+  {
+   "is": "radar_sweeper",
+   "pos": [
+    12.028,
+    0,
+    -37.568
+   ],
+   "yaw": 0,
+   "home": [
+    12.028,
+    0,
+    -39.116
+   ]
+  },
+  {
+   "is": "tree_feller",
+   "pos": [
+    -18.201,
+    0,
+    -43.779
+   ],
+   "yaw": 0,
+   "home": [
+    -18.201,
+    0,
+    -46.803
+   ]
+  },
+  {
+   "is": "siege_crab",
+   "pos": [
+    -7.372,
+    0,
+    -44.164
+   ],
+   "yaw": 0,
+   "home": [
+    -7.372,
+    0,
+    -48.035
+   ]
+  },
+  {
+   "is": "archive_keeper",
+   "pos": [
+    0.287,
+    0,
+    -42.753
+   ],
+   "yaw": 0,
+   "home": [
+    0.287,
+    0,
+    -43.633
+   ]
+  },
+  {
+   "is": "scrap_magnet",
+   "pos": [
+    4.926,
+    0,
+    -43.22
+   ],
+   "yaw": 0,
+   "home": [
+    4.926,
+    0,
+    -45.014
+   ]
+  },
+  {
+   "is": "loader_suit",
+   "pos": [
+    11.705,
+    0,
+    -43.457
+   ],
+   "yaw": 0,
+   "home": [
+    11.705,
+    0,
+    -45.774
+   ]
+  },
+  {
+   "is": "racing_mech",
+   "pos": [
+    -15.424,
+    0,
+    -56.141
+   ],
+   "yaw": 0,
+   "home": [
+    -15.424,
+    0,
+    -61.641
+   ]
+  },
+  {
+   "is": "scout_mech",
+   "pos": [
+    -2.125,
+    0,
+    -55.938
+   ],
+   "yaw": 0,
+   "home": [
+    -2.125,
+    0,
+    -59.788
+   ]
+  },
+  {
+   "is": "quad_mech",
+   "pos": [
+    -11.446,
+    0,
+    -73.103
+   ],
+   "yaw": 0,
+   "home": [
+    -11.446,
+    0,
+    -80.771
+   ]
+  },
+  {
+   "is": "artillery_mech",
+   "pos": [
+    -9.065,
+    0,
+    -96.954
+   ],
+   "yaw": 0,
+   "home": [
+    -9.065,
+    0,
+    -106.259
+   ]
+  },
+  {
+   "is": "mining_mech",
+   "pos": [
+    -13.688,
+    0,
+    -123.378
+   ],
+   "yaw": 0,
+   "home": [
+    -13.688,
+    0,
+    -129.505
+   ]
+  },
+  {
+   "is": "hexapod_carrier",
+   "pos": [
+    -4.338,
+    0,
+    -144.924
+   ],
+   "yaw": 0,
+   "home": [
+    -4.338,
+    0,
+    -157.479
+   ]
+  },
+  {
+   "is": "heavy_mech",
+   "pos": [
+    -12.579,
+    0,
+    -179.673
+   ],
+   "yaw": 0,
+   "home": [
+    -12.579,
+    0,
+    -186.562
+   ]
+  },
+  {
+   "is": "knight_mech",
+   "pos": [
+    -8.92,
+    0,
+    -201.657
+   ],
+   "yaw": 0,
+   "home": [
+    -8.92,
+    0,
+    -211.062
+   ]
+  },
+  {
+   "is": "giant_guardian",
+   "pos": [
+    -5.243,
+    0,
+    -230.966
+   ],
+   "yaw": 0,
+   "home": [
+    -5.243,
+    0,
+    -242.899
+   ]
+  }
+ ]
+}

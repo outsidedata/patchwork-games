@@ -1,0 +1,51 @@
+{
+ "joints": {
+  "war_hound": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "war_hound/neck z": {"parent": "war_hound", "at": [0, 0.88, -0.38], "axis": [0, 1, 0], "range": [-60.0, 60.0]},
+  "war_hound/neck x": {"parent": "war_hound/neck z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-40.0, 45.0]},
+  "war_hound/jaw": {"parent": "war_hound/neck x", "at": [0, 0.08, -0.24], "axis": [1, 0, 0], "range": [-28.0, 0.0]},
+  "war_hound/mount": {"parent": "war_hound", "at": [0, 0.98, -0.02], "axis": [0, 1, 0]},
+  "war_hound/cradle": {"parent": "war_hound/mount", "at": [0, 0.11, 0], "axis": [1, 0, 0], "range": [-20.0, 45.0]},
+  "war_hound/fore leg hip y right": {"parent": "war_hound", "at": [0.15, 0.8, -0.28], "axis": [0, 0, -1], "range": [-40.0, 30.0]},
+  "war_hound/fore leg hip x right": {"parent": "war_hound/fore leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-70.0, 70.0]},
+  "war_hound/fore leg knee right": {"parent": "war_hound/fore leg hip x right", "at": [0.015, -0.36, 0.07], "axis": [0.99916, 0.04051, -0.00579], "range": [-30.0, 110.0]},
+  "war_hound/fore leg ankle x right": {"parent": "war_hound/fore leg knee right", "at": [0.015, -0.38, -0.07], "axis": [1, 0, 0], "range": [-50.0, 50.0]},
+  "war_hound/fore leg ankle y right": {"parent": "war_hound/fore leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-30.0, 30.0]},
+  "war_hound/fore leg hip y left": {"parent": "war_hound", "at": [-0.15, 0.8, -0.28], "axis": [0, 0, 1], "range": [-40.0, 30.0]},
+  "war_hound/fore leg hip x left": {"parent": "war_hound/fore leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-70.0, 70.0]},
+  "war_hound/fore leg knee left": {"parent": "war_hound/fore leg hip x left", "at": [-0.015, -0.36, 0.07], "axis": [0.99916, -0.04051, 0.00579], "range": [-30.0, 110.0]},
+  "war_hound/fore leg ankle x left": {"parent": "war_hound/fore leg knee left", "at": [-0.015, -0.38, -0.07], "axis": [1, 0, 0], "range": [-50.0, 50.0]},
+  "war_hound/fore leg ankle y left": {"parent": "war_hound/fore leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-30.0, 30.0]},
+  "war_hound/hind leg hip y right": {"parent": "war_hound", "at": [0.15, 0.8, 0.3], "axis": [0, 0, -1], "range": [-40.0, 30.0]},
+  "war_hound/hind leg hip x right": {"parent": "war_hound/hind leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-70.0, 70.0]},
+  "war_hound/hind leg knee right": {"parent": "war_hound/hind leg hip x right", "at": [0.015, -0.36, 0.1], "axis": [0.99917, 0.04051, -0.00405], "range": [-30.0, 110.0]},
+  "war_hound/hind leg ankle x right": {"parent": "war_hound/hind leg knee right", "at": [0.015, -0.38, -0.1], "axis": [1, 0, 0], "range": [-50.0, 50.0]},
+  "war_hound/hind leg ankle y right": {"parent": "war_hound/hind leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-30.0, 30.0]},
+  "war_hound/hind leg hip y left": {"parent": "war_hound", "at": [-0.15, 0.8, 0.3], "axis": [0, 0, 1], "range": [-40.0, 30.0]},
+  "war_hound/hind leg hip x left": {"parent": "war_hound/hind leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-70.0, 70.0]},
+  "war_hound/hind leg knee left": {"parent": "war_hound/hind leg hip x left", "at": [-0.015, -0.36, 0.1], "axis": [0.99917, -0.04051, 0.00405], "range": [-30.0, 110.0]},
+  "war_hound/hind leg ankle x left": {"parent": "war_hound/hind leg knee left", "at": [-0.015, -0.38, -0.1], "axis": [1, 0, 0], "range": [-50.0, 50.0]},
+  "war_hound/hind leg ankle y left": {"parent": "war_hound/hind leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-30.0, 30.0]},
+  "war_hound/tail root": {"parent": "war_hound", "at": [0, 0.88, 0.42], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "war_hound/tail one": {"parent": "war_hound/tail root", "at": [0, 0.08, 0.18], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "war_hound/tail two": {"parent": "war_hound/tail one", "at": [0, 0.02, 0.18], "axis": [0, 1, 0], "range": [-35.0, 35.0]}
+ },
+ "limbs": {
+  "fore leg right": {"joints": ["war_hound/fore leg hip y right", "war_hound/fore leg hip x right", "war_hound/fore leg knee right", "war_hound/fore leg ankle x right", "war_hound/fore leg ankle y right"], "tip": {"joint": "war_hound/fore leg ankle y right", "at": [0, -0.06, 0]}, "walk": {"home": [-0.18, 0.28], "sole": 0.045}},
+  "fore leg left": {"joints": ["war_hound/fore leg hip y left", "war_hound/fore leg hip x left", "war_hound/fore leg knee left", "war_hound/fore leg ankle x left", "war_hound/fore leg ankle y left"], "tip": {"joint": "war_hound/fore leg ankle y left", "at": [0, -0.06, 0]}, "walk": {"home": [0.18, 0.28], "sole": 0.045}},
+  "hind leg right": {"joints": ["war_hound/hind leg hip y right", "war_hound/hind leg hip x right", "war_hound/hind leg knee right", "war_hound/hind leg ankle x right", "war_hound/hind leg ankle y right"], "tip": {"joint": "war_hound/hind leg ankle y right", "at": [0, -0.06, 0]}, "walk": {"home": [-0.18, -0.3], "sole": 0.045}},
+  "hind leg left": {"joints": ["war_hound/hind leg hip y left", "war_hound/hind leg hip x left", "war_hound/hind leg knee left", "war_hound/hind leg ankle x left", "war_hound/hind leg ankle y left"], "tip": {"joint": "war_hound/hind leg ankle y left", "at": [0, -0.06, 0]}, "walk": {"home": [0.18, -0.3], "sole": 0.045}},
+  "look": {"joints": ["war_hound/neck z", "war_hound/neck x"], "tip": {"joint": "war_hound/neck x", "at": [0, 0.14, -0.62]}, "aim": {"out": [0, 0, -1]}},
+  "gun aim": {"joints": ["war_hound/mount", "war_hound/cradle"], "tip": {"joint": "war_hound/cradle", "at": [0, 0.01, -0.48]}, "aim": {"out": [0, 0, -1]}},
+  "wag": {"joints": ["war_hound/tail root", "war_hound/tail one", "war_hound/tail two"], "tip": {"joint": "war_hound/tail two", "at": [0, -0.06, 0.22]}, "slither": {"bend": 14, "wave": 1.6, "along": 0.18, "ease": 3}}
+ },
+ "skins": {
+  "skin": {"item": "war_hound", "joint": "war_hound"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.4279, "air": 0.25, "phase": [0.25, 0.75, 0, 0.5], "lift": 0.0488, "bob": 0.0114, "crouch": 0.024, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0098}, {"speed": 1.5, "period": 0.1186, "air": 0.25, "phase": [0.25, 0.75, 0, 0.5], "lift": 0.0651, "bob": 0.0114, "crouch": 0.0528, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0098}, {"speed": 7, "period": 0.0837, "air": 0.5, "phase": [0, 0.5, 0.5, 0], "lift": 0.1058, "bob": 0.0114, "crouch": 0.0627, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0098}], "pivot": {"spin": 2, "period": 0.3637, "lift": 0.0488}, "reach": 0.3633, "settle": 0.0448, "square": 0.2, "still": 0.0508, "climb": 0.208, "tilt": 1, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ },
+ "body": {
+  "collapse": {"drop": 0.5, "fall": 0.5, "splay": 0.12}
+ }
+}

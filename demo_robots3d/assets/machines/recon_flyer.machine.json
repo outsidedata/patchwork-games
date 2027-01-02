@@ -1,0 +1,20 @@
+{
+ "joints": {
+  "recon_flyer": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "recon_flyer/pan": {"parent": "recon_flyer", "at": [0, 1.4, -0.45], "axis": [0, 1, 0]},
+  "recon_flyer/tilt": {"parent": "recon_flyer/pan", "at": [0, -0.08, 0], "axis": [1, 0, 0], "range": [-30.0, 80.0]},
+  "recon_flyer/propeller 1": {"parent": "recon_flyer", "at": [0.84, 1.5528, 0.12], "axis": [0, 1, 0]},
+  "recon_flyer/propeller 2": {"parent": "recon_flyer", "at": [-0.84, 1.5528, 0.12], "axis": [0, -1, 0]}
+ },
+ "limbs": {
+  "right fan": {"joints": ["recon_flyer/propeller 1"], "tip": {"joint": "recon_flyer/propeller 1", "at": [0, -0.0528, -0.02]}, "spin": {"rate": 40}},
+  "left fan": {"joints": ["recon_flyer/propeller 2"], "tip": {"joint": "recon_flyer/propeller 2", "at": [0, -0.0528, -0.02]}, "spin": {"rate": -40}},
+  "look": {"joints": ["recon_flyer/pan", "recon_flyer/tilt"], "tip": {"joint": "recon_flyer/tilt", "at": [0, -0.02, -0.35]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "recon_flyer", "joint": "recon_flyer"}
+ },
+ "body": {
+  "hover": {"bob": 0.06, "period": 3, "lean": 0.035, "bank": 0.16, "rate": 3}
+ }
+}

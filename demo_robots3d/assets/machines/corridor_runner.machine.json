@@ -1,0 +1,21 @@
+{
+ "joints": {
+  "corridor_runner": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "corridor_runner/fore wheel right": {"parent": "corridor_runner", "at": [0.125, 0.045, -0.15], "axis": [-1, 0, 0]},
+  "corridor_runner/fore wheel left": {"parent": "corridor_runner", "at": [-0.125, 0.045, -0.15], "axis": [1, 0, 0]},
+  "corridor_runner/hind wheel right": {"parent": "corridor_runner", "at": [0.125, 0.045, 0.17], "axis": [-1, 0, 0]},
+  "corridor_runner/hind wheel left": {"parent": "corridor_runner", "at": [-0.125, 0.045, 0.17], "axis": [1, 0, 0]}
+ },
+ "limbs": {
+  "fore wheel right": {"joints": ["corridor_runner/fore wheel right"], "tip": {"joint": "corridor_runner/fore wheel right", "at": [0, 0, 0]}, "roll": {"radius": 0.045}},
+  "fore wheel left": {"joints": ["corridor_runner/fore wheel left"], "tip": {"joint": "corridor_runner/fore wheel left", "at": [0, 0, 0]}, "roll": {"radius": 0.045}},
+  "hind wheel right": {"joints": ["corridor_runner/hind wheel right"], "tip": {"joint": "corridor_runner/hind wheel right", "at": [0, 0, 0]}, "roll": {"radius": 0.045}},
+  "hind wheel left": {"joints": ["corridor_runner/hind wheel left"], "tip": {"joint": "corridor_runner/hind wheel left", "at": [0, 0, 0]}, "roll": {"radius": 0.045}}
+ },
+ "skins": {
+  "skin": {"item": "corridor_runner", "joint": "corridor_runner"}
+ },
+ "words": {
+  "roll": {"climb": 0.05, "lie": 9}
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "joints": {
+  "deep_diver": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "deep_diver/waist": {"parent": "deep_diver", "at": [0, 0.95, 0], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "deep_diver/leg hip z right": {"parent": "deep_diver", "at": [0.14, 0.84, 0], "axis": [0, 1, 0], "range": [-45.0, 45.0]},
+  "deep_diver/leg hip y right": {"parent": "deep_diver/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-40.0, 25.0]},
+  "deep_diver/leg hip x right": {"parent": "deep_diver/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "deep_diver/leg knee right": {"parent": "deep_diver/leg hip x right", "at": [0, -0.37, -0.02], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "deep_diver/leg ankle x right": {"parent": "deep_diver/leg knee right", "at": [0, -0.34, 0.02], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "deep_diver/leg ankle y right": {"parent": "deep_diver/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-28.0, 28.0]},
+  "deep_diver/leg hip z left": {"parent": "deep_diver", "at": [-0.14, 0.84, 0], "axis": [0, -1, 0], "range": [-45.0, 45.0]},
+  "deep_diver/leg hip y left": {"parent": "deep_diver/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-40.0, 25.0]},
+  "deep_diver/leg hip x left": {"parent": "deep_diver/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "deep_diver/leg knee left": {"parent": "deep_diver/leg hip x left", "at": [0, -0.37, -0.02], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "deep_diver/leg ankle x left": {"parent": "deep_diver/leg knee left", "at": [0, -0.34, 0.02], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "deep_diver/leg ankle y left": {"parent": "deep_diver/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-28.0, 28.0]},
+  "deep_diver/arm shoulder x right": {"parent": "deep_diver/waist", "at": [0.34, 0.41, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "deep_diver/arm shoulder y right": {"parent": "deep_diver/arm shoulder x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-120.0, 12.0]},
+  "deep_diver/arm shoulder along right": {"parent": "deep_diver/arm shoulder y right", "at": [0, 0, 0], "axis": [0.0933, -0.99515, 0.0311], "range": [-90.0, 90.0]},
+  "deep_diver/arm elbow right": {"parent": "deep_diver/arm shoulder along right", "at": [0.03, -0.32, 0.01], "axis": [0.94573, 0.07881, -0.31524], "range": [-14.0, 130.0]},
+  "deep_diver/arm wrist along right": {"parent": "deep_diver/arm elbow right", "at": [0.005, -0.26, -0.05], "axis": [0.01888, -0.98183, -0.18881], "range": [-100.0, 100.0]},
+  "deep_diver/arm wrist x right": {"parent": "deep_diver/arm wrist along right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "deep_diver/arm wrist y right": {"parent": "deep_diver/arm wrist x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "deep_diver/arm jaw 1 right": {"parent": "deep_diver/arm wrist y right", "at": [-0.0353, -0.036, -0.0069], "axis": [0, -0.18885, 0.98201], "range": [-32.0, 34.0]},
+  "deep_diver/arm jaw 2 right": {"parent": "deep_diver/arm wrist y right", "at": [0.0367, -0.0347, -0.0067], "axis": [0, 0.18885, -0.98201], "range": [-32.0, 34.0]},
+  "deep_diver/arm shoulder x left": {"parent": "deep_diver/waist", "at": [-0.34, 0.41, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "deep_diver/arm shoulder y left": {"parent": "deep_diver/arm shoulder x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-120.0, 12.0]},
+  "deep_diver/arm shoulder along left": {"parent": "deep_diver/arm shoulder y left", "at": [0, 0, 0], "axis": [0.0933, 0.99515, -0.0311], "range": [-90.0, 90.0]},
+  "deep_diver/arm elbow left": {"parent": "deep_diver/arm shoulder along left", "at": [-0.03, -0.32, 0.01], "axis": [0.94573, -0.07881, 0.31524], "range": [-14.0, 130.0]},
+  "deep_diver/arm wrist along left": {"parent": "deep_diver/arm elbow left", "at": [-0.005, -0.26, -0.05], "axis": [0.01888, 0.98183, 0.18881], "range": [-100.0, 100.0]},
+  "deep_diver/arm wrist x left": {"parent": "deep_diver/arm wrist along left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "deep_diver/arm wrist y left": {"parent": "deep_diver/arm wrist x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-35.0, 35.0]},
+  "deep_diver/arm jaw 1 left": {"parent": "deep_diver/arm wrist y left", "at": [0.0353, -0.036, -0.0069], "axis": [0, 0.18885, -0.98201], "range": [-32.0, 34.0]},
+  "deep_diver/arm jaw 2 left": {"parent": "deep_diver/arm wrist y left", "at": [-0.0367, -0.0347, -0.0067], "axis": [0, -0.18885, 0.98201], "range": [-32.0, 34.0]}
+ },
+ "limbs": {
+  "leg right": {"joints": ["deep_diver/leg hip z right", "deep_diver/leg hip y right", "deep_diver/leg hip x right", "deep_diver/leg knee right", "deep_diver/leg ankle x right", "deep_diver/leg ankle y right"], "tip": {"joint": "deep_diver/leg ankle y right", "at": [0, -0.13, 0]}, "walk": {"home": [-0.14, 0], "sole": 0.09}},
+  "leg left": {"joints": ["deep_diver/leg hip z left", "deep_diver/leg hip y left", "deep_diver/leg hip x left", "deep_diver/leg knee left", "deep_diver/leg ankle x left", "deep_diver/leg ankle y left"], "tip": {"joint": "deep_diver/leg ankle y left", "at": [0, -0.13, 0]}, "walk": {"home": [0.14, 0], "sole": 0.09}},
+  "arm right": {"joints": ["deep_diver/arm shoulder x right", "deep_diver/arm shoulder y right", "deep_diver/arm shoulder along right", "deep_diver/arm elbow right", "deep_diver/arm wrist along right", "deep_diver/arm wrist x right", "deep_diver/arm wrist y right"], "tip": {"joint": "deep_diver/arm wrist y right", "at": [0.00313, -0.16259, -0.03127]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "arm right hand": {"joints": ["deep_diver/arm jaw 1 right", "deep_diver/arm jaw 2 right"], "tip": {"joint": "deep_diver/arm wrist y right", "at": [0.00313, -0.16259, -0.03127]}, "grip": {"arm": "arm right", "out": [0.01888, -0.98183, -0.18881], "up": [0, 0.18885, -0.98201], "in": [0.01888, -0.98183, -0.18881], "clear": 0.15, "time": 0.5, "fingers": [{"joint": "deep_diver/arm jaw 1 right", "open": -14, "shut": 30, "pads": [{"joint": "deep_diver/arm jaw 1 right", "at": [0.00317, -0.13432, -0.02585], "round": 0.0063}]}, {"joint": "deep_diver/arm jaw 2 right", "open": -14, "shut": 30, "pads": [{"joint": "deep_diver/arm jaw 2 right", "at": [0.00196, -0.1343, -0.0258], "round": 0.0063}]}], "carry": {"at": [-0.22, 1.1, 0.48], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "arm left": {"joints": ["deep_diver/arm shoulder x left", "deep_diver/arm shoulder y left", "deep_diver/arm shoulder along left", "deep_diver/arm elbow left", "deep_diver/arm wrist along left", "deep_diver/arm wrist x left", "deep_diver/arm wrist y left"], "tip": {"joint": "deep_diver/arm wrist y left", "at": [-0.00313, -0.16259, -0.03127]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "arm left hand": {"joints": ["deep_diver/arm jaw 1 left", "deep_diver/arm jaw 2 left"], "tip": {"joint": "deep_diver/arm wrist y left", "at": [-0.00313, -0.16259, -0.03127]}, "grip": {"arm": "arm left", "out": [-0.01888, -0.98183, -0.18881], "up": [0, 0.18885, -0.98201], "in": [-0.01888, -0.98183, -0.18881], "clear": 0.15, "time": 0.5, "fingers": [{"joint": "deep_diver/arm jaw 1 left", "open": -14, "shut": 30, "pads": [{"joint": "deep_diver/arm jaw 1 left", "at": [-0.00317, -0.13432, -0.02585], "round": 0.0063}]}, {"joint": "deep_diver/arm jaw 2 left", "open": -14, "shut": 30, "pads": [{"joint": "deep_diver/arm jaw 2 left", "at": [-0.00196, -0.1343, -0.0258], "round": 0.0063}]}], "carry": {"at": [0.22, 1.1, 0.48], "out": [0, 0, 1], "up": [0, 1, 0]}}}
+ },
+ "skins": {
+  "skin": {"item": "deep_diver", "joint": "deep_diver"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.435, "air": 0.4, "phase": [0, 0.5], "lift": 0.0505, "bob": 0.0118, "crouch": 0.0252, "lean": 0, "sway": 0.02, "shift": 0.042, "stomp": 0.0101}, {"speed": 0.7, "period": 0.435, "air": 0.465, "phase": [0, 0.5], "lift": 0.0673, "bob": 0.0118, "crouch": 0.0415, "lean": 0, "sway": 0.02, "shift": 0.042, "stomp": 0.0101}, {"speed": 1.5, "period": 0.4271, "air": 0.5393, "phase": [0, 0.5], "lift": 0.1093, "bob": 0.0118, "crouch": 0.0669, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0101}], "pivot": {"spin": 2, "period": 0.3698, "lift": 0.0505}, "reach": 0.3392, "settle": 0.0463, "square": 0.2, "still": 0.0517, "climb": 0.2184, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}, "toe": 14, "moves": [{"joint": "deep_diver/arm shoulder x right", "ahead": {"leg left": 54.6885}}, {"joint": "deep_diver/arm shoulder x left", "ahead": {"leg right": 54.6885}}, {"joint": "deep_diver/waist", "ahead": {"leg right": -13.0777, "leg left": 13.0777}}]}
+ },
+ "body": {
+  "kneel": {"drop": 0.22},
+  "collapse": {"drop": 0.45, "fall": 0.5, "splay": 0.1}
+ }
+}

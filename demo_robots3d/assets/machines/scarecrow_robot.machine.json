@@ -1,0 +1,63 @@
+{
+ "joints": {
+  "scarecrow_robot": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "scarecrow_robot/waist z": {"parent": "scarecrow_robot", "at": [0, 0.98, 0], "axis": [0, 1, 0], "range": [-50.0, 50.0]},
+  "scarecrow_robot/waist y": {"parent": "scarecrow_robot/waist z", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-12.0, 12.0]},
+  "scarecrow_robot/neck z": {"parent": "scarecrow_robot/waist y", "at": [0, 0.48, 0], "axis": [0, 1, 0], "range": [-70.0, 70.0]},
+  "scarecrow_robot/neck x": {"parent": "scarecrow_robot/neck z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-25.0, 30.0]},
+  "scarecrow_robot/neck y": {"parent": "scarecrow_robot/neck x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-20.0, 20.0]},
+  "scarecrow_robot/leg hip z right": {"parent": "scarecrow_robot", "at": [0.14, 0.9, 0], "axis": [0, 1, 0], "range": [-45.0, 45.0]},
+  "scarecrow_robot/leg hip y right": {"parent": "scarecrow_robot/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-40.0, 25.0]},
+  "scarecrow_robot/leg hip x right": {"parent": "scarecrow_robot/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "scarecrow_robot/leg knee right": {"parent": "scarecrow_robot/leg hip x right", "at": [0, -0.4, -0.03], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "scarecrow_robot/leg ankle x right": {"parent": "scarecrow_robot/leg knee right", "at": [0, -0.4, 0.03], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "scarecrow_robot/leg ankle y right": {"parent": "scarecrow_robot/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-28.0, 28.0]},
+  "scarecrow_robot/leg hip z left": {"parent": "scarecrow_robot", "at": [-0.14, 0.9, 0], "axis": [0, -1, 0], "range": [-45.0, 45.0]},
+  "scarecrow_robot/leg hip y left": {"parent": "scarecrow_robot/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-40.0, 25.0]},
+  "scarecrow_robot/leg hip x left": {"parent": "scarecrow_robot/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "scarecrow_robot/leg knee left": {"parent": "scarecrow_robot/leg hip x left", "at": [0, -0.4, -0.03], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "scarecrow_robot/leg ankle x left": {"parent": "scarecrow_robot/leg knee left", "at": [0, -0.4, 0.03], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "scarecrow_robot/leg ankle y left": {"parent": "scarecrow_robot/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-28.0, 28.0]},
+  "scarecrow_robot/arm shoulder x": {"parent": "scarecrow_robot/waist y", "at": [0.27, 0.39, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "scarecrow_robot/arm shoulder y": {"parent": "scarecrow_robot/arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-120.0, 12.0]},
+  "scarecrow_robot/arm shoulder along": {"parent": "scarecrow_robot/arm shoulder y", "at": [0, 0, 0], "axis": [0.10284, -0.99411, 0.03428], "range": [-90.0, 90.0]},
+  "scarecrow_robot/arm elbow": {"parent": "scarecrow_robot/arm shoulder along", "at": [0.03, -0.29, 0.01], "axis": [0.93866, 0.08558, -0.33405], "range": [-14.0, 130.0]},
+  "scarecrow_robot/arm wrist along": {"parent": "scarecrow_robot/arm elbow", "at": [0.005, -0.25, -0.05], "axis": [0.01961, -0.98039, -0.19608], "range": [-100.0, 100.0]},
+  "scarecrow_robot/arm wrist x": {"parent": "scarecrow_robot/arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "scarecrow_robot/arm wrist y": {"parent": "scarecrow_robot/arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "scarecrow_robot/arm finger 1": {"parent": "scarecrow_robot/arm wrist y", "at": [0.0016, -0.0732, -0.0458], "axis": [0, 0.19612, -0.98058], "range": [-10.0, 90.0], "drives": {"scarecrow_robot/arm finger 1 tip": 1}},
+  "scarecrow_robot/arm finger 1 tip": {"parent": "scarecrow_robot/arm finger 1", "at": [0.0008, -0.0383, -0.0077], "axis": [0, 0.19612, -0.98058], "range": [-10.0, 90.0]},
+  "scarecrow_robot/arm finger 2": {"parent": "scarecrow_robot/arm wrist y", "at": [0.0016, -0.0772, -0.0258], "axis": [0, 0.19612, -0.98058], "range": [-10.0, 90.0], "drives": {"scarecrow_robot/arm finger 2 tip": 1}},
+  "scarecrow_robot/arm finger 2 tip": {"parent": "scarecrow_robot/arm finger 2", "at": [0.0008, -0.0433, -0.0087], "axis": [0, 0.19612, -0.98058], "range": [-10.0, 90.0]},
+  "scarecrow_robot/arm finger 3": {"parent": "scarecrow_robot/arm wrist y", "at": [0.0016, -0.0812, -0.0058], "axis": [0, 0.19612, -0.98058], "range": [-10.0, 90.0], "drives": {"scarecrow_robot/arm finger 3 tip": 1}},
+  "scarecrow_robot/arm finger 3 tip": {"parent": "scarecrow_robot/arm finger 3", "at": [0.0008, -0.0433, -0.0087], "axis": [0, 0.19612, -0.98058], "range": [-10.0, 90.0]},
+  "scarecrow_robot/arm finger 4": {"parent": "scarecrow_robot/arm wrist y", "at": [0.0016, -0.0852, 0.0142], "axis": [0, 0.19612, -0.98058], "range": [-10.0, 90.0], "drives": {"scarecrow_robot/arm finger 4 tip": 1}},
+  "scarecrow_robot/arm finger 4 tip": {"parent": "scarecrow_robot/arm finger 4", "at": [0.0008, -0.0383, -0.0077], "axis": [0, 0.19612, -0.98058], "range": [-10.0, 90.0]},
+  "scarecrow_robot/arm thumb": {"parent": "scarecrow_robot/arm wrist y", "at": [-0.0046, -0.0181, -0.04], "axis": [-0.01279, 0.78834, -0.61511], "range": [-10.0, 75.0]},
+  "scarecrow_robot/fork arm shoulder x": {"parent": "scarecrow_robot/waist y", "at": [-0.27, 0.39, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "scarecrow_robot/fork arm shoulder y": {"parent": "scarecrow_robot/fork arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-12.0, 120.0]},
+  "scarecrow_robot/fork arm shoulder along": {"parent": "scarecrow_robot/fork arm shoulder y", "at": [0, 0, 0], "axis": [-0.10284, -0.99411, 0.03428], "range": [-90.0, 90.0]},
+  "scarecrow_robot/fork arm elbow": {"parent": "scarecrow_robot/fork arm shoulder along", "at": [-0.03, -0.29, 0.01], "axis": [0.93866, -0.08558, 0.33405], "range": [-14.0, 130.0]},
+  "scarecrow_robot/fork arm wrist along": {"parent": "scarecrow_robot/fork arm elbow", "at": [-0.005, -0.25, -0.05], "axis": [-0.01961, -0.98039, -0.19608], "range": [-100.0, 100.0]},
+  "scarecrow_robot/fork arm wrist x": {"parent": "scarecrow_robot/fork arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "scarecrow_robot/fork arm wrist y": {"parent": "scarecrow_robot/fork arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]}
+ },
+ "limbs": {
+  "leg right": {"joints": ["scarecrow_robot/leg hip z right", "scarecrow_robot/leg hip y right", "scarecrow_robot/leg hip x right", "scarecrow_robot/leg knee right", "scarecrow_robot/leg ankle x right", "scarecrow_robot/leg ankle y right"], "tip": {"joint": "scarecrow_robot/leg ankle y right", "at": [0, -0.1, 0]}, "walk": {"home": [-0.14, 0], "sole": 0.055}},
+  "leg left": {"joints": ["scarecrow_robot/leg hip z left", "scarecrow_robot/leg hip y left", "scarecrow_robot/leg hip x left", "scarecrow_robot/leg knee left", "scarecrow_robot/leg ankle x left", "scarecrow_robot/leg ankle y left"], "tip": {"joint": "scarecrow_robot/leg ankle y left", "at": [0, -0.1, 0]}, "walk": {"home": [0.14, 0], "sole": 0.055}},
+  "arm": {"joints": ["scarecrow_robot/arm shoulder x", "scarecrow_robot/arm shoulder y", "scarecrow_robot/arm shoulder along", "scarecrow_robot/arm elbow", "scarecrow_robot/arm wrist along", "scarecrow_robot/arm wrist x", "scarecrow_robot/arm wrist y"], "tip": {"joint": "scarecrow_robot/arm wrist y", "at": [-0.01351, -0.04694, -0.00939]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "arm hand": {"joints": ["scarecrow_robot/arm finger 1", "scarecrow_robot/arm finger 1 tip", "scarecrow_robot/arm finger 2", "scarecrow_robot/arm finger 2 tip", "scarecrow_robot/arm finger 3", "scarecrow_robot/arm finger 3 tip", "scarecrow_robot/arm finger 4", "scarecrow_robot/arm finger 4 tip", "scarecrow_robot/arm thumb"], "tip": {"joint": "scarecrow_robot/arm wrist y", "at": [-0.01351, -0.04694, -0.00939]}, "grip": {"arm": "arm", "out": [0.01961, -0.98039, -0.19608], "up": [0, 0.19612, -0.98058], "in": [-0.99981, -0.01923, -0.00385], "palm": true, "clear": 0.12, "time": 0.45, "fingers": [{"joint": "scarecrow_robot/arm finger 1", "open": 4, "shut": 82, "pads": [{"joint": "scarecrow_robot/arm finger 1", "at": [0.00037, -0.01913, -0.00387], "round": 0.0085}, {"joint": "scarecrow_robot/arm finger 1 tip", "at": [-5e-05, 0, -1e-05], "round": 0.0085}, {"joint": "scarecrow_robot/arm finger 1 tip", "at": [0.00041, -0.023, -0.00461], "round": 0.00765}]}, {"joint": "scarecrow_robot/arm finger 2", "open": 4, "shut": 82, "pads": [{"joint": "scarecrow_robot/arm finger 2", "at": [0.00042, -0.02163, -0.00437], "round": 0.0085}, {"joint": "scarecrow_robot/arm finger 2 tip", "at": [5e-05, 0, 0], "round": 0.0085}, {"joint": "scarecrow_robot/arm finger 2 tip", "at": [0.00057, -0.026, -0.0052], "round": 0.00765}]}, {"joint": "scarecrow_robot/arm finger 3", "open": 4, "shut": 82, "pads": [{"joint": "scarecrow_robot/arm finger 3", "at": [0.00042, -0.02163, -0.00436], "round": 0.0085}, {"joint": "scarecrow_robot/arm finger 3 tip", "at": [5e-05, 0, 0], "round": 0.0085}, {"joint": "scarecrow_robot/arm finger 3 tip", "at": [0.00057, -0.026, -0.0052], "round": 0.00765}]}, {"joint": "scarecrow_robot/arm finger 4", "open": 4, "shut": 82, "pads": [{"joint": "scarecrow_robot/arm finger 4", "at": [0.00037, -0.01913, -0.00386], "round": 0.0085}, {"joint": "scarecrow_robot/arm finger 4 tip", "at": [-5e-05, 0, 1e-05], "round": 0.0085}, {"joint": "scarecrow_robot/arm finger 4 tip", "at": [0.00041, -0.023, -0.00459], "round": 0.00765}]}, {"joint": "scarecrow_robot/arm thumb", "open": 0, "shut": 58, "pads": [{"joint": "scarecrow_robot/arm thumb", "at": [-0.00717, -0.0148, -0.01884], "round": 0.0085}, {"joint": "scarecrow_robot/arm thumb", "at": [-0.01331, -0.02748, -0.03497], "round": 0.0068}]}], "carry": {"at": [-0.18, 1.1, 0.4], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "fork arm": {"joints": ["scarecrow_robot/fork arm shoulder x", "scarecrow_robot/fork arm shoulder y", "scarecrow_robot/fork arm shoulder along", "scarecrow_robot/fork arm elbow", "scarecrow_robot/fork arm wrist along", "scarecrow_robot/fork arm wrist x", "scarecrow_robot/fork arm wrist y"], "tip": {"joint": "scarecrow_robot/fork arm wrist y", "at": [0, 0, 0]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "look": {"joints": ["scarecrow_robot/neck z", "scarecrow_robot/neck x"], "tip": {"joint": "scarecrow_robot/neck y", "at": [0, 0.24, -0.2]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "scarecrow_robot", "joint": "scarecrow_robot"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.4506, "air": 0.4, "phase": [0, 0.5], "lift": 0.0541, "bob": 0.0126, "crouch": 0.027, "lean": 0, "sway": 0.02, "shift": 0.042, "stomp": 0.0108}, {"speed": 0.8, "period": 0.4506, "air": 0.4717, "phase": [0, 0.5], "lift": 0.0722, "bob": 0.0126, "crouch": 0.0459, "lean": 0, "sway": 0.02, "shift": 0.042, "stomp": 0.0108}, {"speed": 1.9, "period": 0.4506, "air": 0.5704, "phase": [0, 0.5], "lift": 0.1173, "bob": 0.0126, "crouch": 0.0824, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0108}], "pivot": {"spin": 2, "period": 0.383, "lift": 0.0541}, "reach": 0.4024, "settle": 0.0496, "square": 0.2, "still": 0.0535, "climb": 0.234, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}, "toe": 14}
+ },
+ "body": {
+  "kneel": {"drop": 0.3},
+  "collapse": {"drop": 0.6, "fall": 0.5, "splay": 0.12}
+ }
+}

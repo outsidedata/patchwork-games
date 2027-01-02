@@ -1,0 +1,32 @@
+{
+ "joints": {
+  "racing_mech": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "racing_mech/leg hip z right": {"parent": "racing_mech", "at": [0.552, 2.806, 0.092], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "racing_mech/leg hip y right": {"parent": "racing_mech/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 25.0]},
+  "racing_mech/leg hip x right": {"parent": "racing_mech/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-85.0, 95.0]},
+  "racing_mech/leg knee right": {"parent": "racing_mech/leg hip x right", "at": [0, -0.828, -0.46], "axis": [-1, 0, 0], "range": [-45.0, 100.0]},
+  "racing_mech/leg hock right": {"parent": "racing_mech/leg knee right", "at": [0, -1.058, 0.92], "axis": [1, 0, 0], "range": [-75.0, 100.0]},
+  "racing_mech/leg ankle x right": {"parent": "racing_mech/leg hock right", "at": [0, -0.69, -0.46], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "racing_mech/leg ankle y right": {"parent": "racing_mech/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-30.0, 30.0]},
+  "racing_mech/leg hip z left": {"parent": "racing_mech", "at": [-0.552, 2.806, 0.092], "axis": [0, -1, 0], "range": [-40.0, 40.0]},
+  "racing_mech/leg hip y left": {"parent": "racing_mech/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-35.0, 25.0]},
+  "racing_mech/leg hip x left": {"parent": "racing_mech/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-85.0, 95.0]},
+  "racing_mech/leg knee left": {"parent": "racing_mech/leg hip x left", "at": [0, -0.828, -0.46], "axis": [-1, 0, 0], "range": [-45.0, 100.0]},
+  "racing_mech/leg hock left": {"parent": "racing_mech/leg knee left", "at": [0, -1.058, 0.92], "axis": [1, 0, 0], "range": [-75.0, 100.0]},
+  "racing_mech/leg ankle x left": {"parent": "racing_mech/leg hock left", "at": [0, -0.69, -0.46], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "racing_mech/leg ankle y left": {"parent": "racing_mech/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-30.0, 30.0]}
+ },
+ "limbs": {
+  "leg right": {"joints": ["racing_mech/leg hip z right", "racing_mech/leg hip y right", "racing_mech/leg hip x right", "racing_mech/leg knee right", "racing_mech/leg hock right", "racing_mech/leg ankle x right", "racing_mech/leg ankle y right"], "tip": {"joint": "racing_mech/leg ankle y right", "at": [0, -0.23, 0]}, "walk": {"home": [-0.552, -0.092], "sole": 0.23}},
+  "leg left": {"joints": ["racing_mech/leg hip z left", "racing_mech/leg hip y left", "racing_mech/leg hip x left", "racing_mech/leg knee left", "racing_mech/leg hock left", "racing_mech/leg ankle x left", "racing_mech/leg ankle y left"], "tip": {"joint": "racing_mech/leg ankle y left", "at": [0, -0.23, 0]}, "walk": {"home": [0.552, -0.092], "sole": 0.23}}
+ },
+ "skins": {
+  "skin": {"item": "racing_mech", "joint": "racing_mech"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.8757, "air": 0.4, "phase": [0, 0.5], "lift": 0.2045, "bob": 0.0477, "crouch": 0.0842, "lean": 0, "sway": 0.02, "shift": 0.1656, "stomp": 0.0409}, {"speed": 5, "period": 0.7362, "air": 0.6, "phase": [0, 0.5], "lift": 0.2727, "bob": 0.0477, "crouch": 0.0842, "lean": 0, "sway": 0.02, "shift": 0.1656, "stomp": 0.0409}, {"speed": 17, "period": 0.2165, "air": 0.6, "phase": [0, 0.5], "lift": 0.4431, "bob": 0.0477, "crouch": 0.0842, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0409}], "pivot": {"spin": 2, "period": 0.7444, "lift": 0.2045}, "reach": 1.5216, "settle": 0.1875, "square": 0.2, "still": 0.104, "climb": 0.7296, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ },
+ "body": {
+  "kneel": {"drop": 1}
+ }
+}

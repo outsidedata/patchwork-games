@@ -1,0 +1,27 @@
+{
+ "joints": {
+  "pallet_loader": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "pallet_loader/head": {"parent": "pallet_loader", "at": [0, 1.1, 0.15], "axis": [0, 1, 0], "range": [-90.0, 90.0]},
+  "pallet_loader/lift carriage": {"parent": "pallet_loader", "at": [0, 0.2, -0.38], "axis": [0, 1, 0], "slide": true, "range": [0, 1.35]},
+  "pallet_loader/front wheel right": {"parent": "pallet_loader", "at": [0.38, 0.2, -0.16], "axis": [-1, 0, 0]},
+  "pallet_loader/front wheel left": {"parent": "pallet_loader", "at": [-0.38, 0.2, -0.16], "axis": [1, 0, 0]},
+  "pallet_loader/back wheel swivel right": {"parent": "pallet_loader", "at": [0.34, 0.36, 0.6], "axis": [0, 1, 0], "range": [-50.0, 50.0]},
+  "pallet_loader/back wheel right": {"parent": "pallet_loader/back wheel swivel right", "at": [0, -0.2, 0], "axis": [-1, 0, 0]},
+  "pallet_loader/back wheel swivel left": {"parent": "pallet_loader", "at": [-0.34, 0.36, 0.6], "axis": [0, -1, 0], "range": [-50.0, 50.0]},
+  "pallet_loader/back wheel left": {"parent": "pallet_loader/back wheel swivel left", "at": [0, -0.2, 0], "axis": [1, 0, 0]}
+ },
+ "limbs": {
+  "lift": {"joints": ["pallet_loader/lift carriage"], "tip": {"joint": "pallet_loader/lift carriage", "at": [0, 0.42, 0]}, "reach": {"speed": 0.6, "spin": 1, "ease": 0.4}},
+  "front wheel right": {"joints": ["pallet_loader/front wheel right"], "tip": {"joint": "pallet_loader/front wheel right", "at": [0, 0, 0]}, "roll": {"radius": 0.2}},
+  "front wheel left": {"joints": ["pallet_loader/front wheel left"], "tip": {"joint": "pallet_loader/front wheel left", "at": [0, 0, 0]}, "roll": {"radius": 0.2}},
+  "back wheel right": {"joints": ["pallet_loader/back wheel swivel right", "pallet_loader/back wheel right"], "tip": {"joint": "pallet_loader/back wheel right", "at": [0, 0, 0]}, "roll": {"radius": 0.16, "turn": 2.5}},
+  "back wheel left": {"joints": ["pallet_loader/back wheel swivel left", "pallet_loader/back wheel left"], "tip": {"joint": "pallet_loader/back wheel left", "at": [0, 0, 0]}, "roll": {"radius": 0.16, "turn": 2.5}},
+  "look": {"joints": ["pallet_loader/head"], "tip": {"joint": "pallet_loader/head", "at": [0, 0.08, -0.45]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "slides": {"item": "pallet_loader", "joint": "pallet_loader"}
+ },
+ "words": {
+  "roll": {"climb": 0.16, "lie": 9}
+ }
+}

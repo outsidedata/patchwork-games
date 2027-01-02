@@ -1,0 +1,58 @@
+{
+ "joints": {
+  "tin_robot": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "tin_robot/waist": {"parent": "tin_robot", "at": [0, 0.84, 0], "axis": [0, 1, 0], "range": [-60.0, 60.0]},
+  "tin_robot/head": {"parent": "tin_robot/waist", "at": [0, 0.6, 0], "axis": [0, 1, 0], "range": [-80.0, 80.0]},
+  "tin_robot/leg hip z right": {"parent": "tin_robot", "at": [0.12, 0.74, 0], "axis": [0, 1, 0], "range": [-45.0, 45.0]},
+  "tin_robot/leg hip y right": {"parent": "tin_robot/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-40.0, 25.0]},
+  "tin_robot/leg hip x right": {"parent": "tin_robot/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "tin_robot/leg knee right": {"parent": "tin_robot/leg hip x right", "at": [0, -0.32, -0.02], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "tin_robot/leg ankle x right": {"parent": "tin_robot/leg knee right", "at": [0, -0.29, 0.02], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "tin_robot/leg ankle y right": {"parent": "tin_robot/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-28.0, 28.0]},
+  "tin_robot/leg hip z left": {"parent": "tin_robot", "at": [-0.12, 0.74, 0], "axis": [0, -1, 0], "range": [-45.0, 45.0]},
+  "tin_robot/leg hip y left": {"parent": "tin_robot/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-40.0, 25.0]},
+  "tin_robot/leg hip x left": {"parent": "tin_robot/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "tin_robot/leg knee left": {"parent": "tin_robot/leg hip x left", "at": [0, -0.32, -0.02], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "tin_robot/leg ankle x left": {"parent": "tin_robot/leg knee left", "at": [0, -0.29, 0.02], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "tin_robot/leg ankle y left": {"parent": "tin_robot/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-28.0, 28.0]},
+  "tin_robot/arm shoulder x right": {"parent": "tin_robot/waist", "at": [0.33, 0.46, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "tin_robot/arm shoulder y right": {"parent": "tin_robot/arm shoulder x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-120.0, 12.0]},
+  "tin_robot/arm shoulder along right": {"parent": "tin_robot/arm shoulder y right", "at": [0, 0, 0], "axis": [0.10647, -0.99368, 0.03549], "range": [-90.0, 90.0]},
+  "tin_robot/arm elbow right": {"parent": "tin_robot/arm shoulder along right", "at": [0.03, -0.28, 0.01], "axis": [0.93906, 0.08875, -0.33211], "range": [-14.0, 130.0]},
+  "tin_robot/arm wrist along right": {"parent": "tin_robot/arm elbow right", "at": [0.005, -0.24, -0.05], "axis": [0.02039, -0.97878, -0.20391], "range": [-100.0, 100.0]},
+  "tin_robot/arm wrist x right": {"parent": "tin_robot/arm wrist along right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "tin_robot/arm wrist y right": {"parent": "tin_robot/arm wrist x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "tin_robot/arm jaw 1 right": {"parent": "tin_robot/arm wrist y right", "at": [-0.0294, -0.03, -0.0062], "axis": [0, -0.20395, 0.97898], "range": [-32.0, 34.0]},
+  "tin_robot/arm jaw 2 right": {"parent": "tin_robot/arm wrist y right", "at": [0.0306, -0.0288, -0.006], "axis": [0, 0.20395, -0.97898], "range": [-32.0, 34.0]},
+  "tin_robot/arm shoulder x left": {"parent": "tin_robot/waist", "at": [-0.33, 0.46, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "tin_robot/arm shoulder y left": {"parent": "tin_robot/arm shoulder x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-120.0, 12.0]},
+  "tin_robot/arm shoulder along left": {"parent": "tin_robot/arm shoulder y left", "at": [0, 0, 0], "axis": [0.10647, 0.99368, -0.03549], "range": [-90.0, 90.0]},
+  "tin_robot/arm elbow left": {"parent": "tin_robot/arm shoulder along left", "at": [-0.03, -0.28, 0.01], "axis": [0.93906, -0.08875, 0.33211], "range": [-14.0, 130.0]},
+  "tin_robot/arm wrist along left": {"parent": "tin_robot/arm elbow left", "at": [-0.005, -0.24, -0.05], "axis": [0.02039, 0.97878, 0.20391], "range": [-100.0, 100.0]},
+  "tin_robot/arm wrist x left": {"parent": "tin_robot/arm wrist along left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "tin_robot/arm wrist y left": {"parent": "tin_robot/arm wrist x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-35.0, 35.0]},
+  "tin_robot/arm jaw 1 left": {"parent": "tin_robot/arm wrist y left", "at": [0.0294, -0.03, -0.0062], "axis": [0, 0.20395, -0.97898], "range": [-32.0, 34.0]},
+  "tin_robot/arm jaw 2 left": {"parent": "tin_robot/arm wrist y left", "at": [-0.0306, -0.0288, -0.006], "axis": [0, -0.20395, 0.97898], "range": [-32.0, 34.0]},
+  "tin_robot/key 1": {"parent": "tin_robot/waist", "at": [0, 0.32, 0.18], "axis": [0, 0, 1]}
+ },
+ "limbs": {
+  "leg right": {"joints": ["tin_robot/leg hip z right", "tin_robot/leg hip y right", "tin_robot/leg hip x right", "tin_robot/leg knee right", "tin_robot/leg ankle x right", "tin_robot/leg ankle y right"], "tip": {"joint": "tin_robot/leg ankle y right", "at": [0, -0.13, 0]}, "walk": {"home": [-0.12, 0], "sole": 0.095}},
+  "leg left": {"joints": ["tin_robot/leg hip z left", "tin_robot/leg hip y left", "tin_robot/leg hip x left", "tin_robot/leg knee left", "tin_robot/leg ankle x left", "tin_robot/leg ankle y left"], "tip": {"joint": "tin_robot/leg ankle y left", "at": [0, -0.13, 0]}, "walk": {"home": [0.12, 0], "sole": 0.095}},
+  "arm right": {"joints": ["tin_robot/arm shoulder x right", "tin_robot/arm shoulder y right", "tin_robot/arm shoulder along right", "tin_robot/arm elbow right", "tin_robot/arm wrist along right", "tin_robot/arm wrist x right", "tin_robot/arm wrist y right"], "tip": {"joint": "tin_robot/arm wrist y right", "at": [0.00281, -0.13507, -0.02814]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "arm right hand": {"joints": ["tin_robot/arm jaw 1 right", "tin_robot/arm jaw 2 right"], "tip": {"joint": "tin_robot/arm wrist y right", "at": [0.00281, -0.13507, -0.02814]}, "grip": {"arm": "arm right", "out": [0.02039, -0.97878, -0.20391], "up": [0, 0.20395, -0.97898], "in": [0.02039, -0.97878, -0.20391], "clear": 0.14, "time": 0.5, "fingers": [{"joint": "tin_robot/arm jaw 1 right", "open": -14, "shut": 30, "pads": [{"joint": "tin_robot/arm jaw 1 right", "at": [0.00284, -0.11153, -0.02329], "round": 0.00525}]}, {"joint": "tin_robot/arm jaw 2 right", "open": -14, "shut": 30, "pads": [{"joint": "tin_robot/arm jaw 2 right", "at": [0.00183, -0.11156, -0.02324], "round": 0.00525}]}], "carry": {"at": [-0.2, 1.05, 0.42], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "arm left": {"joints": ["tin_robot/arm shoulder x left", "tin_robot/arm shoulder y left", "tin_robot/arm shoulder along left", "tin_robot/arm elbow left", "tin_robot/arm wrist along left", "tin_robot/arm wrist x left", "tin_robot/arm wrist y left"], "tip": {"joint": "tin_robot/arm wrist y left", "at": [-0.00281, -0.13507, -0.02814]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "arm left hand": {"joints": ["tin_robot/arm jaw 1 left", "tin_robot/arm jaw 2 left"], "tip": {"joint": "tin_robot/arm wrist y left", "at": [-0.00281, -0.13507, -0.02814]}, "grip": {"arm": "arm left", "out": [-0.02039, -0.97878, -0.20391], "up": [0, 0.20395, -0.97898], "in": [-0.02039, -0.97878, -0.20391], "clear": 0.14, "time": 0.5, "fingers": [{"joint": "tin_robot/arm jaw 1 left", "open": -14, "shut": 30, "pads": [{"joint": "tin_robot/arm jaw 1 left", "at": [-0.00284, -0.11153, -0.02329], "round": 0.00525}]}, {"joint": "tin_robot/arm jaw 2 left", "open": -14, "shut": 30, "pads": [{"joint": "tin_robot/arm jaw 2 left", "at": [-0.00183, -0.11156, -0.02324], "round": 0.00525}]}], "carry": {"at": [0.2, 1.05, 0.42], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "look": {"joints": ["tin_robot/head"], "tip": {"joint": "tin_robot/head", "at": [0, 0.16, -0.2]}, "aim": {"out": [0, 0, -1]}},
+  "key": {"joints": ["tin_robot/key 1"], "tip": {"joint": "tin_robot/key 1", "at": [0, 0, 0.07]}, "spin": {"rate": 1.2}}
+ },
+ "skins": {
+  "skin": {"item": "tin_robot", "joint": "tin_robot"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.4084, "air": 0.4, "phase": [0, 0.5], "lift": 0.0445, "bob": 0.0104, "crouch": 0.0222, "lean": 0, "sway": 0.02, "shift": 0.036, "stomp": 0.0089}, {"speed": 0.8, "period": 0.4084, "air": 0.4791, "phase": [0, 0.5], "lift": 0.0593, "bob": 0.0104, "crouch": 0.0404, "lean": 0, "sway": 0.02, "shift": 0.036, "stomp": 0.0089}, {"speed": 2, "period": 0.3968, "air": 0.5979, "phase": [0, 0.5], "lift": 0.0964, "bob": 0.0104, "crouch": 0.0683, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0089}], "pivot": {"spin": 2, "period": 0.3471, "lift": 0.0445}, "reach": 0.3309, "settle": 0.0408, "square": 0.2, "still": 0.0485, "climb": 0.1924, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}, "toe": 14, "moves": [{"joint": "tin_robot/arm shoulder x right", "ahead": {"leg left": 62.052}}, {"joint": "tin_robot/arm shoulder x left", "ahead": {"leg right": 62.052}}, {"joint": "tin_robot/waist", "ahead": {"leg right": -14.8385, "leg left": 14.8385}}]}
+ },
+ "body": {
+  "kneel": {"drop": 0.18},
+  "collapse": {"drop": 0.4, "fall": 0.5, "splay": 0.08}
+ }
+}

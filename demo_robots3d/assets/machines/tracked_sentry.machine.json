@@ -1,0 +1,40 @@
+{
+ "joints": {
+  "tracked_sentry": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "tracked_sentry/mount": {"parent": "tracked_sentry", "at": [0, 0.5, 0.05], "axis": [0, 1, 0]},
+  "tracked_sentry/cradle": {"parent": "tracked_sentry/mount", "at": [0, 0.36, 0], "axis": [1, 0, 0], "range": [-18.0, 55.0]},
+  "tracked_sentry/track front right": {"parent": "tracked_sentry", "at": [0.43, 0.178, -0.4348], "axis": [-1, 0, 0], "drives": {"tracked_sentry/track roller 1 right": 1.6129, "tracked_sentry/track roller 2 right": 1.6129, "tracked_sentry/track roller 3 right": 1.6129}},
+  "tracked_sentry/track back right": {"parent": "tracked_sentry", "at": [0.43, 0.178, 0.4348], "axis": [-1, 0, 0]},
+  "tracked_sentry/track roller 1 right": {"parent": "tracked_sentry", "at": [0.43, 0.1248, 0.2174], "axis": [-1, 0, 0]},
+  "tracked_sentry/track roller 2 right": {"parent": "tracked_sentry", "at": [0.43, 0.1248, 0], "axis": [-1, 0, 0]},
+  "tracked_sentry/track roller 3 right": {"parent": "tracked_sentry", "at": [0.43, 0.1248, -0.2174], "axis": [-1, 0, 0]},
+  "tracked_sentry/track front shoes right": {"parent": "tracked_sentry", "at": [0.43, 0.178, -0.4348], "axis": [-1, 0, 0], "range": [0.0, 30.0]},
+  "tracked_sentry/track back shoes right": {"parent": "tracked_sentry", "at": [0.43, 0.178, 0.4348], "axis": [-1, 0, 0], "range": [0.0, 30.0]},
+  "tracked_sentry/track top shoes right": {"parent": "tracked_sentry", "at": [0.43, 0.329, 0], "axis": [0, 0, -1], "slide": true, "range": [0, 0.07906]},
+  "tracked_sentry/track under shoes right": {"parent": "tracked_sentry", "at": [0.43, 0.027, 0], "axis": [0, 0, 1], "slide": true, "range": [0, 0.07906]},
+  "tracked_sentry/track front left": {"parent": "tracked_sentry", "at": [-0.43, 0.178, -0.4348], "axis": [1, 0, 0], "drives": {"tracked_sentry/track roller 1 left": 1.6129, "tracked_sentry/track roller 2 left": 1.6129, "tracked_sentry/track roller 3 left": 1.6129}},
+  "tracked_sentry/track back left": {"parent": "tracked_sentry", "at": [-0.43, 0.178, 0.4348], "axis": [1, 0, 0]},
+  "tracked_sentry/track roller 1 left": {"parent": "tracked_sentry", "at": [-0.43, 0.1248, 0.2174], "axis": [1, 0, 0]},
+  "tracked_sentry/track roller 2 left": {"parent": "tracked_sentry", "at": [-0.43, 0.1248, 0], "axis": [1, 0, 0]},
+  "tracked_sentry/track roller 3 left": {"parent": "tracked_sentry", "at": [-0.43, 0.1248, -0.2174], "axis": [1, 0, 0]},
+  "tracked_sentry/track front shoes left": {"parent": "tracked_sentry", "at": [-0.43, 0.178, -0.4348], "axis": [1, 0, 0], "range": [0.0, 30.0]},
+  "tracked_sentry/track back shoes left": {"parent": "tracked_sentry", "at": [-0.43, 0.178, 0.4348], "axis": [1, 0, 0], "range": [0.0, 30.0]},
+  "tracked_sentry/track top shoes left": {"parent": "tracked_sentry", "at": [-0.43, 0.329, 0], "axis": [0, 0, -1], "slide": true, "range": [0, 0.07906]},
+  "tracked_sentry/track under shoes left": {"parent": "tracked_sentry", "at": [-0.43, 0.027, 0], "axis": [0, 0, 1], "slide": true, "range": [0, 0.07906]}
+ },
+ "limbs": {
+  "track front right": {"joints": ["tracked_sentry/track front right"], "tip": {"joint": "tracked_sentry/track front right", "at": [0, 0, -5e-05]}, "roll": {"radius": 0.178}},
+  "track back right": {"joints": ["tracked_sentry/track back right"], "tip": {"joint": "tracked_sentry/track back right", "at": [0, 0, 5e-05]}, "roll": {"radius": 0.178}},
+  "track right": {"joints": ["tracked_sentry/track front shoes right", "tracked_sentry/track back shoes right", "tracked_sentry/track top shoes right", "tracked_sentry/track under shoes right"], "tip": {"joint": "tracked_sentry/track front shoes right", "at": [0, 0, -5e-05]}, "track": {"wheel": "tracked_sentry/track front right", "radius": 0.151, "pitch": 0.07906}},
+  "track front left": {"joints": ["tracked_sentry/track front left"], "tip": {"joint": "tracked_sentry/track front left", "at": [0, 0, -5e-05]}, "roll": {"radius": 0.178}},
+  "track back left": {"joints": ["tracked_sentry/track back left"], "tip": {"joint": "tracked_sentry/track back left", "at": [0, 0, 5e-05]}, "roll": {"radius": 0.178}},
+  "track left": {"joints": ["tracked_sentry/track front shoes left", "tracked_sentry/track back shoes left", "tracked_sentry/track top shoes left", "tracked_sentry/track under shoes left"], "tip": {"joint": "tracked_sentry/track front shoes left", "at": [0, 0, -5e-05]}, "track": {"wheel": "tracked_sentry/track front left", "radius": 0.151, "pitch": 0.07906}},
+  "guns": {"joints": ["tracked_sentry/mount", "tracked_sentry/cradle"], "tip": {"joint": "tracked_sentry/cradle", "at": [0, 0, -0.35]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "slides": {"item": "tracked_sentry", "joint": "tracked_sentry"}
+ },
+ "words": {
+  "roll": {"climb": 0.16, "lie": 9}
+ }
+}

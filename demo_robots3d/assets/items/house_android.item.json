@@ -1,0 +1,731 @@
+{
+ "item": "house_android",
+ "kind": "lowpoly/robots/house_android/house_android",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_grey_mid",
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_dark",
+  "lowpoly_robot_void",
+  "lowpoly_robot_rubber",
+  "lowpoly_robot_glass",
+  "lowpoly_robot_glow_cyan",
+  "lowpoly_robot_porcelain"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "house_android",
+    "bone": "waist",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "chest",
+    "joint": 2,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -25,
+     35
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "neck",
+    "joint": 3,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -75,
+     75
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "head",
+    "joint": 4,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "leg hip z right",
+    "joint": 5,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "leg hip y right",
+    "joint": 6,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "leg hip x right",
+    "joint": 7,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "leg knee right",
+    "joint": 8,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "leg ankle x right",
+    "joint": 9,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "leg ankle y right",
+    "joint": 10,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "leg hip z left",
+    "joint": 11,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "leg hip y left",
+    "joint": 12,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "leg hip x left",
+    "joint": 13,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "leg knee left",
+    "joint": 14,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "leg ankle x left",
+    "joint": 15,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "leg ankle y left",
+    "joint": 16,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm shoulder x right",
+    "joint": 17,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm shoulder y right",
+    "joint": 18,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -120,
+     12
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm shoulder along right",
+    "joint": 19,
+    "axis": [
+     0.11240946501493454,
+     -0.9929552674293518,
+     0.03746982291340828
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm elbow right",
+    "joint": 20,
+    "axis": [
+     0.9372134804725647,
+     0.09342034161090851,
+     -0.33601126074790955
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm wrist along right",
+    "joint": 21,
+    "axis": [
+     0.02123992331326008,
+     -0.9769564867019653,
+     -0.21237924695014954
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm wrist x right",
+    "joint": 22,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm wrist y right",
+    "joint": 23,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 1 right",
+    "joint": 24,
+    "axis": [
+     0,
+     0.2124292403459549,
+     -0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 1 tip right",
+    "joint": 25,
+    "axis": [
+     0,
+     0.2124292403459549,
+     -0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 24,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 2 right",
+    "joint": 26,
+    "axis": [
+     0,
+     0.2124292403459549,
+     -0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 2 tip right",
+    "joint": 27,
+    "axis": [
+     0,
+     0.2124292403459549,
+     -0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 26,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 3 right",
+    "joint": 28,
+    "axis": [
+     0,
+     0.2124292403459549,
+     -0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 3 tip right",
+    "joint": 29,
+    "axis": [
+     0,
+     0.2124292403459549,
+     -0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 28,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 4 right",
+    "joint": 30,
+    "axis": [
+     0,
+     0.2124292403459549,
+     -0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 4 tip right",
+    "joint": 31,
+    "axis": [
+     0,
+     0.2124292403459549,
+     -0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 30,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm thumb right",
+    "joint": 32,
+    "axis": [
+     -0.013859985396265984,
+     0.7984591722488403,
+     -0.6018893718719482
+    ],
+    "range": [
+     -10,
+     75
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm shoulder x left",
+    "joint": 33,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm shoulder y left",
+    "joint": 34,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -120,
+     12
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm shoulder along left",
+    "joint": 35,
+    "axis": [
+     0.11240946501493454,
+     0.9929552674293518,
+     -0.03746982291340828
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm elbow left",
+    "joint": 36,
+    "axis": [
+     0.9372134804725647,
+     -0.09342034161090851,
+     0.33601126074790955
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm wrist along left",
+    "joint": 37,
+    "axis": [
+     0.02123992331326008,
+     0.9769564867019653,
+     0.21237924695014954
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm wrist x left",
+    "joint": 38,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm wrist y left",
+    "joint": 39,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 1 left",
+    "joint": 40,
+    "axis": [
+     0,
+     -0.2124292403459549,
+     0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 1 tip left",
+    "joint": 41,
+    "axis": [
+     0,
+     -0.2124292403459549,
+     0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 40,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 2 left",
+    "joint": 42,
+    "axis": [
+     0,
+     -0.2124292403459549,
+     0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 2 tip left",
+    "joint": 43,
+    "axis": [
+     0,
+     -0.2124292403459549,
+     0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 42,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 3 left",
+    "joint": 44,
+    "axis": [
+     0,
+     -0.2124292403459549,
+     0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 3 tip left",
+    "joint": 45,
+    "axis": [
+     0,
+     -0.2124292403459549,
+     0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 44,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 4 left",
+    "joint": 46,
+    "axis": [
+     0,
+     -0.2124292403459549,
+     0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm finger 4 tip left",
+    "joint": 47,
+    "axis": [
+     0,
+     -0.2124292403459549,
+     0.9771764874458313
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 46,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "house_android",
+    "bone": "arm thumb left",
+    "joint": 48,
+    "axis": [
+     -0.013859985396265984,
+     -0.7984591722488403,
+     0.6018893718719482
+    ],
+    "range": [
+     -10,
+     75
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

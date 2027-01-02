@@ -1,0 +1,644 @@
+{
+ "item": "tree_feller",
+ "kind": "lowpoly/robots/tree_feller/tree_feller",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_grey_mid",
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_chrome",
+  "lowpoly_robot_green_dark",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_dark",
+  "lowpoly_robot_void",
+  "lowpoly_robot_glass",
+  "lowpoly_robot_lamp",
+  "lowpoly_robot_hazard"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "tree_feller",
+    "bone": "leg a hip z right",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg a hip hinge right",
+    "joint": 2,
+    "axis": [
+     -0.5736387968063354,
+     -0.000029999939215485938,
+     -0.8191083073616028
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg a knee right",
+    "joint": 3,
+    "axis": [
+     -0.5736387968063354,
+     -0.000029999939215485938,
+     -0.8191083073616028
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg a ankle x right",
+    "joint": 4,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg a ankle y right",
+    "joint": 5,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg a hip z left",
+    "joint": 6,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg a hip hinge left",
+    "joint": 7,
+    "axis": [
+     -0.5736387968063354,
+     0.000029999939215485938,
+     0.8191083073616028
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg a knee left",
+    "joint": 8,
+    "axis": [
+     -0.5736387968063354,
+     0.000029999939215485938,
+     0.8191083073616028
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg a ankle x left",
+    "joint": 9,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg a ankle y left",
+    "joint": 10,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg b hip z right",
+    "joint": 11,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg b hip hinge right",
+    "joint": 12,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg b knee right",
+    "joint": 13,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg b ankle x right",
+    "joint": 14,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg b ankle y right",
+    "joint": 15,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg b hip z left",
+    "joint": 16,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg b hip hinge left",
+    "joint": 17,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg b knee left",
+    "joint": 18,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg b ankle x left",
+    "joint": 19,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg b ankle y left",
+    "joint": 20,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg c hip z right",
+    "joint": 21,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg c hip hinge right",
+    "joint": 22,
+    "axis": [
+     0.5736387968063354,
+     0.000029999939215485938,
+     -0.8191083073616028
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg c knee right",
+    "joint": 23,
+    "axis": [
+     0.5736387968063354,
+     0.000029999939215485938,
+     -0.8191083073616028
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg c ankle x right",
+    "joint": 24,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg c ankle y right",
+    "joint": 25,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg c hip z left",
+    "joint": 26,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg c hip hinge left",
+    "joint": 27,
+    "axis": [
+     0.5736387968063354,
+     -0.000029999939215485938,
+     0.8191083073616028
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg c knee left",
+    "joint": 28,
+    "axis": [
+     0.5736387968063354,
+     -0.000029999939215485938,
+     0.8191083073616028
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg c ankle x left",
+    "joint": 29,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "leg c ankle y left",
+    "joint": 30,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "boom root z",
+    "joint": 31,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -70,
+     70
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "boom root x",
+    "joint": 32,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "boom elbow",
+    "joint": 33,
+    "axis": [
+     -0.9946304559707642,
+     0.08776004612445831,
+     -0.054850026965141296
+    ],
+    "range": [
+     -70,
+     60
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "boom wrist along",
+    "joint": 34,
+    "axis": [
+     0,
+     -0.5299988985061646,
+     -0.8479982614517212
+    ],
+    "range": [
+     -170,
+     170
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "boom wrist hinge",
+    "joint": 35,
+    "axis": [
+     -0.9946304559707642,
+     0.08776004612445831,
+     -0.054850026965141296
+    ],
+    "range": [
+     -80,
+     80
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "boom blade",
+    "joint": 36,
+    "axis": [
+     0.7626932859420776,
+     -0.5484523177146912,
+     0.3427814543247223
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "grab root z",
+    "joint": 37,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -70,
+     70
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "grab root x",
+    "joint": 38,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "grab elbow",
+    "joint": 39,
+    "axis": [
+     -0.9772304892539978,
+     -0.15512007474899292,
+     0.1447700709104538
+    ],
+    "range": [
+     -70,
+     60
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "grab wrist along",
+    "joint": 40,
+    "axis": [
+     0,
+     -0.6823168396949768,
+     -0.7310566306114197
+    ],
+    "range": [
+     -170,
+     170
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "grab wrist hinge",
+    "joint": 41,
+    "axis": [
+     -0.9772304892539978,
+     -0.15512007474899292,
+     0.1447700709104538
+    ],
+    "range": [
+     -80,
+     80
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "grab jaw 1",
+    "joint": 42,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "grab jaw 2",
+    "joint": 43,
+    "axis": [
+     -0.4999992847442627,
+     -0.6331090927124023,
+     0.5909091830253601
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "tree_feller",
+    "bone": "grab jaw 3",
+    "joint": 44,
+    "axis": [
+     -0.5000022649765015,
+     0.6331128478050232,
+     -0.5909026861190796
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

@@ -1,0 +1,464 @@
+{
+ "item": "deep_diver",
+ "kind": "lowpoly/robots/deep_diver/deep_diver",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_white",
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_copper",
+  "lowpoly_robot_brown",
+  "lowpoly_robot_red",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_dark",
+  "lowpoly_robot_void",
+  "lowpoly_robot_rubber",
+  "lowpoly_robot_glass",
+  "lowpoly_robot_glow_green",
+  "lowpoly_robot_brass"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "deep_diver",
+    "bone": "waist",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "leg hip z right",
+    "joint": 2,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "leg hip y right",
+    "joint": 3,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "leg hip x right",
+    "joint": 4,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "leg knee right",
+    "joint": 5,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "leg ankle x right",
+    "joint": 6,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "leg ankle y right",
+    "joint": 7,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "leg hip z left",
+    "joint": 8,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "leg hip y left",
+    "joint": 9,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "leg hip x left",
+    "joint": 10,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "leg knee left",
+    "joint": 11,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "leg ankle x left",
+    "joint": 12,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "leg ankle y left",
+    "joint": 13,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm shoulder x right",
+    "joint": 14,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm shoulder y right",
+    "joint": 15,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -120,
+     12
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm shoulder along right",
+    "joint": 16,
+    "axis": [
+     0.09330020099878311,
+     -0.9951521754264832,
+     0.031100066378712654
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm elbow right",
+    "joint": 17,
+    "axis": [
+     0.9457336068153381,
+     0.07881029695272446,
+     -0.3152411878108978
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm wrist along right",
+    "joint": 18,
+    "axis": [
+     0.01888004131615162,
+     -0.9818320870399475,
+     -0.18881040811538696
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm wrist x right",
+    "joint": 19,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm wrist y right",
+    "joint": 20,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm jaw 1 right",
+    "joint": 21,
+    "axis": [
+     0,
+     -0.18884925544261932,
+     0.9820061326026917
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm jaw 2 right",
+    "joint": 22,
+    "axis": [
+     0,
+     0.18884925544261932,
+     -0.9820061326026917
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm shoulder x left",
+    "joint": 23,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm shoulder y left",
+    "joint": 24,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -120,
+     12
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm shoulder along left",
+    "joint": 25,
+    "axis": [
+     0.09330020099878311,
+     0.9951521754264832,
+     -0.031100066378712654
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm elbow left",
+    "joint": 26,
+    "axis": [
+     0.9457336068153381,
+     -0.07881029695272446,
+     0.3152411878108978
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm wrist along left",
+    "joint": 27,
+    "axis": [
+     0.01888004131615162,
+     0.9818320870399475,
+     0.18881040811538696
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm wrist x left",
+    "joint": 28,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm wrist y left",
+    "joint": 29,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm jaw 1 left",
+    "joint": 30,
+    "axis": [
+     0,
+     0.18884925544261932,
+     -0.9820061326026917
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "deep_diver",
+    "bone": "arm jaw 2 left",
+    "joint": 31,
+    "axis": [
+     0,
+     -0.18884925544261932,
+     0.9820061326026917
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

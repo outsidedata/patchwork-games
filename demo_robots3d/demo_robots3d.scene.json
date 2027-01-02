@@ -1,0 +1,21 @@
+{
+  "world": {
+    "defs": "robots",
+    "seed": 1,
+    "player": {"deadzone": 0.2, "resolution": 20}
+  },
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666},
+    "scenemanager": {
+      "scenes": {"main": {"file": "main.scene.json", "suspend": true}},
+      "dt": 0.016666666666666666,
+      "entry": "main",
+      "port": 9171
+    },
+    "loader": {},
+    "start": {"slot": 0, "pos": [0, 0, 0], "yaw": 0}
+  },
+  "actors": [{"is": "scenemanager"}],
+  "plugins": ["scenemanager"],
+  "seats": 1
+}

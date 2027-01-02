@@ -1,0 +1,496 @@
+{
+ "item": "tin_robot",
+ "kind": "lowpoly/robots/tin_robot/tin_robot",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_grey_mid",
+  "lowpoly_robot_white",
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_chrome",
+  "lowpoly_robot_red",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_dark",
+  "lowpoly_robot_void",
+  "lowpoly_robot_rubber",
+  "lowpoly_robot_lamp_red",
+  "lowpoly_robot_lamp_green",
+  "lowpoly_robot_sky",
+  "lowpoly_robot_brass",
+  "lowpoly_robot_tin",
+  "lowpoly_robot_enamel_red",
+  "lowpoly_robot_glow_yellow"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "tin_robot",
+    "bone": "waist",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "head",
+    "joint": 2,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -80,
+     80
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "leg hip z right",
+    "joint": 3,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "leg hip y right",
+    "joint": 4,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "leg hip x right",
+    "joint": 5,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "leg knee right",
+    "joint": 6,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "leg ankle x right",
+    "joint": 7,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "leg ankle y right",
+    "joint": 8,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "leg hip z left",
+    "joint": 9,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "leg hip y left",
+    "joint": 10,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "leg hip x left",
+    "joint": 11,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "leg knee left",
+    "joint": 12,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "leg ankle x left",
+    "joint": 13,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "leg ankle y left",
+    "joint": 14,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm shoulder x right",
+    "joint": 15,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm shoulder y right",
+    "joint": 16,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -120,
+     12
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm shoulder along right",
+    "joint": 17,
+    "axis": [
+     0.1064702570438385,
+     -0.9936823844909668,
+     0.03549008443951607
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm elbow right",
+    "joint": 18,
+    "axis": [
+     0.9390566349029541,
+     0.08874967694282532,
+     -0.3321087956428528
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm wrist along right",
+    "joint": 19,
+    "axis": [
+     0.020389946177601814,
+     -0.9787774085998535,
+     -0.20390945672988892
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm wrist x right",
+    "joint": 20,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm wrist y right",
+    "joint": 21,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm jaw 1 right",
+    "joint": 22,
+    "axis": [
+     0,
+     -0.20395027101039886,
+     0.9789813160896301
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm jaw 2 right",
+    "joint": 23,
+    "axis": [
+     0,
+     0.20395027101039886,
+     -0.9789813160896301
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm shoulder x left",
+    "joint": 24,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm shoulder y left",
+    "joint": 25,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -120,
+     12
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm shoulder along left",
+    "joint": 26,
+    "axis": [
+     0.1064702570438385,
+     0.9936823844909668,
+     -0.03549008443951607
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm elbow left",
+    "joint": 27,
+    "axis": [
+     0.9390566349029541,
+     -0.08874967694282532,
+     0.3321087956428528
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm wrist along left",
+    "joint": 28,
+    "axis": [
+     0.020389946177601814,
+     0.9787774085998535,
+     0.20390945672988892
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm wrist x left",
+    "joint": 29,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm wrist y left",
+    "joint": 30,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm jaw 1 left",
+    "joint": 31,
+    "axis": [
+     0,
+     0.20395027101039886,
+     -0.9789813160896301
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "arm jaw 2 left",
+    "joint": 32,
+    "axis": [
+     0,
+     -0.20395027101039886,
+     0.9789813160896301
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "tin_robot",
+    "bone": "key 1",
+    "joint": 33,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

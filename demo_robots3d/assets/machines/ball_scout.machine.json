@@ -1,0 +1,18 @@
+{
+ "joints": {
+  "ball_scout": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "ball_scout/neck": {"parent": "ball_scout", "at": [0, 0.64, 0], "axis": [0, 1, 0]},
+  "ball_scout/head": {"parent": "ball_scout/neck", "at": [0, 0.16, 0], "axis": [1, 0, 0], "range": [-30.0, 30.0]},
+  "ball_scout/ball": {"parent": "ball_scout", "at": [0, 0.3, 0], "axis": [-1, 0, 0]}
+ },
+ "limbs": {
+  "ball": {"joints": ["ball_scout/ball"], "tip": {"joint": "ball_scout/ball", "at": [0, 0, 0]}, "roll": {"radius": 0.3}},
+  "look": {"joints": ["ball_scout/neck", "ball_scout/head"], "tip": {"joint": "ball_scout/head", "at": [0, 0.05, -0.3]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "ball_scout", "joint": "ball_scout"}
+ },
+ "words": {
+  "roll": {"climb": 0.14, "lie": 7}
+ }
+}

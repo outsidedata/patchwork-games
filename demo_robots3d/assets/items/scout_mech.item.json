@@ -1,0 +1,268 @@
+{
+ "item": "scout_mech",
+ "kind": "lowpoly/robots/scout_mech/scout_mech",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_grey_mid",
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_chrome",
+  "lowpoly_robot_olive",
+  "lowpoly_robot_green_dark",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_dark",
+  "lowpoly_robot_void",
+  "lowpoly_robot_glass",
+  "lowpoly_robot_glow_orange",
+  "lowpoly_robot_lamp",
+  "lowpoly_robot_lamp_red"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "scout_mech",
+    "bone": "turn",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -120,
+     120
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "gun mount right",
+    "joint": 2,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -25,
+     40
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "gun mount left",
+    "joint": 3,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -25,
+     40
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg hip z right",
+    "joint": 4,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -40,
+     40
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg hip y right",
+    "joint": 5,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -35,
+     25
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg hip x right",
+    "joint": 6,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -85,
+     95
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg knee right",
+    "joint": 7,
+    "axis": [
+     -0.9989434480667114,
+     -0.04478015750646591,
+     -0.010330035351216793
+    ],
+    "range": [
+     -45,
+     100
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg hock right",
+    "joint": 8,
+    "axis": [
+     0.9993911981582642,
+     0.034840039908885956,
+     -0.0018300021765753627
+    ],
+    "range": [
+     -75,
+     100
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg ankle x right",
+    "joint": 9,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg ankle y right",
+    "joint": 10,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg hip z left",
+    "joint": 11,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -40,
+     40
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg hip y left",
+    "joint": 12,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -35,
+     25
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg hip x left",
+    "joint": 13,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -85,
+     95
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg knee left",
+    "joint": 14,
+    "axis": [
+     -0.9989434480667114,
+     0.04478015750646591,
+     0.010330035351216793
+    ],
+    "range": [
+     -45,
+     100
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg hock left",
+    "joint": 15,
+    "axis": [
+     0.9993911981582642,
+     -0.034840039908885956,
+     0.0018300021765753627
+    ],
+    "range": [
+     -75,
+     100
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg ankle x left",
+    "joint": 16,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "scout_mech",
+    "bone": "leg ankle y left",
+    "joint": 17,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -30,
+     30
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

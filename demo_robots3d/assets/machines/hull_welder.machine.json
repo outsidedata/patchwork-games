@@ -1,0 +1,58 @@
+{
+ "joints": {
+  "hull_welder": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "hull_welder/leg a hip z right": {"parent": "hull_welder", "at": [0.2, 0.42, -0.24], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "hull_welder/leg a hip hinge right": {"parent": "hull_welder/leg a hip z right", "at": [0, 0, 0], "axis": [-0.61567, -2e-05, -0.788], "range": [-50.0, 50.0]},
+  "hull_welder/leg a knee right": {"parent": "hull_welder/leg a hip hinge right", "at": [0.182, 0.1, -0.1422], "axis": [-0.61567, -2e-05, -0.788], "range": [-60.0, 70.0]},
+  "hull_welder/leg a ankle x right": {"parent": "hull_welder/leg a knee right", "at": [0.149, -0.45, -0.1164], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "hull_welder/leg a ankle y right": {"parent": "hull_welder/leg a ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "hull_welder/leg a hip z left": {"parent": "hull_welder", "at": [-0.2, 0.42, -0.24], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "hull_welder/leg a hip hinge left": {"parent": "hull_welder/leg a hip z left", "at": [0, 0, 0], "axis": [-0.61567, 2e-05, 0.788], "range": [-50.0, 50.0]},
+  "hull_welder/leg a knee left": {"parent": "hull_welder/leg a hip hinge left", "at": [-0.182, 0.1, -0.1422], "axis": [-0.61567, 2e-05, 0.788], "range": [-60.0, 70.0]},
+  "hull_welder/leg a ankle x left": {"parent": "hull_welder/leg a knee left", "at": [-0.149, -0.45, -0.1164], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "hull_welder/leg a ankle y left": {"parent": "hull_welder/leg a ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-45.0, 45.0]},
+  "hull_welder/leg b hip z right": {"parent": "hull_welder", "at": [0.2, 0.42, 0], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "hull_welder/leg b hip hinge right": {"parent": "hull_welder/leg b hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-50.0, 50.0]},
+  "hull_welder/leg b knee right": {"parent": "hull_welder/leg b hip hinge right", "at": [0.231, 0.1, 0], "axis": [0, 0, -1], "range": [-60.0, 70.0]},
+  "hull_welder/leg b ankle x right": {"parent": "hull_welder/leg b knee right", "at": [0.189, -0.45, 0], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "hull_welder/leg b ankle y right": {"parent": "hull_welder/leg b ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "hull_welder/leg b hip z left": {"parent": "hull_welder", "at": [-0.2, 0.42, 0], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "hull_welder/leg b hip hinge left": {"parent": "hull_welder/leg b hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-50.0, 50.0]},
+  "hull_welder/leg b knee left": {"parent": "hull_welder/leg b hip hinge left", "at": [-0.231, 0.1, 0], "axis": [0, 0, 1], "range": [-60.0, 70.0]},
+  "hull_welder/leg b ankle x left": {"parent": "hull_welder/leg b knee left", "at": [-0.189, -0.45, 0], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "hull_welder/leg b ankle y left": {"parent": "hull_welder/leg b ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-45.0, 45.0]},
+  "hull_welder/leg c hip z right": {"parent": "hull_welder", "at": [0.2, 0.42, 0.24], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "hull_welder/leg c hip hinge right": {"parent": "hull_welder/leg c hip z right", "at": [0, 0, 0], "axis": [0.61567, 2e-05, -0.788], "range": [-50.0, 50.0]},
+  "hull_welder/leg c knee right": {"parent": "hull_welder/leg c hip hinge right", "at": [0.182, 0.1, 0.1422], "axis": [0.61567, 2e-05, -0.788], "range": [-60.0, 70.0]},
+  "hull_welder/leg c ankle x right": {"parent": "hull_welder/leg c knee right", "at": [0.149, -0.45, 0.1164], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "hull_welder/leg c ankle y right": {"parent": "hull_welder/leg c ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "hull_welder/leg c hip z left": {"parent": "hull_welder", "at": [-0.2, 0.42, 0.24], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "hull_welder/leg c hip hinge left": {"parent": "hull_welder/leg c hip z left", "at": [0, 0, 0], "axis": [0.61567, -2e-05, 0.788], "range": [-50.0, 50.0]},
+  "hull_welder/leg c knee left": {"parent": "hull_welder/leg c hip hinge left", "at": [-0.182, 0.1, 0.1422], "axis": [0.61567, -2e-05, 0.788], "range": [-60.0, 70.0]},
+  "hull_welder/leg c ankle x left": {"parent": "hull_welder/leg c knee left", "at": [-0.149, -0.45, 0.1164], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "hull_welder/leg c ankle y left": {"parent": "hull_welder/leg c ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-45.0, 45.0]},
+  "hull_welder/arm root z": {"parent": "hull_welder", "at": [0, 0.56, 0.16], "axis": [0, 1, 0], "range": [-170.0, 170.0]},
+  "hull_welder/arm root x": {"parent": "hull_welder/arm root z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-90.0, 60.0]},
+  "hull_welder/arm elbow": {"parent": "hull_welder/arm root x", "at": [0, 0.24, 0.18], "axis": [-1, 0, 0], "range": [-100.0, 60.0]},
+  "hull_welder/arm wrist along": {"parent": "hull_welder/arm elbow", "at": [0, 0.04, -0.4], "axis": [0, 0.0995, -0.99504], "range": [-170.0, 170.0]},
+  "hull_welder/arm wrist hinge": {"parent": "hull_welder/arm wrist along", "at": [0, 0, 0], "axis": [-1, 0, 0], "range": [-90.0, 90.0]}
+ },
+ "limbs": {
+  "leg a right": {"joints": ["hull_welder/leg a hip z right", "hull_welder/leg a hip hinge right", "hull_welder/leg a knee right", "hull_welder/leg a ankle x right", "hull_welder/leg a ankle y right"], "tip": {"joint": "hull_welder/leg a ankle y right", "at": [0, -0.07, 0]}, "walk": {"home": [-0.531, 0.4986], "sole": 0.055}},
+  "leg a left": {"joints": ["hull_welder/leg a hip z left", "hull_welder/leg a hip hinge left", "hull_welder/leg a knee left", "hull_welder/leg a ankle x left", "hull_welder/leg a ankle y left"], "tip": {"joint": "hull_welder/leg a ankle y left", "at": [0, -0.07, 0]}, "walk": {"home": [0.531, 0.4986], "sole": 0.055}},
+  "leg b right": {"joints": ["hull_welder/leg b hip z right", "hull_welder/leg b hip hinge right", "hull_welder/leg b knee right", "hull_welder/leg b ankle x right", "hull_welder/leg b ankle y right"], "tip": {"joint": "hull_welder/leg b ankle y right", "at": [0, -0.07, 0]}, "walk": {"home": [-0.62, 0], "sole": 0.055}},
+  "leg b left": {"joints": ["hull_welder/leg b hip z left", "hull_welder/leg b hip hinge left", "hull_welder/leg b knee left", "hull_welder/leg b ankle x left", "hull_welder/leg b ankle y left"], "tip": {"joint": "hull_welder/leg b ankle y left", "at": [0, -0.07, 0]}, "walk": {"home": [0.62, 0], "sole": 0.055}},
+  "leg c right": {"joints": ["hull_welder/leg c hip z right", "hull_welder/leg c hip hinge right", "hull_welder/leg c knee right", "hull_welder/leg c ankle x right", "hull_welder/leg c ankle y right"], "tip": {"joint": "hull_welder/leg c ankle y right", "at": [0, -0.07, 0]}, "walk": {"home": [-0.531, -0.4986], "sole": 0.055}},
+  "leg c left": {"joints": ["hull_welder/leg c hip z left", "hull_welder/leg c hip hinge left", "hull_welder/leg c knee left", "hull_welder/leg c ankle x left", "hull_welder/leg c ankle y left"], "tip": {"joint": "hull_welder/leg c ankle y left", "at": [0, -0.07, 0]}, "walk": {"home": [0.531, -0.4986], "sole": 0.055}},
+  "arm": {"joints": ["hull_welder/arm root z", "hull_welder/arm root x", "hull_welder/arm elbow", "hull_welder/arm wrist along", "hull_welder/arm wrist hinge"], "tip": {"joint": "hull_welder/arm wrist hinge", "at": [0, 0.01393, -0.13931]}, "reach": {"speed": 1.2, "spin": 5, "ease": 0.3}}
+ },
+ "skins": {
+  "skin": {"item": "hull_welder", "joint": "hull_welder"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.4269, "air": 0.42, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.0486, "bob": 0.0113, "crouch": 0.0126, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0097}, {"speed": 0.8, "period": 0.1657, "air": 0.4314, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.0648, "bob": 0.0113, "crouch": 0.0126, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0097}, {"speed": 2, "period": 0.1066, "air": 0.4484, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.1053, "bob": 0.0113, "crouch": 0.0126, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0097}], "pivot": {"spin": 2, "period": 0.3628, "lift": 0.0486}, "reach": 0.1627, "settle": 0.0445, "square": 0.2, "still": 0.0507, "climb": 0.1092, "tilt": 1, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ },
+ "body": {
+  "collapse": {"drop": 0.25, "fall": 0.4, "splay": 0.08}
+ }
+}

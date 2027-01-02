@@ -1,0 +1,56 @@
+{
+ "joints": {
+  "cave_spider": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "cave_spider/leg a hip right": {"parent": "cave_spider", "at": [0.2, 0.58, -0.3], "axis": [0, 1, 0], "range": [-38.0, 38.0]},
+  "cave_spider/leg a thigh right": {"parent": "cave_spider/leg a hip right", "at": [0.0616, 0.02, -0.0788], "axis": [0.78779, 0.00043, 0.61594], "range": [-45.0, 45.0]},
+  "cave_spider/leg a knee right": {"parent": "cave_spider/leg a thigh right", "at": [0.2339, 0.35, -0.2994], "axis": [-0.78807, 6e-05, -0.61559], "range": [-60.0, 60.0]},
+  "cave_spider/leg a shin right": {"parent": "cave_spider/leg a knee right", "at": [0.2093, -0.53, -0.268], "axis": [-0.78838, -0.00026, -0.61518], "range": [-45.0, 45.0]},
+  "cave_spider/leg a hip left": {"parent": "cave_spider", "at": [-0.2, 0.58, -0.3], "axis": [0, -1, 0], "range": [-38.0, 38.0]},
+  "cave_spider/leg a thigh left": {"parent": "cave_spider/leg a hip left", "at": [-0.0616, 0.02, -0.0788], "axis": [0.78779, -0.00043, -0.61594], "range": [-45.0, 45.0]},
+  "cave_spider/leg a knee left": {"parent": "cave_spider/leg a thigh left", "at": [-0.2339, 0.35, -0.2994], "axis": [-0.78807, -6e-05, 0.61559], "range": [-60.0, 60.0]},
+  "cave_spider/leg a shin left": {"parent": "cave_spider/leg a knee left", "at": [-0.2093, -0.53, -0.268], "axis": [-0.78838, 0.00026, 0.61518], "range": [-45.0, 45.0]},
+  "cave_spider/leg b hip right": {"parent": "cave_spider", "at": [0.2, 0.58, -0.17], "axis": [0, 1, 0], "range": [-38.0, 38.0]},
+  "cave_spider/leg b thigh right": {"parent": "cave_spider/leg b hip right", "at": [0.0999, 0.02, -0.0324], "axis": [0.30835, 0.00087, 0.95127], "range": [-45.0, 45.0]},
+  "cave_spider/leg b knee right": {"parent": "cave_spider/leg b thigh right", "at": [0.3794, 0.35, -0.1233], "axis": [-0.30911, 4e-05, -0.95103], "range": [-60.0, 60.0]},
+  "cave_spider/leg b shin right": {"parent": "cave_spider/leg b knee right", "at": [0.3396, -0.53, -0.1104], "axis": [-0.30935, -0.00014, -0.95095], "range": [-45.0, 45.0]},
+  "cave_spider/leg b hip left": {"parent": "cave_spider", "at": [-0.2, 0.58, -0.17], "axis": [0, -1, 0], "range": [-38.0, 38.0]},
+  "cave_spider/leg b thigh left": {"parent": "cave_spider/leg b hip left", "at": [-0.0999, 0.02, -0.0324], "axis": [0.30835, -0.00087, -0.95127], "range": [-45.0, 45.0]},
+  "cave_spider/leg b knee left": {"parent": "cave_spider/leg b thigh left", "at": [-0.3794, 0.35, -0.1233], "axis": [-0.30911, -4e-05, 0.95103], "range": [-60.0, 60.0]},
+  "cave_spider/leg b shin left": {"parent": "cave_spider/leg b knee left", "at": [-0.3396, -0.53, -0.1104], "axis": [-0.30935, 0.00014, 0.95095], "range": [-45.0, 45.0]},
+  "cave_spider/leg c hip right": {"parent": "cave_spider", "at": [0.2, 0.58, -0.04], "axis": [0, 1, 0], "range": [-38.0, 38.0]},
+  "cave_spider/leg c thigh right": {"parent": "cave_spider/leg c hip right", "at": [0.1009, 0.02, 0.0289], "axis": [-0.27527, -0.00045, 0.96137], "range": [-45.0, 45.0]},
+  "cave_spider/leg c knee right": {"parent": "cave_spider/leg c thigh right", "at": [0.3836, 0.35, 0.11], "axis": [0.27566, -2e-05, -0.96125], "range": [-60.0, 60.0]},
+  "cave_spider/leg c shin right": {"parent": "cave_spider/leg c knee right", "at": [0.3431, -0.53, 0.0984], "axis": [0.27556, -9e-05, -0.96128], "range": [-45.0, 45.0]},
+  "cave_spider/leg c hip left": {"parent": "cave_spider", "at": [-0.2, 0.58, -0.04], "axis": [0, -1, 0], "range": [-38.0, 38.0]},
+  "cave_spider/leg c thigh left": {"parent": "cave_spider/leg c hip left", "at": [-0.1009, 0.02, 0.0289], "axis": [-0.27527, 0.00045, -0.96137], "range": [-45.0, 45.0]},
+  "cave_spider/leg c knee left": {"parent": "cave_spider/leg c thigh left", "at": [-0.3836, 0.35, 0.11], "axis": [0.27566, 2e-05, 0.96125], "range": [-60.0, 60.0]},
+  "cave_spider/leg c shin left": {"parent": "cave_spider/leg c knee left", "at": [-0.3431, -0.53, 0.0984], "axis": [0.27556, 9e-05, 0.96128], "range": [-45.0, 45.0]},
+  "cave_spider/leg d hip right": {"parent": "cave_spider", "at": [0.2, 0.58, 0.09], "axis": [0, 1, 0], "range": [-38.0, 38.0]},
+  "cave_spider/leg d thigh right": {"parent": "cave_spider/leg d hip right", "at": [0.0707, 0.02, 0.0843], "axis": [-0.76626, 0.00044, 0.64253], "range": [-45.0, 45.0]},
+  "cave_spider/leg d knee right": {"parent": "cave_spider/leg d thigh right", "at": [0.2687, 0.35, 0.3202], "axis": [0.76603, -2e-05, -0.6428], "range": [-60.0, 60.0]},
+  "cave_spider/leg d shin right": {"parent": "cave_spider/leg d knee right", "at": [0.2404, -0.53, 0.2865], "axis": [0.76615, 0.00012, -0.64266], "range": [-45.0, 45.0]},
+  "cave_spider/leg d hip left": {"parent": "cave_spider", "at": [-0.2, 0.58, 0.09], "axis": [0, -1, 0], "range": [-38.0, 38.0]},
+  "cave_spider/leg d thigh left": {"parent": "cave_spider/leg d hip left", "at": [-0.0707, 0.02, 0.0843], "axis": [-0.76626, -0.00044, -0.64253], "range": [-45.0, 45.0]},
+  "cave_spider/leg d knee left": {"parent": "cave_spider/leg d thigh left", "at": [-0.2687, 0.35, 0.3202], "axis": [0.76603, 2e-05, 0.6428], "range": [-60.0, 60.0]},
+  "cave_spider/leg d shin left": {"parent": "cave_spider/leg d knee left", "at": [-0.2404, -0.53, 0.2865], "axis": [0.76615, -0.00012, 0.64266], "range": [-45.0, 45.0]}
+ },
+ "limbs": {
+  "leg a right": {"joints": ["cave_spider/leg a hip right", "cave_spider/leg a thigh right", "cave_spider/leg a knee right", "cave_spider/leg a shin right"], "tip": {"joint": "cave_spider/leg a shin right", "at": [0.0493, -0.42, -0.063]}, "walk": {"home": [-0.7541, 1.0092]}},
+  "leg a left": {"joints": ["cave_spider/leg a hip left", "cave_spider/leg a thigh left", "cave_spider/leg a knee left", "cave_spider/leg a shin left"], "tip": {"joint": "cave_spider/leg a shin left", "at": [-0.0493, -0.42, -0.063]}, "walk": {"home": [0.7541, 1.0092]}},
+  "leg b right": {"joints": ["cave_spider/leg b hip right", "cave_spider/leg b thigh right", "cave_spider/leg b knee right", "cave_spider/leg b shin right"], "tip": {"joint": "cave_spider/leg b shin right", "at": [0.0798, -0.42, -0.0259]}, "walk": {"home": [-1.0987, 0.462]}},
+  "leg b left": {"joints": ["cave_spider/leg b hip left", "cave_spider/leg b thigh left", "cave_spider/leg b knee left", "cave_spider/leg b shin left"], "tip": {"joint": "cave_spider/leg b shin left", "at": [-0.0798, -0.42, -0.0259]}, "walk": {"home": [1.0987, 0.462]}},
+  "leg c right": {"joints": ["cave_spider/leg c hip right", "cave_spider/leg c thigh right", "cave_spider/leg c knee right", "cave_spider/leg c shin right"], "tip": {"joint": "cave_spider/leg c shin right", "at": [0.0808, -0.42, 0.0232]}, "walk": {"home": [-1.1084, -0.2205]}},
+  "leg c left": {"joints": ["cave_spider/leg c hip left", "cave_spider/leg c thigh left", "cave_spider/leg c knee left", "cave_spider/leg c shin left"], "tip": {"joint": "cave_spider/leg c shin left", "at": [-0.0808, -0.42, 0.0232]}, "walk": {"home": [1.1084, -0.2205]}},
+  "leg d right": {"joints": ["cave_spider/leg d hip right", "cave_spider/leg d thigh right", "cave_spider/leg d knee right", "cave_spider/leg d shin right"], "tip": {"joint": "cave_spider/leg d shin right", "at": [0.0566, -0.42, 0.0674]}, "walk": {"home": [-0.8364, -0.8484]}},
+  "leg d left": {"joints": ["cave_spider/leg d hip left", "cave_spider/leg d thigh left", "cave_spider/leg d knee left", "cave_spider/leg d shin left"], "tip": {"joint": "cave_spider/leg d shin left", "at": [-0.0566, -0.42, 0.0674]}, "walk": {"home": [0.8364, -0.8484]}}
+ },
+ "skins": {
+  "skin": {"item": "cave_spider", "joint": "cave_spider"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.6141, "air": 0.42, "phase": [0, 0.5, 0.5, 0, 0, 0.5, 0.5, 0], "lift": 0.1006, "bob": 0.0235, "crouch": 0.0174, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0201}, {"speed": 1.2, "period": 0.2339, "air": 0.4318, "phase": [0, 0.5, 0.5, 0, 0, 0.5, 0.5, 0], "lift": 0.1341, "bob": 0.0235, "crouch": 0.0174, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0201}, {"speed": 3.5, "period": 0.1269, "air": 0.45, "phase": [0, 0.5, 0.5, 0, 0, 0.5, 0.5, 0], "lift": 0.2179, "bob": 0.0235, "crouch": 0.0174, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0201}], "pivot": {"spin": 2, "period": 0.5219, "lift": 0.1006}, "reach": 0.3366, "settle": 0.0922, "square": 0.2, "still": 0.0729, "climb": 0.1508, "tilt": 1, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ },
+ "body": {
+  "collapse": {"drop": 0.4, "fall": 0.5, "splay": 0.15}
+ }
+}

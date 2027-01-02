@@ -1,0 +1,22 @@
+{
+ "joints": {
+  "hopping_lamp": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "hopping_lamp/neck z": {"parent": "hopping_lamp", "at": [0, 0.46, 0.02], "axis": [0, 1, 0], "range": [-60.0, 60.0]},
+  "hopping_lamp/neck x": {"parent": "hopping_lamp/neck z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-50.0, 50.0]},
+  "hopping_lamp/leg hip y": {"parent": "hopping_lamp", "at": [0, 0.45, 0.02], "axis": [0, 0, -1], "range": [-25.0, 25.0]},
+  "hopping_lamp/leg hip x": {"parent": "hopping_lamp/leg hip y", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-70.0, 70.0]},
+  "hopping_lamp/leg knee": {"parent": "hopping_lamp/leg hip x", "at": [0, -0.21, 0.12], "axis": [1, 0, 0], "range": [-70.0, 80.0]},
+  "hopping_lamp/leg ankle x": {"parent": "hopping_lamp/leg knee", "at": [0, -0.2, -0.14], "axis": [1, 0, 0], "range": [-70.0, 70.0]},
+  "hopping_lamp/leg ankle y": {"parent": "hopping_lamp/leg ankle x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-30.0, 30.0]}
+ },
+ "limbs": {
+  "leg": {"joints": ["hopping_lamp/leg hip y", "hopping_lamp/leg hip x", "hopping_lamp/leg knee", "hopping_lamp/leg ankle x", "hopping_lamp/leg ankle y"], "tip": {"joint": "hopping_lamp/leg ankle y", "at": [0, -0.04, 0]}, "walk": {"home": [0, 0], "sole": 0.095}},
+  "look": {"joints": ["hopping_lamp/neck z", "hopping_lamp/neck x"], "tip": {"joint": "hopping_lamp/neck x", "at": [0, -0.06, -0.32]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "hopping_lamp", "joint": "hopping_lamp"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.344, "air": 0.6, "phase": [0], "lift": 0.0316, "bob": 0.0074, "crouch": 0.0135, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0063, "rise": 0}, {"speed": 0.5, "period": 0.344, "air": 0.6, "phase": [0], "lift": 0.0421, "bob": 0.0074, "crouch": 0.0135, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0063, "rise": 0.0505}, {"speed": 1.2, "period": 0.344, "air": 0.6, "phase": [0], "lift": 0.0684, "bob": 0.0074, "crouch": 0.0135, "lean": 0.06, "sway": 0, "shift": 0, "stomp": 0.0063, "rise": 0.0821}], "pivot": {"spin": 2, "period": 0.2924, "lift": 0.0316}, "reach": 0.2134, "settle": 0.0289, "square": 0.2, "still": 0.0409, "climb": 0.117, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ }
+}

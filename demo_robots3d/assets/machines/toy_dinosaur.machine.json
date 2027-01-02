@@ -1,0 +1,47 @@
+{
+ "joints": {
+  "toy_dinosaur": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "toy_dinosaur/neck z": {"parent": "toy_dinosaur", "at": [0, 0.42, -0.08], "axis": [0, 1, 0], "range": [-50.0, 50.0]},
+  "toy_dinosaur/neck x": {"parent": "toy_dinosaur/neck z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-25.0, 25.0]},
+  "toy_dinosaur/jaw": {"parent": "toy_dinosaur/neck x", "at": [0, 0.055, -0.07], "axis": [1, 0, 0], "range": [-32.0, 0.0]},
+  "toy_dinosaur/leg hip z right": {"parent": "toy_dinosaur", "at": [0.08, 0.3, 0], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "toy_dinosaur/leg hip y right": {"parent": "toy_dinosaur/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 25.0]},
+  "toy_dinosaur/leg hip x right": {"parent": "toy_dinosaur/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-85.0, 95.0]},
+  "toy_dinosaur/leg knee right": {"parent": "toy_dinosaur/leg hip x right", "at": [0, -0.09, -0.035], "axis": [-1, 0, 0], "range": [-45.0, 100.0]},
+  "toy_dinosaur/leg hock right": {"parent": "toy_dinosaur/leg knee right", "at": [0, -0.11, 0.075], "axis": [1, 0, 0], "range": [-75.0, 100.0]},
+  "toy_dinosaur/leg ankle x right": {"parent": "toy_dinosaur/leg hock right", "at": [0, -0.065, -0.04], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "toy_dinosaur/leg ankle y right": {"parent": "toy_dinosaur/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-30.0, 30.0]},
+  "toy_dinosaur/leg hip z left": {"parent": "toy_dinosaur", "at": [-0.08, 0.3, 0], "axis": [0, -1, 0], "range": [-40.0, 40.0]},
+  "toy_dinosaur/leg hip y left": {"parent": "toy_dinosaur/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-35.0, 25.0]},
+  "toy_dinosaur/leg hip x left": {"parent": "toy_dinosaur/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-85.0, 95.0]},
+  "toy_dinosaur/leg knee left": {"parent": "toy_dinosaur/leg hip x left", "at": [0, -0.09, -0.035], "axis": [-1, 0, 0], "range": [-45.0, 100.0]},
+  "toy_dinosaur/leg hock left": {"parent": "toy_dinosaur/leg knee left", "at": [0, -0.11, 0.075], "axis": [1, 0, 0], "range": [-75.0, 100.0]},
+  "toy_dinosaur/leg ankle x left": {"parent": "toy_dinosaur/leg hock left", "at": [0, -0.065, -0.04], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "toy_dinosaur/leg ankle y left": {"parent": "toy_dinosaur/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-30.0, 30.0]},
+  "toy_dinosaur/arm shoulder x right": {"parent": "toy_dinosaur", "at": [0.07, 0.37, -0.08], "axis": [1, 0, 0], "range": [-50.0, 70.0]},
+  "toy_dinosaur/arm shoulder y right": {"parent": "toy_dinosaur/arm shoulder x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-30.0, 20.0]},
+  "toy_dinosaur/arm elbow right": {"parent": "toy_dinosaur/arm shoulder y right", "at": [0.01, -0.04, -0.03], "axis": [0.9477, 0.30571, -0.09171], "range": [-40.0, 60.0]},
+  "toy_dinosaur/arm jaw 1 right": {"parent": "toy_dinosaur/arm elbow right", "at": [-0.0118, 0.0057, -0.04005], "axis": [0, -0.98995, -0.14142], "range": [-32.0, 34.0]},
+  "toy_dinosaur/arm jaw 2 right": {"parent": "toy_dinosaur/arm elbow right", "at": [0.0001, 0.00595, -0.0417], "axis": [0, 0.98995, 0.14142], "range": [-32.0, 34.0]},
+  "toy_dinosaur/arm shoulder x left": {"parent": "toy_dinosaur", "at": [-0.07, 0.37, -0.08], "axis": [1, 0, 0], "range": [-50.0, 70.0]},
+  "toy_dinosaur/arm shoulder y left": {"parent": "toy_dinosaur/arm shoulder x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-30.0, 20.0]},
+  "toy_dinosaur/arm elbow left": {"parent": "toy_dinosaur/arm shoulder y left", "at": [-0.01, -0.04, -0.03], "axis": [0.9477, -0.30571, 0.09171], "range": [-40.0, 60.0]},
+  "toy_dinosaur/arm jaw 1 left": {"parent": "toy_dinosaur/arm elbow left", "at": [0.0118, 0.0057, -0.04005], "axis": [0, 0.98995, 0.14142], "range": [-32.0, 34.0]},
+  "toy_dinosaur/arm jaw 2 left": {"parent": "toy_dinosaur/arm elbow left", "at": [-0.0001, 0.00595, -0.0417], "axis": [0, -0.98995, -0.14142], "range": [-32.0, 34.0]},
+  "toy_dinosaur/tail root": {"parent": "toy_dinosaur", "at": [0, 0.3, 0.1], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "toy_dinosaur/tail one": {"parent": "toy_dinosaur/tail root", "at": [0, -0.04, 0.11], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "toy_dinosaur/tail two": {"parent": "toy_dinosaur/tail one", "at": [0, -0.02, 0.11], "axis": [0, 1, 0], "range": [-35.0, 35.0]}
+ },
+ "limbs": {
+  "leg right": {"joints": ["toy_dinosaur/leg hip z right", "toy_dinosaur/leg hip y right", "toy_dinosaur/leg hip x right", "toy_dinosaur/leg knee right", "toy_dinosaur/leg hock right", "toy_dinosaur/leg ankle x right", "toy_dinosaur/leg ankle y right"], "tip": {"joint": "toy_dinosaur/leg ankle y right", "at": [0, -0.035, 0]}, "walk": {"home": [-0.08, 0], "sole": 0.04}},
+  "leg left": {"joints": ["toy_dinosaur/leg hip z left", "toy_dinosaur/leg hip y left", "toy_dinosaur/leg hip x left", "toy_dinosaur/leg knee left", "toy_dinosaur/leg hock left", "toy_dinosaur/leg ankle x left", "toy_dinosaur/leg ankle y left"], "tip": {"joint": "toy_dinosaur/leg ankle y left", "at": [0, -0.035, 0]}, "walk": {"home": [0.08, 0], "sole": 0.04}},
+  "swing": {"joints": ["toy_dinosaur/tail root", "toy_dinosaur/tail one", "toy_dinosaur/tail two"], "tip": {"joint": "toy_dinosaur/tail two", "at": [0, 0.01, 0.08]}, "slither": {"bend": 15, "wave": 0.5, "along": 0.12, "ease": 4}},
+  "look": {"joints": ["toy_dinosaur/neck z", "toy_dinosaur/neck x"], "tip": {"joint": "toy_dinosaur/neck x", "at": [0, 0.08, -0.32]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "toy_dinosaur", "joint": "toy_dinosaur"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.277, "air": 0.4, "phase": [0, 0.5], "lift": 0.0205, "bob": 0.0048, "crouch": 0.009, "lean": 0, "sway": 0.02, "shift": 0.024, "stomp": 0.0041}, {"speed": 0.35, "period": 0.277, "air": 0.4511, "phase": [0, 0.5], "lift": 0.0273, "bob": 0.0048, "crouch": 0.009, "lean": 0, "sway": 0.02, "shift": 0.024, "stomp": 0.0041}, {"speed": 1, "period": 0.2729, "air": 0.5459, "phase": [0, 0.5], "lift": 0.0443, "bob": 0.0048, "crouch": 0.009, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0041}], "pivot": {"spin": 2, "period": 0.2355, "lift": 0.0205}, "reach": 0.1407, "settle": 0.0188, "square": 0.2, "still": 0.0329, "climb": 0.078, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "item": "road_sweeper",
+ "kind": "lowpoly/robots/road_sweeper/road_sweeper",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_white",
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_green",
+  "lowpoly_robot_green_dark",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_void",
+  "lowpoly_robot_rubber",
+  "lowpoly_robot_glow_orange",
+  "lowpoly_robot_hazard",
+  "lowpoly_robot_glow_yellow"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "road_sweeper",
+    "bone": "head",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -70,
+     70
+    ]
+   },
+   {
+    "thing": "road_sweeper",
+    "bone": "brush arm root right",
+    "joint": 2,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -25,
+     25
+    ]
+   },
+   {
+    "thing": "road_sweeper",
+    "bone": "brush arm brush right",
+    "joint": 3,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "thing": "road_sweeper",
+    "bone": "brush arm root left",
+    "joint": 4,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -25,
+     25
+    ]
+   },
+   {
+    "thing": "road_sweeper",
+    "bone": "brush arm brush left",
+    "joint": 5,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "thing": "road_sweeper",
+    "bone": "front wheel right",
+    "joint": 6,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "thing": "road_sweeper",
+    "bone": "front wheel left",
+    "joint": 7,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "thing": "road_sweeper",
+    "bone": "back wheel swivel",
+    "joint": 8,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "road_sweeper",
+    "bone": "back wheel",
+    "joint": 9,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

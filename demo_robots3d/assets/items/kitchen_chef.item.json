@@ -1,0 +1,435 @@
+{
+ "item": "kitchen_chef",
+ "kind": "lowpoly/robots/kitchen_chef/kitchen_chef",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_white",
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_black",
+  "lowpoly_robot_silver",
+  "lowpoly_robot_chrome",
+  "lowpoly_robot_red",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_dark",
+  "lowpoly_robot_void",
+  "lowpoly_robot_glow_white",
+  "lowpoly_robot_glow_orange"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "kitchen_chef",
+    "bone": "waist",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "neck",
+    "joint": 2,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -80,
+     80
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "leg hip z right",
+    "joint": 3,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "leg hip y right",
+    "joint": 4,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "leg hip x right",
+    "joint": 5,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "leg knee right",
+    "joint": 6,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "leg ankle x right",
+    "joint": 7,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "leg ankle y right",
+    "joint": 8,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "leg hip z left",
+    "joint": 9,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "leg hip y left",
+    "joint": 10,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "leg hip x left",
+    "joint": 11,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "leg knee left",
+    "joint": 12,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "leg ankle x left",
+    "joint": 13,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "leg ankle y left",
+    "joint": 14,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "knife arm shoulder x",
+    "joint": 15,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "knife arm shoulder y",
+    "joint": 16,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -120,
+     12
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "knife arm shoulder along",
+    "joint": 17,
+    "axis": [
+     0.23137110471725464,
+     -0.9717646241188049,
+     0.0462702214717865
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "knife arm elbow",
+    "joint": 18,
+    "axis": [
+     0.9207382798194885,
+     0.2033696174621582,
+     -0.332989364862442
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "knife arm wrist along",
+    "joint": 19,
+    "axis": [
+     0.025979986414313316,
+     -0.8834896087646484,
+     -0.467729777097702
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "knife arm wrist x",
+    "joint": 20,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "knife arm wrist y",
+    "joint": 21,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "whisk arm shoulder x",
+    "joint": 22,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "whisk arm shoulder y",
+    "joint": 23,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -12,
+     120
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "whisk arm shoulder along",
+    "joint": 24,
+    "axis": [
+     -0.23137110471725464,
+     -0.9717646241188049,
+     0.0462702214717865
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "whisk arm elbow",
+    "joint": 25,
+    "axis": [
+     0.9207382798194885,
+     -0.2033696174621582,
+     0.332989364862442
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "whisk arm wrist along",
+    "joint": 26,
+    "axis": [
+     -0.025979986414313316,
+     -0.8834896087646484,
+     -0.467729777097702
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "whisk arm wrist x",
+    "joint": 27,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "whisk arm wrist y",
+    "joint": 28,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "kitchen_chef",
+    "bone": "whisk arm brush",
+    "joint": 29,
+    "axis": [
+     -0.025979986414313316,
+     -0.8834896087646484,
+     -0.467729777097702
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

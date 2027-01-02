@@ -1,0 +1,51 @@
+{
+ "joints": {
+  "kitchen_chef": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "kitchen_chef/waist": {"parent": "kitchen_chef", "at": [0, 0.6, 0], "axis": [0, 1, 0], "range": [-50.0, 50.0]},
+  "kitchen_chef/neck": {"parent": "kitchen_chef/waist", "at": [0, 0.53, 0], "axis": [0, 1, 0], "range": [-80.0, 80.0]},
+  "kitchen_chef/leg hip z right": {"parent": "kitchen_chef", "at": [0.13, 0.54, 0], "axis": [0, 1, 0], "range": [-45.0, 45.0]},
+  "kitchen_chef/leg hip y right": {"parent": "kitchen_chef/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-40.0, 25.0]},
+  "kitchen_chef/leg hip x right": {"parent": "kitchen_chef/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "kitchen_chef/leg knee right": {"parent": "kitchen_chef/leg hip x right", "at": [0, -0.22, -0.02], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "kitchen_chef/leg ankle x right": {"parent": "kitchen_chef/leg knee right", "at": [0, -0.24, 0.02], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "kitchen_chef/leg ankle y right": {"parent": "kitchen_chef/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-28.0, 28.0]},
+  "kitchen_chef/leg hip z left": {"parent": "kitchen_chef", "at": [-0.13, 0.54, 0], "axis": [0, -1, 0], "range": [-45.0, 45.0]},
+  "kitchen_chef/leg hip y left": {"parent": "kitchen_chef/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-40.0, 25.0]},
+  "kitchen_chef/leg hip x left": {"parent": "kitchen_chef/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "kitchen_chef/leg knee left": {"parent": "kitchen_chef/leg hip x left", "at": [0, -0.22, -0.02], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "kitchen_chef/leg ankle x left": {"parent": "kitchen_chef/leg knee left", "at": [0, -0.24, 0.02], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "kitchen_chef/leg ankle y left": {"parent": "kitchen_chef/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-28.0, 28.0]},
+  "kitchen_chef/knife arm shoulder x": {"parent": "kitchen_chef/waist", "at": [0.28, 0.38, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "kitchen_chef/knife arm shoulder y": {"parent": "kitchen_chef/knife arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-120.0, 12.0]},
+  "kitchen_chef/knife arm shoulder along": {"parent": "kitchen_chef/knife arm shoulder y", "at": [0, 0, 0], "axis": [0.23137, -0.97176, 0.04627], "range": [-90.0, 90.0]},
+  "kitchen_chef/knife arm elbow": {"parent": "kitchen_chef/knife arm shoulder along", "at": [0.05, -0.21, 0.01], "axis": [0.92074, 0.20337, -0.33299], "range": [-14.0, 130.0]},
+  "kitchen_chef/knife arm wrist along": {"parent": "kitchen_chef/knife arm elbow", "at": [0.005, -0.17, -0.09], "axis": [0.02598, -0.88349, -0.46773], "range": [-100.0, 100.0]},
+  "kitchen_chef/knife arm wrist x": {"parent": "kitchen_chef/knife arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "kitchen_chef/knife arm wrist y": {"parent": "kitchen_chef/knife arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "kitchen_chef/whisk arm shoulder x": {"parent": "kitchen_chef/waist", "at": [-0.28, 0.38, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "kitchen_chef/whisk arm shoulder y": {"parent": "kitchen_chef/whisk arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-12.0, 120.0]},
+  "kitchen_chef/whisk arm shoulder along": {"parent": "kitchen_chef/whisk arm shoulder y", "at": [0, 0, 0], "axis": [-0.23137, -0.97176, 0.04627], "range": [-90.0, 90.0]},
+  "kitchen_chef/whisk arm elbow": {"parent": "kitchen_chef/whisk arm shoulder along", "at": [-0.05, -0.21, 0.01], "axis": [0.92074, -0.20337, 0.33299], "range": [-14.0, 130.0]},
+  "kitchen_chef/whisk arm wrist along": {"parent": "kitchen_chef/whisk arm elbow", "at": [-0.005, -0.17, -0.09], "axis": [-0.02598, -0.88349, -0.46773], "range": [-100.0, 100.0]},
+  "kitchen_chef/whisk arm wrist x": {"parent": "kitchen_chef/whisk arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "kitchen_chef/whisk arm wrist y": {"parent": "kitchen_chef/whisk arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "kitchen_chef/whisk arm brush": {"parent": "kitchen_chef/whisk arm wrist y", "at": [0, 0, 0], "axis": [-0.02598, -0.88349, -0.46773]}
+ },
+ "limbs": {
+  "leg right": {"joints": ["kitchen_chef/leg hip z right", "kitchen_chef/leg hip y right", "kitchen_chef/leg hip x right", "kitchen_chef/leg knee right", "kitchen_chef/leg ankle x right", "kitchen_chef/leg ankle y right"], "tip": {"joint": "kitchen_chef/leg ankle y right", "at": [0, -0.08, 0]}, "walk": {"home": [-0.13, 0], "sole": 0.06}},
+  "leg left": {"joints": ["kitchen_chef/leg hip z left", "kitchen_chef/leg hip y left", "kitchen_chef/leg hip x left", "kitchen_chef/leg knee left", "kitchen_chef/leg ankle x left", "kitchen_chef/leg ankle y left"], "tip": {"joint": "kitchen_chef/leg ankle y left", "at": [0, -0.08, 0]}, "walk": {"home": [0.13, 0], "sole": 0.06}},
+  "knife arm": {"joints": ["kitchen_chef/knife arm shoulder x", "kitchen_chef/knife arm shoulder y", "kitchen_chef/knife arm shoulder along", "kitchen_chef/knife arm elbow", "kitchen_chef/knife arm wrist along", "kitchen_chef/knife arm wrist x", "kitchen_chef/knife arm wrist y"], "tip": {"joint": "kitchen_chef/knife arm wrist y", "at": [0.0052, -0.1767, -0.09355]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "whisk arm": {"joints": ["kitchen_chef/whisk arm shoulder x", "kitchen_chef/whisk arm shoulder y", "kitchen_chef/whisk arm shoulder along", "kitchen_chef/whisk arm elbow", "kitchen_chef/whisk arm wrist along", "kitchen_chef/whisk arm wrist x", "kitchen_chef/whisk arm wrist y"], "tip": {"joint": "kitchen_chef/whisk arm wrist y", "at": [-0.00312, -0.10602, -0.05613]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "whisk": {"joints": ["kitchen_chef/whisk arm brush"], "tip": {"joint": "kitchen_chef/whisk arm brush", "at": [0.005, -0.05, -0.02]}, "spin": {"rate": 18}},
+  "look": {"joints": ["kitchen_chef/neck"], "tip": {"joint": "kitchen_chef/neck", "at": [0, 0.12, -0.2]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "kitchen_chef", "joint": "kitchen_chef"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.3491, "air": 0.4, "phase": [0, 0.5], "lift": 0.0325, "bob": 0.0076, "crouch": 0.0162, "lean": 0, "sway": 0.02, "shift": 0.039, "stomp": 0.0065}, {"speed": 0.8, "period": 0.3486, "air": 0.4926, "phase": [0, 0.5], "lift": 0.0433, "bob": 0.0076, "crouch": 0.0317, "lean": 0, "sway": 0.02, "shift": 0.039, "stomp": 0.0065}, {"speed": 1.8, "period": 0.325, "air": 0.6, "phase": [0, 0.5], "lift": 0.0704, "bob": 0.0076, "crouch": 0.0491, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0065}], "pivot": {"spin": 2, "period": 0.2968, "lift": 0.0325}, "reach": 0.2418, "settle": 0.0298, "square": 0.2, "still": 0.0415, "climb": 0.1404, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}, "toe": 14, "moves": [{"joint": "kitchen_chef/waist", "ahead": {"leg right": -20.305, "leg left": 20.305}}]}
+ },
+ "body": {
+  "kneel": {"drop": 0.12}
+ }
+}

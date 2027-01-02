@@ -1,0 +1,53 @@
+{
+ "joints": {
+  "blade_duelist": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "blade_duelist/waist z": {"parent": "blade_duelist", "at": [0, 1.04, 0], "axis": [0, 1, 0], "range": [-60.0, 60.0]},
+  "blade_duelist/waist x": {"parent": "blade_duelist/waist z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-25.0, 35.0]},
+  "blade_duelist/neck z": {"parent": "blade_duelist/waist x", "at": [0, 0.48, 0], "axis": [0, 1, 0], "range": [-80.0, 80.0]},
+  "blade_duelist/neck x": {"parent": "blade_duelist/neck z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-30.0, 30.0]},
+  "blade_duelist/leg hip z right": {"parent": "blade_duelist", "at": [0.095, 0.92, 0], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "blade_duelist/leg hip y right": {"parent": "blade_duelist/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 25.0]},
+  "blade_duelist/leg hip x right": {"parent": "blade_duelist/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-85.0, 95.0]},
+  "blade_duelist/leg knee right": {"parent": "blade_duelist/leg hip x right", "at": [0, -0.36, -0.07], "axis": [-1, 0, 0], "range": [-45.0, 100.0]},
+  "blade_duelist/leg hock right": {"parent": "blade_duelist/leg knee right", "at": [0, -0.3, 0.16], "axis": [1, 0, 0], "range": [-75.0, 100.0]},
+  "blade_duelist/leg ankle x right": {"parent": "blade_duelist/leg hock right", "at": [0, -0.2, -0.09], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "blade_duelist/leg ankle y right": {"parent": "blade_duelist/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-30.0, 30.0]},
+  "blade_duelist/leg hip z left": {"parent": "blade_duelist", "at": [-0.095, 0.92, 0], "axis": [0, -1, 0], "range": [-40.0, 40.0]},
+  "blade_duelist/leg hip y left": {"parent": "blade_duelist/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-35.0, 25.0]},
+  "blade_duelist/leg hip x left": {"parent": "blade_duelist/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-85.0, 95.0]},
+  "blade_duelist/leg knee left": {"parent": "blade_duelist/leg hip x left", "at": [0, -0.36, -0.07], "axis": [-1, 0, 0], "range": [-45.0, 100.0]},
+  "blade_duelist/leg hock left": {"parent": "blade_duelist/leg knee left", "at": [0, -0.3, 0.16], "axis": [1, 0, 0], "range": [-75.0, 100.0]},
+  "blade_duelist/leg ankle x left": {"parent": "blade_duelist/leg hock left", "at": [0, -0.2, -0.09], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "blade_duelist/leg ankle y left": {"parent": "blade_duelist/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-30.0, 30.0]},
+  "blade_duelist/arm shoulder x right": {"parent": "blade_duelist/waist x", "at": [0.22, 0.4, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "blade_duelist/arm shoulder y right": {"parent": "blade_duelist/arm shoulder x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-120.0, 12.0]},
+  "blade_duelist/arm shoulder along right": {"parent": "blade_duelist/arm shoulder y right", "at": [0, 0, 0], "axis": [0.18197, -0.98263, 0.03639], "range": [-90.0, 90.0]},
+  "blade_duelist/arm elbow right": {"parent": "blade_duelist/arm shoulder along right", "at": [0.05, -0.27, 0.01], "axis": [0.94043, 0.16311, -0.29829], "range": [-14.0, 130.0]},
+  "blade_duelist/arm wrist along right": {"parent": "blade_duelist/arm elbow right", "at": [0.005, -0.23, -0.11], "axis": [0.01961, -0.90196, -0.43137], "range": [-100.0, 100.0]},
+  "blade_duelist/arm wrist x right": {"parent": "blade_duelist/arm wrist along right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "blade_duelist/arm wrist y right": {"parent": "blade_duelist/arm wrist x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "blade_duelist/arm shoulder x left": {"parent": "blade_duelist/waist x", "at": [-0.22, 0.4, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "blade_duelist/arm shoulder y left": {"parent": "blade_duelist/arm shoulder x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-120.0, 12.0]},
+  "blade_duelist/arm shoulder along left": {"parent": "blade_duelist/arm shoulder y left", "at": [0, 0, 0], "axis": [0.18197, 0.98263, -0.03639], "range": [-90.0, 90.0]},
+  "blade_duelist/arm elbow left": {"parent": "blade_duelist/arm shoulder along left", "at": [-0.05, -0.27, 0.01], "axis": [0.94043, -0.16311, 0.29829], "range": [-14.0, 130.0]},
+  "blade_duelist/arm wrist along left": {"parent": "blade_duelist/arm elbow left", "at": [-0.005, -0.23, -0.11], "axis": [0.01961, 0.90196, 0.43137], "range": [-100.0, 100.0]},
+  "blade_duelist/arm wrist x left": {"parent": "blade_duelist/arm wrist along left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "blade_duelist/arm wrist y left": {"parent": "blade_duelist/arm wrist x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-35.0, 35.0]}
+ },
+ "limbs": {
+  "leg right": {"joints": ["blade_duelist/leg hip z right", "blade_duelist/leg hip y right", "blade_duelist/leg hip x right", "blade_duelist/leg knee right", "blade_duelist/leg hock right", "blade_duelist/leg ankle x right", "blade_duelist/leg ankle y right"], "tip": {"joint": "blade_duelist/leg ankle y right", "at": [0, -0.06, 0]}, "walk": {"home": [-0.095, 0], "sole": 0.055}},
+  "leg left": {"joints": ["blade_duelist/leg hip z left", "blade_duelist/leg hip y left", "blade_duelist/leg hip x left", "blade_duelist/leg knee left", "blade_duelist/leg hock left", "blade_duelist/leg ankle x left", "blade_duelist/leg ankle y left"], "tip": {"joint": "blade_duelist/leg ankle y left", "at": [0, -0.06, 0]}, "walk": {"home": [0.095, 0], "sole": 0.055}},
+  "arm right": {"joints": ["blade_duelist/arm shoulder x right", "blade_duelist/arm shoulder y right", "blade_duelist/arm shoulder along right", "blade_duelist/arm elbow right", "blade_duelist/arm wrist along right", "blade_duelist/arm wrist x right", "blade_duelist/arm wrist y right"], "tip": {"joint": "blade_duelist/arm wrist y right", "at": [0.01412, -0.64941, -0.31059]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "arm left": {"joints": ["blade_duelist/arm shoulder x left", "blade_duelist/arm shoulder y left", "blade_duelist/arm shoulder along left", "blade_duelist/arm elbow left", "blade_duelist/arm wrist along left", "blade_duelist/arm wrist x left", "blade_duelist/arm wrist y left"], "tip": {"joint": "blade_duelist/arm wrist y left", "at": [-0.01412, -0.64941, -0.31059]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "look": {"joints": ["blade_duelist/neck z", "blade_duelist/neck x"], "tip": {"joint": "blade_duelist/neck x", "at": [0, 0.14, -0.2]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "blade_duelist", "joint": "blade_duelist"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.471, "air": 0.4, "phase": [0, 0.5], "lift": 0.0592, "bob": 0.0138, "crouch": 0.0276, "lean": 0, "sway": 0.02, "shift": 0.0285, "stomp": 0.0118}, {"speed": 1.3, "period": 0.4623, "air": 0.5115, "phase": [0, 0.5], "lift": 0.0789, "bob": 0.0138, "crouch": 0.0276, "lean": 0, "sway": 0.02, "shift": 0.0285, "stomp": 0.0118}, {"speed": 4.2, "period": 0.2536, "air": 0.6, "phase": [0, 0.5], "lift": 0.1282, "bob": 0.0138, "crouch": 0.0276, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0118}], "pivot": {"spin": 2, "period": 0.4004, "lift": 0.0592}, "reach": 0.4402, "settle": 0.0542, "square": 0.2, "still": 0.056, "climb": 0.2392, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}, "moves": [{"joint": "blade_duelist/arm shoulder x right", "ahead": {"leg left": 46.6503}}, {"joint": "blade_duelist/arm shoulder x left", "ahead": {"leg right": 46.6503}}]}
+ },
+ "body": {
+  "kneel": {"drop": 0.3}
+ }
+}

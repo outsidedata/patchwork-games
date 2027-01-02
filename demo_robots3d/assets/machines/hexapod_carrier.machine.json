@@ -1,0 +1,52 @@
+{
+ "joints": {
+  "hexapod_carrier": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "hexapod_carrier/leg a hip z right": {"parent": "hexapod_carrier", "at": [2.16, 3.84, -3.2], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "hexapod_carrier/leg a hip hinge right": {"parent": "hexapod_carrier/leg a hip z right", "at": [0, 0, 0], "axis": [-0.40677, 0, -0.91353], "range": [-50.0, 50.0]},
+  "hexapod_carrier/leg a knee right": {"parent": "hexapod_carrier/leg a hip hinge right", "at": [1.4472, 1.12, -0.6444], "axis": [-0.40677, 0, -0.91353], "range": [-60.0, 70.0]},
+  "hexapod_carrier/leg a ankle x right": {"parent": "hexapod_carrier/leg a knee right", "at": [1.184, -4.36, -0.5272], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "hexapod_carrier/leg a ankle y right": {"parent": "hexapod_carrier/leg a ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "hexapod_carrier/leg a hip z left": {"parent": "hexapod_carrier", "at": [-2.16, 3.84, -3.2], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "hexapod_carrier/leg a hip hinge left": {"parent": "hexapod_carrier/leg a hip z left", "at": [0, 0, 0], "axis": [-0.40677, 0, 0.91353], "range": [-50.0, 50.0]},
+  "hexapod_carrier/leg a knee left": {"parent": "hexapod_carrier/leg a hip hinge left", "at": [-1.4472, 1.12, -0.6444], "axis": [-0.40677, 0, 0.91353], "range": [-60.0, 70.0]},
+  "hexapod_carrier/leg a ankle x left": {"parent": "hexapod_carrier/leg a knee left", "at": [-1.184, -4.36, -0.5272], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "hexapod_carrier/leg a ankle y left": {"parent": "hexapod_carrier/leg a ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-45.0, 45.0]},
+  "hexapod_carrier/leg b hip z right": {"parent": "hexapod_carrier", "at": [2.16, 3.84, 0.4], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "hexapod_carrier/leg b hip hinge right": {"parent": "hexapod_carrier/leg b hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-50.0, 50.0]},
+  "hexapod_carrier/leg b knee right": {"parent": "hexapod_carrier/leg b hip hinge right", "at": [1.584, 1.12, 0], "axis": [0, 0, -1], "range": [-60.0, 70.0]},
+  "hexapod_carrier/leg b ankle x right": {"parent": "hexapod_carrier/leg b knee right", "at": [1.296, -4.36, 0], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "hexapod_carrier/leg b ankle y right": {"parent": "hexapod_carrier/leg b ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "hexapod_carrier/leg b hip z left": {"parent": "hexapod_carrier", "at": [-2.16, 3.84, 0.4], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "hexapod_carrier/leg b hip hinge left": {"parent": "hexapod_carrier/leg b hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-50.0, 50.0]},
+  "hexapod_carrier/leg b knee left": {"parent": "hexapod_carrier/leg b hip hinge left", "at": [-1.584, 1.12, 0], "axis": [0, 0, 1], "range": [-60.0, 70.0]},
+  "hexapod_carrier/leg b ankle x left": {"parent": "hexapod_carrier/leg b knee left", "at": [-1.296, -4.36, 0], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "hexapod_carrier/leg b ankle y left": {"parent": "hexapod_carrier/leg b ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-45.0, 45.0]},
+  "hexapod_carrier/leg c hip z right": {"parent": "hexapod_carrier", "at": [2.16, 3.84, 4], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "hexapod_carrier/leg c hip hinge right": {"parent": "hexapod_carrier/leg c hip z right", "at": [0, 0, 0], "axis": [0.40677, 0, -0.91353], "range": [-50.0, 50.0]},
+  "hexapod_carrier/leg c knee right": {"parent": "hexapod_carrier/leg c hip hinge right", "at": [1.4472, 1.12, 0.6444], "axis": [0.40677, 0, -0.91353], "range": [-60.0, 70.0]},
+  "hexapod_carrier/leg c ankle x right": {"parent": "hexapod_carrier/leg c knee right", "at": [1.184, -4.36, 0.5272], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "hexapod_carrier/leg c ankle y right": {"parent": "hexapod_carrier/leg c ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "hexapod_carrier/leg c hip z left": {"parent": "hexapod_carrier", "at": [-2.16, 3.84, 4], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "hexapod_carrier/leg c hip hinge left": {"parent": "hexapod_carrier/leg c hip z left", "at": [0, 0, 0], "axis": [0.40677, 0, 0.91353], "range": [-50.0, 50.0]},
+  "hexapod_carrier/leg c knee left": {"parent": "hexapod_carrier/leg c hip hinge left", "at": [-1.4472, 1.12, 0.6444], "axis": [0.40677, 0, 0.91353], "range": [-60.0, 70.0]},
+  "hexapod_carrier/leg c ankle x left": {"parent": "hexapod_carrier/leg c knee left", "at": [-1.184, -4.36, 0.5272], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "hexapod_carrier/leg c ankle y left": {"parent": "hexapod_carrier/leg c ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-45.0, 45.0]},
+  "hexapod_carrier/scanner 1": {"parent": "hexapod_carrier", "at": [0.48, 5.92, -3.76], "axis": [0, 1, 0]},
+  "hexapod_carrier/scanner dish 1": {"parent": "hexapod_carrier/scanner 1", "at": [0, 0.56, 0], "axis": [1, 0, 0], "range": [-30.0, 80.0]}
+ },
+ "limbs": {
+  "leg a right": {"joints": ["hexapod_carrier/leg a hip z right", "hexapod_carrier/leg a hip hinge right", "hexapod_carrier/leg a knee right", "hexapod_carrier/leg a ankle x right", "hexapod_carrier/leg a ankle y right"], "tip": {"joint": "hexapod_carrier/leg a ankle y right", "at": [0, -0.6, 0]}, "walk": {"home": [-4.7912, 4.3716], "sole": 0.68}},
+  "leg a left": {"joints": ["hexapod_carrier/leg a hip z left", "hexapod_carrier/leg a hip hinge left", "hexapod_carrier/leg a knee left", "hexapod_carrier/leg a ankle x left", "hexapod_carrier/leg a ankle y left"], "tip": {"joint": "hexapod_carrier/leg a ankle y left", "at": [0, -0.6, 0]}, "walk": {"home": [4.7912, 4.3716], "sole": 0.68}},
+  "leg b right": {"joints": ["hexapod_carrier/leg b hip z right", "hexapod_carrier/leg b hip hinge right", "hexapod_carrier/leg b knee right", "hexapod_carrier/leg b ankle x right", "hexapod_carrier/leg b ankle y right"], "tip": {"joint": "hexapod_carrier/leg b ankle y right", "at": [0, -0.6, 0]}, "walk": {"home": [-5.04, -0.4], "sole": 0.68}},
+  "leg b left": {"joints": ["hexapod_carrier/leg b hip z left", "hexapod_carrier/leg b hip hinge left", "hexapod_carrier/leg b knee left", "hexapod_carrier/leg b ankle x left", "hexapod_carrier/leg b ankle y left"], "tip": {"joint": "hexapod_carrier/leg b ankle y left", "at": [0, -0.6, 0]}, "walk": {"home": [5.04, -0.4], "sole": 0.68}},
+  "leg c right": {"joints": ["hexapod_carrier/leg c hip z right", "hexapod_carrier/leg c hip hinge right", "hexapod_carrier/leg c knee right", "hexapod_carrier/leg c ankle x right", "hexapod_carrier/leg c ankle y right"], "tip": {"joint": "hexapod_carrier/leg c ankle y right", "at": [0, -0.6, 0]}, "walk": {"home": [-4.7912, -5.1716], "sole": 0.68}},
+  "leg c left": {"joints": ["hexapod_carrier/leg c hip z left", "hexapod_carrier/leg c hip hinge left", "hexapod_carrier/leg c knee left", "hexapod_carrier/leg c ankle x left", "hexapod_carrier/leg c ankle y left"], "tip": {"joint": "hexapod_carrier/leg c ankle y left", "at": [0, -0.6, 0]}, "walk": {"home": [4.7912, -5.1716], "sole": 0.68}},
+  "dish": {"joints": ["hexapod_carrier/scanner 1"], "tip": {"joint": "hexapod_carrier/scanner 1", "at": [-0.48, 0.08, -0.24]}, "spin": {"rate": 0.8}}
+ },
+ "skins": {
+  "skin": {"item": "hexapod_carrier", "joint": "hexapod_carrier"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 1.2629, "air": 0.42, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.4253, "bob": 0.0992, "crouch": 0.1152, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0851}, {"speed": 2, "period": 0.5296, "air": 0.4296, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.5671, "bob": 0.0992, "crouch": 0.1152, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0851}, {"speed": 5, "period": 0.3551, "air": 0.444, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.9215, "bob": 0.0992, "crouch": 0.1152, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0851}], "pivot": {"spin": 2, "period": 1.0735, "lift": 0.4253}, "reach": 1.3786, "settle": 0.3899, "square": 0.2, "still": 0.15, "climb": 0.9984, "tilt": 1, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ }
+}

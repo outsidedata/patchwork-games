@@ -1,0 +1,41 @@
+{
+ "joints": {
+  "pocket_beetle": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "pocket_beetle/case right": {"parent": "pocket_beetle", "at": [0.008, 0.066, -0.014], "axis": [0, 0, -1], "range": [-30.0, 60.0]},
+  "pocket_beetle/case left": {"parent": "pocket_beetle", "at": [-0.008, 0.066, -0.014], "axis": [0, 0, 1], "range": [-30.0, 60.0]},
+  "pocket_beetle/wing right": {"parent": "pocket_beetle", "at": [0.006, 0.064, 0], "axis": [0, 0, -1], "range": [-50.0, 50.0]},
+  "pocket_beetle/wing left": {"parent": "pocket_beetle", "at": [-0.006, 0.064, 0], "axis": [0, 0, 1], "range": [-50.0, 50.0]},
+  "pocket_beetle/leg a hip z right": {"parent": "pocket_beetle", "at": [0.024, 0.04, -0.038], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "pocket_beetle/leg a hip hinge right": {"parent": "pocket_beetle/leg a hip z right", "at": [0, 0, 0], "axis": [-0.58772, 0.00013, -0.80907], "range": [-50.0, 50.0]},
+  "pocket_beetle/leg a knee right": {"parent": "pocket_beetle/leg a hip hinge right", "at": [0.02225, 0.016, -0.01616], "axis": [-0.58772, 0.00013, -0.80907], "range": [-60.0, 70.0]},
+  "pocket_beetle/leg a hip z left": {"parent": "pocket_beetle", "at": [-0.024, 0.04, -0.038], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "pocket_beetle/leg a hip hinge left": {"parent": "pocket_beetle/leg a hip z left", "at": [0, 0, 0], "axis": [-0.58772, -0.00013, 0.80907], "range": [-50.0, 50.0]},
+  "pocket_beetle/leg a knee left": {"parent": "pocket_beetle/leg a hip hinge left", "at": [-0.02225, 0.016, -0.01616], "axis": [-0.58772, -0.00013, 0.80907], "range": [-60.0, 70.0]},
+  "pocket_beetle/leg b hip z right": {"parent": "pocket_beetle", "at": [0.024, 0.04, -0.006], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "pocket_beetle/leg b hip hinge right": {"parent": "pocket_beetle/leg b hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-50.0, 50.0]},
+  "pocket_beetle/leg b knee right": {"parent": "pocket_beetle/leg b hip hinge right", "at": [0.0275, 0.016, 0], "axis": [0, 0, -1], "range": [-60.0, 70.0]},
+  "pocket_beetle/leg b hip z left": {"parent": "pocket_beetle", "at": [-0.024, 0.04, -0.006], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "pocket_beetle/leg b hip hinge left": {"parent": "pocket_beetle/leg b hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-50.0, 50.0]},
+  "pocket_beetle/leg b knee left": {"parent": "pocket_beetle/leg b hip hinge left", "at": [-0.0275, 0.016, 0], "axis": [0, 0, 1], "range": [-60.0, 70.0]},
+  "pocket_beetle/leg c hip z right": {"parent": "pocket_beetle", "at": [0.024, 0.04, 0.026], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "pocket_beetle/leg c hip hinge right": {"parent": "pocket_beetle/leg c hip z right", "at": [0, 0, 0], "axis": [0.55922, 1e-05, -0.82902], "range": [-50.0, 50.0]},
+  "pocket_beetle/leg c knee right": {"parent": "pocket_beetle/leg c hip hinge right", "at": [0.0228, 0.016, 0.01538], "axis": [0.55922, 1e-05, -0.82902], "range": [-60.0, 70.0]},
+  "pocket_beetle/leg c hip z left": {"parent": "pocket_beetle", "at": [-0.024, 0.04, 0.026], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "pocket_beetle/leg c hip hinge left": {"parent": "pocket_beetle/leg c hip z left", "at": [0, 0, 0], "axis": [0.55922, -1e-05, 0.82902], "range": [-50.0, 50.0]},
+  "pocket_beetle/leg c knee left": {"parent": "pocket_beetle/leg c hip hinge left", "at": [-0.0228, 0.016, 0.01538], "axis": [0.55922, -1e-05, 0.82902], "range": [-60.0, 70.0]}
+ },
+ "limbs": {
+  "leg a right": {"joints": ["pocket_beetle/leg a hip z right", "pocket_beetle/leg a hip hinge right", "pocket_beetle/leg a knee right"], "tip": {"joint": "pocket_beetle/leg a knee right", "at": [0.0182, -0.056, -0.01323]}, "walk": {"home": [-0.06445, 0.06739]}},
+  "leg a left": {"joints": ["pocket_beetle/leg a hip z left", "pocket_beetle/leg a hip hinge left", "pocket_beetle/leg a knee left"], "tip": {"joint": "pocket_beetle/leg a knee left", "at": [-0.0182, -0.056, -0.01323]}, "walk": {"home": [0.06445, 0.06739]}},
+  "leg b right": {"joints": ["pocket_beetle/leg b hip z right", "pocket_beetle/leg b hip hinge right", "pocket_beetle/leg b knee right"], "tip": {"joint": "pocket_beetle/leg b knee right", "at": [0.0225, -0.056, 0]}, "walk": {"home": [-0.074, 0.006]}},
+  "leg b left": {"joints": ["pocket_beetle/leg b hip z left", "pocket_beetle/leg b hip hinge left", "pocket_beetle/leg b knee left"], "tip": {"joint": "pocket_beetle/leg b knee left", "at": [-0.0225, -0.056, 0]}, "walk": {"home": [0.074, 0.006]}},
+  "leg c right": {"joints": ["pocket_beetle/leg c hip z right", "pocket_beetle/leg c hip hinge right", "pocket_beetle/leg c knee right"], "tip": {"joint": "pocket_beetle/leg c knee right", "at": [0.01865, -0.056, 0.01258]}, "walk": {"home": [-0.06545, -0.05396]}},
+  "leg c left": {"joints": ["pocket_beetle/leg c hip z left", "pocket_beetle/leg c hip hinge left", "pocket_beetle/leg c knee left"], "tip": {"joint": "pocket_beetle/leg c knee left", "at": [-0.01865, -0.056, 0.01258]}, "walk": {"home": [0.06545, -0.05396]}}
+ },
+ "skins": {
+  "skin": {"item": "pocket_beetle", "joint": "pocket_beetle"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.144, "air": 0.42, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.0055, "bob": 0.0013, "crouch": 0.0012, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0011}, {"speed": 0.12, "period": 0.0817, "air": 0.4251, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.0074, "bob": 0.0013, "crouch": 0.0012, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0011}, {"speed": 0.35, "period": 0.0498, "air": 0.4347, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.012, "bob": 0.0013, "crouch": 0.0012, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0011}], "pivot": {"spin": 2, "period": 0.1224, "lift": 0.0055}, "reach": 0.014, "settle": 0.0051, "square": 0.2, "still": 0.0171, "climb": 0.0104, "tilt": 1, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "joints": {
+  "shelf_tower": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "shelf_tower/mast lift": {"parent": "shelf_tower", "at": [0, 0.36, 0.3], "axis": [0, 1, 0], "slide": true, "range": [0, 1.2]},
+  "shelf_tower/arm shoulder z": {"parent": "shelf_tower/mast lift", "at": [0.2, 1.14, 0], "axis": [0, 1, 0], "range": [-120.0, 120.0]},
+  "shelf_tower/arm shoulder x": {"parent": "shelf_tower/arm shoulder z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 100.0]},
+  "shelf_tower/arm elbow": {"parent": "shelf_tower/arm shoulder x", "at": [0.06, 0.16, -0.22], "axis": [-0.96425, 0.25292, -0.07904], "range": [-60.0, 110.0]},
+  "shelf_tower/arm wrist along": {"parent": "shelf_tower/arm elbow", "at": [-0.04, -0.24, -0.28], "axis": [-0.10783, -0.647, -0.75483], "range": [-170.0, 170.0]},
+  "shelf_tower/arm wrist hinge": {"parent": "shelf_tower/arm wrist along", "at": [0, 0, 0], "axis": [-0.96425, 0.25292, -0.07904], "range": [-90.0, 90.0]},
+  "shelf_tower/front wheel right": {"parent": "shelf_tower", "at": [0.32, 0.1, -0.34], "axis": [-1, 0, 0]},
+  "shelf_tower/front wheel left": {"parent": "shelf_tower", "at": [-0.32, 0.1, -0.34], "axis": [1, 0, 0]},
+  "shelf_tower/back wheel right": {"parent": "shelf_tower", "at": [0.32, 0.1, 0.34], "axis": [-1, 0, 0]},
+  "shelf_tower/back wheel left": {"parent": "shelf_tower", "at": [-0.32, 0.1, 0.34], "axis": [1, 0, 0]}
+ },
+ "limbs": {
+  "arm": {"joints": ["shelf_tower/arm shoulder z", "shelf_tower/arm shoulder x", "shelf_tower/arm elbow", "shelf_tower/arm wrist along", "shelf_tower/arm wrist hinge"], "tip": {"joint": "shelf_tower/arm wrist hinge", "at": [-0.00453, -0.02717, -0.0317]}, "reach": {"speed": 1.4, "spin": 5, "ease": 0.3}},
+  "front wheel right": {"joints": ["shelf_tower/front wheel right"], "tip": {"joint": "shelf_tower/front wheel right", "at": [0, 0, 0]}, "roll": {"radius": 0.1}},
+  "front wheel left": {"joints": ["shelf_tower/front wheel left"], "tip": {"joint": "shelf_tower/front wheel left", "at": [0, 0, 0]}, "roll": {"radius": 0.1}},
+  "back wheel right": {"joints": ["shelf_tower/back wheel right"], "tip": {"joint": "shelf_tower/back wheel right", "at": [0, 0, 0]}, "roll": {"radius": 0.1}},
+  "back wheel left": {"joints": ["shelf_tower/back wheel left"], "tip": {"joint": "shelf_tower/back wheel left", "at": [0, 0, 0]}, "roll": {"radius": 0.1}},
+  "rise": {"joints": ["shelf_tower/mast lift"], "tip": {"joint": "shelf_tower/mast lift", "at": [0, 0.64, -0.36]}, "reach": {"speed": 0.5, "spin": 1, "ease": 0.5}}
+ },
+ "skins": {
+  "slides": {"item": "shelf_tower", "joint": "shelf_tower"}
+ },
+ "words": {
+  "roll": {"climb": 0.08, "lie": 9}
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "joints": {
+  "scrap_magnet": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "scrap_magnet/turn": {"parent": "scrap_magnet", "at": [0, 1.1, 0], "axis": [0, 1, 0], "range": [-120.0, 120.0]},
+  "scrap_magnet/jib root": {"parent": "scrap_magnet/turn", "at": [0, 0.56, 0.02], "axis": [1, 0, 0], "range": [-40.0, 60.0]},
+  "scrap_magnet/jib elbow": {"parent": "scrap_magnet/jib root", "at": [0, 0.59, -0.27], "axis": [-1, 0, 0], "range": [-60.0, 60.0]},
+  "scrap_magnet/jib wrist x": {"parent": "scrap_magnet/jib elbow", "at": [0, -0.15, -0.6], "axis": [1, 0, 0], "range": [-90.0, 90.0]},
+  "scrap_magnet/jib wrist y": {"parent": "scrap_magnet/jib wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-60.0, 60.0]},
+  "scrap_magnet/leg hip z right": {"parent": "scrap_magnet", "at": [0.22, 0.92, 0], "axis": [0, 1, 0], "range": [-45.0, 45.0]},
+  "scrap_magnet/leg hip y right": {"parent": "scrap_magnet/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-40.0, 25.0]},
+  "scrap_magnet/leg hip x right": {"parent": "scrap_magnet/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "scrap_magnet/leg knee right": {"parent": "scrap_magnet/leg hip x right", "at": [0, -0.4, -0.05], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "scrap_magnet/leg ankle x right": {"parent": "scrap_magnet/leg knee right", "at": [0, -0.38, 0.05], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "scrap_magnet/leg ankle y right": {"parent": "scrap_magnet/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-28.0, 28.0]},
+  "scrap_magnet/leg hip z left": {"parent": "scrap_magnet", "at": [-0.22, 0.92, 0], "axis": [0, -1, 0], "range": [-45.0, 45.0]},
+  "scrap_magnet/leg hip y left": {"parent": "scrap_magnet/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-40.0, 25.0]},
+  "scrap_magnet/leg hip x left": {"parent": "scrap_magnet/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "scrap_magnet/leg knee left": {"parent": "scrap_magnet/leg hip x left", "at": [0, -0.4, -0.05], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "scrap_magnet/leg ankle x left": {"parent": "scrap_magnet/leg knee left", "at": [0, -0.38, 0.05], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "scrap_magnet/leg ankle y left": {"parent": "scrap_magnet/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-28.0, 28.0]}
+ },
+ "limbs": {
+  "jib": {"joints": ["scrap_magnet/jib root", "scrap_magnet/jib elbow", "scrap_magnet/jib wrist x", "scrap_magnet/jib wrist y"], "tip": {"joint": "scrap_magnet/jib wrist y", "at": [0, -0.75398, -0.01257]}, "reach": {"speed": 1, "spin": 3, "ease": 0.4}},
+  "leg right": {"joints": ["scrap_magnet/leg hip z right", "scrap_magnet/leg hip y right", "scrap_magnet/leg hip x right", "scrap_magnet/leg knee right", "scrap_magnet/leg ankle x right", "scrap_magnet/leg ankle y right"], "tip": {"joint": "scrap_magnet/leg ankle y right", "at": [0, -0.14, 0]}, "walk": {"home": [-0.22, 0], "sole": 0.14}},
+  "leg left": {"joints": ["scrap_magnet/leg hip z left", "scrap_magnet/leg hip y left", "scrap_magnet/leg hip x left", "scrap_magnet/leg knee left", "scrap_magnet/leg ankle x left", "scrap_magnet/leg ankle y left"], "tip": {"joint": "scrap_magnet/leg ankle y left", "at": [0, -0.14, 0]}, "walk": {"home": [0.22, 0], "sole": 0.14}},
+  "look": {"joints": ["scrap_magnet/turn"], "tip": {"joint": "scrap_magnet/turn", "at": [0, 0.3, -0.4]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "scrap_magnet", "joint": "scrap_magnet"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.4565, "air": 0.4, "phase": [0, 0.5], "lift": 0.0556, "bob": 0.013, "crouch": 0.0276, "lean": 0, "sway": 0.02, "shift": 0.066, "stomp": 0.0111}, {"speed": 0.7, "period": 0.4565, "air": 0.462, "phase": [0, 0.5], "lift": 0.0741, "bob": 0.013, "crouch": 0.0394, "lean": 0, "sway": 0.02, "shift": 0.066, "stomp": 0.0111}, {"speed": 1.5, "period": 0.4472, "air": 0.5328, "phase": [0, 0.5], "lift": 0.1204, "bob": 0.013, "crouch": 0.066, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0111}], "pivot": {"spin": 2, "period": 0.3881, "lift": 0.0556}, "reach": 0.3647, "settle": 0.051, "square": 0.2, "still": 0.0542, "climb": 0.2392, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}, "toe": 14}
+ },
+ "body": {
+  "kneel": {"drop": 0.25}
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "joints": {
+  "pipe_fitter": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "pipe_fitter/waist": {"parent": "pipe_fitter", "at": [0, 0.98, 0], "axis": [0, 1, 0], "range": [-45.0, 45.0]},
+  "pipe_fitter/head z": {"parent": "pipe_fitter/waist", "at": [0, 0.68, -0.06], "axis": [0, 1, 0], "range": [-60.0, 60.0]},
+  "pipe_fitter/head x": {"parent": "pipe_fitter/head z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-20.0, 20.0]},
+  "pipe_fitter/leg hip z right": {"parent": "pipe_fitter", "at": [0.17, 0.84, 0], "axis": [0, 1, 0], "range": [-45.0, 45.0]},
+  "pipe_fitter/leg hip y right": {"parent": "pipe_fitter/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-40.0, 25.0]},
+  "pipe_fitter/leg hip x right": {"parent": "pipe_fitter/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "pipe_fitter/leg knee right": {"parent": "pipe_fitter/leg hip x right", "at": [0, -0.37, -0.03], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "pipe_fitter/leg ankle x right": {"parent": "pipe_fitter/leg knee right", "at": [0, -0.35, 0.03], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "pipe_fitter/leg ankle y right": {"parent": "pipe_fitter/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-28.0, 28.0]},
+  "pipe_fitter/leg hip z left": {"parent": "pipe_fitter", "at": [-0.17, 0.84, 0], "axis": [0, -1, 0], "range": [-45.0, 45.0]},
+  "pipe_fitter/leg hip y left": {"parent": "pipe_fitter/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-40.0, 25.0]},
+  "pipe_fitter/leg hip x left": {"parent": "pipe_fitter/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "pipe_fitter/leg knee left": {"parent": "pipe_fitter/leg hip x left", "at": [0, -0.37, -0.03], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "pipe_fitter/leg ankle x left": {"parent": "pipe_fitter/leg knee left", "at": [0, -0.35, 0.03], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "pipe_fitter/leg ankle y left": {"parent": "pipe_fitter/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-28.0, 28.0]},
+  "pipe_fitter/wrench arm shoulder x": {"parent": "pipe_fitter/waist", "at": [0.4, 0.54, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "pipe_fitter/wrench arm shoulder y": {"parent": "pipe_fitter/wrench arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-120.0, 12.0]},
+  "pipe_fitter/wrench arm shoulder along": {"parent": "pipe_fitter/wrench arm shoulder y", "at": [0, 0, 0], "axis": [0.08786, -0.9957, 0.02929], "range": [-90.0, 90.0]},
+  "pipe_fitter/wrench arm elbow": {"parent": "pipe_fitter/wrench arm shoulder along", "at": [0.03, -0.34, 0.01], "axis": [0.94464, 0.07395, -0.31965], "range": [-14.0, 130.0]},
+  "pipe_fitter/wrench arm wrist along": {"parent": "pipe_fitter/wrench arm elbow", "at": [0.005, -0.28, -0.05], "axis": [0.01758, -0.98428, -0.17576], "range": [-100.0, 100.0]},
+  "pipe_fitter/wrench arm wrist x": {"parent": "pipe_fitter/wrench arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "pipe_fitter/wrench arm wrist y": {"parent": "pipe_fitter/wrench arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "pipe_fitter/wrench arm jaw 1": {"parent": "pipe_fitter/wrench arm wrist y", "at": [-0.0471, -0.0481, -0.0086], "axis": [0, -0.17579, 0.98443], "range": [-32.0, 34.0]},
+  "pipe_fitter/wrench arm jaw 2": {"parent": "pipe_fitter/wrench arm wrist y", "at": [0.0488, -0.0464, -0.0083], "axis": [0, 0.17579, -0.98443], "range": [-32.0, 34.0]},
+  "pipe_fitter/arm shoulder x": {"parent": "pipe_fitter/waist", "at": [-0.4, 0.54, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "pipe_fitter/arm shoulder y": {"parent": "pipe_fitter/arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-12.0, 120.0]},
+  "pipe_fitter/arm shoulder along": {"parent": "pipe_fitter/arm shoulder y", "at": [0, 0, 0], "axis": [-0.08786, -0.9957, 0.02929], "range": [-90.0, 90.0]},
+  "pipe_fitter/arm elbow": {"parent": "pipe_fitter/arm shoulder along", "at": [-0.03, -0.34, 0.01], "axis": [0.94464, -0.07395, 0.31965], "range": [-14.0, 130.0]},
+  "pipe_fitter/arm wrist along": {"parent": "pipe_fitter/arm elbow", "at": [-0.005, -0.28, -0.05], "axis": [-0.01758, -0.98428, -0.17576], "range": [-100.0, 100.0]},
+  "pipe_fitter/arm wrist x": {"parent": "pipe_fitter/arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "pipe_fitter/arm wrist y": {"parent": "pipe_fitter/arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "pipe_fitter/arm finger 1": {"parent": "pipe_fitter/arm wrist y", "at": [-0.0022, -0.1298, 0.0244], "axis": [0, -0.17579, 0.98443], "range": [-10.0, 90.0], "drives": {"pipe_fitter/arm finger 1 tip": 1}},
+  "pipe_fitter/arm finger 1 tip": {"parent": "pipe_fitter/arm finger 1", "at": [-0.001, -0.0588, -0.0105], "axis": [0, -0.17579, 0.98443], "range": [-10.0, 90.0]},
+  "pipe_fitter/arm finger 2": {"parent": "pipe_fitter/arm wrist y", "at": [-0.0022, -0.1243, -0.0063], "axis": [0, -0.17579, 0.98443], "range": [-10.0, 90.0], "drives": {"pipe_fitter/arm finger 2 tip": 1}},
+  "pipe_fitter/arm finger 2 tip": {"parent": "pipe_fitter/arm finger 2", "at": [-0.0012, -0.0665, -0.0119], "axis": [0, -0.17579, 0.98443], "range": [-10.0, 90.0]},
+  "pipe_fitter/arm finger 3": {"parent": "pipe_fitter/arm wrist y", "at": [-0.0022, -0.1188, -0.0371], "axis": [0, -0.17579, 0.98443], "range": [-10.0, 90.0], "drives": {"pipe_fitter/arm finger 3 tip": 1}},
+  "pipe_fitter/arm finger 3 tip": {"parent": "pipe_fitter/arm finger 3", "at": [-0.0012, -0.0666, -0.0118], "axis": [0, -0.17579, 0.98443], "range": [-10.0, 90.0]},
+  "pipe_fitter/arm finger 4": {"parent": "pipe_fitter/arm wrist y", "at": [-0.0022, -0.1133, -0.0678], "axis": [0, -0.17579, 0.98443], "range": [-10.0, 90.0], "drives": {"pipe_fitter/arm finger 4 tip": 1}},
+  "pipe_fitter/arm finger 4 tip": {"parent": "pipe_fitter/arm finger 4", "at": [-0.001, -0.0589, -0.0105], "axis": [0, -0.17579, 0.98443], "range": [-10.0, 90.0]},
+  "pipe_fitter/arm thumb": {"parent": "pipe_fitter/arm wrist y", "at": [0.0071, -0.0481, 0.0469], "axis": [0.01147, 0.50905, 0.86066], "range": [-10.0, 75.0]}
+ },
+ "limbs": {
+  "leg right": {"joints": ["pipe_fitter/leg hip z right", "pipe_fitter/leg hip y right", "pipe_fitter/leg hip x right", "pipe_fitter/leg knee right", "pipe_fitter/leg ankle x right", "pipe_fitter/leg ankle y right"], "tip": {"joint": "pipe_fitter/leg ankle y right", "at": [0, -0.12, 0]}, "walk": {"home": [-0.17, 0], "sole": 0.1}},
+  "leg left": {"joints": ["pipe_fitter/leg hip z left", "pipe_fitter/leg hip y left", "pipe_fitter/leg hip x left", "pipe_fitter/leg knee left", "pipe_fitter/leg ankle x left", "pipe_fitter/leg ankle y left"], "tip": {"joint": "pipe_fitter/leg ankle y left", "at": [0, -0.12, 0]}, "walk": {"home": [0.17, 0], "sole": 0.1}},
+  "wrench arm": {"joints": ["pipe_fitter/wrench arm shoulder x", "pipe_fitter/wrench arm shoulder y", "pipe_fitter/wrench arm shoulder along", "pipe_fitter/wrench arm elbow", "pipe_fitter/wrench arm wrist along", "pipe_fitter/wrench arm wrist x", "pipe_fitter/wrench arm wrist y"], "tip": {"joint": "pipe_fitter/wrench arm wrist y", "at": [0.00388, -0.21733, -0.03881]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "wrench arm hand": {"joints": ["pipe_fitter/wrench arm jaw 1", "pipe_fitter/wrench arm jaw 2"], "tip": {"joint": "pipe_fitter/wrench arm wrist y", "at": [0.00388, -0.21733, -0.03881]}, "grip": {"arm": "wrench arm", "out": [0.01758, -0.98428, -0.17576], "up": [0, 0.17579, -0.98443], "in": [0.01758, -0.98428, -0.17576], "clear": 0.16, "time": 0.45, "fingers": [{"joint": "pipe_fitter/wrench arm jaw 1", "open": -10, "shut": 30, "pads": [{"joint": "pipe_fitter/wrench arm jaw 1", "at": [0.00396, -0.17949, -0.03204], "round": 0.0084}]}, {"joint": "pipe_fitter/wrench arm jaw 2", "open": -10, "shut": 30, "pads": [{"joint": "pipe_fitter/wrench arm jaw 2", "at": [0.00244, -0.17956, -0.03205], "round": 0.0084}]}], "carry": {"at": [-0.25, 1.1, 0.5], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "arm": {"joints": ["pipe_fitter/arm shoulder x", "pipe_fitter/arm shoulder y", "pipe_fitter/arm shoulder along", "pipe_fitter/arm elbow", "pipe_fitter/arm wrist along", "pipe_fitter/arm wrist x", "pipe_fitter/arm wrist y"], "tip": {"joint": "pipe_fitter/arm wrist y", "at": [0.02082, -0.07204, -0.01286]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "arm hand": {"joints": ["pipe_fitter/arm finger 1", "pipe_fitter/arm finger 1 tip", "pipe_fitter/arm finger 2", "pipe_fitter/arm finger 2 tip", "pipe_fitter/arm finger 3", "pipe_fitter/arm finger 3 tip", "pipe_fitter/arm finger 4", "pipe_fitter/arm finger 4 tip", "pipe_fitter/arm thumb"], "tip": {"joint": "pipe_fitter/arm wrist y", "at": [0.02082, -0.07204, -0.01286]}, "grip": {"arm": "arm", "out": [-0.01758, -0.98428, -0.17576], "up": [0, -0.17579, 0.98443], "in": [0.99985, -0.0173, -0.00309], "palm": true, "clear": 0.16, "time": 0.45, "fingers": [{"joint": "pipe_fitter/arm finger 1", "open": 4, "shut": 82, "pads": [{"joint": "pipe_fitter/arm finger 1", "at": [-0.0005, -0.02941, -0.00529], "round": 0.013}, {"joint": "pipe_fitter/arm finger 1 tip", "at": [-2e-05, -4e-05, -5e-05], "round": 0.013}, {"joint": "pipe_fitter/arm finger 1 tip", "at": [-0.00065, -0.03536, -0.00635], "round": 0.0117}]}, {"joint": "pipe_fitter/arm finger 2", "open": 4, "shut": 82, "pads": [{"joint": "pipe_fitter/arm finger 2", "at": [-0.00056, -0.03327, -0.00599], "round": 0.013}, {"joint": "pipe_fitter/arm finger 2 tip", "at": [4e-05, -4e-05, -3e-05], "round": 0.013}, {"joint": "pipe_fitter/arm finger 2 tip", "at": [-0.00067, -0.03996, -0.00716], "round": 0.0117}]}, {"joint": "pipe_fitter/arm finger 3", "open": 4, "shut": 82, "pads": [{"joint": "pipe_fitter/arm finger 3", "at": [-0.00056, -0.03328, -0.0059], "round": 0.013}, {"joint": "pipe_fitter/arm finger 3 tip", "at": [4e-05, 5e-05, -5e-05], "round": 0.013}, {"joint": "pipe_fitter/arm finger 3 tip", "at": [-0.00067, -0.03987, -0.00717], "round": 0.0117}]}, {"joint": "pipe_fitter/arm finger 4", "open": 4, "shut": 82, "pads": [{"joint": "pipe_fitter/arm finger 4", "at": [-0.0005, -0.02946, -0.00523], "round": 0.013}, {"joint": "pipe_fitter/arm finger 4 tip", "at": [-2e-05, 1e-05, 1e-05], "round": 0.013}, {"joint": "pipe_fitter/arm finger 4 tip", "at": [-0.00065, -0.03531, -0.0063], "round": 0.0117}]}, {"joint": "pipe_fitter/arm thumb", "open": 0, "shut": 58, "pads": [{"joint": "pipe_fitter/arm thumb", "at": [0.01103, -0.03158, 0.01849], "round": 0.013}, {"joint": "pipe_fitter/arm thumb", "at": [0.02048, -0.05864, 0.03437], "round": 0.0104}]}], "carry": {"at": [0.25, 1.1, 0.5], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "look": {"joints": ["pipe_fitter/head z", "pipe_fitter/head x"], "tip": {"joint": "pipe_fitter/head x", "at": [0, 0.1, -0.24]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "pipe_fitter", "joint": "pipe_fitter"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.4354, "air": 0.4, "phase": [0, 0.5], "lift": 0.0505, "bob": 0.0118, "crouch": 0.0252, "lean": 0, "sway": 0.02, "shift": 0.051, "stomp": 0.0101}, {"speed": 0.7, "period": 0.4354, "air": 0.465, "phase": [0, 0.5], "lift": 0.0674, "bob": 0.0118, "crouch": 0.0402, "lean": 0, "sway": 0.02, "shift": 0.051, "stomp": 0.0101}, {"speed": 1.6, "period": 0.4296, "air": 0.5485, "phase": [0, 0.5], "lift": 0.1095, "bob": 0.0118, "crouch": 0.0688, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0101}], "pivot": {"spin": 2, "period": 0.3701, "lift": 0.0505}, "reach": 0.3508, "settle": 0.0463, "square": 0.2, "still": 0.0517, "climb": 0.2184, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}, "toe": 14, "moves": [{"joint": "pipe_fitter/waist", "ahead": {"leg right": -13.0564, "leg left": 13.0564}}]}
+ },
+ "body": {
+  "kneel": {"drop": 0.24},
+  "collapse": {"drop": 0.5, "fall": 0.5, "splay": 0.1}
+ }
+}

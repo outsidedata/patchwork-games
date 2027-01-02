@@ -1,0 +1,747 @@
+{
+ "item": "field_surgeon",
+ "kind": "lowpoly/robots/field_surgeon/field_surgeon",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_grey_mid",
+  "lowpoly_robot_white",
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_red",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_dark",
+  "lowpoly_robot_void",
+  "lowpoly_robot_rubber",
+  "lowpoly_robot_glow_cyan",
+  "lowpoly_robot_glow_green",
+  "lowpoly_robot_lamp"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "field_surgeon",
+    "bone": "neck z",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -80,
+     80
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "neck x",
+    "joint": 2,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -30,
+     35
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm shoulder x right",
+    "joint": 3,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -80,
+     150
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm shoulder y right",
+    "joint": 4,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -90,
+     30
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm shoulder along right",
+    "joint": 5,
+    "axis": [
+     0.412392258644104,
+     -0.9072649478912354,
+     0.08248045295476913
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm elbow right",
+    "joint": 6,
+    "axis": [
+     0.850578248500824,
+     0.35102927684783936,
+     -0.3915292024612427
+    ],
+    "range": [
+     -50,
+     110
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm wrist along right",
+    "joint": 7,
+    "axis": [
+     -0.24097000062465668,
+     -0.40160998702049255,
+     -0.8835399746894836
+    ],
+    "range": [
+     -170,
+     170
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm wrist hinge right",
+    "joint": 8,
+    "axis": [
+     0.850578248500824,
+     0.35102927684783936,
+     -0.3915292024612427
+    ],
+    "range": [
+     -70,
+     70
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm wrist side right",
+    "joint": 9,
+    "axis": [
+     -0.4673931300640106,
+     0.8458656668663025,
+     -0.257011741399765
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 1 right",
+    "joint": 10,
+    "axis": [
+     0,
+     0.9103681445121765,
+     -0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 1 tip right",
+    "joint": 11,
+    "axis": [
+     0,
+     0.9103681445121765,
+     -0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 10,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 2 right",
+    "joint": 12,
+    "axis": [
+     0,
+     0.9103681445121765,
+     -0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 2 tip right",
+    "joint": 13,
+    "axis": [
+     0,
+     0.9103681445121765,
+     -0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 12,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 3 right",
+    "joint": 14,
+    "axis": [
+     0,
+     0.9103681445121765,
+     -0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 3 tip right",
+    "joint": 15,
+    "axis": [
+     0,
+     0.9103681445121765,
+     -0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 14,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 4 right",
+    "joint": 16,
+    "axis": [
+     0,
+     0.9103681445121765,
+     -0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 4 tip right",
+    "joint": 17,
+    "axis": [
+     0,
+     0.9103681445121765,
+     -0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 16,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm thumb right",
+    "joint": 18,
+    "axis": [
+     0.1572396159172058,
+     0.9519076347351074,
+     0.2629593312740326
+    ],
+    "range": [
+     -10,
+     75
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm shoulder x left",
+    "joint": 19,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -80,
+     150
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm shoulder y left",
+    "joint": 20,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -90,
+     30
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm shoulder along left",
+    "joint": 21,
+    "axis": [
+     0.412392258644104,
+     0.9072649478912354,
+     -0.08248045295476913
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm elbow left",
+    "joint": 22,
+    "axis": [
+     0.850578248500824,
+     -0.35102927684783936,
+     0.3915292024612427
+    ],
+    "range": [
+     -50,
+     110
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm wrist along left",
+    "joint": 23,
+    "axis": [
+     -0.24097000062465668,
+     0.40160998702049255,
+     0.8835399746894836
+    ],
+    "range": [
+     -170,
+     170
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm wrist hinge left",
+    "joint": 24,
+    "axis": [
+     0.850578248500824,
+     -0.35102927684783936,
+     0.3915292024612427
+    ],
+    "range": [
+     -70,
+     70
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm wrist side left",
+    "joint": 25,
+    "axis": [
+     -0.4673931300640106,
+     -0.8458656668663025,
+     0.257011741399765
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 1 left",
+    "joint": 26,
+    "axis": [
+     0,
+     -0.9103681445121765,
+     0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 1 tip left",
+    "joint": 27,
+    "axis": [
+     0,
+     -0.9103681445121765,
+     0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 26,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 2 left",
+    "joint": 28,
+    "axis": [
+     0,
+     -0.9103681445121765,
+     0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 2 tip left",
+    "joint": 29,
+    "axis": [
+     0,
+     -0.9103681445121765,
+     0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 28,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 3 left",
+    "joint": 30,
+    "axis": [
+     0,
+     -0.9103681445121765,
+     0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 3 tip left",
+    "joint": 31,
+    "axis": [
+     0,
+     -0.9103681445121765,
+     0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 30,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 4 left",
+    "joint": 32,
+    "axis": [
+     0,
+     -0.9103681445121765,
+     0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm finger 4 tip left",
+    "joint": 33,
+    "axis": [
+     0,
+     -0.9103681445121765,
+     0.4137991666793823
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 32,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "arm thumb left",
+    "joint": 34,
+    "axis": [
+     0.1572396159172058,
+     -0.9519076347351074,
+     -0.2629593312740326
+    ],
+    "range": [
+     -10,
+     75
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "saw arm shoulder x",
+    "joint": 35,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -80,
+     150
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "saw arm shoulder y",
+    "joint": 36,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -90,
+     30
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "saw arm shoulder along",
+    "joint": 37,
+    "axis": [
+     0.6396021842956543,
+     -0.6396021842956543,
+     0.4264014661312103
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "saw arm elbow",
+    "joint": 38,
+    "axis": [
+     0.7633704543113708,
+     0.5937303304672241,
+     -0.2544601559638977
+    ],
+    "range": [
+     -50,
+     110
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "saw arm wrist along",
+    "joint": 39,
+    "axis": [
+     -0.12521998584270477,
+     -0.25043997168540955,
+     -0.9599998593330383
+    ],
+    "range": [
+     -170,
+     170
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "saw arm wrist hinge",
+    "joint": 40,
+    "axis": [
+     0.7633704543113708,
+     0.5937303304672241,
+     -0.2544601559638977
+    ],
+    "range": [
+     -70,
+     70
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "saw arm wrist side",
+    "joint": 41,
+    "axis": [
+     -0.6337088346481323,
+     0.7646985650062561,
+     -0.1168297752737999
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "saw arm blade",
+    "joint": 42,
+    "axis": [
+     0.7210292220115662,
+     -0.6876292824745178,
+     0.08533991128206253
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "lamp arm shoulder x",
+    "joint": 43,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -80,
+     150
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "lamp arm shoulder y",
+    "joint": 44,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -90,
+     30
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "lamp arm shoulder along",
+    "joint": 45,
+    "axis": [
+     -0.6396021842956543,
+     -0.6396021842956543,
+     0.4264014661312103
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "lamp arm elbow",
+    "joint": 46,
+    "axis": [
+     0.7633704543113708,
+     -0.5937303304672241,
+     0.2544601559638977
+    ],
+    "range": [
+     -50,
+     110
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "lamp arm wrist along",
+    "joint": 47,
+    "axis": [
+     0.12521998584270477,
+     -0.25043997168540955,
+     -0.9599998593330383
+    ],
+    "range": [
+     -170,
+     170
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "lamp arm wrist hinge",
+    "joint": 48,
+    "axis": [
+     0.7633704543113708,
+     -0.5937303304672241,
+     0.2544601559638977
+    ],
+    "range": [
+     -70,
+     70
+    ]
+   },
+   {
+    "thing": "field_surgeon",
+    "bone": "lamp arm wrist side",
+    "joint": 49,
+    "axis": [
+     0.6337088346481323,
+     0.7646985650062561,
+     -0.1168297752737999
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

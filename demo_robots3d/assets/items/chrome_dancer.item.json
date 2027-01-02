@@ -1,0 +1,728 @@
+{
+ "item": "chrome_dancer",
+ "kind": "lowpoly/robots/chrome_dancer/chrome_dancer",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_black",
+  "lowpoly_robot_chrome",
+  "lowpoly_robot_gold",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_void",
+  "lowpoly_robot_glow_white"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "chrome_dancer",
+    "bone": "waist z",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "waist y",
+    "joint": 2,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "neck z",
+    "joint": 3,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -80,
+     80
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "neck x",
+    "joint": 4,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "leg hip z right",
+    "joint": 5,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "leg hip y right",
+    "joint": 6,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "leg hip x right",
+    "joint": 7,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "leg knee right",
+    "joint": 8,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "leg ankle x right",
+    "joint": 9,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "leg ankle y right",
+    "joint": 10,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "leg hip z left",
+    "joint": 11,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "leg hip y left",
+    "joint": 12,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "leg hip x left",
+    "joint": 13,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "leg knee left",
+    "joint": 14,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "leg ankle x left",
+    "joint": 15,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "leg ankle y left",
+    "joint": 16,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm shoulder x right",
+    "joint": 17,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm shoulder y right",
+    "joint": 18,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -120,
+     12
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm shoulder along right",
+    "joint": 19,
+    "axis": [
+     0.1578701138496399,
+     -0.986670732498169,
+     0.03947002813220024
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm elbow right",
+    "joint": 20,
+    "axis": [
+     0.8827693462371826,
+     0.12310990691184998,
+     -0.4533896744251251
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm wrist along right",
+    "joint": 21,
+    "axis": [
+     0.022160056978464127,
+     -0.9748925566673279,
+     -0.22157058119773865
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm wrist x right",
+    "joint": 22,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm wrist y right",
+    "joint": 23,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 1 right",
+    "joint": 24,
+    "axis": [
+     0,
+     0.22162064909934998,
+     -0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 1 tip right",
+    "joint": 25,
+    "axis": [
+     0,
+     0.22162064909934998,
+     -0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 24,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 2 right",
+    "joint": 26,
+    "axis": [
+     0,
+     0.22162064909934998,
+     -0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 2 tip right",
+    "joint": 27,
+    "axis": [
+     0,
+     0.22162064909934998,
+     -0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 26,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 3 right",
+    "joint": 28,
+    "axis": [
+     0,
+     0.22162064909934998,
+     -0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 3 tip right",
+    "joint": 29,
+    "axis": [
+     0,
+     0.22162064909934998,
+     -0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 28,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 4 right",
+    "joint": 30,
+    "axis": [
+     0,
+     0.22162064909934998,
+     -0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 4 tip right",
+    "joint": 31,
+    "axis": [
+     0,
+     0.22162064909934998,
+     -0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 30,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm thumb right",
+    "joint": 32,
+    "axis": [
+     -0.014459959231317043,
+     0.804077684879303,
+     -0.5943482518196106
+    ],
+    "range": [
+     -10,
+     75
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm shoulder x left",
+    "joint": 33,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm shoulder y left",
+    "joint": 34,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -120,
+     12
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm shoulder along left",
+    "joint": 35,
+    "axis": [
+     0.1578701138496399,
+     0.986670732498169,
+     -0.03947002813220024
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm elbow left",
+    "joint": 36,
+    "axis": [
+     0.8827693462371826,
+     -0.12310990691184998,
+     0.4533896744251251
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm wrist along left",
+    "joint": 37,
+    "axis": [
+     0.022160056978464127,
+     0.9748925566673279,
+     0.22157058119773865
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm wrist x left",
+    "joint": 38,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm wrist y left",
+    "joint": 39,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 1 left",
+    "joint": 40,
+    "axis": [
+     0,
+     -0.22162064909934998,
+     0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 1 tip left",
+    "joint": 41,
+    "axis": [
+     0,
+     -0.22162064909934998,
+     0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 40,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 2 left",
+    "joint": 42,
+    "axis": [
+     0,
+     -0.22162064909934998,
+     0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 2 tip left",
+    "joint": 43,
+    "axis": [
+     0,
+     -0.22162064909934998,
+     0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 42,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 3 left",
+    "joint": 44,
+    "axis": [
+     0,
+     -0.22162064909934998,
+     0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 3 tip left",
+    "joint": 45,
+    "axis": [
+     0,
+     -0.22162064909934998,
+     0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 44,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 4 left",
+    "joint": 46,
+    "axis": [
+     0,
+     -0.22162064909934998,
+     0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm finger 4 tip left",
+    "joint": 47,
+    "axis": [
+     0,
+     -0.22162064909934998,
+     0.975132942199707
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 46,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "chrome_dancer",
+    "bone": "arm thumb left",
+    "joint": 48,
+    "axis": [
+     -0.014459959231317043,
+     -0.804077684879303,
+     0.5943482518196106
+    ],
+    "range": [
+     -10,
+     75
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

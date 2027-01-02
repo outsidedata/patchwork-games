@@ -1,0 +1,28 @@
+{
+ "joints": {
+  "road_sweeper": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "road_sweeper/head": {"parent": "road_sweeper", "at": [0, 1.04, -0.22], "axis": [0, 1, 0], "range": [-70.0, 70.0]},
+  "road_sweeper/brush arm root right": {"parent": "road_sweeper", "at": [0.24, 0.5, -0.42], "axis": [0, 1, 0], "range": [-25.0, 25.0]},
+  "road_sweeper/brush arm brush right": {"parent": "road_sweeper/brush arm root right", "at": [0.1, -0.26, -0.24], "axis": [0, -1, 0]},
+  "road_sweeper/brush arm root left": {"parent": "road_sweeper", "at": [-0.24, 0.5, -0.42], "axis": [0, -1, 0], "range": [-25.0, 25.0]},
+  "road_sweeper/brush arm brush left": {"parent": "road_sweeper/brush arm root left", "at": [-0.1, -0.26, -0.24], "axis": [0, 1, 0]},
+  "road_sweeper/front wheel right": {"parent": "road_sweeper", "at": [0.33, 0.17, -0.1], "axis": [-1, 0, 0]},
+  "road_sweeper/front wheel left": {"parent": "road_sweeper", "at": [-0.33, 0.17, -0.1], "axis": [1, 0, 0]},
+  "road_sweeper/back wheel swivel": {"parent": "road_sweeper", "at": [0, 0.27, 0.46], "axis": [0, 1, 0], "range": [-60.0, 60.0]},
+  "road_sweeper/back wheel": {"parent": "road_sweeper/back wheel swivel", "at": [0, -0.15, 0], "axis": [-1, 0, 0]}
+ },
+ "limbs": {
+  "front wheel right": {"joints": ["road_sweeper/front wheel right"], "tip": {"joint": "road_sweeper/front wheel right", "at": [0, 0, 0]}, "roll": {"radius": 0.17}},
+  "front wheel left": {"joints": ["road_sweeper/front wheel left"], "tip": {"joint": "road_sweeper/front wheel left", "at": [0, 0, 0]}, "roll": {"radius": 0.17}},
+  "back wheel": {"joints": ["road_sweeper/back wheel swivel", "road_sweeper/back wheel"], "tip": {"joint": "road_sweeper/back wheel", "at": [0, 0, 0]}, "roll": {"radius": 0.12, "turn": 2.5}},
+  "right brush": {"joints": ["road_sweeper/brush arm brush right"], "tip": {"joint": "road_sweeper/brush arm brush right", "at": [0, -0.14, 0]}, "spin": {"rate": -7}},
+  "left brush": {"joints": ["road_sweeper/brush arm brush left"], "tip": {"joint": "road_sweeper/brush arm brush left", "at": [0, -0.14, 0]}, "spin": {"rate": -7}},
+  "look": {"joints": ["road_sweeper/head"], "tip": {"joint": "road_sweeper/head", "at": [0, 0.1, -0.28]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "road_sweeper", "joint": "road_sweeper"}
+ },
+ "words": {
+  "roll": {"climb": 0.12, "lie": 9}
+ }
+}

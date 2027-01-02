@@ -1,0 +1,60 @@
+{
+ "joints": {
+  "line_trooper": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "line_trooper/waist z": {"parent": "line_trooper", "at": [0, 1, 0], "axis": [0, 1, 0], "range": [-45.0, 45.0]},
+  "line_trooper/waist x": {"parent": "line_trooper/waist z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-20.0, 20.0]},
+  "line_trooper/neck z": {"parent": "line_trooper/waist x", "at": [0, 0.5, 0], "axis": [0, 1, 0], "range": [-85.0, 85.0]},
+  "line_trooper/neck x": {"parent": "line_trooper/neck z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-30.0, 30.0]},
+  "line_trooper/leg hip z right": {"parent": "line_trooper", "at": [0.085, 0.92, 0], "axis": [0, 1, 0], "range": [-45.0, 45.0]},
+  "line_trooper/leg hip y right": {"parent": "line_trooper/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-40.0, 25.0]},
+  "line_trooper/leg hip x right": {"parent": "line_trooper/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "line_trooper/leg knee right": {"parent": "line_trooper/leg hip x right", "at": [0, -0.42, -0.03], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "line_trooper/leg ankle x right": {"parent": "line_trooper/leg knee right", "at": [0, -0.43, 0.03], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "line_trooper/leg ankle y right": {"parent": "line_trooper/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-28.0, 28.0]},
+  "line_trooper/leg hip z left": {"parent": "line_trooper", "at": [-0.085, 0.92, 0], "axis": [0, -1, 0], "range": [-45.0, 45.0]},
+  "line_trooper/leg hip y left": {"parent": "line_trooper/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-40.0, 25.0]},
+  "line_trooper/leg hip x left": {"parent": "line_trooper/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "line_trooper/leg knee left": {"parent": "line_trooper/leg hip x left", "at": [0, -0.42, -0.03], "axis": [-1, 0, 0], "range": [-8.0, 140.0]},
+  "line_trooper/leg ankle x left": {"parent": "line_trooper/leg knee left", "at": [0, -0.43, 0.03], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "line_trooper/leg ankle y left": {"parent": "line_trooper/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-28.0, 28.0]},
+  "line_trooper/gun arm shoulder x": {"parent": "line_trooper/waist x", "at": [0.21, 0.43, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "line_trooper/gun arm shoulder y": {"parent": "line_trooper/gun arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-120.0, 12.0]},
+  "line_trooper/gun arm shoulder along": {"parent": "line_trooper/gun arm shoulder y", "at": [0, 0, 0], "axis": [0.11036, -0.99321, 0.03679], "range": [-90.0, 90.0]},
+  "line_trooper/gun arm elbow": {"parent": "line_trooper/gun arm shoulder along", "at": [0.03, -0.27, 0.01], "axis": [0.93947, 0.09216, -0.33], "range": [-14.0, 130.0]},
+  "line_trooper/gun arm wrist along": {"parent": "line_trooper/gun arm elbow", "at": [0.005, -0.23, -0.05], "axis": [0.02124, -0.97696, -0.21238], "range": [-100.0, 100.0]},
+  "line_trooper/gun arm wrist x": {"parent": "line_trooper/gun arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "line_trooper/gun arm wrist y": {"parent": "line_trooper/gun arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "line_trooper/arm shoulder x": {"parent": "line_trooper/waist x", "at": [-0.21, 0.43, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "line_trooper/arm shoulder y": {"parent": "line_trooper/arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-12.0, 120.0]},
+  "line_trooper/arm shoulder along": {"parent": "line_trooper/arm shoulder y", "at": [0, 0, 0], "axis": [-0.11036, -0.99321, 0.03679], "range": [-90.0, 90.0]},
+  "line_trooper/arm elbow": {"parent": "line_trooper/arm shoulder along", "at": [-0.03, -0.27, 0.01], "axis": [0.93947, -0.09216, 0.33], "range": [-14.0, 130.0]},
+  "line_trooper/arm wrist along": {"parent": "line_trooper/arm elbow", "at": [-0.005, -0.23, -0.05], "axis": [-0.02124, -0.97696, -0.21238], "range": [-100.0, 100.0]},
+  "line_trooper/arm wrist x": {"parent": "line_trooper/arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "line_trooper/arm wrist y": {"parent": "line_trooper/arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "line_trooper/arm finger 1": {"parent": "line_trooper/arm wrist y", "at": [-0.0011, -0.0548, 0.0061], "axis": [0, -0.21243, 0.97718], "range": [-10.0, 90.0], "drives": {"line_trooper/arm finger 1 tip": 1}},
+  "line_trooper/arm finger 1 tip": {"parent": "line_trooper/arm finger 1", "at": [-0.0005, -0.0247, -0.0054], "axis": [0, -0.21243, 0.97718], "range": [-10.0, 90.0]},
+  "line_trooper/arm finger 2": {"parent": "line_trooper/arm wrist y", "at": [-0.0011, -0.051, -0.0111], "axis": [0, -0.21243, 0.97718], "range": [-10.0, 90.0], "drives": {"line_trooper/arm finger 2 tip": 1}},
+  "line_trooper/arm finger 2 tip": {"parent": "line_trooper/arm finger 2", "at": [-0.0006, -0.028, -0.0061], "axis": [0, -0.21243, 0.97718], "range": [-10.0, 90.0]},
+  "line_trooper/arm finger 3": {"parent": "line_trooper/arm wrist y", "at": [-0.0011, -0.0473, -0.0283], "axis": [0, -0.21243, 0.97718], "range": [-10.0, 90.0], "drives": {"line_trooper/arm finger 3 tip": 1}},
+  "line_trooper/arm finger 3 tip": {"parent": "line_trooper/arm finger 3", "at": [-0.0005, -0.0247, -0.0054], "axis": [0, -0.21243, 0.97718], "range": [-10.0, 90.0]},
+  "line_trooper/arm thumb": {"parent": "line_trooper/arm wrist y", "at": [0.0029, -0.0211, 0.0191], "axis": [0.01386, 0.47651, 0.87906], "range": [-10.0, 75.0]}
+ },
+ "limbs": {
+  "leg right": {"joints": ["line_trooper/leg hip z right", "line_trooper/leg hip y right", "line_trooper/leg hip x right", "line_trooper/leg knee right", "line_trooper/leg ankle x right", "line_trooper/leg ankle y right"], "tip": {"joint": "line_trooper/leg ankle y right", "at": [0, -0.07, 0]}, "walk": {"home": [-0.085, 0], "sole": 0.0375}},
+  "leg left": {"joints": ["line_trooper/leg hip z left", "line_trooper/leg hip y left", "line_trooper/leg hip x left", "line_trooper/leg knee left", "line_trooper/leg ankle x left", "line_trooper/leg ankle y left"], "tip": {"joint": "line_trooper/leg ankle y left", "at": [0, -0.07, 0]}, "walk": {"home": [0.085, 0], "sole": 0.0375}},
+  "gun arm": {"joints": ["line_trooper/gun arm shoulder x", "line_trooper/gun arm shoulder y", "line_trooper/gun arm shoulder along", "line_trooper/gun arm elbow", "line_trooper/gun arm wrist along", "line_trooper/gun arm wrist x", "line_trooper/gun arm wrist y"], "tip": {"joint": "line_trooper/gun arm wrist y", "at": [0.00637, -0.29309, -0.06371]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "arm": {"joints": ["line_trooper/arm shoulder x", "line_trooper/arm shoulder y", "line_trooper/arm shoulder along", "line_trooper/arm elbow", "line_trooper/arm wrist along", "line_trooper/arm wrist x", "line_trooper/arm wrist y"], "tip": {"joint": "line_trooper/arm wrist y", "at": [0.00869, -0.03028, -0.00658]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "arm hand": {"joints": ["line_trooper/arm finger 1", "line_trooper/arm finger 1 tip", "line_trooper/arm finger 2", "line_trooper/arm finger 2 tip", "line_trooper/arm finger 3", "line_trooper/arm finger 3 tip", "line_trooper/arm thumb"], "tip": {"joint": "line_trooper/arm wrist y", "at": [0.00869, -0.03028, -0.00658]}, "grip": {"arm": "arm", "out": [-0.02124, -0.97696, -0.21238], "up": [0, -0.21243, 0.97718], "in": [0.99977, -0.02075, -0.00451], "palm": true, "clear": 0.1, "time": 0.35, "fingers": [{"joint": "line_trooper/arm finger 1", "open": 4, "shut": 82, "pads": [{"joint": "line_trooper/arm finger 1", "at": [-0.00028, -0.01234, -0.00269], "round": 0.0055}, {"joint": "line_trooper/arm finger 1 tip", "at": [-5e-05, 0, 3e-05], "round": 0.0055}, {"joint": "line_trooper/arm finger 1 tip", "at": [-0.00037, -0.01483, -0.0032], "round": 0.00495}]}, {"joint": "line_trooper/arm finger 2", "open": 4, "shut": 82, "pads": [{"joint": "line_trooper/arm finger 2", "at": [-0.00031, -0.01402, -0.00303], "round": 0.0055}, {"joint": "line_trooper/arm finger 2 tip", "at": [-2e-05, 1e-05, 3e-05], "round": 0.0055}, {"joint": "line_trooper/arm finger 2 tip", "at": [-0.00038, -0.01675, -0.00362], "round": 0.00495}]}, {"joint": "line_trooper/arm finger 3", "open": 4, "shut": 82, "pads": [{"joint": "line_trooper/arm finger 3", "at": [-0.00028, -0.01237, -0.00268], "round": 0.0055}, {"joint": "line_trooper/arm finger 3 tip", "at": [-5e-05, -2e-05, 3e-05], "round": 0.0055}, {"joint": "line_trooper/arm finger 3 tip", "at": [-0.00037, -0.01485, -0.00319], "round": 0.00495}]}, {"joint": "line_trooper/arm thumb", "open": 0, "shut": 58, "pads": [{"joint": "line_trooper/arm thumb", "at": [0.00467, -0.01365, 0.00728], "round": 0.0055}, {"joint": "line_trooper/arm thumb", "at": [0.00863, -0.02535, 0.01356], "round": 0.0044}]}], "carry": {"at": [0.17, 1.2, 0.3], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "look": {"joints": ["line_trooper/neck z", "line_trooper/neck x"], "tip": {"joint": "line_trooper/neck x", "at": [0, 0.22, -0.3]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "line_trooper", "joint": "line_trooper"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.4555, "air": 0.4, "phase": [0, 0.5], "lift": 0.0553, "bob": 0.0129, "crouch": 0.0276, "lean": 0, "sway": 0.02, "shift": 0.0255, "stomp": 0.0111}, {"speed": 1.2, "period": 0.4484, "air": 0.5064, "phase": [0, 0.5], "lift": 0.0738, "bob": 0.0129, "crouch": 0.06, "lean": 0, "sway": 0.02, "shift": 0.0255, "stomp": 0.0111}, {"speed": 3.6, "period": 0.2766, "air": 0.6, "phase": [0, 0.5], "lift": 0.1199, "bob": 0.0129, "crouch": 0.0845, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0111}], "pivot": {"spin": 2, "period": 0.3872, "lift": 0.0553}, "reach": 0.4116, "settle": 0.0507, "square": 0.2, "still": 0.0541, "climb": 0.2392, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}, "toe": 14}
+ },
+ "body": {
+  "kneel": {"drop": 0.35},
+  "collapse": {"drop": 0.75, "fall": 0.5, "splay": 0.12}
+ }
+}

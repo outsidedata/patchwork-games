@@ -1,0 +1,31 @@
+{
+ "joints": {
+  "courier_drone": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "courier_drone/arm root z": {"parent": "courier_drone", "at": [0, 0.99, 0.05], "axis": [0, 1, 0], "range": [-170.0, 170.0]},
+  "courier_drone/arm root x": {"parent": "courier_drone/arm root z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-80.0, 80.0]},
+  "courier_drone/arm elbow": {"parent": "courier_drone/arm root x", "at": [0, -0.19, 0.08], "axis": [1, 0, 0], "range": [-40.0, 90.0]},
+  "courier_drone/arm wrist x": {"parent": "courier_drone/arm elbow", "at": [0, -0.14, -0.1], "axis": [1, 0, 0], "range": [-90.0, 90.0]},
+  "courier_drone/arm wrist z": {"parent": "courier_drone/arm wrist x", "at": [0, 0, 0], "axis": [0, 1, 0], "range": [-170.0, 170.0]},
+  "courier_drone/arm jaw 1": {"parent": "courier_drone/arm wrist z", "at": [0, -0.007, -0.0418], "axis": [-1, 0, 0], "range": [-32.0, 34.0]},
+  "courier_drone/arm jaw 2": {"parent": "courier_drone/arm wrist z", "at": [0.026, -0.0331, -0.0052], "axis": [0.5, 0.50337, -0.70471], "range": [-32.0, 34.0]},
+  "courier_drone/arm jaw 3": {"parent": "courier_drone/arm wrist z", "at": [-0.026, -0.0331, -0.0052], "axis": [0.5, -0.50337, 0.70471], "range": [-32.0, 34.0]},
+  "courier_drone/propeller 1": {"parent": "courier_drone", "at": [0.44, 1.23, -0.42], "axis": [0, 1, 0]},
+  "courier_drone/propeller 2": {"parent": "courier_drone", "at": [-0.44, 1.23, -0.42], "axis": [0, -1, 0]},
+  "courier_drone/propeller 3": {"parent": "courier_drone", "at": [0.44, 1.23, 0.42], "axis": [0, 1, 0]},
+  "courier_drone/propeller 4": {"parent": "courier_drone", "at": [-0.44, 1.23, 0.42], "axis": [0, -1, 0]}
+ },
+ "limbs": {
+  "arm": {"joints": ["courier_drone/arm root z", "courier_drone/arm root x", "courier_drone/arm elbow", "courier_drone/arm wrist x", "courier_drone/arm wrist z"], "tip": {"joint": "courier_drone/arm wrist z", "at": [0, -0.1123, -0.08021]}, "reach": {"speed": 1.5, "spin": 6, "ease": 0.25}},
+  "arm hand": {"joints": ["courier_drone/arm jaw 1", "courier_drone/arm jaw 2", "courier_drone/arm jaw 3"], "tip": {"joint": "courier_drone/arm wrist z", "at": [0, -0.1123, -0.08021]}, "grip": {"arm": "arm", "out": [0, -0.81373, -0.58124], "up": [1, 0, 0], "in": [0, -0.81373, -0.58124], "clear": 0.12, "time": 0.4, "fingers": [{"joint": "courier_drone/arm jaw 1", "open": -14, "shut": 30, "pads": [{"joint": "courier_drone/arm jaw 1", "at": [0, -0.09303, -0.0659], "round": 0.00525}]}, {"joint": "courier_drone/arm jaw 2", "open": -14, "shut": 30, "pads": [{"joint": "courier_drone/arm jaw 2", "at": [-0.00045, -0.09265, -0.0665], "round": 0.00525}]}, {"joint": "courier_drone/arm jaw 3", "open": -14, "shut": 30, "pads": [{"joint": "courier_drone/arm jaw 3", "at": [0.00045, -0.09265, -0.0665], "round": 0.00525}]}], "carry": {"at": [0, 0.56, 0.02], "out": [0, -1, 0], "up": [0, 0, 1]}}},
+  "propeller 1": {"joints": ["courier_drone/propeller 1"], "tip": {"joint": "courier_drone/propeller 1", "at": [-0.44, -0.03, 0.42]}, "spin": {"rate": 38}},
+  "propeller 2": {"joints": ["courier_drone/propeller 2"], "tip": {"joint": "courier_drone/propeller 2", "at": [0.44, -0.03, 0.42]}, "spin": {"rate": -38}},
+  "propeller 3": {"joints": ["courier_drone/propeller 3"], "tip": {"joint": "courier_drone/propeller 3", "at": [-0.44, -0.03, -0.42]}, "spin": {"rate": -38}},
+  "propeller 4": {"joints": ["courier_drone/propeller 4"], "tip": {"joint": "courier_drone/propeller 4", "at": [0.44, -0.03, -0.42]}, "spin": {"rate": 38}}
+ },
+ "skins": {
+  "skin": {"item": "courier_drone", "joint": "courier_drone"}
+ },
+ "body": {
+  "hover": {"bob": 0.05, "period": 3.2, "lean": 0.05, "bank": 0.08, "rate": 4}
+ }
+}

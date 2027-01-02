@@ -1,0 +1,418 @@
+{
+ "item": "war_hound",
+ "kind": "lowpoly/robots/war_hound/war_hound",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_grey",
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_chrome",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_dark",
+  "lowpoly_robot_void",
+  "lowpoly_robot_glow_red",
+  "lowpoly_robot_gunmetal"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "war_hound",
+    "bone": "neck z",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "neck x",
+    "joint": 2,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -40,
+     45
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "jaw",
+    "joint": 3,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -28,
+     0
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "mount",
+    "joint": 4,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "cradle",
+    "joint": 5,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -20,
+     45
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "fore leg hip y right",
+    "joint": 6,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -40,
+     30
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "fore leg hip x right",
+    "joint": 7,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -70,
+     70
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "fore leg knee right",
+    "joint": 8,
+    "axis": [
+     0.9991623759269714,
+     0.04051009565591812,
+     -0.005790013819932938
+    ],
+    "range": [
+     -30,
+     110
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "fore leg ankle x right",
+    "joint": 9,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "fore leg ankle y right",
+    "joint": 10,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "fore leg hip y left",
+    "joint": 11,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -40,
+     30
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "fore leg hip x left",
+    "joint": 12,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -70,
+     70
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "fore leg knee left",
+    "joint": 13,
+    "axis": [
+     0.9991623759269714,
+     -0.04051009565591812,
+     0.005790013819932938
+    ],
+    "range": [
+     -30,
+     110
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "fore leg ankle x left",
+    "joint": 14,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "fore leg ankle y left",
+    "joint": 15,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "hind leg hip y right",
+    "joint": 16,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -40,
+     30
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "hind leg hip x right",
+    "joint": 17,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -70,
+     70
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "hind leg knee right",
+    "joint": 18,
+    "axis": [
+     0.9991709589958191,
+     0.040510036051273346,
+     -0.004050003830343485
+    ],
+    "range": [
+     -30,
+     110
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "hind leg ankle x right",
+    "joint": 19,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "hind leg ankle y right",
+    "joint": 20,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "hind leg hip y left",
+    "joint": 21,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -40,
+     30
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "hind leg hip x left",
+    "joint": 22,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -70,
+     70
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "hind leg knee left",
+    "joint": 23,
+    "axis": [
+     0.9991709589958191,
+     -0.040510036051273346,
+     0.004050003830343485
+    ],
+    "range": [
+     -30,
+     110
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "hind leg ankle x left",
+    "joint": 24,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "hind leg ankle y left",
+    "joint": 25,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -30,
+     30
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "tail root",
+    "joint": 26,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -40,
+     40
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "tail one",
+    "joint": 27,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "war_hound",
+    "bone": "tail two",
+    "joint": 28,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

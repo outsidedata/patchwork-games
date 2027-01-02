@@ -1,0 +1,37 @@
+{
+ "joints": {
+  "radar_sweeper": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "radar_sweeper/head": {"parent": "radar_sweeper", "at": [0, 1.5, 0], "axis": [0, 1, 0]},
+  "radar_sweeper/dish": {"parent": "radar_sweeper/head", "at": [0, 0.32, 0], "axis": [1, 0, 0], "range": [-20.0, 50.0]},
+  "radar_sweeper/leg hip z 1": {"parent": "radar_sweeper", "at": [0, 1.16, -0.2], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "radar_sweeper/leg hip x 1": {"parent": "radar_sweeper/leg hip z 1", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "radar_sweeper/leg knee 1": {"parent": "radar_sweeper/leg hip x 1", "at": [0, 0.14, -0.36], "axis": [-1, 0, 0], "range": [-60.0, 70.0]},
+  "radar_sweeper/leg ankle x 1": {"parent": "radar_sweeper/leg knee 1", "at": [0, -1.2, -0.16], "axis": [1, 0, 0], "range": [-50.0, 50.0]},
+  "radar_sweeper/leg ankle y 1": {"parent": "radar_sweeper/leg ankle x 1", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-45.0, 45.0]},
+  "radar_sweeper/leg hip z 2": {"parent": "radar_sweeper", "at": [-0.1732, 1.16, 0.1], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "radar_sweeper/leg hip x 2": {"parent": "radar_sweeper/leg hip z 2", "at": [0, 0, 0], "axis": [-0.5, 0, -0.86603], "range": [-60.0, 60.0]},
+  "radar_sweeper/leg knee 2": {"parent": "radar_sweeper/leg hip x 2", "at": [-0.3118, 0.14, 0.18], "axis": [0.5, 0, 0.86603], "range": [-60.0, 70.0]},
+  "radar_sweeper/leg ankle x 2": {"parent": "radar_sweeper/leg knee 2", "at": [-0.1385, -1.2, 0.08], "axis": [-0.5, 0, -0.86603], "range": [-50.0, 50.0]},
+  "radar_sweeper/leg ankle y 2": {"parent": "radar_sweeper/leg ankle x 2", "at": [0, 0, 0], "axis": [-0.86603, 0, 0.5], "range": [-45.0, 45.0]},
+  "radar_sweeper/leg hip z 3": {"parent": "radar_sweeper", "at": [0.1732, 1.16, 0.1], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "radar_sweeper/leg hip x 3": {"parent": "radar_sweeper/leg hip z 3", "at": [0, 0, 0], "axis": [-0.5, 0, 0.86603], "range": [-60.0, 60.0]},
+  "radar_sweeper/leg knee 3": {"parent": "radar_sweeper/leg hip x 3", "at": [0.3118, 0.14, 0.18], "axis": [0.5, 0, -0.86603], "range": [-60.0, 70.0]},
+  "radar_sweeper/leg ankle x 3": {"parent": "radar_sweeper/leg knee 3", "at": [0.1385, -1.2, 0.08], "axis": [-0.5, 0, 0.86603], "range": [-50.0, 50.0]},
+  "radar_sweeper/leg ankle y 3": {"parent": "radar_sweeper/leg ankle x 3", "at": [0, 0, 0], "axis": [0.86603, 0, 0.5], "range": [-45.0, 45.0]}
+ },
+ "limbs": {
+  "leg 1": {"joints": ["radar_sweeper/leg hip z 1", "radar_sweeper/leg hip x 1", "radar_sweeper/leg knee 1", "radar_sweeper/leg ankle x 1", "radar_sweeper/leg ankle y 1"], "tip": {"joint": "radar_sweeper/leg ankle y 1", "at": [0, -0.1, 0]}, "walk": {"home": [0, 0.72], "sole": 0.08}},
+  "leg 2": {"joints": ["radar_sweeper/leg hip z 2", "radar_sweeper/leg hip x 2", "radar_sweeper/leg knee 2", "radar_sweeper/leg ankle x 2", "radar_sweeper/leg ankle y 2"], "tip": {"joint": "radar_sweeper/leg ankle y 2", "at": [-4e-05, -0.1, 0]}, "walk": {"home": [0.62354, -0.36], "sole": 0.08}},
+  "leg 3": {"joints": ["radar_sweeper/leg hip z 3", "radar_sweeper/leg hip x 3", "radar_sweeper/leg knee 3", "radar_sweeper/leg ankle x 3", "radar_sweeper/leg ankle y 3"], "tip": {"joint": "radar_sweeper/leg ankle y 3", "at": [4e-05, -0.1, 0]}, "walk": {"home": [-0.62354, -0.36], "sole": 0.08}},
+  "sweep": {"joints": ["radar_sweeper/head"], "tip": {"joint": "radar_sweeper/head", "at": [0, 0.3, 0]}, "spin": {"rate": 1.1}}
+ },
+ "skins": {
+  "skin": {"item": "radar_sweeper", "joint": "radar_sweeper"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.6179, "air": 0.3, "phase": [0, 0.3333, 0.6667], "lift": 0.1018, "bob": 0.0238, "crouch": 0.0348, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0204}, {"speed": 0.8, "period": 0.3761, "air": 0.3078, "phase": [0, 0.3333, 0.6667], "lift": 0.1358, "bob": 0.0238, "crouch": 0.0348, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0204}, {"speed": 2, "period": 0.2512, "air": 0.3196, "phase": [0, 0.3333, 0.6667], "lift": 0.2206, "bob": 0.0238, "crouch": 0.0348, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0204}], "pivot": {"spin": 2, "period": 0.5252, "lift": 0.1018}, "reach": 0.6631, "settle": 0.0933, "square": 0.2, "still": 0.0734, "climb": 0.3016, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ },
+ "body": {
+  "collapse": {"drop": 0.6, "fall": 0.5, "splay": 0.15}
+ }
+}

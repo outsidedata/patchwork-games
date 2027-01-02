@@ -1,0 +1,517 @@
+{
+ "item": "heavy_mech",
+ "kind": "lowpoly/robots/heavy_mech/heavy_mech",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_grey_mid",
+  "lowpoly_robot_grey",
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_chrome",
+  "lowpoly_robot_red",
+  "lowpoly_robot_maroon",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_dark",
+  "lowpoly_robot_void",
+  "lowpoly_robot_rubber",
+  "lowpoly_robot_glow_orange"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "heavy_mech",
+    "bone": "turn",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "cannon arm shoulder x",
+    "joint": 2,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "cannon arm shoulder y",
+    "joint": 3,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -120,
+     12
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "cannon arm shoulder along",
+    "joint": 4,
+    "axis": [
+     0.08301037549972534,
+     -0.9961645007133484,
+     0.027670124545693398
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "cannon arm elbow",
+    "joint": 5,
+    "axis": [
+     0.9851036071777344,
+     0.07783029228448868,
+     -0.15334056317806244
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "cannon arm wrist along",
+    "joint": 6,
+    "axis": [
+     0.016620058566331863,
+     -0.9306232333183289,
+     -0.36560124158859253
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "cannon arm wrist x",
+    "joint": 7,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "cannon arm wrist y",
+    "joint": 8,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm shoulder x",
+    "joint": 9,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     175
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm shoulder y",
+    "joint": 10,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -12,
+     120
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm shoulder along",
+    "joint": 11,
+    "axis": [
+     -0.08301037549972534,
+     -0.9961645007133484,
+     0.027670124545693398
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm elbow",
+    "joint": 12,
+    "axis": [
+     0.9851036071777344,
+     -0.07783029228448868,
+     0.15334056317806244
+    ],
+    "range": [
+     -14,
+     130
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm wrist along",
+    "joint": 13,
+    "axis": [
+     -0.016620058566331863,
+     -0.9306232333183289,
+     -0.36560124158859253
+    ],
+    "range": [
+     -100,
+     100
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm wrist x",
+    "joint": 14,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm wrist y",
+    "joint": 15,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm finger 1",
+    "joint": 16,
+    "axis": [
+     0,
+     -0.36565083265304565,
+     0.9307520985603333
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm finger 1 tip",
+    "joint": 17,
+    "axis": [
+     0,
+     -0.36565083265304565,
+     0.9307520985603333
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 16,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm finger 2",
+    "joint": 18,
+    "axis": [
+     0,
+     -0.36565083265304565,
+     0.9307520985603333
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm finger 2 tip",
+    "joint": 19,
+    "axis": [
+     0,
+     -0.36565083265304565,
+     0.9307520985603333
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 18,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm finger 3",
+    "joint": 20,
+    "axis": [
+     0,
+     -0.36565083265304565,
+     0.9307520985603333
+    ],
+    "range": [
+     -10,
+     90
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm finger 3 tip",
+    "joint": 21,
+    "axis": [
+     0,
+     -0.36565083265304565,
+     0.9307520985603333
+    ],
+    "range": [
+     -10,
+     90
+    ],
+    "couple": {
+     "joint": 20,
+     "ratio": 1
+    }
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "arm thumb",
+    "joint": 22,
+    "axis": [
+     0.010839992202818394,
+     0.33016976714134216,
+     0.943859338760376
+    ],
+    "range": [
+     -10,
+     75
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "leg hip z right",
+    "joint": 23,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "leg hip y right",
+    "joint": 24,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "leg hip x right",
+    "joint": 25,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "leg knee right",
+    "joint": 26,
+    "axis": [
+     -0.9991584420204163,
+     -0.039439938962459564,
+     0.011269981972873211
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "leg ankle x right",
+    "joint": 27,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "leg ankle y right",
+    "joint": 28,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "leg hip z left",
+    "joint": 29,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "leg hip y left",
+    "joint": 30,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -40,
+     25
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "leg hip x left",
+    "joint": 31,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     110
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "leg knee left",
+    "joint": 32,
+    "axis": [
+     -0.9991584420204163,
+     0.039439938962459564,
+     -0.011269981972873211
+    ],
+    "range": [
+     -8,
+     140
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "leg ankle x left",
+    "joint": 33,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "heavy_mech",
+    "bone": "leg ankle y left",
+    "joint": 34,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -28,
+     28
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

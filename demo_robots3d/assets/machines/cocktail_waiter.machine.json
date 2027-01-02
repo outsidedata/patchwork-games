@@ -1,0 +1,49 @@
+{
+ "joints": {
+  "cocktail_waiter": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "cocktail_waiter/waist z": {"parent": "cocktail_waiter", "at": [0, 0.62, 0], "axis": [0, 1, 0], "range": [-70.0, 70.0]},
+  "cocktail_waiter/waist x": {"parent": "cocktail_waiter/waist z", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-15.0, 25.0]},
+  "cocktail_waiter/neck": {"parent": "cocktail_waiter/waist x", "at": [0, 0.66, 0], "axis": [0, 1, 0], "range": [-90.0, 90.0]},
+  "cocktail_waiter/arm shoulder x": {"parent": "cocktail_waiter/waist x", "at": [0.22, 0.54, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "cocktail_waiter/arm shoulder y": {"parent": "cocktail_waiter/arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-120.0, 12.0]},
+  "cocktail_waiter/arm shoulder along": {"parent": "cocktail_waiter/arm shoulder y", "at": [0, 0, 0], "axis": [0.11454, -0.99268, 0.03818], "range": [-90.0, 90.0]},
+  "cocktail_waiter/arm elbow": {"parent": "cocktail_waiter/arm shoulder along", "at": [0.03, -0.26, 0.01], "axis": [0.95883, 0.10042, -0.26562], "range": [-14.0, 130.0]},
+  "cocktail_waiter/arm wrist along": {"parent": "cocktail_waiter/arm elbow", "at": [0.005, -0.18, -0.05], "axis": [0.02675, -0.96317, -0.26755], "range": [-100.0, 100.0]},
+  "cocktail_waiter/arm wrist x": {"parent": "cocktail_waiter/arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "cocktail_waiter/arm wrist y": {"parent": "cocktail_waiter/arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "cocktail_waiter/arm finger 1": {"parent": "cocktail_waiter/arm wrist y", "at": [0.0017, -0.0532, -0.0391], "axis": [0, 0.26764, -0.96352], "range": [-10.0, 90.0], "drives": {"cocktail_waiter/arm finger 1 tip": 1}},
+  "cocktail_waiter/arm finger 1 tip": {"parent": "cocktail_waiter/arm finger 1", "at": [0.0008, -0.0288, -0.008], "axis": [0, 0.26764, -0.96352], "range": [-10.0, 90.0]},
+  "cocktail_waiter/arm finger 2": {"parent": "cocktail_waiter/arm wrist y", "at": [0.0017, -0.0574, -0.024], "axis": [0, 0.26764, -0.96352], "range": [-10.0, 90.0], "drives": {"cocktail_waiter/arm finger 2 tip": 1}},
+  "cocktail_waiter/arm finger 2 tip": {"parent": "cocktail_waiter/arm finger 2", "at": [0.0009, -0.0325, -0.0091], "axis": [0, 0.26764, -0.96352], "range": [-10.0, 90.0]},
+  "cocktail_waiter/arm finger 3": {"parent": "cocktail_waiter/arm wrist y", "at": [0.0017, -0.0616, -0.009], "axis": [0, 0.26764, -0.96352], "range": [-10.0, 90.0], "drives": {"cocktail_waiter/arm finger 3 tip": 1}},
+  "cocktail_waiter/arm finger 3 tip": {"parent": "cocktail_waiter/arm finger 3", "at": [0.0009, -0.0325, -0.009], "axis": [0, 0.26764, -0.96352], "range": [-10.0, 90.0]},
+  "cocktail_waiter/arm finger 4": {"parent": "cocktail_waiter/arm wrist y", "at": [0.0017, -0.0657, 0.006], "axis": [0, 0.26764, -0.96352], "range": [-10.0, 90.0], "drives": {"cocktail_waiter/arm finger 4 tip": 1}},
+  "cocktail_waiter/arm finger 4 tip": {"parent": "cocktail_waiter/arm finger 4", "at": [0.0008, -0.0288, -0.008], "axis": [0, 0.26764, -0.96352], "range": [-10.0, 90.0]},
+  "cocktail_waiter/arm thumb": {"parent": "cocktail_waiter/arm wrist y", "at": [-0.0034, -0.0116, -0.0315], "axis": [-0.01746, 0.8313, -0.55554], "range": [-10.0, 75.0]},
+  "cocktail_waiter/tray arm shoulder x": {"parent": "cocktail_waiter/waist x", "at": [-0.22, 0.54, 0], "axis": [1, 0, 0], "range": [-60.0, 120.0]},
+  "cocktail_waiter/tray arm shoulder y": {"parent": "cocktail_waiter/tray arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-20.0, 60.0]},
+  "cocktail_waiter/tray arm elbow": {"parent": "cocktail_waiter/tray arm shoulder y", "at": [-0.05, -0.26, 0.02], "axis": [0.97942, -0.19292, -0.05936], "range": [-60.0, 40.0]},
+  "cocktail_waiter/tray arm wrist x": {"parent": "cocktail_waiter/tray arm elbow", "at": [0, 0.08, -0.26], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "cocktail_waiter/tray arm wrist y": {"parent": "cocktail_waiter/tray arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-40.0, 40.0]},
+  "cocktail_waiter/wheel": {"parent": "cocktail_waiter", "at": [0, 0.2, 0], "axis": [-1, 0, 0]},
+  "cocktail_waiter/castor swivel right": {"parent": "cocktail_waiter", "at": [0.15, 0.1125, 0.17], "axis": [0, 1, 0]},
+  "cocktail_waiter/castor right": {"parent": "cocktail_waiter/castor swivel right", "at": [0, -0.0625, 0.03], "axis": [-1, 0, 0]},
+  "cocktail_waiter/castor swivel left": {"parent": "cocktail_waiter", "at": [-0.15, 0.1125, 0.17], "axis": [0, -1, 0]},
+  "cocktail_waiter/castor left": {"parent": "cocktail_waiter/castor swivel left", "at": [0, -0.0625, 0.03], "axis": [1, 0, 0]}
+ },
+ "limbs": {
+  "arm": {"joints": ["cocktail_waiter/arm shoulder x", "cocktail_waiter/arm shoulder y", "cocktail_waiter/arm shoulder along", "cocktail_waiter/arm elbow", "cocktail_waiter/arm wrist along", "cocktail_waiter/arm wrist x", "cocktail_waiter/arm wrist y"], "tip": {"joint": "cocktail_waiter/arm wrist y", "at": [-0.01007, -0.03534, -0.00982]}, "reach": {"speed": 1.4, "spin": 6, "ease": 0.25}},
+  "arm hand": {"joints": ["cocktail_waiter/arm finger 1", "cocktail_waiter/arm finger 1 tip", "cocktail_waiter/arm finger 2", "cocktail_waiter/arm finger 2 tip", "cocktail_waiter/arm finger 3", "cocktail_waiter/arm finger 3 tip", "cocktail_waiter/arm finger 4", "cocktail_waiter/arm finger 4 tip", "cocktail_waiter/arm thumb"], "tip": {"joint": "cocktail_waiter/arm wrist y", "at": [-0.01007, -0.03534, -0.00982]}, "grip": {"arm": "arm", "out": [0.02675, -0.96317, -0.26755], "up": [0, 0.26764, -0.96352], "in": [-0.99964, -0.02578, -0.00716], "palm": true, "clear": 0.1, "time": 0.35, "fingers": [{"joint": "cocktail_waiter/arm finger 1", "open": 4, "shut": 82, "pads": [{"joint": "cocktail_waiter/arm finger 1", "at": [0.00035, -0.01441, -0.00397], "round": 0.0065}, {"joint": "cocktail_waiter/arm finger 1 tip", "at": [-5e-05, -1e-05, 3e-05], "round": 0.0065}, {"joint": "cocktail_waiter/arm finger 1 tip", "at": [0.00043, -0.01729, -0.00477], "round": 0.00585}]}, {"joint": "cocktail_waiter/arm finger 2", "open": 4, "shut": 82, "pads": [{"joint": "cocktail_waiter/arm finger 2", "at": [0.0004, -0.01627, -0.00456], "round": 0.0065}, {"joint": "cocktail_waiter/arm finger 2 tip", "at": [-4e-05, -4e-05, 2e-05], "round": 0.0065}, {"joint": "cocktail_waiter/arm finger 2 tip", "at": [0.0005, -0.01958, -0.00541], "round": 0.00585}]}, {"joint": "cocktail_waiter/arm finger 3", "open": 4, "shut": 82, "pads": [{"joint": "cocktail_waiter/arm finger 3", "at": [0.0004, -0.01624, -0.00453], "round": 0.0065}, {"joint": "cocktail_waiter/arm finger 3 tip", "at": [-4e-05, -2e-05, -5e-05], "round": 0.0065}, {"joint": "cocktail_waiter/arm finger 3 tip", "at": [0.0005, -0.01955, -0.00547], "round": 0.00585}]}, {"joint": "cocktail_waiter/arm finger 4", "open": 4, "shut": 82, "pads": [{"joint": "cocktail_waiter/arm finger 4", "at": [0.00035, -0.01444, -0.00397], "round": 0.0065}, {"joint": "cocktail_waiter/arm finger 4 tip", "at": [-5e-05, -4e-05, 3e-05], "round": 0.0065}, {"joint": "cocktail_waiter/arm finger 4 tip", "at": [0.00043, -0.01732, -0.00477], "round": 0.00585}]}, {"joint": "cocktail_waiter/arm thumb", "open": 0, "shut": 58, "pads": [{"joint": "cocktail_waiter/arm thumb", "at": [-0.00536, -0.01024, -0.01524], "round": 0.0065}, {"joint": "cocktail_waiter/arm thumb", "at": [-0.00997, -0.01904, -0.02826], "round": 0.0052}]}], "carry": {"at": [-0.16, 0.95, 0.36], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "tray arm": {"joints": ["cocktail_waiter/tray arm shoulder x", "cocktail_waiter/tray arm shoulder y", "cocktail_waiter/tray arm elbow", "cocktail_waiter/tray arm wrist x", "cocktail_waiter/tray arm wrist y"], "tip": {"joint": "cocktail_waiter/tray arm wrist y", "at": [0, 0, 0]}, "reach": {"speed": 0.8, "spin": 4, "ease": 0.4}},
+  "wheel": {"joints": ["cocktail_waiter/wheel"], "tip": {"joint": "cocktail_waiter/wheel", "at": [0, 0, 0]}, "roll": {"radius": 0.2}},
+  "castor right": {"joints": ["cocktail_waiter/castor swivel right", "cocktail_waiter/castor right"], "tip": {"joint": "cocktail_waiter/castor right", "at": [0, 0, 0]}, "roll": {"radius": 0.05}},
+  "castor left": {"joints": ["cocktail_waiter/castor swivel left", "cocktail_waiter/castor left"], "tip": {"joint": "cocktail_waiter/castor left", "at": [0, 0, 0]}, "roll": {"radius": 0.05}},
+  "look": {"joints": ["cocktail_waiter/neck"], "tip": {"joint": "cocktail_waiter/neck", "at": [0, 0.12, -0.2]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "cocktail_waiter", "joint": "cocktail_waiter"}
+ },
+ "words": {
+  "roll": {"climb": 0.1, "lie": 8}
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "joints": {
+  "mining_mech": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "mining_mech/waist": {"parent": "mining_mech", "at": [0, 3.7, 0], "axis": [0, 1, 0], "range": [-60.0, 60.0]},
+  "mining_mech/drill arm shoulder x": {"parent": "mining_mech/waist", "at": [1.85, 1.776, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "mining_mech/drill arm shoulder y": {"parent": "mining_mech/drill arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-120.0, 12.0]},
+  "mining_mech/drill arm shoulder along": {"parent": "mining_mech/drill arm shoulder y", "at": [0, 0, 0], "axis": [0.124, -0.99197, 0.0248], "range": [-90.0, 90.0]},
+  "mining_mech/drill arm elbow": {"parent": "mining_mech/drill arm shoulder along", "at": [0.185, -1.48, 0.037], "axis": [0.98716, 0.12078, -0.10457], "range": [-14.0, 130.0]},
+  "mining_mech/drill arm wrist along": {"parent": "mining_mech/drill arm elbow", "at": [0.0185, -0.888, -0.851], "axis": [0.01504, -0.72191, -0.69183], "range": [-100.0, 100.0]},
+  "mining_mech/drill arm wrist x": {"parent": "mining_mech/drill arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "mining_mech/drill arm wrist y": {"parent": "mining_mech/drill arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "mining_mech/drill arm bit": {"parent": "mining_mech/drill arm wrist y", "at": [0.00851, -0.40071, -0.38406], "axis": [0.01504, -0.72191, -0.69183]},
+  "mining_mech/bucket arm shoulder x": {"parent": "mining_mech/waist", "at": [-1.85, 1.776, 0], "axis": [1, 0, 0], "range": [-60.0, 175.0]},
+  "mining_mech/bucket arm shoulder y": {"parent": "mining_mech/bucket arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-12.0, 120.0]},
+  "mining_mech/bucket arm shoulder along": {"parent": "mining_mech/bucket arm shoulder y", "at": [0, 0, 0], "axis": [-0.124, -0.99197, 0.0248], "range": [-90.0, 90.0]},
+  "mining_mech/bucket arm elbow": {"parent": "mining_mech/bucket arm shoulder along", "at": [-0.185, -1.48, 0.037], "axis": [0.98716, -0.12078, 0.10457], "range": [-14.0, 130.0]},
+  "mining_mech/bucket arm wrist along": {"parent": "mining_mech/bucket arm elbow", "at": [-0.0185, -0.888, -0.851], "axis": [-0.01504, -0.72191, -0.69183], "range": [-100.0, 100.0]},
+  "mining_mech/bucket arm wrist x": {"parent": "mining_mech/bucket arm wrist along", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "mining_mech/bucket arm wrist y": {"parent": "mining_mech/bucket arm wrist x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 35.0]},
+  "mining_mech/leg hip z right": {"parent": "mining_mech", "at": [0.888, 3.256, 0], "axis": [0, 1, 0], "range": [-45.0, 45.0]},
+  "mining_mech/leg hip y right": {"parent": "mining_mech/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-40.0, 25.0]},
+  "mining_mech/leg hip x right": {"parent": "mining_mech/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "mining_mech/leg knee right": {"parent": "mining_mech/leg hip x right", "at": [0.037, -1.406, -0.222], "axis": [-0.9996, -0.02739, 0.00685], "range": [-8.0, 140.0]},
+  "mining_mech/leg ankle x right": {"parent": "mining_mech/leg knee right", "at": [0.037, -1.295, 0.222], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "mining_mech/leg ankle y right": {"parent": "mining_mech/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-28.0, 28.0]},
+  "mining_mech/leg hip z left": {"parent": "mining_mech", "at": [-0.888, 3.256, 0], "axis": [0, -1, 0], "range": [-45.0, 45.0]},
+  "mining_mech/leg hip y left": {"parent": "mining_mech/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-40.0, 25.0]},
+  "mining_mech/leg hip x left": {"parent": "mining_mech/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 110.0]},
+  "mining_mech/leg knee left": {"parent": "mining_mech/leg hip x left", "at": [-0.037, -1.406, -0.222], "axis": [-0.9996, 0.02739, -0.00685], "range": [-8.0, 140.0]},
+  "mining_mech/leg ankle x left": {"parent": "mining_mech/leg knee left", "at": [-0.037, -1.295, 0.222], "axis": [1, 0, 0], "range": [-45.0, 45.0]},
+  "mining_mech/leg ankle y left": {"parent": "mining_mech/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-28.0, 28.0]}
+ },
+ "limbs": {
+  "drill arm": {"joints": ["mining_mech/drill arm shoulder x", "mining_mech/drill arm shoulder y", "mining_mech/drill arm shoulder along", "mining_mech/drill arm elbow", "mining_mech/drill arm wrist along", "mining_mech/drill arm wrist x", "mining_mech/drill arm wrist y"], "tip": {"joint": "mining_mech/drill arm wrist y", "at": [0.02782, -1.33553, -1.27988]}, "reach": {"speed": 4, "spin": 6, "ease": 0.25}},
+  "bucket arm": {"joints": ["mining_mech/bucket arm shoulder x", "mining_mech/bucket arm shoulder y", "mining_mech/bucket arm shoulder along", "mining_mech/bucket arm elbow", "mining_mech/bucket arm wrist along", "mining_mech/bucket arm wrist x", "mining_mech/bucket arm wrist y"], "tip": {"joint": "mining_mech/bucket arm wrist y", "at": [-0.3001, -1.14558, -0.56298]}, "reach": {"speed": 4, "spin": 6, "ease": 0.25}},
+  "leg right": {"joints": ["mining_mech/leg hip z right", "mining_mech/leg hip y right", "mining_mech/leg hip x right", "mining_mech/leg knee right", "mining_mech/leg ankle x right", "mining_mech/leg ankle y right"], "tip": {"joint": "mining_mech/leg ankle y right", "at": [0, -0.555, 0]}, "walk": {"home": [-0.962, 0], "sole": 0.592}},
+  "leg left": {"joints": ["mining_mech/leg hip z left", "mining_mech/leg hip y left", "mining_mech/leg hip x left", "mining_mech/leg knee left", "mining_mech/leg ankle x left", "mining_mech/leg ankle y left"], "tip": {"joint": "mining_mech/leg ankle y left", "at": [0, -0.555, 0]}, "walk": {"home": [0.962, 0], "sole": 0.592}},
+  "drill": {"joints": ["mining_mech/drill arm bit"], "tip": {"joint": "mining_mech/drill arm bit", "at": [-0.02701, -0.11729, -0.65194]}, "spin": {"rate": 5}},
+  "turret": {"joints": ["mining_mech/waist"], "tip": {"joint": "mining_mech/waist", "at": [0, 1.258, -1.85]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "mining_mech", "joint": "mining_mech"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.8608, "air": 0.4, "phase": [0, 0.5], "lift": 0.1976, "bob": 0.0461, "crouch": 0.0977, "lean": 0, "sway": 0.02, "shift": 0.2886, "stomp": 0.0395}, {"speed": 2, "period": 0.858, "air": 0.4939, "phase": [0, 0.5], "lift": 0.2635, "bob": 0.0461, "crouch": 0.1678, "lean": 0, "sway": 0.02, "shift": 0.2886, "stomp": 0.0395}, {"speed": 5, "period": 0.7114, "air": 0.6, "phase": [0, 0.5], "lift": 0.4281, "bob": 0.0461, "crouch": 0.2719, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0395}], "pivot": {"spin": 2, "period": 0.7317, "lift": 0.1976}, "reach": 1.4701, "settle": 0.1811, "square": 0.2, "still": 0.1023, "climb": 0.8466, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}, "toe": 14, "moves": [{"joint": "mining_mech/waist", "ahead": {"leg right": -3.3401, "leg left": 3.3401}}]}
+ },
+ "body": {
+  "kneel": {"drop": 1},
+  "collapse": {"drop": 1.9, "fall": 0.8, "splay": 0.4}
+ }
+}

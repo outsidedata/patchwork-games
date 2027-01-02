@@ -1,0 +1,35 @@
+{
+ "joints": {
+  "artillery_mech": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "artillery_mech/deck": {"parent": "artillery_mech", "at": [0, 4.332, 0], "axis": [0, 1, 0], "range": [-90.0, 90.0]},
+  "artillery_mech/gun": {"parent": "artillery_mech/deck", "at": [0, 1.368, 0.76], "axis": [1, 0, 0], "range": [0.0, 55.0]},
+  "artillery_mech/leg hip z right": {"parent": "artillery_mech", "at": [1.368, 3.724, 0], "axis": [0, 1, 0], "range": [-40.0, 40.0]},
+  "artillery_mech/leg hip y right": {"parent": "artillery_mech/leg hip z right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-35.0, 25.0]},
+  "artillery_mech/leg hip x right": {"parent": "artillery_mech/leg hip y right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-85.0, 95.0]},
+  "artillery_mech/leg knee right": {"parent": "artillery_mech/leg hip x right", "at": [0.0456, -0.988, -0.646], "axis": [-0.99915, -0.04026, -0.00895], "range": [-45.0, 100.0]},
+  "artillery_mech/leg hock right": {"parent": "artillery_mech/leg knee right", "at": [0.0456, -1.444, 1.406], "axis": [0.99957, 0.02934, -0.00229], "range": [-75.0, 100.0]},
+  "artillery_mech/leg ankle x right": {"parent": "artillery_mech/leg hock right", "at": [0.0228, -0.836, -0.76], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "artillery_mech/leg ankle y right": {"parent": "artillery_mech/leg ankle x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-30.0, 30.0]},
+  "artillery_mech/leg hip z left": {"parent": "artillery_mech", "at": [-1.368, 3.724, 0], "axis": [0, -1, 0], "range": [-40.0, 40.0]},
+  "artillery_mech/leg hip y left": {"parent": "artillery_mech/leg hip z left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-35.0, 25.0]},
+  "artillery_mech/leg hip x left": {"parent": "artillery_mech/leg hip y left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-85.0, 95.0]},
+  "artillery_mech/leg knee left": {"parent": "artillery_mech/leg hip x left", "at": [-0.0456, -0.988, -0.646], "axis": [-0.99915, 0.04026, 0.00895], "range": [-45.0, 100.0]},
+  "artillery_mech/leg hock left": {"parent": "artillery_mech/leg knee left", "at": [-0.0456, -1.444, 1.406], "axis": [0.99957, -0.02934, 0.00229], "range": [-75.0, 100.0]},
+  "artillery_mech/leg ankle x left": {"parent": "artillery_mech/leg hock left", "at": [-0.0228, -0.836, -0.76], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "artillery_mech/leg ankle y left": {"parent": "artillery_mech/leg ankle x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-30.0, 30.0]}
+ },
+ "limbs": {
+  "leg right": {"joints": ["artillery_mech/leg hip z right", "artillery_mech/leg hip y right", "artillery_mech/leg hip x right", "artillery_mech/leg knee right", "artillery_mech/leg hock right", "artillery_mech/leg ankle x right", "artillery_mech/leg ankle y right"], "tip": {"joint": "artillery_mech/leg ankle y right", "at": [0, -0.456, 0]}, "walk": {"home": [-1.482, 0], "sole": 0.494}},
+  "leg left": {"joints": ["artillery_mech/leg hip z left", "artillery_mech/leg hip y left", "artillery_mech/leg hip x left", "artillery_mech/leg knee left", "artillery_mech/leg hock left", "artillery_mech/leg ankle x left", "artillery_mech/leg ankle y left"], "tip": {"joint": "artillery_mech/leg ankle y left", "at": [0, -0.456, 0]}, "walk": {"home": [1.482, 0], "sole": 0.494}},
+  "aim": {"joints": ["artillery_mech/deck", "artillery_mech/gun"], "tip": {"joint": "artillery_mech/gun", "at": [0, 0.38, -5.7]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "artillery_mech", "joint": "artillery_mech"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 1.0374, "air": 0.4, "phase": [0, 0.5], "lift": 0.287, "bob": 0.067, "crouch": 0.1117, "lean": 0, "sway": 0.02, "shift": 0.4446, "stomp": 0.0574}, {"speed": 2.2, "period": 1.0374, "air": 0.4857, "phase": [0, 0.5], "lift": 0.3827, "bob": 0.067, "crouch": 0.1117, "lean": 0, "sway": 0.02, "shift": 0.4446, "stomp": 0.0574}, {"speed": 5.5, "period": 0.9393, "air": 0.6, "phase": [0, 0.5], "lift": 0.6218, "bob": 0.067, "crouch": 0.1117, "lean": 0.06, "sway": 0.02, "shift": 0, "stomp": 0.0574}], "pivot": {"spin": 2, "period": 0.8818, "lift": 0.287}, "reach": 2.1353, "settle": 0.2631, "square": 0.2, "still": 0.1232, "climb": 0.9682, "tilt": 0.3, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ },
+ "body": {
+  "kneel": {"drop": 1.2}
+ }
+}

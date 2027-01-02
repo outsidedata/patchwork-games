@@ -1,0 +1,333 @@
+{
+ "item": "pocket_beetle",
+ "kind": "lowpoly/robots/pocket_beetle/pocket_beetle",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_gold",
+  "lowpoly_robot_purple",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_void",
+  "lowpoly_robot_glow_green",
+  "lowpoly_robot_clear"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "pocket_beetle",
+    "bone": "case right",
+    "joint": 1,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -30,
+     60
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "case left",
+    "joint": 2,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -30,
+     60
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "wing right",
+    "joint": 3,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "wing left",
+    "joint": 4,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg a hip z right",
+    "joint": 5,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg a hip hinge right",
+    "joint": 6,
+    "axis": [
+     -0.5877172946929932,
+     0.00012999941827729344,
+     -0.8090663552284241
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg a knee right",
+    "joint": 7,
+    "axis": [
+     -0.5877172946929932,
+     0.00012999941827729344,
+     -0.8090663552284241
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg a hip z left",
+    "joint": 8,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg a hip hinge left",
+    "joint": 9,
+    "axis": [
+     -0.5877172946929932,
+     -0.00012999941827729344,
+     0.8090663552284241
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg a knee left",
+    "joint": 10,
+    "axis": [
+     -0.5877172946929932,
+     -0.00012999941827729344,
+     0.8090663552284241
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg b hip z right",
+    "joint": 11,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg b hip hinge right",
+    "joint": 12,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg b knee right",
+    "joint": 13,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg b hip z left",
+    "joint": 14,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg b hip hinge left",
+    "joint": 15,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg b knee left",
+    "joint": 16,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg c hip z right",
+    "joint": 17,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg c hip hinge right",
+    "joint": 18,
+    "axis": [
+     0.5592196583747864,
+     0.00000999999338091584,
+     -0.8290195465087891
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg c knee right",
+    "joint": 19,
+    "axis": [
+     0.5592196583747864,
+     0.00000999999338091584,
+     -0.8290195465087891
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg c hip z left",
+    "joint": 20,
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg c hip hinge left",
+    "joint": 21,
+    "axis": [
+     0.5592196583747864,
+     -0.00000999999338091584,
+     0.8290195465087891
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "pocket_beetle",
+    "bone": "leg c knee left",
+    "joint": 22,
+    "axis": [
+     0.5592196583747864,
+     -0.00000999999338091584,
+     0.8290195465087891
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

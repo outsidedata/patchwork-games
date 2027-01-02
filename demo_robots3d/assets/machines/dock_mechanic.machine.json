@@ -1,0 +1,46 @@
+{
+ "joints": {
+  "dock_mechanic": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "dock_mechanic/head": {"parent": "dock_mechanic", "at": [0, 0.86, 0], "axis": [0, 1, 0]},
+  "dock_mechanic/arm shoulder x right": {"parent": "dock_mechanic", "at": [0.25, 0.64, -0.02], "axis": [1, 0, 0], "range": [-60.0, 170.0]},
+  "dock_mechanic/arm shoulder y right": {"parent": "dock_mechanic/arm shoulder x right", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-100.0, 20.0]},
+  "dock_mechanic/arm shoulder along right": {"parent": "dock_mechanic/arm shoulder y right", "at": [0, 0, 0], "axis": [0.212, -0.954, 0.212], "range": [-90.0, 90.0]},
+  "dock_mechanic/arm elbow right": {"parent": "dock_mechanic/arm shoulder along right", "at": [0.04, -0.18, 0.04], "axis": [0.974, 0.18852, -0.12568], "range": [-40.0, 120.0]},
+  "dock_mechanic/arm wrist along right": {"parent": "dock_mechanic/arm elbow right", "at": [0, -0.1, -0.15], "axis": [0, -0.5547, -0.83205], "range": [-120.0, 120.0]},
+  "dock_mechanic/arm wrist hinge right": {"parent": "dock_mechanic/arm wrist along right", "at": [0, 0, 0], "axis": [0.974, 0.18852, -0.12568], "range": [-60.0, 60.0]},
+  "dock_mechanic/arm wrist side right": {"parent": "dock_mechanic/arm wrist hinge right", "at": [0, 0, 0], "axis": [-0.22657, 0.81041, -0.54028], "range": [-40.0, 40.0]},
+  "dock_mechanic/arm jaw 1 right": {"parent": "dock_mechanic/arm wrist side right", "at": [-0.021, -0.0116, -0.0175], "axis": [0, -0.83205, 0.5547], "range": [-32.0, 34.0]},
+  "dock_mechanic/arm jaw 2 right": {"parent": "dock_mechanic/arm wrist side right", "at": [0.021, -0.0116, -0.0175], "axis": [0, 0.83205, -0.5547], "range": [-32.0, 34.0]},
+  "dock_mechanic/arm shoulder x left": {"parent": "dock_mechanic", "at": [-0.25, 0.64, -0.02], "axis": [1, 0, 0], "range": [-60.0, 170.0]},
+  "dock_mechanic/arm shoulder y left": {"parent": "dock_mechanic/arm shoulder x left", "at": [0, 0, 0], "axis": [0, 0, 1], "range": [-100.0, 20.0]},
+  "dock_mechanic/arm shoulder along left": {"parent": "dock_mechanic/arm shoulder y left", "at": [0, 0, 0], "axis": [0.212, 0.954, -0.212], "range": [-90.0, 90.0]},
+  "dock_mechanic/arm elbow left": {"parent": "dock_mechanic/arm shoulder along left", "at": [-0.04, -0.18, 0.04], "axis": [0.974, -0.18852, 0.12568], "range": [-40.0, 120.0]},
+  "dock_mechanic/arm wrist along left": {"parent": "dock_mechanic/arm elbow left", "at": [0, -0.1, -0.15], "axis": [0, 0.5547, 0.83205], "range": [-120.0, 120.0]},
+  "dock_mechanic/arm wrist hinge left": {"parent": "dock_mechanic/arm wrist along left", "at": [0, 0, 0], "axis": [0.974, -0.18852, 0.12568], "range": [-60.0, 60.0]},
+  "dock_mechanic/arm wrist side left": {"parent": "dock_mechanic/arm wrist hinge left", "at": [0, 0, 0], "axis": [-0.22657, -0.81041, 0.54028], "range": [-40.0, 40.0]},
+  "dock_mechanic/arm jaw 1 left": {"parent": "dock_mechanic/arm wrist side left", "at": [0.021, -0.0116, -0.0175], "axis": [0, 0.83205, -0.5547], "range": [-32.0, 34.0]},
+  "dock_mechanic/arm jaw 2 left": {"parent": "dock_mechanic/arm wrist side left", "at": [-0.021, -0.0116, -0.0175], "axis": [0, -0.83205, 0.5547], "range": [-32.0, 34.0]},
+  "dock_mechanic/wheel right": {"parent": "dock_mechanic", "at": [0.3, 0.21, 0], "axis": [-1, 0, 0]},
+  "dock_mechanic/wheel left": {"parent": "dock_mechanic", "at": [-0.3, 0.21, 0], "axis": [1, 0, 0]},
+  "dock_mechanic/castor swivel": {"parent": "dock_mechanic", "at": [0, 0.1688, 0.22], "axis": [0, 1, 0]},
+  "dock_mechanic/castor": {"parent": "dock_mechanic/castor swivel", "at": [0, -0.0938, 0.05], "axis": [-1, 0, 0]},
+  "dock_mechanic/fan 1": {"parent": "dock_mechanic", "at": [0, 0.5, 0.2171], "axis": [0, 0, 1]}
+ },
+ "limbs": {
+  "arm right": {"joints": ["dock_mechanic/arm shoulder x right", "dock_mechanic/arm shoulder y right", "dock_mechanic/arm shoulder along right", "dock_mechanic/arm elbow right", "dock_mechanic/arm wrist along right", "dock_mechanic/arm wrist hinge right", "dock_mechanic/arm wrist side right"], "tip": {"joint": "dock_mechanic/arm wrist side right", "at": [0, -0.05358, -0.08038]}, "reach": {"speed": 1.2, "spin": 6, "ease": 0.25}},
+  "arm right hand": {"joints": ["dock_mechanic/arm jaw 1 right", "dock_mechanic/arm jaw 2 right"], "tip": {"joint": "dock_mechanic/arm wrist side right", "at": [0, -0.05358, -0.08038]}, "grip": {"arm": "arm right", "out": [0, -0.5547, -0.83205], "up": [0, 0.83205, -0.5547], "in": [0, -0.5547, -0.83205], "clear": 0.1, "time": 0.35, "fingers": [{"joint": "dock_mechanic/arm jaw 1 right", "open": -14, "shut": 30, "pads": [{"joint": "dock_mechanic/arm jaw 1 right", "at": [0.00035, -0.04431, -0.06637], "round": 0.00367}]}, {"joint": "dock_mechanic/arm jaw 2 right", "open": -14, "shut": 30, "pads": [{"joint": "dock_mechanic/arm jaw 2 right", "at": [-0.00035, -0.04431, -0.06637], "round": 0.00367}]}], "carry": {"at": [-0.16, 0.6, 0.3], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "arm left": {"joints": ["dock_mechanic/arm shoulder x left", "dock_mechanic/arm shoulder y left", "dock_mechanic/arm shoulder along left", "dock_mechanic/arm elbow left", "dock_mechanic/arm wrist along left", "dock_mechanic/arm wrist hinge left", "dock_mechanic/arm wrist side left"], "tip": {"joint": "dock_mechanic/arm wrist side left", "at": [0, -0.05358, -0.08038]}, "reach": {"speed": 1.2, "spin": 6, "ease": 0.25}},
+  "arm left hand": {"joints": ["dock_mechanic/arm jaw 1 left", "dock_mechanic/arm jaw 2 left"], "tip": {"joint": "dock_mechanic/arm wrist side left", "at": [0, -0.05358, -0.08038]}, "grip": {"arm": "arm left", "out": [0, -0.5547, -0.83205], "up": [0, 0.83205, -0.5547], "in": [0, -0.5547, -0.83205], "clear": 0.1, "time": 0.35, "fingers": [{"joint": "dock_mechanic/arm jaw 1 left", "open": -14, "shut": 30, "pads": [{"joint": "dock_mechanic/arm jaw 1 left", "at": [-0.00035, -0.04431, -0.06637], "round": 0.00367}]}, {"joint": "dock_mechanic/arm jaw 2 left", "open": -14, "shut": 30, "pads": [{"joint": "dock_mechanic/arm jaw 2 left", "at": [0.00035, -0.04431, -0.06637], "round": 0.00367}]}], "carry": {"at": [0.16, 0.6, 0.3], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "wheel right": {"joints": ["dock_mechanic/wheel right"], "tip": {"joint": "dock_mechanic/wheel right", "at": [0, 0, 0]}, "roll": {"radius": 0.21}},
+  "wheel left": {"joints": ["dock_mechanic/wheel left"], "tip": {"joint": "dock_mechanic/wheel left", "at": [0, 0, 0]}, "roll": {"radius": 0.21}},
+  "castor": {"joints": ["dock_mechanic/castor swivel", "dock_mechanic/castor"], "tip": {"joint": "dock_mechanic/castor", "at": [0, 0, 0]}, "roll": {"radius": 0.075}},
+  "look": {"joints": ["dock_mechanic/head"], "tip": {"joint": "dock_mechanic/head", "at": [0, 0.07, -0.2]}, "aim": {"out": [0, 0, -1]}},
+  "fan": {"joints": ["dock_mechanic/fan 1"], "tip": {"joint": "dock_mechanic/fan 1", "at": [0, 0, 0.0029]}, "spin": {"rate": 9}}
+ },
+ "skins": {
+  "skin": {"item": "dock_mechanic", "joint": "dock_mechanic"}
+ },
+ "words": {
+  "roll": {"climb": 0.09, "lie": 9}
+ }
+}

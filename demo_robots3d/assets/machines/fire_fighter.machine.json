@@ -1,0 +1,42 @@
+{
+ "joints": {
+  "fire_fighter": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "fire_fighter/mount": {"parent": "fire_fighter", "at": [0, 0.72, -0.05], "axis": [0, 1, 0]},
+  "fire_fighter/cradle": {"parent": "fire_fighter/mount", "at": [0, 0.3, 0], "axis": [1, 0, 0], "range": [-15.0, 70.0]},
+  "fire_fighter/track front right": {"parent": "fire_fighter", "at": [0.5, 0.215, -0.5256], "axis": [-1, 0, 0], "drives": {"fire_fighter/track roller 1 right": 1.6129, "fire_fighter/track roller 2 right": 1.6129, "fire_fighter/track roller 3 right": 1.6129, "fire_fighter/track roller 4 right": 1.6129}},
+  "fire_fighter/track back right": {"parent": "fire_fighter", "at": [0.5, 0.215, 0.5256], "axis": [-1, 0, 0]},
+  "fire_fighter/track roller 1 right": {"parent": "fire_fighter", "at": [0.5, 0.1504, 0.3153], "axis": [-1, 0, 0]},
+  "fire_fighter/track roller 2 right": {"parent": "fire_fighter", "at": [0.5, 0.1504, 0.1051], "axis": [-1, 0, 0]},
+  "fire_fighter/track roller 3 right": {"parent": "fire_fighter", "at": [0.5, 0.1504, -0.1051], "axis": [-1, 0, 0]},
+  "fire_fighter/track roller 4 right": {"parent": "fire_fighter", "at": [0.5, 0.1504, -0.3153], "axis": [-1, 0, 0]},
+  "fire_fighter/track front shoes right": {"parent": "fire_fighter", "at": [0.5, 0.215, -0.5256], "axis": [-1, 0, 0], "range": [0.0, 30.0]},
+  "fire_fighter/track back shoes right": {"parent": "fire_fighter", "at": [0.5, 0.215, 0.5256], "axis": [-1, 0, 0], "range": [0.0, 30.0]},
+  "fire_fighter/track top shoes right": {"parent": "fire_fighter", "at": [0.5, 0.3975, 0], "axis": [0, 0, -1], "slide": true, "range": [0, 0.09556]},
+  "fire_fighter/track under shoes right": {"parent": "fire_fighter", "at": [0.5, 0.0325, 0], "axis": [0, 0, 1], "slide": true, "range": [0, 0.09556]},
+  "fire_fighter/track front left": {"parent": "fire_fighter", "at": [-0.5, 0.215, -0.5256], "axis": [1, 0, 0], "drives": {"fire_fighter/track roller 1 left": 1.6129, "fire_fighter/track roller 2 left": 1.6129, "fire_fighter/track roller 3 left": 1.6129, "fire_fighter/track roller 4 left": 1.6129}},
+  "fire_fighter/track back left": {"parent": "fire_fighter", "at": [-0.5, 0.215, 0.5256], "axis": [1, 0, 0]},
+  "fire_fighter/track roller 1 left": {"parent": "fire_fighter", "at": [-0.5, 0.1504, 0.3153], "axis": [1, 0, 0]},
+  "fire_fighter/track roller 2 left": {"parent": "fire_fighter", "at": [-0.5, 0.1504, 0.1051], "axis": [1, 0, 0]},
+  "fire_fighter/track roller 3 left": {"parent": "fire_fighter", "at": [-0.5, 0.1504, -0.1051], "axis": [1, 0, 0]},
+  "fire_fighter/track roller 4 left": {"parent": "fire_fighter", "at": [-0.5, 0.1504, -0.3153], "axis": [1, 0, 0]},
+  "fire_fighter/track front shoes left": {"parent": "fire_fighter", "at": [-0.5, 0.215, -0.5256], "axis": [1, 0, 0], "range": [0.0, 30.0]},
+  "fire_fighter/track back shoes left": {"parent": "fire_fighter", "at": [-0.5, 0.215, 0.5256], "axis": [1, 0, 0], "range": [0.0, 30.0]},
+  "fire_fighter/track top shoes left": {"parent": "fire_fighter", "at": [-0.5, 0.3975, 0], "axis": [0, 0, -1], "slide": true, "range": [0, 0.09556]},
+  "fire_fighter/track under shoes left": {"parent": "fire_fighter", "at": [-0.5, 0.0325, 0], "axis": [0, 0, 1], "slide": true, "range": [0, 0.09556]}
+ },
+ "limbs": {
+  "track front right": {"joints": ["fire_fighter/track front right"], "tip": {"joint": "fire_fighter/track front right", "at": [0, 0, 4e-05]}, "roll": {"radius": 0.215}},
+  "track back right": {"joints": ["fire_fighter/track back right"], "tip": {"joint": "fire_fighter/track back right", "at": [0, 0, -4e-05]}, "roll": {"radius": 0.215}},
+  "track right": {"joints": ["fire_fighter/track front shoes right", "fire_fighter/track back shoes right", "fire_fighter/track top shoes right", "fire_fighter/track under shoes right"], "tip": {"joint": "fire_fighter/track front shoes right", "at": [0, 0, 4e-05]}, "track": {"wheel": "fire_fighter/track front right", "radius": 0.1825, "pitch": 0.09556}},
+  "track front left": {"joints": ["fire_fighter/track front left"], "tip": {"joint": "fire_fighter/track front left", "at": [0, 0, 4e-05]}, "roll": {"radius": 0.215}},
+  "track back left": {"joints": ["fire_fighter/track back left"], "tip": {"joint": "fire_fighter/track back left", "at": [0, 0, -4e-05]}, "roll": {"radius": 0.215}},
+  "track left": {"joints": ["fire_fighter/track front shoes left", "fire_fighter/track back shoes left", "fire_fighter/track top shoes left", "fire_fighter/track under shoes left"], "tip": {"joint": "fire_fighter/track front shoes left", "at": [0, 0, 4e-05]}, "track": {"wheel": "fire_fighter/track front left", "radius": 0.1825, "pitch": 0.09556}},
+  "aim": {"joints": ["fire_fighter/mount", "fire_fighter/cradle"], "tip": {"joint": "fire_fighter/cradle", "at": [0, 0, -0.55]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "slides": {"item": "fire_fighter", "joint": "fire_fighter"}
+ },
+ "words": {
+  "roll": {"climb": 0.2, "lie": 9}
+ }
+}

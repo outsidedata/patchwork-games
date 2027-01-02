@@ -1,0 +1,602 @@
+{
+ "item": "probe_seeker",
+ "kind": "lowpoly/robots/probe_seeker/probe_seeker",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_red",
+  "lowpoly_robot_yellow",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_dark",
+  "lowpoly_robot_void",
+  "lowpoly_robot_rubber",
+  "lowpoly_robot_glow_green",
+  "lowpoly_robot_lamp_red",
+  "lowpoly_robot_cream"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "probe_seeker",
+    "bone": "dome",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm root x right",
+    "joint": 2,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm root y right",
+    "joint": 3,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -80,
+     60
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm root along right",
+    "joint": 4,
+    "axis": [
+     0.3057915270328522,
+     -0.9173645973205566,
+     -0.2548212707042694
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm elbow right",
+    "joint": 5,
+    "axis": [
+     -0.6868093609809875,
+     -0.02717997319996357,
+     -0.7263292670249939
+    ],
+    "range": [
+     -30,
+     110
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm wrist along right",
+    "joint": 6,
+    "axis": [
+     -0.1433294117450714,
+     -0.9746160507202148,
+     0.171989306807518
+    ],
+    "range": [
+     -170,
+     170
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm wrist x right",
+    "joint": 7,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm wrist y right",
+    "joint": 8,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm jaw 1 right",
+    "joint": 9,
+    "axis": [
+     -0.9893597364425659,
+     0.14548997581005096,
+     0
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm jaw 2 right",
+    "joint": 10,
+    "axis": [
+     0.4730098247528076,
+     -0.22010992467403412,
+     -0.8531197309494019
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm jaw 3 right",
+    "joint": 11,
+    "axis": [
+     0.5163502097129822,
+     0.07462003827095032,
+     0.8531204462051392
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm root x left",
+    "joint": 12,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm root y left",
+    "joint": 13,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -80,
+     60
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm root along left",
+    "joint": 14,
+    "axis": [
+     0.3057915270328522,
+     0.9173645973205566,
+     0.2548212707042694
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm elbow left",
+    "joint": 15,
+    "axis": [
+     -0.6868093609809875,
+     0.02717997319996357,
+     0.7263292670249939
+    ],
+    "range": [
+     -30,
+     110
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm wrist along left",
+    "joint": 16,
+    "axis": [
+     -0.1433294117450714,
+     0.9746160507202148,
+     -0.171989306807518
+    ],
+    "range": [
+     -170,
+     170
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm wrist x left",
+    "joint": 17,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm wrist y left",
+    "joint": 18,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm jaw 1 left",
+    "joint": 19,
+    "axis": [
+     -0.9893597364425659,
+     -0.14548997581005096,
+     0
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm jaw 2 left",
+    "joint": 20,
+    "axis": [
+     0.4730098247528076,
+     0.22010992467403412,
+     0.8531197309494019
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "fore arm jaw 3 left",
+    "joint": 21,
+    "axis": [
+     0.5163502097129822,
+     -0.07462003827095032,
+     -0.8531204462051392
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm root x right",
+    "joint": 22,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm root y right",
+    "joint": 23,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -80,
+     60
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm root along right",
+    "joint": 24,
+    "axis": [
+     0.3057915270328522,
+     -0.9173645973205566,
+     0.2548212707042694
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm elbow right",
+    "joint": 25,
+    "axis": [
+     0.6868093609809875,
+     0.02717997319996357,
+     -0.7263292670249939
+    ],
+    "range": [
+     -30,
+     110
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm wrist along right",
+    "joint": 26,
+    "axis": [
+     -0.1433294117450714,
+     -0.9746160507202148,
+     -0.171989306807518
+    ],
+    "range": [
+     -170,
+     170
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm wrist x right",
+    "joint": 27,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm wrist y right",
+    "joint": 28,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm jaw 1 right",
+    "joint": 29,
+    "axis": [
+     -0.9893597364425659,
+     0.14548997581005096,
+     0
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm jaw 2 right",
+    "joint": 30,
+    "axis": [
+     0.9893597364425659,
+     -0.14548997581005096,
+     0
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm root x left",
+    "joint": 31,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm root y left",
+    "joint": 32,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -80,
+     60
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm root along left",
+    "joint": 33,
+    "axis": [
+     0.3057915270328522,
+     0.9173645973205566,
+     -0.2548212707042694
+    ],
+    "range": [
+     -90,
+     90
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm elbow left",
+    "joint": 34,
+    "axis": [
+     0.6868093609809875,
+     -0.02717997319996357,
+     0.7263292670249939
+    ],
+    "range": [
+     -30,
+     110
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm wrist along left",
+    "joint": 35,
+    "axis": [
+     -0.1433294117450714,
+     0.9746160507202148,
+     0.171989306807518
+    ],
+    "range": [
+     -170,
+     170
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm wrist x left",
+    "joint": 36,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm wrist y left",
+    "joint": 37,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm jaw 1 left",
+    "joint": 38,
+    "axis": [
+     -0.9893597364425659,
+     -0.14548997581005096,
+     0
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "aft arm jaw 2 left",
+    "joint": 39,
+    "axis": [
+     0.9893597364425659,
+     0.14548997581005096,
+     0
+    ],
+    "range": [
+     -32,
+     34
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "scanner 1",
+    "joint": 40,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "thing": "probe_seeker",
+    "bone": "scanner dish 1",
+    "joint": 41,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -30,
+     80
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

@@ -1,0 +1,267 @@
+{
+ "item": "radar_sweeper",
+ "kind": "lowpoly/robots/radar_sweeper/radar_sweeper",
+ "keys": {},
+ "materials": [
+  "lowpoly_robot_white",
+  "lowpoly_robot_grey_light",
+  "lowpoly_robot_grey_dark",
+  "lowpoly_robot_chrome",
+  "lowpoly_robot_red",
+  "lowpoly_robot_yellow",
+  "lowpoly_robot_steel",
+  "lowpoly_robot_dark",
+  "lowpoly_robot_void",
+  "lowpoly_robot_rubber",
+  "lowpoly_robot_glow_orange"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [],
+  "joints": [
+   {
+    "thing": "radar_sweeper",
+    "bone": "head",
+    "joint": 1,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "dish",
+    "joint": 2,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -20,
+     50
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg hip z 1",
+    "joint": 3,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg hip x 1",
+    "joint": 4,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg knee 1",
+    "joint": 5,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg ankle x 1",
+    "joint": 6,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg ankle y 1",
+    "joint": 7,
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg hip z 2",
+    "joint": 8,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg hip x 2",
+    "joint": 9,
+    "axis": [
+     -0.4999980330467224,
+     0,
+     -0.8660265803337097
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg knee 2",
+    "joint": 10,
+    "axis": [
+     0.4999980330467224,
+     0,
+     0.8660265803337097
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg ankle x 2",
+    "joint": 11,
+    "axis": [
+     -0.4999980330467224,
+     0,
+     -0.8660265803337097
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg ankle y 2",
+    "joint": 12,
+    "axis": [
+     -0.8660265803337097,
+     0,
+     0.4999980330467224
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg hip z 3",
+    "joint": 13,
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg hip x 3",
+    "joint": 14,
+    "axis": [
+     -0.4999980330467224,
+     0,
+     0.8660265803337097
+    ],
+    "range": [
+     -60,
+     60
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg knee 3",
+    "joint": 15,
+    "axis": [
+     0.4999980330467224,
+     0,
+     -0.8660265803337097
+    ],
+    "range": [
+     -60,
+     70
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg ankle x 3",
+    "joint": 16,
+    "axis": [
+     -0.4999980330467224,
+     0,
+     0.8660265803337097
+    ],
+    "range": [
+     -50,
+     50
+    ]
+   },
+   {
+    "thing": "radar_sweeper",
+    "bone": "leg ankle y 3",
+    "joint": 17,
+    "axis": [
+     0.8660265803337097,
+     0,
+     0.4999980330467224
+    ],
+    "range": [
+     -45,
+     45
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}

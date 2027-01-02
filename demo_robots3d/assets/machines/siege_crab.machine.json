@@ -1,0 +1,61 @@
+{
+ "joints": {
+  "siege_crab": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "siege_crab/mount": {"parent": "siege_crab", "at": [0, 1.6, 0.1], "axis": [0, 1, 0]},
+  "siege_crab/mortar": {"parent": "siege_crab/mount", "at": [0, 0.14, 0], "axis": [1, 0, 0], "range": [-20.0, 40.0]},
+  "siege_crab/leg a hip z right": {"parent": "siege_crab", "at": [0.62, 1, -0.3], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "siege_crab/leg a hip hinge right": {"parent": "siege_crab/leg a hip z right", "at": [0, 0, 0], "axis": [-0.50002, -2e-05, -0.86601], "range": [-50.0, 50.0]},
+  "siege_crab/leg a knee right": {"parent": "siege_crab/leg a hip hinge right", "at": [0.5239, 0.36, -0.3025], "axis": [-0.50002, -2e-05, -0.86601], "range": [-60.0, 70.0]},
+  "siege_crab/leg a hip z left": {"parent": "siege_crab", "at": [-0.62, 1, -0.3], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "siege_crab/leg a hip hinge left": {"parent": "siege_crab/leg a hip z left", "at": [0, 0, 0], "axis": [-0.50002, 2e-05, 0.86601], "range": [-50.0, 50.0]},
+  "siege_crab/leg a knee left": {"parent": "siege_crab/leg a hip hinge left", "at": [-0.5239, 0.36, -0.3025], "axis": [-0.50002, 2e-05, 0.86601], "range": [-60.0, 70.0]},
+  "siege_crab/leg b hip z right": {"parent": "siege_crab", "at": [0.62, 1, 0.1], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "siege_crab/leg b hip hinge right": {"parent": "siege_crab/leg b hip z right", "at": [0, 0, 0], "axis": [0.06974, 2e-05, -0.99756], "range": [-50.0, 50.0]},
+  "siege_crab/leg b knee right": {"parent": "siege_crab/leg b hip hinge right", "at": [0.6035, 0.36, 0.0422], "axis": [0.06974, 2e-05, -0.99756], "range": [-60.0, 70.0]},
+  "siege_crab/leg b hip z left": {"parent": "siege_crab", "at": [-0.62, 1, 0.1], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "siege_crab/leg b hip hinge left": {"parent": "siege_crab/leg b hip z left", "at": [0, 0, 0], "axis": [0.06974, -2e-05, 0.99756], "range": [-50.0, 50.0]},
+  "siege_crab/leg b knee left": {"parent": "siege_crab/leg b hip hinge left", "at": [-0.6035, 0.36, 0.0422], "axis": [0.06974, -2e-05, 0.99756], "range": [-60.0, 70.0]},
+  "siege_crab/leg c hip z right": {"parent": "siege_crab", "at": [0.62, 1, 0.45], "axis": [0, 1, 0], "range": [-35.0, 35.0]},
+  "siege_crab/leg c hip hinge right": {"parent": "siege_crab/leg c hip z right", "at": [0, 0, 0], "axis": [0.58777, -6e-05, -0.80903], "range": [-50.0, 50.0]},
+  "siege_crab/leg c knee right": {"parent": "siege_crab/leg c hip hinge right", "at": [0.4895, 0.36, 0.3556], "axis": [0.58777, -6e-05, -0.80903], "range": [-60.0, 70.0]},
+  "siege_crab/leg c hip z left": {"parent": "siege_crab", "at": [-0.62, 1, 0.45], "axis": [0, -1, 0], "range": [-35.0, 35.0]},
+  "siege_crab/leg c hip hinge left": {"parent": "siege_crab/leg c hip z left", "at": [0, 0, 0], "axis": [0.58777, 6e-05, 0.80903], "range": [-50.0, 50.0]},
+  "siege_crab/leg c knee left": {"parent": "siege_crab/leg c hip hinge left", "at": [-0.4895, 0.36, 0.3556], "axis": [0.58777, 6e-05, 0.80903], "range": [-60.0, 70.0]},
+  "siege_crab/claw shoulder z right": {"parent": "siege_crab", "at": [0.56, 1.06, -0.56], "axis": [0, 1, 0], "range": [-60.0, 60.0]},
+  "siege_crab/claw shoulder x right": {"parent": "siege_crab/claw shoulder z right", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "siege_crab/claw elbow right": {"parent": "siege_crab/claw shoulder x right", "at": [0.3, 0.1, -0.38], "axis": [-0.37316, 0.92637, -0.05082], "range": [-60.0, 70.0]},
+  "siege_crab/claw wrist along right": {"parent": "siege_crab/claw elbow right", "at": [-0.34, -0.16, -0.42], "axis": [-0.60331, -0.28391, -0.74526], "range": [-120.0, 120.0]},
+  "siege_crab/claw wrist hinge right": {"parent": "siege_crab/claw wrist along right", "at": [0, 0, 0], "axis": [-0.37316, 0.92637, -0.05082], "range": [-60.0, 60.0]},
+  "siege_crab/claw jaw 1 right": {"parent": "siege_crab/claw wrist hinge right", "at": [-0.0433, -0.1268, -0.0535], "axis": [0.77724, 0, -0.6292], "range": [-32.0, 34.0]},
+  "siege_crab/claw jaw 2 right": {"parent": "siege_crab/claw wrist hinge right", "at": [-0.0798, 0.0688, -0.0985], "axis": [-0.77724, 0, 0.6292], "range": [-32.0, 34.0]},
+  "siege_crab/claw shoulder z left": {"parent": "siege_crab", "at": [-0.56, 1.06, -0.56], "axis": [0, -1, 0], "range": [-60.0, 60.0]},
+  "siege_crab/claw shoulder x left": {"parent": "siege_crab/claw shoulder z left", "at": [0, 0, 0], "axis": [1, 0, 0], "range": [-60.0, 60.0]},
+  "siege_crab/claw elbow left": {"parent": "siege_crab/claw shoulder x left", "at": [-0.3, 0.1, -0.38], "axis": [-0.37316, -0.92637, 0.05082], "range": [-60.0, 70.0]},
+  "siege_crab/claw wrist along left": {"parent": "siege_crab/claw elbow left", "at": [0.34, -0.16, -0.42], "axis": [-0.60331, 0.28391, 0.74526], "range": [-120.0, 120.0]},
+  "siege_crab/claw wrist hinge left": {"parent": "siege_crab/claw wrist along left", "at": [0, 0, 0], "axis": [-0.37316, -0.92637, 0.05082], "range": [-60.0, 60.0]},
+  "siege_crab/claw jaw 1 left": {"parent": "siege_crab/claw wrist hinge left", "at": [0.0433, -0.1268, -0.0535], "axis": [0.77724, 0, 0.6292], "range": [-32.0, 34.0]},
+  "siege_crab/claw jaw 2 left": {"parent": "siege_crab/claw wrist hinge left", "at": [0.0798, 0.0688, -0.0985], "axis": [-0.77724, 0, -0.6292], "range": [-32.0, 34.0]}
+ },
+ "limbs": {
+  "leg a right": {"joints": ["siege_crab/leg a hip z right", "siege_crab/leg a hip hinge right", "siege_crab/leg a knee right"], "tip": {"joint": "siege_crab/leg a knee right", "at": [0.4287, -1.36, -0.2475]}, "walk": {"home": [-1.5726, 0.85]}},
+  "leg a left": {"joints": ["siege_crab/leg a hip z left", "siege_crab/leg a hip hinge left", "siege_crab/leg a knee left"], "tip": {"joint": "siege_crab/leg a knee left", "at": [-0.4287, -1.36, -0.2475]}, "walk": {"home": [1.5726, 0.85]}},
+  "leg b right": {"joints": ["siege_crab/leg b hip z right", "siege_crab/leg b hip hinge right", "siege_crab/leg b knee right"], "tip": {"joint": "siege_crab/leg b knee right", "at": [0.4938, -1.36, 0.0345]}, "walk": {"home": [-1.7173, -0.1767]}},
+  "leg b left": {"joints": ["siege_crab/leg b hip z left", "siege_crab/leg b hip hinge left", "siege_crab/leg b knee left"], "tip": {"joint": "siege_crab/leg b knee left", "at": [-0.4938, -1.36, 0.0345]}, "walk": {"home": [1.7173, -0.1767]}},
+  "leg c right": {"joints": ["siege_crab/leg c hip z right", "siege_crab/leg c hip hinge right", "siege_crab/leg c knee right"], "tip": {"joint": "siege_crab/leg c knee right", "at": [0.4004, -1.36, 0.291]}, "walk": {"home": [-1.5099, -1.0966]}},
+  "leg c left": {"joints": ["siege_crab/leg c hip z left", "siege_crab/leg c hip hinge left", "siege_crab/leg c knee left"], "tip": {"joint": "siege_crab/leg c knee left", "at": [-0.4004, -1.36, 0.291]}, "walk": {"home": [1.5099, -1.0966]}},
+  "claw right": {"joints": ["siege_crab/claw shoulder z right", "siege_crab/claw shoulder x right", "siege_crab/claw elbow right", "siege_crab/claw wrist along right", "siege_crab/claw wrist hinge right"], "tip": {"joint": "siege_crab/claw wrist hinge right", "at": [-0.28307, -0.13321, -0.34968]}, "reach": {"speed": 1.2, "spin": 3, "ease": 0.4}},
+  "claw right hand": {"joints": ["siege_crab/claw jaw 1 right", "siege_crab/claw jaw 2 right"], "tip": {"joint": "siege_crab/claw wrist hinge right", "at": [-0.28307, -0.13321, -0.34968]}, "grip": {"arm": "claw right", "out": [-0.60331, -0.28391, -0.74526], "up": [-0.77724, 0, 0.6292], "in": [-0.60331, -0.28391, -0.74526], "clear": 0.3, "time": 0.7, "fingers": [{"joint": "siege_crab/claw jaw 1 right", "open": -10, "shut": 30, "pads": [{"joint": "siege_crab/claw jaw 1 right", "at": [-0.23416, -0.10837, -0.28925], "round": 0.01785}]}, {"joint": "siege_crab/claw jaw 2 right", "open": -10, "shut": 30, "pads": [{"joint": "siege_crab/claw jaw 2 right", "at": [-0.2335, -0.11163, -0.28851], "round": 0.01785}]}], "carry": {"at": [-0.3, 1, 1.5], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "claw left": {"joints": ["siege_crab/claw shoulder z left", "siege_crab/claw shoulder x left", "siege_crab/claw elbow left", "siege_crab/claw wrist along left", "siege_crab/claw wrist hinge left"], "tip": {"joint": "siege_crab/claw wrist hinge left", "at": [0.28307, -0.13321, -0.34968]}, "reach": {"speed": 1.2, "spin": 3, "ease": 0.4}},
+  "claw left hand": {"joints": ["siege_crab/claw jaw 1 left", "siege_crab/claw jaw 2 left"], "tip": {"joint": "siege_crab/claw wrist hinge left", "at": [0.28307, -0.13321, -0.34968]}, "grip": {"arm": "claw left", "out": [0.60331, -0.28391, -0.74526], "up": [0.77724, 0, 0.6292], "in": [0.60331, -0.28391, -0.74526], "clear": 0.3, "time": 0.7, "fingers": [{"joint": "siege_crab/claw jaw 1 left", "open": -10, "shut": 30, "pads": [{"joint": "siege_crab/claw jaw 1 left", "at": [0.23416, -0.10837, -0.28925], "round": 0.01785}]}, {"joint": "siege_crab/claw jaw 2 left", "open": -10, "shut": 30, "pads": [{"joint": "siege_crab/claw jaw 2 left", "at": [0.2335, -0.11163, -0.28851], "round": 0.01785}]}], "carry": {"at": [0.3, 1, 1.5], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "aim": {"joints": ["siege_crab/mount", "siege_crab/mortar"], "tip": {"joint": "siege_crab/mortar", "at": [0, 0.02, -0.6]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "skin": {"item": "siege_crab", "joint": "siege_crab"}
+ },
+ "words": {
+  "walk": {"paces": [{"speed": 0, "period": 0.6957, "air": 0.42, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.1291, "bob": 0.0301, "crouch": 0.03, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0258}, {"speed": 0.7, "period": 0.3608, "air": 0.4261, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.1721, "bob": 0.0301, "crouch": 0.03, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0258}, {"speed": 1.8, "period": 0.234, "air": 0.4357, "phase": [0, 0.5, 0.5, 0, 0, 0.5], "lift": 0.2797, "bob": 0.0301, "crouch": 0.03, "lean": 0, "sway": 0, "shift": 0, "stomp": 0.0258}], "pivot": {"spin": 2, "period": 0.5914, "lift": 0.1291}, "reach": 0.3382, "settle": 0.1183, "square": 0.2, "still": 0.0826, "climb": 0.26, "tilt": 1, "fall": 12, "lie": 7, "over": 0.3, "hang": {"up": 0.12, "rate": 6}}
+ },
+ "body": {
+  "collapse": {"drop": 0.6, "fall": 0.6, "splay": 0.25}
+ }
+}

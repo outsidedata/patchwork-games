@@ -1,0 +1,57 @@
+{
+ "joints": {
+  "tunnel_miner": {"at": [0, 0, 0], "turn": [0, 180, 0]},
+  "tunnel_miner/turn": {"parent": "tunnel_miner", "at": [0, 0.56, 0], "axis": [0, 1, 0], "range": [-90.0, 90.0]},
+  "tunnel_miner/drill arm shoulder x": {"parent": "tunnel_miner/turn", "at": [0.42, 0.46, -0.05], "axis": [1, 0, 0], "range": [-50.0, 120.0]},
+  "tunnel_miner/drill arm shoulder y": {"parent": "tunnel_miner/drill arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-70.0, 10.0]},
+  "tunnel_miner/drill arm elbow": {"parent": "tunnel_miner/drill arm shoulder y", "at": [0.1, -0.3, 0.21], "axis": [0.95984, 0.27209, -0.06836], "range": [-60.0, 70.0]},
+  "tunnel_miner/drill arm wrist along": {"parent": "tunnel_miner/drill arm elbow", "at": [-0.02, -0.04, -0.44], "axis": [-0.04522, -0.09044, -0.99487], "range": [-170.0, 170.0]},
+  "tunnel_miner/drill arm wrist hinge": {"parent": "tunnel_miner/drill arm wrist along", "at": [0, 0, 0], "axis": [0.95984, 0.27209, -0.06836], "range": [-50.0, 50.0]},
+  "tunnel_miner/drill arm bit": {"parent": "tunnel_miner/drill arm wrist hinge", "at": [-0.0075, -0.0149, -0.1642], "axis": [-0.04522, -0.09044, -0.99487]},
+  "tunnel_miner/claw arm shoulder x": {"parent": "tunnel_miner/turn", "at": [-0.42, 0.46, -0.05], "axis": [1, 0, 0], "range": [-50.0, 120.0]},
+  "tunnel_miner/claw arm shoulder y": {"parent": "tunnel_miner/claw arm shoulder x", "at": [0, 0, 0], "axis": [0, 0, -1], "range": [-10.0, 70.0]},
+  "tunnel_miner/claw arm elbow": {"parent": "tunnel_miner/claw arm shoulder y", "at": [-0.1, -0.3, 0.21], "axis": [0.95984, -0.27209, 0.06836], "range": [-60.0, 70.0]},
+  "tunnel_miner/claw arm wrist along": {"parent": "tunnel_miner/claw arm elbow", "at": [0.02, -0.04, -0.44], "axis": [0.04522, -0.09044, -0.99487], "range": [-170.0, 170.0]},
+  "tunnel_miner/claw arm wrist hinge": {"parent": "tunnel_miner/claw arm wrist along", "at": [0, 0, 0], "axis": [0.95984, -0.27209, 0.06836], "range": [-50.0, 50.0]},
+  "tunnel_miner/claw arm jaw 1": {"parent": "tunnel_miner/claw arm wrist hinge", "at": [-0.0486, -0.0048, -0.053], "axis": [0, -0.99589, 0.09054], "range": [-32.0, 34.0]},
+  "tunnel_miner/claw arm jaw 2": {"parent": "tunnel_miner/claw arm wrist hinge", "at": [0.0278, 0.0395, -0.0536], "axis": [-0.86514, 0.4944, -0.08427], "range": [-32.0, 34.0]},
+  "tunnel_miner/claw arm jaw 3": {"parent": "tunnel_miner/claw arm wrist hinge", "at": [0.0278, -0.0485, -0.0456], "axis": [0.86514, 0.50149, -0.00627], "range": [-32.0, 34.0]},
+  "tunnel_miner/track front right": {"parent": "tunnel_miner", "at": [0.46, 0.205, -0.4335], "axis": [-1, 0, 0], "drives": {"tunnel_miner/track roller 1 right": 1.6129, "tunnel_miner/track roller 2 right": 1.6129, "tunnel_miner/track roller 3 right": 1.6129}},
+  "tunnel_miner/track back right": {"parent": "tunnel_miner", "at": [0.46, 0.205, 0.4335], "axis": [-1, 0, 0]},
+  "tunnel_miner/track roller 1 right": {"parent": "tunnel_miner", "at": [0.46, 0.1442, 0.2168], "axis": [-1, 0, 0]},
+  "tunnel_miner/track roller 2 right": {"parent": "tunnel_miner", "at": [0.46, 0.1442, 0], "axis": [-1, 0, 0]},
+  "tunnel_miner/track roller 3 right": {"parent": "tunnel_miner", "at": [0.46, 0.1442, -0.2168], "axis": [-1, 0, 0]},
+  "tunnel_miner/track front shoes right": {"parent": "tunnel_miner", "at": [0.46, 0.205, -0.4335], "axis": [-1, 0, 0], "range": [0.0, 36.0]},
+  "tunnel_miner/track back shoes right": {"parent": "tunnel_miner", "at": [0.46, 0.205, 0.4335], "axis": [-1, 0, 0], "range": [0.0, 36.0]},
+  "tunnel_miner/track top shoes right": {"parent": "tunnel_miner", "at": [0.46, 0.3775, 0], "axis": [0, 0, -1], "slide": true, "range": [0, 0.10838]},
+  "tunnel_miner/track under shoes right": {"parent": "tunnel_miner", "at": [0.46, 0.0325, 0], "axis": [0, 0, 1], "slide": true, "range": [0, 0.10838]},
+  "tunnel_miner/track front left": {"parent": "tunnel_miner", "at": [-0.46, 0.205, -0.4335], "axis": [1, 0, 0], "drives": {"tunnel_miner/track roller 1 left": 1.6129, "tunnel_miner/track roller 2 left": 1.6129, "tunnel_miner/track roller 3 left": 1.6129}},
+  "tunnel_miner/track back left": {"parent": "tunnel_miner", "at": [-0.46, 0.205, 0.4335], "axis": [1, 0, 0]},
+  "tunnel_miner/track roller 1 left": {"parent": "tunnel_miner", "at": [-0.46, 0.1442, 0.2168], "axis": [1, 0, 0]},
+  "tunnel_miner/track roller 2 left": {"parent": "tunnel_miner", "at": [-0.46, 0.1442, 0], "axis": [1, 0, 0]},
+  "tunnel_miner/track roller 3 left": {"parent": "tunnel_miner", "at": [-0.46, 0.1442, -0.2168], "axis": [1, 0, 0]},
+  "tunnel_miner/track front shoes left": {"parent": "tunnel_miner", "at": [-0.46, 0.205, -0.4335], "axis": [1, 0, 0], "range": [0.0, 36.0]},
+  "tunnel_miner/track back shoes left": {"parent": "tunnel_miner", "at": [-0.46, 0.205, 0.4335], "axis": [1, 0, 0], "range": [0.0, 36.0]},
+  "tunnel_miner/track top shoes left": {"parent": "tunnel_miner", "at": [-0.46, 0.3775, 0], "axis": [0, 0, -1], "slide": true, "range": [0, 0.10838]},
+  "tunnel_miner/track under shoes left": {"parent": "tunnel_miner", "at": [-0.46, 0.0325, 0], "axis": [0, 0, 1], "slide": true, "range": [0, 0.10838]}
+ },
+ "limbs": {
+  "drill arm": {"joints": ["tunnel_miner/drill arm shoulder x", "tunnel_miner/drill arm shoulder y", "tunnel_miner/drill arm elbow", "tunnel_miner/drill arm wrist along", "tunnel_miner/drill arm wrist hinge"], "tip": {"joint": "tunnel_miner/drill arm wrist hinge", "at": [-0.02487, -0.04974, -0.54718]}, "reach": {"speed": 1, "spin": 3, "ease": 0.3}},
+  "claw arm": {"joints": ["tunnel_miner/claw arm shoulder x", "tunnel_miner/claw arm shoulder y", "tunnel_miner/claw arm elbow", "tunnel_miner/claw arm wrist along", "tunnel_miner/claw arm wrist hinge"], "tip": {"joint": "tunnel_miner/claw arm wrist hinge", "at": [0.01061, -0.02122, -0.2334]}, "reach": {"speed": 1, "spin": 3, "ease": 0.3}},
+  "claw arm hand": {"joints": ["tunnel_miner/claw arm jaw 1", "tunnel_miner/claw arm jaw 2", "tunnel_miner/claw arm jaw 3"], "tip": {"joint": "tunnel_miner/claw arm wrist hinge", "at": [0.01061, -0.02122, -0.2334]}, "grip": {"arm": "claw arm", "out": [0.04522, -0.09044, -0.99487], "up": [0, 0.99589, -0.09054], "in": [0.04522, -0.09044, -0.99487], "clear": 0.2, "time": 0.6, "fingers": [{"joint": "tunnel_miner/claw arm jaw 1", "open": -14, "shut": 30, "pads": [{"joint": "tunnel_miner/claw arm jaw 1", "at": [0.00957, -0.01755, -0.1928], "round": 0.00893}]}, {"joint": "tunnel_miner/claw arm jaw 2", "open": -14, "shut": 30, "pads": [{"joint": "tunnel_miner/claw arm jaw 2", "at": [0.00832, -0.01829, -0.19275], "round": 0.00893}]}, {"joint": "tunnel_miner/claw arm jaw 3", "open": -14, "shut": 30, "pads": [{"joint": "tunnel_miner/claw arm jaw 3", "at": [0.00832, -0.01679, -0.19288], "round": 0.00893}]}], "carry": {"at": [0.3, 0.8, 0.75], "out": [0, 0, 1], "up": [0, 1, 0]}}},
+  "track front right": {"joints": ["tunnel_miner/track front right"], "tip": {"joint": "tunnel_miner/track front right", "at": [0, 0, -4e-05]}, "roll": {"radius": 0.205}},
+  "track back right": {"joints": ["tunnel_miner/track back right"], "tip": {"joint": "tunnel_miner/track back right", "at": [0, 0, 4e-05]}, "roll": {"radius": 0.205}},
+  "track right": {"joints": ["tunnel_miner/track front shoes right", "tunnel_miner/track back shoes right", "tunnel_miner/track top shoes right", "tunnel_miner/track under shoes right"], "tip": {"joint": "tunnel_miner/track front shoes right", "at": [0, 0, -4e-05]}, "track": {"wheel": "tunnel_miner/track front right", "radius": 0.1725, "pitch": 0.10838}},
+  "track front left": {"joints": ["tunnel_miner/track front left"], "tip": {"joint": "tunnel_miner/track front left", "at": [0, 0, -4e-05]}, "roll": {"radius": 0.205}},
+  "track back left": {"joints": ["tunnel_miner/track back left"], "tip": {"joint": "tunnel_miner/track back left", "at": [0, 0, 4e-05]}, "roll": {"radius": 0.205}},
+  "track left": {"joints": ["tunnel_miner/track front shoes left", "tunnel_miner/track back shoes left", "tunnel_miner/track top shoes left", "tunnel_miner/track under shoes left"], "tip": {"joint": "tunnel_miner/track front shoes left", "at": [0, 0, -4e-05]}, "track": {"wheel": "tunnel_miner/track front left", "radius": 0.1725, "pitch": 0.10838}},
+  "drill": {"joints": ["tunnel_miner/drill arm bit"], "tip": {"joint": "tunnel_miner/drill arm bit", "at": [0.0075, 0.0149, -0.0558]}, "spin": {"rate": 7}},
+  "look": {"joints": ["tunnel_miner/turn"], "tip": {"joint": "tunnel_miner/turn", "at": [0, 0.28, -0.5]}, "aim": {"out": [0, 0, -1]}}
+ },
+ "skins": {
+  "slides": {"item": "tunnel_miner", "joint": "tunnel_miner"}
+ },
+ "words": {
+  "roll": {"climb": 0.18, "lie": 9}
+ }
+}
