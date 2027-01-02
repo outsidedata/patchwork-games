@@ -29,14 +29,19 @@ what it needs).
   drive, a ragdoll, a rope and a piston, with spawning, explosions and wind.
 - **demo_box3d**: box3d's bodies and joints in an arena: piles to knock over, every shape, a hinged
   door, a pendulum, a sprung plank and a welded chain, with a ball to fire and an explosion.
+- **demo_bugs2d**: bugs2d's bugs: a garden from above by two cameras, with butterflies, dragonflies, bees, gnats, ants that go round two crates and a spider building its web,
+  and a porch from the side.
 - **demo_clouds3d**: clouds3d's clouds over hills and mountains: a small jet to fly through them, and the ground to
   look up at them from.
+- **demo_fabric2d**: fabric2d's cloth: a yard of flags, banners and covers from above by two cameras, and a wall from the side, each with a hero in a cape.
 - **demo_fight2d**: a hero on fight2d against waves of brutes, guards and archers, in a street side-on and a ring from above.
 - **demo_gamepads**: what the player plugin reads of every gamepad, drawn live.
 - **demo_gameui**: the conventions of the `ui` plugin, each shown by a kind of its own, and two finished
   designs to copy, a rally game's and a hotel mystery's, each a menu and a screen where a map is picked.
 - **demo_flight2d**: planes on flight2d under sky2d's sun and clouds2d's clouds: an airfield seen isometrically, with a course of hoops and a runway to land on, and a front seen from above, with waves of planes and
   balloons to bring down.
+- **demo_gpuparticle2d**: gpuparticle2d's particles: a storm that fills the screen, and demo_particle2d's three halls drawn on the GPU.
+- **demo_grass2d**: grass2d's grass: a meadow to walk through, a field to drive tracks through, and hills from the side.
 - **demo_item2d**: an isometric yard of kit items drawn as sprite sheets, houses, an airplane, a mailbox, and people
   holding and wearing them, with a wrench, a torch and a sword to pick up.
 - **demo_motion2d**: a hero on motion2d in a side-on yard and an isometric one: nine weapons with chained blows, a ledge, a
@@ -55,6 +60,7 @@ what it needs).
   containers that ride the waves and are shoved about, breakers on the sand, and a storm to raise.
 - **demo_particle2d**: particle2d's effects running on their own in a flat hall: a row of exhibits
   on plinths, a kite with a trail and a ball that throws up dust where it lands.
+- **demo_pbd2d**: pbd2d's grains: a yard where a jeep drives through heaps of dirt, mud, snow and sand, by two cameras, and a hopper from the side.
 - **demo_physics2d**: physics2d three ways: a concrete yard of crates, barrels, balls and ramps from above by two cameras, a hill with a rope bridge and a tower from the side, and a desert with no end,
   with a jeep to drive through all of it, and people who fly when it hits them.
 - **demo_particle3d**: particle3d's effects fired from a craft you fly over a yard at dusk: a blast,
@@ -68,6 +74,7 @@ what it needs).
 - **demo_shapes2d**: every shape of shapes2d walked among, side-on and isometric: slopes, steps, one-way platforms, a Tiled
   map's ground, lifts and a raft.
 - **demo_skydome3d**: the sky, the weather and the clouds over flat sand.
+- **demo_smash2d**: smash2d's buildings: a street to drive a jeep through or blow up, by two cameras, and a building site with a wrecking ball.
 - **demo_terrain2d**: terrain2d's land in an isometric valley, in hills side-on, and on ground with no end: cliffs, ramps, water to wade, a cave.
 - **demo_terrain3d**: a valley drawn by terrain3d at three tiers, uhd, hd and lofi.
 - **demo_walker**: an X Bot on walker over a checkerboard course of stairs, ramps, a pond, a ladder

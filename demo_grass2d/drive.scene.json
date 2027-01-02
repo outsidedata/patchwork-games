@@ -1,0 +1,151 @@
+{
+  "world": {
+    "defs": "demo_grass2d",
+    "loader": {
+      "assets": {
+        "demo_grass2d": {"type": "json", "url": "/games/demo_grass2d/assets/demo_grass2d.json", "preload": true},
+        "cars": {"type": "json", "url": "/games/demo_grass2d/assets/cars.json", "preload": true},
+        "land": {"type": "json", "url": "/games/demo_grass2d/assets/drive.terrain2d.json", "preload": true},
+        "grasses": {"type": "json", "url": "/games/demo_grass2d/assets/drive.grasses.json", "preload": true},
+        "vaz2108": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/vaz2108.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0.03125, "mirror": false}
+        },
+        "vaz2108.faces": {"type": "texture", "url": "/games/demo_grass2d/assets/sheets/vaz2108.faces.png", "preload": true},
+        "vaz2108.deep": {"type": "texture", "url": "/games/demo_grass2d/assets/sheets/vaz2108.deep.png", "preload": true},
+        "vaz2108_wheels": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/vaz2108_wheels.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0.03125, "mirror": false}
+        },
+        "vaz2108_wheels.faces": {"type": "texture", "url": "/games/demo_grass2d/assets/sheets/vaz2108_wheels.faces.png", "preload": true},
+        "vaz2108_wheels.deep": {"type": "texture", "url": "/games/demo_grass2d/assets/sheets/vaz2108_wheels.deep.png", "preload": true},
+        "vaz2108_brake": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/vaz2108_brake.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0.03125, "mirror": false}
+        },
+        "vaz2108_brake.faces": {"type": "texture", "url": "/games/demo_grass2d/assets/sheets/vaz2108_brake.faces.png", "preload": true},
+        "vaz2108_brake.deep": {"type": "texture", "url": "/games/demo_grass2d/assets/sheets/vaz2108_brake.deep.png", "preload": true},
+        "vaz2108_reverse": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/vaz2108_reverse.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0.03125, "mirror": false}
+        },
+        "vaz2108_reverse.faces": {"type": "texture", "url": "/games/demo_grass2d/assets/sheets/vaz2108_reverse.faces.png", "preload": true},
+        "vaz2108_reverse.deep": {"type": "texture", "url": "/games/demo_grass2d/assets/sheets/vaz2108_reverse.deep.png", "preload": true},
+        "vaz2108_lamps": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/vaz2108_lamps.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0.03125, "mirror": false}
+        },
+        "vaz2108_lamps.faces": {"type": "texture", "url": "/games/demo_grass2d/assets/sheets/vaz2108_lamps.faces.png", "preload": true},
+        "vaz2108_lamps.deep": {"type": "texture", "url": "/games/demo_grass2d/assets/sheets/vaz2108_lamps.deep.png", "preload": true},
+        "oak": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/oak.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.875, "step": 0.3333333333333333, "mirror": false}
+        },
+        "boulder": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/boulder.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.875, "step": 0.25, "mirror": false}
+        },
+        "turf_drive": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/turf_drive.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0, "mirror": false}
+        },
+        "dirt_drive": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/dirt_drive.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0, "mirror": false}
+        },
+        "rubble_drive": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/rubble_drive.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0, "mirror": false}
+        }
+      }
+    },
+    "render2d": {
+      "mode": "topdown",
+      "ground": [[16.97, 0], [0, 8.485]],
+      "up": [0, -14.6969],
+      "zoom": 1,
+      "look": [0, 0, 0],
+      "layers": ["under", {"name": "things", "sort": true}],
+      "background": "#1d2a22",
+      "fit": "contain"
+    },
+    "terrain2d": {"field": "land", "layers": {"under": "under", "things": "things"}, "near": 6.4, "every": 0.16, "budget": 9},
+    "gpgpu2d": {"reach": 40, "mods": {"things": ["drive2d"], "behaviors": ["shapes2d"]}},
+    "grass2d": {"grasses": "grasses", "layer": "things", "near": 6.4, "mods": {"land": "terrain2d"}},
+    "shapes2d": {"kinds": {}, "mods": {"solids": ["terrain2d"]}, "floor": -500},
+    "drive2d": {
+      "mods": {"stand": "shapes2d", "stop": "shapes2d", "surface": "terrain2d"},
+      "cars": "cars",
+      "surfaces": {
+        "turf": {"grip": 0.8, "top": 0.75, "loose": 0.7},
+        "earth": {"grip": 0.8, "top": 0.7, "loose": 0.8},
+        "rubble": {"grip": 0.6, "top": 0.6, "loose": 0.6}
+      },
+      "camera": {"ahead": 0.6, "most": 14, "zoom": [1.5, 1], "speeds": [4, 26], "follows": 0.9, "zooms": 0.35},
+      "draw": {
+        "layer": "things",
+        "near": 6.4,
+        "shadow": 0.38,
+        "light": {"way": [-0.45, 0.65, 0.61], "shades": 5, "dark": 0.6, "bright": 1.1},
+        "flame": ["#ffffff"],
+        "budget": 4
+      }
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "terrain2d", "drive2d", "gpgpu2d", "grass2d", "render2d", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666, "width": 960, "height": 540},
+    "scenemanager": {"out": {}},
+    "loader": {},
+    "start": {"slot": 0, "pos": [0, 0, 0], "yaw": 0},
+    "player": {
+      "seat": 0,
+      "next": "hills",
+      "car": "rally",
+      "track": null,
+      "throttle": 0,
+      "brake": 0,
+      "handbrake": 0,
+      "boost": 0,
+      "steer": 0,
+      "cut": -1,
+      "surface": null,
+      "pos": [0, 0, 0],
+      "yaw": 0,
+      "lit": false,
+      "lights": []
+    }
+  },
+  "actors": [{"is": "scenemanager"}, {"is": "loader"}, {"is": "start", "pos": [0, 0, 2], "yaw": 0}]
+}

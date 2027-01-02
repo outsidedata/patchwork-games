@@ -1,0 +1,19 @@
+{
+  "world": {"player": {"deadzone": 0.15, "resolution": 64}},
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666},
+    "scenemanager": {
+      "scenes": {
+        "meadow": {"file": "meadow.scene.json", "suspend": true},
+        "drive": {"file": "drive.scene.json", "suspend": true},
+        "hills": {"file": "hills.scene.json", "suspend": true}
+      },
+      "dt": 0.016666666666666666,
+      "entry": "meadow",
+      "port": 9181
+    }
+  },
+  "actors": [{"is": "scenemanager"}],
+  "plugins": ["scenemanager"],
+  "seats": 1
+}

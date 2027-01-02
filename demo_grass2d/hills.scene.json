@@ -1,0 +1,118 @@
+{
+  "world": {
+    "defs": "demo_grass2d",
+    "loader": {
+      "assets": {
+        "demo_grass2d": {"type": "json", "url": "/games/demo_grass2d/assets/demo_grass2d.json", "preload": true},
+        "hero": {"type": "json", "url": "/games/demo_grass2d/assets/hero.motion2d.json", "preload": true},
+        "land": {"type": "json", "url": "/games/demo_grass2d/assets/hills.terrain2d.json", "preload": true},
+        "grasses": {"type": "json", "url": "/games/demo_grass2d/assets/side.grasses.json", "preload": true},
+        "moves": {"type": "json", "url": "/games/demo_grass2d/assets/sheets/hero_side.moves.json", "preload": true},
+        "hero_side": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/hero_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0, "mirror": true}
+        },
+        "tree_side": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/tree_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0, "mirror": false}
+        },
+        "boulder_side": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/boulder_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.75, "step": 0.25, "mirror": false}
+        },
+        "turf_side": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/turf_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0, "mirror": false}
+        },
+        "soil_side": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/soil_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0, "mirror": false}
+        },
+        "rubble_side": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/rubble_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0, "mirror": false}
+        },
+        "sand_side": {
+          "type": "sheet",
+          "url": "/games/demo_grass2d/assets/sheets/sand_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0, "mirror": false}
+        }
+      }
+    },
+    "render2d": {
+      "mode": "side",
+      "ground": [[34, 0], [0, 34]],
+      "up": [0, -34],
+      "zoom": 1,
+      "look": [0, 0],
+      "layers": ["backs", "lands", "bodies", "grass", "water"],
+      "background": "#9cc3dc",
+      "fit": "integer"
+    },
+    "terrain2d": {"field": "land", "layers": {"backs": "backs", "lands": "lands", "water": "water"}, "every": 0.16, "budget": 12},
+    "gpgpu2d": {"reach": 16, "mods": {"things": ["motion2d"], "behaviors": ["shapes2d"]}},
+    "grass2d": {"grasses": "grasses", "layer": "grass", "mods": {"land": "terrain2d"}},
+    "shapes2d": {"kinds": {}, "mods": {"solids": ["terrain2d"]}},
+    "sprite2d": {"kinds": {"player": {"layer": "bodies", "turn": 1}}},
+    "motion2d": {
+      "kinds": {
+        "player": {
+          "motion": "hero",
+          "anywhere": ["walk"],
+          "turn": 1,
+          "sheets": {"hero_side": "moves"},
+          "body": {"width": 0.5, "height": 1.7, "step": 0.3},
+          "fall": {"gravity": 22, "most": 14},
+          "air": 14,
+          "pace": 0.05
+        }
+      },
+      "mods": {"behaviors": ["shapes2d"], "spaces": ["shapes2d"], "faces": ["shapes2d"]}
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "sprite2d", "terrain2d", "gpgpu2d", "grass2d", "render2d", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666, "width": 640, "height": 360},
+    "scenemanager": {"out": {}},
+    "loader": {},
+    "start": {"slot": 0, "pos": [0, 0]},
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "pos": [0, 0],
+      "vel": [0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stick": [0, 0],
+      "run": false,
+      "next": "meadow"
+    }
+  },
+  "actors": [{"is": "scenemanager"}, {"is": "loader"}, {"is": "start", "pos": [0, 0]}]
+}

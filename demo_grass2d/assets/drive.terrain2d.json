@@ -1,0 +1,26 @@
+{
+  "at": [-70, -70],
+  "size": [140, 140],
+  "seed": 4,
+  "materials": {
+    "turf": {"sheet": "turf_drive", "metre": 16.97, "rank": 4, "vary": {"size": 3.5, "by": 0.06}},
+    "earth": {"sheet": "dirt_drive", "metre": 16.97, "rank": 3, "vary": {"size": 3.5, "by": 0.06}},
+    "rubble": {"sheet": "rubble_drive", "metre": 16.97, "rank": 0}
+  },
+  "base": "turf",
+  "relief": 2,
+  "rise": [
+    {"noise": {"size": 22, "by": 0.3}},
+    {"by": 2, "path": [[-24, -20]], "radius": 3, "slope": 16},
+    {"by": 4, "box": [-70, -70, 140, 4]},
+    {"by": 4, "box": [-70, 66, 140, 4]},
+    {"by": 4, "box": [-70, -66, 4, 132]},
+    {"by": 4, "box": [66, -66, 4, 132]}
+  ],
+  "paint": [{"material": "earth", "box": [6, -34, 44, 26], "rough": 0.4}, {"material": "earth", "box": [-50, 14, 34, 30], "rough": 0.4}],
+  "cliff": {"material": "rubble", "lip": 0.3, "right": 0.66, "left": 0.84},
+  "scatter": [
+    {"item": "oak", "ways": 3, "solid": {"radius": 0.5, "height": 4}, "on": ["turf"], "every": 14, "chance": 0.35},
+    {"item": "boulder", "ways": 4, "solid": {"radius": 0.9, "height": 0.9}, "on": ["turf"], "every": 18, "chance": 0.25}
+  ]
+}
