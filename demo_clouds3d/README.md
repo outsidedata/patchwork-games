@@ -5,7 +5,7 @@ the ground to look up at them from.
 
 ## Playing it
 
-`yarn dev`, then `/games/demo_clouds3d/index.html`, or `dev.html` for a slider on every number of the clouds, and
+`yarn dev`, then `/games/demo_clouds3d/index.html`, or `dev.html` for a switch for each layer of clouds, a slider on every number of them, and
 skydome3d's own panel for the hour of the day and the sky. Over its server: `yarn serve demo_clouds3d`, then
 `/games/demo_clouds3d/client.html`.
 

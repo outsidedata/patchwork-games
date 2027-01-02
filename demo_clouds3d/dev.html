@@ -91,12 +91,17 @@
         ragged: [0, 0.95, 0.01], churn: [0, 20, 0.1], seed: [0, 50, 1], reach: [2000, 60000, 100],
         light: { sun: [0, 3, 0.01], sky: [0, 3, 0.01] }, shadow: { dark: [0, 1, 0.01], reach: [500, 20000, 100] },
         draw: { resolution: [0.1, 1, 0.05], step: [2, 100, 1], grow: [0.005, 0.1, 0.001], rays: [1, 12, 1], blend: [0.02, 1, 0.01] },
+        high: { cover: [0, 1, 0.01], size: [5, 180, 1], thick: [0, 1, 0.01], bright: [0, 3, 0.01], seed: [0, 50, 1] },
       }
       const lay = (folder, at, k) => {
         for (const [name, r] of Object.entries(k)) Array.isArray(r) ? folder.add(at, name, ...r) : lay(folder.addFolder(name), at[name], r)
       }
       const cf = gui.addFolder('clouds')
+      cf.add(clouds.low, 'on').name('low clouds')
+      cf.add(clouds.high, 'on').name('high clouds')
       lay(cf, clouds, knobs)
+      cf.add(clouds.high.wind, '0', -2, 2, 0.01).name('high wind x')
+      cf.add(clouds.high.wind, '1', -2, 2, 0.01).name('high wind z')
       cf.add(clouds.wind, '0', -60, 60, 1).name('wind x')
       cf.add(clouds.wind, '1', -60, 60, 1).name('wind z')
       cf.add({ copy: () => navigator.clipboard?.writeText(JSON.stringify(clouds, null, 2)) }, 'copy').name('copy clouds JSON')
