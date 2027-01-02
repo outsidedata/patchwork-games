@@ -1,0 +1,177 @@
+{
+  "world": {
+    "seed": 11,
+    "loader": {
+      "assets": {
+        "small_town.art.glb": {
+          "type": "binary",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.glb",
+          "preload": true
+        },
+        "small_town.art.looks": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.looks.json",
+          "preload": true
+        },
+        "small_town.art.clips": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.clips.json",
+          "preload": true
+        },
+        "small_town.art.shapes3d": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.shapes3d.json",
+          "preload": true
+        },
+        "small_town.art.nav": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.nav.json",
+          "preload": true
+        },
+        "small_town.art.hollows": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.hollows.json",
+          "preload": true
+        },
+        "small_town.art.effects": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.effects.json",
+          "preload": true
+        },
+        "small_town.art.crowd": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.crowd.json",
+          "preload": true
+        },
+        "small_town.art.hairs": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.hairs.json",
+          "preload": true
+        },
+        "small_town.art.interactions": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.interactions.json",
+          "preload": true
+        },
+        "small_town.art.spaces": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.spaces.json",
+          "preload": true
+        },
+        "small_town.art.pictures": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.pictures.json",
+          "preload": true
+        },
+        "small_town.art.decals": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.decals.json",
+          "preload": true
+        },
+        "small_town.art.rooms": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.rooms.json",
+          "preload": true
+        },
+        "small_town.art.world": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.world.json",
+          "preload": true
+        },
+        "small_town.art.areas": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town3d/small_town.art.areas.json",
+          "preload": true
+        }
+      }
+    },
+    "world3d": {
+      "off": [
+        "people",
+        "animals",
+        "bugs",
+        "things",
+        "lights3d",
+        "physics",
+        "lod3d",
+        "shadow3d",
+        "terrain3d"
+      ],
+      "place": "small_town.art"
+    },
+    "supershader3d": {
+      "debug": {
+        "colour": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "alpha": 0.5
+      }
+    },
+    "particle3d": {
+      "effects": "small_town.art.effects"
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "world3d",
+    "render3d"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 640,
+      "height": 360
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "particle3d": {
+      "next": 0,
+      "live": []
+    },
+    "world3d": {},
+    "player": {
+      "seat": 0
+    },
+    "render3d": {
+      "camera": {
+        "fov": 50,
+        "near": 0.1,
+        "far": 2000,
+        "at": [
+          60,
+          45,
+          45
+        ],
+        "look": [
+          50,
+          0,
+          -10
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "none",
+      "background": "#000000"
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "particle3d"
+    },
+    {
+      "is": "world3d"
+    }
+  ]
+}

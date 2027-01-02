@@ -1,0 +1,154 @@
+{
+  "view": "field",
+  "at": [
+    -12,
+    -158
+  ],
+  "size": [
+    194,
+    170
+  ],
+  "seed": 21,
+  "materials": {
+    "turf": {
+      "sheet": "turf",
+      "metre": 16.97,
+      "rank": 5,
+      "vary": {
+        "size": 5,
+        "by": 0.06
+      }
+    },
+    "dirt": {
+      "sheet": "dirt",
+      "metre": 16.97,
+      "rank": 2,
+      "vary": {
+        "size": 5,
+        "by": 0.06
+      }
+    },
+    "tarmac": {
+      "sheet": "tarmac",
+      "metre": 16.97,
+      "rank": 1
+    },
+    "rubble": {
+      "sheet": "rubble",
+      "metre": 16.97,
+      "rank": 0
+    }
+  },
+  "base": "turf",
+  "rise": [],
+  "paint": [
+    {
+      "material": "dirt",
+      "noise": {
+        "size": 8,
+        "above": 0.8
+      },
+      "rough": 0.4
+    },
+    {
+      "material": "tarmac",
+      "path": [
+        [
+          24,
+          -18
+        ],
+        [
+          156,
+          -18
+        ]
+      ],
+      "radius": 3.8
+    },
+    {
+      "material": "tarmac",
+      "path": [
+        [
+          24,
+          -70
+        ],
+        [
+          156,
+          -70
+        ]
+      ],
+      "radius": 3.8
+    },
+    {
+      "material": "tarmac",
+      "path": [
+        [
+          24,
+          -122
+        ],
+        [
+          156,
+          -122
+        ]
+      ],
+      "radius": 3.8
+    },
+    {
+      "material": "tarmac",
+      "path": [
+        [
+          28,
+          -14
+        ],
+        [
+          28,
+          -126
+        ]
+      ],
+      "radius": 3.8
+    },
+    {
+      "material": "tarmac",
+      "path": [
+        [
+          90,
+          -14
+        ],
+        [
+          90,
+          -126
+        ]
+      ],
+      "radius": 3.8
+    },
+    {
+      "material": "tarmac",
+      "path": [
+        [
+          152,
+          -14
+        ],
+        [
+          152,
+          -126
+        ]
+      ],
+      "radius": 3.8
+    },
+    {
+      "material": "tarmac",
+      "box": [
+        122,
+        -50,
+        24,
+        24
+      ]
+    }
+  ],
+  "cliff": {
+    "material": "rubble",
+    "lip": 0.3,
+    "right": 0.66,
+    "left": 0.84
+  },
+  "scatter": []
+}

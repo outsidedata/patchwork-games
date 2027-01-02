@@ -1,0 +1,1626 @@
+{
+  "world": {
+    "defs": "demo_drive2d",
+    "here": "town",
+    "next": "valley",
+    "seed": 5,
+    "loader": {
+      "assets": {
+        "demo_drive2d": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/demo_drive2d.json",
+          "preload": true
+        },
+        "cars": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/cars.json",
+          "preload": true
+        },
+        "land": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town.terrain2d.json",
+          "preload": true
+        },
+        "golf_gti_mk1": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "golf_gti_mk1.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1.faces.png",
+          "preload": true
+        },
+        "golf_gti_mk1.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1.deep.png",
+          "preload": true
+        },
+        "golf_gti_mk1_wheels": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_wheels.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "golf_gti_mk1_wheels.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_wheels.faces.png",
+          "preload": true
+        },
+        "golf_gti_mk1_wheels.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_wheels.deep.png",
+          "preload": true
+        },
+        "golf_gti_mk1_brake": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_brake.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "golf_gti_mk1_brake.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_brake.faces.png",
+          "preload": true
+        },
+        "golf_gti_mk1_brake.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_brake.deep.png",
+          "preload": true
+        },
+        "golf_gti_mk1_reverse": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_reverse.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "golf_gti_mk1_reverse.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_reverse.faces.png",
+          "preload": true
+        },
+        "golf_gti_mk1_reverse.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_reverse.deep.png",
+          "preload": true
+        },
+        "golf_gti_mk1_lamps": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_lamps.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "golf_gti_mk1_lamps.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_lamps.faces.png",
+          "preload": true
+        },
+        "golf_gti_mk1_lamps.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/golf_gti_mk1_lamps.deep.png",
+          "preload": true
+        },
+        "ae86": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/ae86.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "ae86.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86.faces.png",
+          "preload": true
+        },
+        "ae86.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86.deep.png",
+          "preload": true
+        },
+        "ae86_wheels": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_wheels.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "ae86_wheels.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_wheels.faces.png",
+          "preload": true
+        },
+        "ae86_wheels.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_wheels.deep.png",
+          "preload": true
+        },
+        "ae86_brake": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_brake.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "ae86_brake.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_brake.faces.png",
+          "preload": true
+        },
+        "ae86_brake.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_brake.deep.png",
+          "preload": true
+        },
+        "ae86_reverse": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_reverse.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "ae86_reverse.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_reverse.faces.png",
+          "preload": true
+        },
+        "ae86_reverse.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_reverse.deep.png",
+          "preload": true
+        },
+        "ae86_lamps": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_lamps.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "ae86_lamps.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_lamps.faces.png",
+          "preload": true
+        },
+        "ae86_lamps.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/ae86_lamps.deep.png",
+          "preload": true
+        },
+        "vaz2108": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "vaz2108.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108.faces.png",
+          "preload": true
+        },
+        "vaz2108.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108.deep.png",
+          "preload": true
+        },
+        "vaz2108_wheels": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_wheels.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "vaz2108_wheels.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_wheels.faces.png",
+          "preload": true
+        },
+        "vaz2108_wheels.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_wheels.deep.png",
+          "preload": true
+        },
+        "vaz2108_brake": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_brake.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "vaz2108_brake.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_brake.faces.png",
+          "preload": true
+        },
+        "vaz2108_brake.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_brake.deep.png",
+          "preload": true
+        },
+        "vaz2108_reverse": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_reverse.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "vaz2108_reverse.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_reverse.faces.png",
+          "preload": true
+        },
+        "vaz2108_reverse.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_reverse.deep.png",
+          "preload": true
+        },
+        "vaz2108_lamps": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_lamps.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "vaz2108_lamps.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_lamps.faces.png",
+          "preload": true
+        },
+        "vaz2108_lamps.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/vaz2108_lamps.deep.png",
+          "preload": true
+        },
+        "skyline_gtr": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "skyline_gtr.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr.faces.png",
+          "preload": true
+        },
+        "skyline_gtr.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr.deep.png",
+          "preload": true
+        },
+        "skyline_gtr_wheels": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_wheels.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "skyline_gtr_wheels.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_wheels.faces.png",
+          "preload": true
+        },
+        "skyline_gtr_wheels.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_wheels.deep.png",
+          "preload": true
+        },
+        "skyline_gtr_brake": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_brake.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "skyline_gtr_brake.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_brake.faces.png",
+          "preload": true
+        },
+        "skyline_gtr_brake.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_brake.deep.png",
+          "preload": true
+        },
+        "skyline_gtr_reverse": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_reverse.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "skyline_gtr_reverse.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_reverse.faces.png",
+          "preload": true
+        },
+        "skyline_gtr_reverse.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_reverse.deep.png",
+          "preload": true
+        },
+        "skyline_gtr_lamps": {
+          "type": "sheet",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_lamps.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {
+            "first": 0,
+            "step": 0.03125,
+            "mirror": false
+          }
+        },
+        "skyline_gtr_lamps.faces": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_lamps.faces.png",
+          "preload": true
+        },
+        "skyline_gtr_lamps.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/sheets/skyline_gtr_lamps.deep.png",
+          "preload": true
+        },
+        "small_town.art.place2d": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.place2d.json",
+          "preload": true
+        },
+        "small_town.art.solids": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.solids.json",
+          "preload": true
+        },
+        "small_town.art.nav": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.nav.json",
+          "preload": true
+        },
+        "small_town.art.crowd": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.crowd.json",
+          "preload": true
+        },
+        "small_town.art.interactions": {
+          "type": "json",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.interactions.json",
+          "preload": true
+        },
+        "small_town.art.0.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.0.colour.png",
+          "preload": true
+        },
+        "small_town.art.0.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.0.facing.png",
+          "preload": true
+        },
+        "small_town.art.0.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.0.deep.png",
+          "preload": true
+        },
+        "small_town.art.0.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.0.light.png",
+          "preload": true
+        },
+        "small_town.art.1.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.1.colour.png",
+          "preload": true
+        },
+        "small_town.art.1.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.1.facing.png",
+          "preload": true
+        },
+        "small_town.art.1.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.1.deep.png",
+          "preload": true
+        },
+        "small_town.art.1.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.1.light.png",
+          "preload": true
+        },
+        "small_town.art.2.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.2.colour.png",
+          "preload": true
+        },
+        "small_town.art.2.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.2.facing.png",
+          "preload": true
+        },
+        "small_town.art.2.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.2.deep.png",
+          "preload": true
+        },
+        "small_town.art.2.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.2.light.png",
+          "preload": true
+        },
+        "small_town.art.3.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.3.colour.png",
+          "preload": true
+        },
+        "small_town.art.3.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.3.facing.png",
+          "preload": true
+        },
+        "small_town.art.3.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.3.deep.png",
+          "preload": true
+        },
+        "small_town.art.3.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.3.light.png",
+          "preload": true
+        },
+        "small_town.art.4.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.4.colour.png",
+          "preload": true
+        },
+        "small_town.art.4.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.4.facing.png",
+          "preload": true
+        },
+        "small_town.art.4.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.4.deep.png",
+          "preload": true
+        },
+        "small_town.art.4.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.4.light.png",
+          "preload": true
+        },
+        "small_town.art.5.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.5.colour.png",
+          "preload": true
+        },
+        "small_town.art.5.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.5.facing.png",
+          "preload": true
+        },
+        "small_town.art.5.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.5.deep.png",
+          "preload": true
+        },
+        "small_town.art.5.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.5.light.png",
+          "preload": true
+        },
+        "small_town.art.6.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.6.colour.png",
+          "preload": true
+        },
+        "small_town.art.6.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.6.facing.png",
+          "preload": true
+        },
+        "small_town.art.6.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.6.deep.png",
+          "preload": true
+        },
+        "small_town.art.6.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.6.light.png",
+          "preload": true
+        },
+        "small_town.art.7.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.7.colour.png",
+          "preload": true
+        },
+        "small_town.art.7.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.7.facing.png",
+          "preload": true
+        },
+        "small_town.art.7.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.7.deep.png",
+          "preload": true
+        },
+        "small_town.art.7.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.7.light.png",
+          "preload": true
+        },
+        "small_town.art.8.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.8.colour.png",
+          "preload": true
+        },
+        "small_town.art.8.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.8.facing.png",
+          "preload": true
+        },
+        "small_town.art.8.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.8.deep.png",
+          "preload": true
+        },
+        "small_town.art.8.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.8.light.png",
+          "preload": true
+        },
+        "small_town.art.9.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.9.colour.png",
+          "preload": true
+        },
+        "small_town.art.9.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.9.facing.png",
+          "preload": true
+        },
+        "small_town.art.9.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.9.deep.png",
+          "preload": true
+        },
+        "small_town.art.9.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.9.light.png",
+          "preload": true
+        },
+        "small_town.art.10.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.10.colour.png",
+          "preload": true
+        },
+        "small_town.art.10.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.10.facing.png",
+          "preload": true
+        },
+        "small_town.art.10.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.10.deep.png",
+          "preload": true
+        },
+        "small_town.art.10.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.10.light.png",
+          "preload": true
+        },
+        "small_town.art.11.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.11.colour.png",
+          "preload": true
+        },
+        "small_town.art.11.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.11.facing.png",
+          "preload": true
+        },
+        "small_town.art.11.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.11.deep.png",
+          "preload": true
+        },
+        "small_town.art.11.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.11.light.png",
+          "preload": true
+        },
+        "small_town.art.12.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.12.colour.png",
+          "preload": true
+        },
+        "small_town.art.12.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.12.facing.png",
+          "preload": true
+        },
+        "small_town.art.12.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.12.deep.png",
+          "preload": true
+        },
+        "small_town.art.12.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.12.light.png",
+          "preload": true
+        },
+        "small_town.art.13.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.13.colour.png",
+          "preload": true
+        },
+        "small_town.art.13.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.13.facing.png",
+          "preload": true
+        },
+        "small_town.art.13.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.13.deep.png",
+          "preload": true
+        },
+        "small_town.art.13.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.13.light.png",
+          "preload": true
+        },
+        "small_town.art.14.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.14.colour.png",
+          "preload": true
+        },
+        "small_town.art.14.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.14.facing.png",
+          "preload": true
+        },
+        "small_town.art.14.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.14.deep.png",
+          "preload": true
+        },
+        "small_town.art.14.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.14.light.png",
+          "preload": true
+        },
+        "small_town.art.15.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.15.colour.png",
+          "preload": true
+        },
+        "small_town.art.15.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.15.facing.png",
+          "preload": true
+        },
+        "small_town.art.15.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.15.deep.png",
+          "preload": true
+        },
+        "small_town.art.15.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.15.light.png",
+          "preload": true
+        },
+        "small_town.art.16.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.16.colour.png",
+          "preload": true
+        },
+        "small_town.art.16.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.16.facing.png",
+          "preload": true
+        },
+        "small_town.art.16.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.16.deep.png",
+          "preload": true
+        },
+        "small_town.art.16.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.16.light.png",
+          "preload": true
+        },
+        "small_town.art.17.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.17.colour.png",
+          "preload": true
+        },
+        "small_town.art.17.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.17.facing.png",
+          "preload": true
+        },
+        "small_town.art.17.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.17.deep.png",
+          "preload": true
+        },
+        "small_town.art.17.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.17.light.png",
+          "preload": true
+        },
+        "small_town.art.18.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.18.colour.png",
+          "preload": true
+        },
+        "small_town.art.18.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.18.facing.png",
+          "preload": true
+        },
+        "small_town.art.18.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.18.deep.png",
+          "preload": true
+        },
+        "small_town.art.18.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.18.light.png",
+          "preload": true
+        },
+        "small_town.art.19.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.19.colour.png",
+          "preload": true
+        },
+        "small_town.art.19.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.19.facing.png",
+          "preload": true
+        },
+        "small_town.art.19.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.19.deep.png",
+          "preload": true
+        },
+        "small_town.art.19.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.19.light.png",
+          "preload": true
+        },
+        "small_town.art.20.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.20.colour.png",
+          "preload": true
+        },
+        "small_town.art.20.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.20.facing.png",
+          "preload": true
+        },
+        "small_town.art.20.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.20.deep.png",
+          "preload": true
+        },
+        "small_town.art.20.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.20.light.png",
+          "preload": true
+        },
+        "small_town.art.21.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.21.colour.png",
+          "preload": true
+        },
+        "small_town.art.21.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.21.facing.png",
+          "preload": true
+        },
+        "small_town.art.21.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.21.deep.png",
+          "preload": true
+        },
+        "small_town.art.21.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.21.light.png",
+          "preload": true
+        },
+        "small_town.art.22.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.22.colour.png",
+          "preload": true
+        },
+        "small_town.art.22.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.22.facing.png",
+          "preload": true
+        },
+        "small_town.art.22.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.22.deep.png",
+          "preload": true
+        },
+        "small_town.art.22.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.22.light.png",
+          "preload": true
+        },
+        "small_town.art.23.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.23.colour.png",
+          "preload": true
+        },
+        "small_town.art.23.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.23.facing.png",
+          "preload": true
+        },
+        "small_town.art.23.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.23.deep.png",
+          "preload": true
+        },
+        "small_town.art.23.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.23.light.png",
+          "preload": true
+        },
+        "small_town.art.24.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.24.colour.png",
+          "preload": true
+        },
+        "small_town.art.24.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.24.facing.png",
+          "preload": true
+        },
+        "small_town.art.24.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.24.deep.png",
+          "preload": true
+        },
+        "small_town.art.24.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.24.light.png",
+          "preload": true
+        },
+        "small_town.art.25.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.25.colour.png",
+          "preload": true
+        },
+        "small_town.art.25.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.25.facing.png",
+          "preload": true
+        },
+        "small_town.art.25.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.25.deep.png",
+          "preload": true
+        },
+        "small_town.art.25.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.25.light.png",
+          "preload": true
+        },
+        "small_town.art.26.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.26.colour.png",
+          "preload": true
+        },
+        "small_town.art.26.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.26.facing.png",
+          "preload": true
+        },
+        "small_town.art.26.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.26.deep.png",
+          "preload": true
+        },
+        "small_town.art.26.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.26.light.png",
+          "preload": true
+        },
+        "small_town.art.27.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.27.colour.png",
+          "preload": true
+        },
+        "small_town.art.27.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.27.facing.png",
+          "preload": true
+        },
+        "small_town.art.27.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.27.deep.png",
+          "preload": true
+        },
+        "small_town.art.27.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.27.light.png",
+          "preload": true
+        },
+        "small_town.art.28.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.28.colour.png",
+          "preload": true
+        },
+        "small_town.art.28.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.28.facing.png",
+          "preload": true
+        },
+        "small_town.art.28.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.28.deep.png",
+          "preload": true
+        },
+        "small_town.art.28.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.28.light.png",
+          "preload": true
+        },
+        "small_town.art.29.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.29.colour.png",
+          "preload": true
+        },
+        "small_town.art.29.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.29.facing.png",
+          "preload": true
+        },
+        "small_town.art.29.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.29.deep.png",
+          "preload": true
+        },
+        "small_town.art.29.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.29.light.png",
+          "preload": true
+        },
+        "small_town.art.30.colour": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.30.colour.png",
+          "preload": true
+        },
+        "small_town.art.30.facing": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.30.facing.png",
+          "preload": true
+        },
+        "small_town.art.30.deep": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.30.deep.png",
+          "preload": true
+        },
+        "small_town.art.30.light": {
+          "type": "texture",
+          "url": "/games/demo_drive2d/assets/town/small_town.art.30.light.png",
+          "preload": true
+        }
+      }
+    },
+    "render2d": {
+      "ground": [
+        [
+          12,
+          6
+        ],
+        [
+          -12,
+          6
+        ]
+      ],
+      "up": [
+        0,
+        -14.6969
+      ],
+      "zoom": 2,
+      "look": [
+        0,
+        0,
+        0
+      ],
+      "background": "#05070c",
+      "fit": "contain",
+      "layers": [
+        "place"
+      ]
+    },
+    "terrain2d": {
+      "field": "land"
+    },
+    "shapes2d": {
+      "kinds": {},
+      "floor": 0,
+      "mods": {
+        "solids": [
+          "world2d"
+        ]
+      }
+    },
+    "world2d": {
+      "place": "small_town.art",
+      "layer": "place",
+      "near": 0.3,
+      "bodies": {
+        "player": {
+          "turn": 1
+        },
+        "lamp": {
+          "turn": 1
+        }
+      },
+      "open": {},
+      "over": {},
+      "behind": {},
+      "ease": 0.35,
+      "light": {
+        "exposure": 0.5,
+        "steps": 22,
+        "dither": 0.6,
+        "day": {
+          "sun": {
+            "colour": "#fff4dc",
+            "power": 2.6
+          },
+          "sky": {
+            "colour": "#cfe0f2",
+            "power": 1.5
+          }
+        },
+        "night": {
+          "sun": {
+            "colour": "#8cadff",
+            "power": 0.5
+          },
+          "sky": {
+            "colour": "#5a78b8",
+            "power": 0.42
+          }
+        }
+      },
+      "lights": {
+        "headlight": {
+          "colour": "#fff0c8",
+          "power": 11,
+          "reach": 17,
+          "decay": 1.05,
+          "flicker": 0,
+          "up": 1.7,
+          "out": 6.5
+        },
+        "brake": {
+          "colour": "#ff3020",
+          "power": 2.5,
+          "reach": 5,
+          "decay": 1.4,
+          "flicker": 0,
+          "up": 0.7,
+          "out": -2.9
+        },
+        "streetlight": {
+          "colour": "#ffd9a0",
+          "power": 14,
+          "reach": 15,
+          "decay": 1.2,
+          "flicker": 0,
+          "up": 5.4
+        }
+      },
+      "mods": {
+        "doors": "world3d",
+        "over": [
+          "drive2d"
+        ]
+      }
+    },
+    "drive2d": {
+      "mods": {
+        "stand": "shapes2d",
+        "stop": "shapes2d",
+        "surface": "terrain2d"
+      },
+      "cars": "cars",
+      "surfaces": {
+        "turf": {
+          "grip": 0.72,
+          "top": 0.7,
+          "loose": 0.8
+        },
+        "dirt": {
+          "grip": 0.88,
+          "top": 0.92,
+          "loose": 0.65
+        },
+        "tarmac": {
+          "grip": 1,
+          "top": 1,
+          "loose": 0
+        },
+        "rubble": {
+          "grip": 0.6,
+          "top": 0.6,
+          "loose": 0.6
+        }
+      },
+      "camera": {
+        "ahead": 0.6,
+        "most": 18,
+        "zoom": [
+          2,
+          1.25
+        ],
+        "speeds": [
+          4,
+          36
+        ],
+        "follows": 0.8,
+        "zooms": 0.35
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "world2d",
+    "drive2d",
+    "render2d",
+    "ui",
+    "stats"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "start": {
+      "slot": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    "world2d": {
+      "things": null,
+      "night": 1
+    },
+    "lamp": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "facing": 0,
+      "holding": [
+        "streetlight"
+      ]
+    },
+    "player": {
+      "seat": 0,
+      "car": "road",
+      "track": null,
+      "throttle": 0,
+      "brake": 0,
+      "handbrake": 0,
+      "boost": 0,
+      "steer": 0,
+      "cut": -1,
+      "surface": null,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "lit": true,
+      "lights": [],
+      "holding": []
+    }
+  },
+  "actors": [
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "loader"
+    },
+    {
+      "is": "start",
+      "pos": [
+        50,
+        -16.2,
+        1
+      ],
+      "yaw": 0
+    },
+    {
+      "is": "world2d"
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        43.8,
+        -20.25,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        73.8,
+        -20.25,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        105.8,
+        -20.25,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        135.8,
+        -20.25,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        136.2,
+        -15.75,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        106.2,
+        -15.75,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        74.2,
+        -15.75,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        44.2,
+        -15.75,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        43.8,
+        -72.25,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        73.8,
+        -72.25,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        105.8,
+        -72.25,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        135.8,
+        -72.25,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        136.2,
+        -67.75,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        106.2,
+        -67.75,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        74.2,
+        -67.75,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        44.2,
+        -67.75,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        43.8,
+        -124.25,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        73.8,
+        -124.25,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        105.8,
+        -124.25,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        135.8,
+        -124.25,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        136.2,
+        -119.75,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        106.2,
+        -119.75,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        74.2,
+        -119.75,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        44.2,
+        -119.75,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        25.75,
+        -33.8,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        25.75,
+        -85.8,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        30.25,
+        -106.2,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        30.25,
+        -54.2,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        87.75,
+        -33.8,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        87.75,
+        -85.8,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        92.25,
+        -106.2,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        92.25,
+        -54.2,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        149.75,
+        -33.8,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        149.75,
+        -85.8,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        154.25,
+        -106.2,
+        0
+      ]
+    },
+    {
+      "is": "lamp",
+      "pos": [
+        154.25,
+        -54.2,
+        0
+      ]
+    }
+  ]
+}
