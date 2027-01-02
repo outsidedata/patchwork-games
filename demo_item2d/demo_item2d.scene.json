@@ -1,0 +1,10 @@
+{
+  "world": { "player": {"deadzone": 0.2} },
+  "prefabs": {
+    "engine": { "dt": 0.016666666666666666 },
+    "scenemanager": { "scenes": {"yard": {"file": "yard.scene.json", "suspend": true}}, "dt": 0.016666666666666666, "entry": "yard", "port": 9168 }
+  },
+  "actors": [{"is": "scenemanager"}],
+  "plugins": ["scenemanager"],
+  "seats": 1
+}

@@ -1,0 +1,14 @@
+{
+  "clips": { "pickup": {"ms": 1100, "markers": {"reach": "40%"}} },
+  "buffer": { "hold": 0.3, "cancel": {} },
+  "activities": {
+    "walk": {
+      "motions": {
+        "stand": { "clips": ["idle"], "when": ["still"] },
+        "walk": { "clips": ["walk"], "when": ["pushed", "!fast"] },
+        "run": { "clips": ["run"], "when": ["pushed", "fast"] },
+        "stoop": { "clips": ["pickup"], "press": "pickup", "from": ["stand", "walk", "run"] }
+      }
+    }
+  }
+}

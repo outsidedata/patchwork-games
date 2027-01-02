@@ -34,6 +34,10 @@ what it needs).
 - **demo_gamepads**: what the player plugin reads of every gamepad, drawn live.
 - **demo_gameui**: the conventions of the `ui` plugin, each shown by a kind of its own, and two finished
   designs to copy, a rally game's and a hotel mystery's, each a menu and a screen where a map is picked.
+- **demo_item2d**: an isometric yard of kit items drawn as sprite sheets, houses, an airplane, a mailbox, and people
+  holding and wearing them, with a wrench, a torch and a sword to pick up.
+- **demo_motion2d**: a hero on motion2d in a side-on yard and an isometric one: nine weapons with chained blows, a ledge, a
+  ladder, a rope, a pool, walls to vault and climb, and dummies to hit.
 - **demo_motion3d**: an X Bot on motion3d over a checkerboard yard: zones where the use key plays
   each zone's clip, a wall's lip to hang from, shimmy along, climb up or drop from, and a chair to
   sit in.
@@ -50,6 +54,8 @@ what it needs).
   key: depth of field, chromatic aberration, a vignette, a LUT with three looks and the PlayStation's dither.
 - **demo_ragdoll3d**: three X Bots round a block of TNT between ramps, a pump shotgun and sticks of
   dynamite to drop or throw, and box3d ragdolls left where they are shot or blown up.
+- **demo_shapes2d**: every shape of shapes2d walked among, side-on and isometric: slopes, steps, one-way platforms, a Tiled
+  map's ground, lifts and a raft.
 - **demo_skydome3d**: the sky, the weather and the clouds over flat sand.
 - **demo_terrain3d**: a valley drawn by terrain3d at three tiers, uhd, hd and lofi.
 - **demo_walker**: an X Bot on walker over a checkerboard course of stairs, ramps, a pond, a ladder

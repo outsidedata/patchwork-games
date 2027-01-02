@@ -1,0 +1,525 @@
+{
+ "items": {
+  "worker": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/mechworker_mixamo",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "clip": "Male Locomotion Pack 30FPS/standard run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "pickup": {
+      "clip": "mixamo-motions/Picking Up",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 79,
+    "Cell": [
+     96,
+     112
+    ],
+    "Colours": 32,
+    "Shades": 4,
+    "Holds": {
+     "wrench": {
+      "item": "modern/colonial/garage/tools/adjustable_wrench",
+      "keys": {
+       "Length": 0.38
+      },
+      "bone": "RightHand",
+      "at": [
+       0,
+       0.08,
+       0.03
+      ],
+      "turn": [
+       0,
+       0,
+       0
+      ],
+      "clips": [
+       "idle",
+       "walk",
+       "run",
+       "pickup"
+      ]
+     },
+     "torch": {
+      "item": "fantasy/mmo/weapons/torch_club",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.12,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "idle",
+       "walk",
+       "run",
+       "pickup"
+      ]
+     },
+     "sword": {
+      "item": "fantasy/rpg_weapons/swords_1h/arming_sword",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "idle",
+       "walk",
+       "run",
+       "pickup"
+      ]
+     }
+    }
+   }
+  },
+  "soldier": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/soldier-occluded",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 82,
+    "Cell": [
+     96,
+     112
+    ],
+    "Colours": 32,
+    "Shades": 4,
+    "Holds": {
+     "sword": {
+      "item": "fantasy/rpg_weapons/swords_1h/arming_sword",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "idle",
+       "walk"
+      ]
+     },
+     "shield": {
+      "item": "fantasy/rpg_weapons/shields/heater_shield",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.4,
+       0.085,
+       -0.015
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "idle",
+       "walk"
+      ]
+     },
+     "skullcap": {
+      "item": "armor_basic/head/skullcap",
+      "keys": {
+       "Body": "soldier"
+      },
+      "bone": "Head",
+      "at": [
+       0,
+       -1.56,
+       0.04
+      ],
+      "turn": [
+       0,
+       180,
+       0
+      ],
+      "clips": [
+       "idle",
+       "walk"
+      ]
+     }
+    }
+   }
+  },
+  "blacksmith": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/Blacksmith",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 81,
+    "Cell": [
+     96,
+     112
+    ],
+    "Colours": 32,
+    "Shades": 4,
+    "Holds": {
+     "hammer": {
+      "item": "fantasy/rpg_weapons/maces/war_hammer",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.35,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "idle",
+       "walk"
+      ]
+     }
+    }
+   }
+  },
+  "oldwoman": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/old_woman_quest_mixamo",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 79,
+    "Cell": [
+     96,
+     112
+    ],
+    "Colours": 32,
+    "Shades": 4,
+    "Holds": {
+     "crook": {
+      "item": "fantasy/rpg_weapons/staffs/lantern_crook",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.95,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "idle",
+       "walk"
+      ]
+     }
+    }
+   }
+  },
+  "farmer": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/farmer_man",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 82,
+    "Cell": [
+     96,
+     112
+    ],
+    "Colours": 32,
+    "Shades": 4,
+    "Holds": {
+     "torch": {
+      "item": "fantasy/mmo/weapons/torch_club",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.12,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "idle",
+       "walk"
+      ]
+     }
+    }
+   }
+  },
+  "cottage": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/houses/cottage",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 32,
+    "Shades": 4
+   }
+  },
+  "mushroom": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/houses/mushroom_house",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 32,
+    "Shades": 4
+   }
+  },
+  "airplane": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "aircraft/planes/camel/camel",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 8,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 32,
+    "Shades": 4
+   }
+  },
+  "mailbox": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "modern/colonial/yard/curbside_mailbox",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 8,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 32,
+    "Shades": 4
+   }
+  },
+  "wrench": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "modern/colonial/garage/tools/adjustable_wrench",
+    "Keys": {
+     "Length": 0.38
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 32,
+    "Shades": 4
+   }
+  },
+  "torch": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mmo/weapons/torch_club",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 32,
+    "Shades": 4
+   }
+  },
+  "sword": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/sword",
+    "Keys": {
+     "Lean": 90
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 32,
+    "Shades": 4
+   }
+  },
+  "signpost": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/street/signpost",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 8,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 32,
+    "Shades": 4
+   }
+  },
+  "barrel": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/barrel",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 32,
+    "Shades": 4
+   }
+  },
+  "crate": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/crate",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 32,
+    "Shades": 4
+   }
+  },
+  "anvil": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/anvil",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 8,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 32,
+    "Shades": 4
+   }
+  },
+  "tree": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/ground/round_tree",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 32,
+    "Shades": 4
+   }
+  },
+  "well": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/street/well",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 45.25,
+    "Colours": 32,
+    "Shades": 4
+   }
+  }
+ }
+}

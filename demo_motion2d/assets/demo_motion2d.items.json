@@ -1,0 +1,3052 @@
+{
+ "items": {
+  "hero_side_base": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "clip": "Male Locomotion Pack 30FPS/standard run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "jump": {
+      "clip": "mixamo-motions/Jumping Up (2)",
+      "frames": 4,
+      "loop": false,
+      "rise": "game"
+     },
+     "fall": {
+      "clip": "mixamo-motions/Falling Idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "game"
+     },
+     "uaroll": {
+      "clip": "mixamo-motions/Quick Roll To Run",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uastepback": {
+      "clip": "mixamo-motions/Step Backward (2)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uahit": {
+      "clip": "Boxing/Head Hit",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uadeath": {
+      "clip": "mixamo-motions/Dying Backwards",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uagetup": {
+      "clip": "mixamo-motions/Getting Up (3)",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uaguard": {
+      "clip": "mixamo-motions/Center Block",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "uajab": {
+      "clip": "mixamo-motions/Lead Jab (4)",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uacross": {
+      "clip": "mixamo-motions/Cross Punch",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uahook": {
+      "clip": "mixamo-motions/Hook Punch",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uauppercut": {
+      "clip": "mixamo-motions/Uppercut",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uakick": {
+      "clip": "mixamo-motions/Roundhouse Kick",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uammakick": {
+      "clip": "mixamo-motions/Mma Kick",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uataunt": {
+      "clip": "mixamo-motions/Taunt",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Tall": 58,
+    "Cell": [
+     80,
+     80
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "greatsword": {
+      "item": "fantasy/rpg_weapons/swords_2h/claymore",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "sword": {
+      "item": "fantasy/rpg_weapons/swords_1h/arming_sword",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "shield": {
+      "item": "fantasy/rpg_weapons/shields/heater_shield",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.4,
+       0.085,
+       -0.015
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "axe": {
+      "item": "fantasy/rpg_weapons/axes_2h/dane_axe",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.55,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "crossbow": {
+      "item": "fantasy/rpg_weapons/ranged/crossbow",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.13,
+       0.225,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "handbow": {
+      "item": "fantasy/rpg_weapons/ranged/hand_crossbow",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.06,
+       0.115,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "bow": {
+      "item": "fantasy/rpg_weapons/ranged/longbow",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.9,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "torch": {
+      "item": "fantasy/mmo/weapons/torch_club",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.12,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "staff": {
+      "item": "fantasy/rpg_weapons/staffs/crystal_staff",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -1.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     }
+    }
+   }
+  },
+  "hero_side_yard": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "bracedjump": {
+      "clip": "mixamo-motions/Idle To Braced Hang",
+      "frames": 15,
+      "loop": false,
+      "rise": "game"
+     },
+     "bracedidle": {
+      "clip": "mixamo-motions/Hanging Idle (3)",
+      "frames": 8,
+      "loop": true,
+      "rise": "game"
+     },
+     "bracedclimb": {
+      "clip": "mixamo-motions/Braced Hang To Crouch",
+      "frames": 14,
+      "loop": false,
+      "rise": "game"
+     },
+     "braceddrop": {
+      "clip": "mixamo-motions/Braced Hang Drop (2)",
+      "frames": 16,
+      "loop": false,
+      "rise": "game"
+     },
+     "vaultone": {
+      "clip": "mixamo-motions/Jumping (2)",
+      "frames": 14,
+      "loop": false,
+      "rise": "game"
+     },
+     "poolin": {
+      "clip": "mixamo-motions/Falling Into Pool (2)",
+      "frames": 16,
+      "loop": false,
+      "rise": "game"
+     },
+     "tread": {
+      "clip": "mixamo-motions/Treading Water",
+      "frames": 6,
+      "loop": true,
+      "rise": "game"
+     },
+     "swimunder": {
+      "clip": "mixamo-motions/Swimming",
+      "frames": 6,
+      "loop": true,
+      "rise": "game"
+     },
+     "sitdown": {
+      "clip": "mixamo-motions/Stand To Sit",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "seated": {
+      "clip": "mixamo-motions/Sitting Idle (2)",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "standup": {
+      "clip": "mixamo-motions/Sit To Stand",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Tall": 58,
+    "Cell": [
+     80,
+     80
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {}
+   }
+  },
+  "hero_side_greatsword": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "greatsword_gsidle": {
+      "clip": "Great Sword Pack 30FPS/great sword idle (3)",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "greatsword_gswalk": {
+      "clip": "Great Sword Pack 30FPS/great sword walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "greatsword_gsrun": {
+      "clip": "Great Sword Pack 30FPS/great sword run (2)",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "greatsword_gsblock": {
+      "clip": "Great Sword Pack 30FPS/great sword blocking (2)",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "greatsword_gsslash1": {
+      "clip": "Great Sword Pack 30FPS/great sword slash (4)",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "greatsword_gscombo": {
+      "clip": "Great Sword Pack 30FPS/great sword slash",
+      "frames": 15,
+      "loop": false,
+      "rise": "picture"
+     },
+     "greatsword_gsslash2": {
+      "clip": "Great Sword Pack 30FPS/great sword slash (3)",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "greatsword_gsspin": {
+      "clip": "Great Sword Pack 30FPS/great sword high spin attack",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "greatsword_gsslash3": {
+      "clip": "Great Sword Pack 30FPS/great sword slash (2)",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "greatsword_gskick": {
+      "clip": "Great Sword Pack 30FPS/great sword kick (2)",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "greatsword_gsdraw": {
+      "clip": "Great Sword Pack 30FPS/draw a great sword 1",
+      "frames": 6,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Tall": 58,
+    "Cell": [
+     80,
+     80
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "greatsword": {
+      "item": "fantasy/rpg_weapons/swords_2h/claymore",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "greatsword_gsidle",
+       "greatsword_gswalk",
+       "greatsword_gsrun",
+       "greatsword_gsblock",
+       "greatsword_gsslash1",
+       "greatsword_gscombo",
+       "greatsword_gsslash2",
+       "greatsword_gsspin",
+       "greatsword_gsslash3",
+       "greatsword_gskick",
+       "greatsword_gsdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_side_swordshield": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "swordshield_ssidle": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield idle (4)",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "swordshield_sswalk": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "swordshield_ssrun": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "swordshield_ssblock": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield block idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "swordshield_ssslash3": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield slash",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_ssslash4": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield slash (3)",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_sscombo": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield slash (4)",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_sshigh": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield attack",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_sskick": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield kick",
+      "frames": 14,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_ssdraw": {
+      "clip": "Pro Sword and Shield Pack 30FPS/draw sword 1",
+      "frames": 6,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Tall": 58,
+    "Cell": [
+     80,
+     96
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "sword": {
+      "item": "fantasy/rpg_weapons/swords_1h/arming_sword",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "swordshield_ssidle",
+       "swordshield_sswalk",
+       "swordshield_ssrun",
+       "swordshield_ssblock",
+       "swordshield_ssslash3",
+       "swordshield_ssslash4",
+       "swordshield_sscombo",
+       "swordshield_sshigh",
+       "swordshield_sskick",
+       "swordshield_ssdraw"
+      ]
+     },
+     "shield": {
+      "item": "fantasy/rpg_weapons/shields/heater_shield",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.4,
+       0.085,
+       -0.015
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "swordshield_ssidle",
+       "swordshield_sswalk",
+       "swordshield_ssrun",
+       "swordshield_ssblock",
+       "swordshield_ssslash3",
+       "swordshield_ssslash4",
+       "swordshield_sscombo",
+       "swordshield_sshigh",
+       "swordshield_sskick",
+       "swordshield_ssdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_side_sword": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "sword_ssidle": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield idle (4)",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "sword_sswalk": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "sword_osrun": {
+      "clip": "mixamo-motions/Run With Sword",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "sword_ssblock": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield block idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "sword_osoutward": {
+      "clip": "mixamo-motions/Stable Sword Outward Slash",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "sword_osinward": {
+      "clip": "mixamo-motions/Stable Sword Inward Slash",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "sword_osthrust": {
+      "clip": "mixamo-motions/Thrust Slash",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "sword_oscombo": {
+      "clip": "mixamo-motions/One Hand Sword Combo",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "sword_osadvance": {
+      "clip": "mixamo-motions/Slash Advance",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "sword_osdraw": {
+      "clip": "mixamo-motions/Withdrawing Sword",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Tall": 58,
+    "Cell": [
+     80,
+     80
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "sword": {
+      "item": "fantasy/rpg_weapons/swords_1h/arming_sword",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "sword_ssidle",
+       "sword_sswalk",
+       "sword_osrun",
+       "sword_ssblock",
+       "sword_osoutward",
+       "sword_osinward",
+       "sword_osthrust",
+       "sword_oscombo",
+       "sword_osadvance",
+       "sword_osdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_side_axe": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "axe_axidle": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "axe_axwalk": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing walk forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "axe_axrun": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing run forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "axe_axblock": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing block idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "axe_axhorizontal": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing melee attack horizontal",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "axe_axbackhand": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing melee attack backhand",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "axe_axdownward": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing melee attack downward",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "axe_axcombo": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing melee combo attack ver. 2",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "axe_axspinhigh": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing melee attack 360 high",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "axe_axkick": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing melee attack kick ver. 1",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "axe_axdraw": {
+      "clip": "Pro Melee Axe Pack 30FPS/unarmed equip underarm",
+      "frames": 15,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Tall": 58,
+    "Cell": [
+     80,
+     80
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "axe": {
+      "item": "fantasy/rpg_weapons/axes_2h/dane_axe",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.55,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "axe_axidle",
+       "axe_axwalk",
+       "axe_axrun",
+       "axe_axblock",
+       "axe_axhorizontal",
+       "axe_axbackhand",
+       "axe_axdownward",
+       "axe_axcombo",
+       "axe_axspinhigh",
+       "axe_axkick",
+       "axe_axdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_side_crossbow": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "crossbow_rfidle": {
+      "clip": "Rifle 8-Way Locomotion Pack 30FPS/idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "crossbow_riflewalk": {
+      "clip": "Rifle 8-Way Locomotion Pack 30FPS/walk forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "crossbow_rfsprint": {
+      "clip": "Rifle 8-Way Locomotion Pack 30FPS/sprint forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "crossbow_rifleidle": {
+      "clip": "Rifle 8-Way Locomotion Pack 30FPS/idle aiming",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "crossbow_rffire": {
+      "clip": "Basic Shooter Pack 30FPS/firing rifle",
+      "frames": 4,
+      "loop": false,
+      "rise": "picture"
+     },
+     "crossbow_rfreload": {
+      "clip": "Basic Shooter Pack 30FPS/reloading",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "crossbow_rfbutt": {
+      "clip": "mixamo-motions/Rifle Punch",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "crossbow_rfstab": {
+      "clip": "mixamo-motions/Bayonet Stab",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "crossbow_rifleout": {
+      "clip": "mixamo-motions/Rifle Pull Out",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Tall": 58,
+    "Cell": [
+     80,
+     80
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "crossbow": {
+      "item": "fantasy/rpg_weapons/ranged/crossbow",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.13,
+       0.225,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "crossbow_rfidle",
+       "crossbow_riflewalk",
+       "crossbow_rfsprint",
+       "crossbow_rifleidle",
+       "crossbow_rffire",
+       "crossbow_rfreload",
+       "crossbow_rfbutt",
+       "crossbow_rfstab",
+       "crossbow_rifleout"
+      ]
+     }
+    }
+   }
+  },
+  "hero_side_handbow": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "handbow_ptidle": {
+      "clip": "Pistol-Handgun Locomotion Pack 30FPS/pistol idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "handbow_ptwalk": {
+      "clip": "Pistol-Handgun Locomotion Pack 30FPS/pistol walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "handbow_ptrun": {
+      "clip": "Pistol-Handgun Locomotion Pack 30FPS/pistol run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "handbow_ptaim": {
+      "clip": "mixamo-motions/Pistol Idle (3)",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "handbow_ptfire": {
+      "clip": "mixamo-motions/Shooting Gun",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "handbow_ptwhip": {
+      "clip": "mixamo-motions/Pistol Whip",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "handbow_ptdraw": {
+      "clip": "mixamo-motions/Drawing Gun",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Tall": 58,
+    "Cell": [
+     80,
+     80
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "handbow": {
+      "item": "fantasy/rpg_weapons/ranged/hand_crossbow",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.06,
+       0.115,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "handbow_ptidle",
+       "handbow_ptwalk",
+       "handbow_ptrun",
+       "handbow_ptaim",
+       "handbow_ptfire",
+       "handbow_ptwhip",
+       "handbow_ptdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_side_bow": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "bow_bwidle": {
+      "clip": "Pro Longbow Pack 30FPS/standing idle 01",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "bow_bwwalk": {
+      "clip": "Pro Longbow Pack 30FPS/standing walk forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "bow_bwrun": {
+      "clip": "Pro Longbow Pack 30FPS/standing run forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "bow_bwaim": {
+      "clip": "mixamo-motions/Standing Aim Idle 01",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "bow_bwrecoil": {
+      "clip": "Pro Longbow Pack 30FPS/standing aim recoil",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     },
+     "bow_bwnock": {
+      "clip": "Pro Longbow Pack 30FPS/standing draw arrow",
+      "frames": 12,
+      "loop": false,
+      "rise": "picture"
+     },
+     "bow_bwpunch": {
+      "clip": "Pro Longbow Pack 30FPS/standing melee punch",
+      "frames": 12,
+      "loop": false,
+      "rise": "picture"
+     },
+     "bow_bwkick": {
+      "clip": "Pro Longbow Pack 30FPS/standing melee kick",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "bow_bwdraw": {
+      "clip": "Pro Longbow Pack 30FPS/standing equip bow",
+      "frames": 11,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Tall": 58,
+    "Cell": [
+     80,
+     80
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "bow": {
+      "item": "fantasy/rpg_weapons/ranged/longbow",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.9,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "bow_bwidle",
+       "bow_bwwalk",
+       "bow_bwrun",
+       "bow_bwaim",
+       "bow_bwrecoil",
+       "bow_bwnock",
+       "bow_bwpunch",
+       "bow_bwkick",
+       "bow_bwdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_side_torch": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "torch_tcidle": {
+      "clip": "mixamo-motions/Standing Torch Idle 01",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "torch_tcwalk": {
+      "clip": "mixamo-motions/Standing Torch Walk Forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "torch_tcrun": {
+      "clip": "mixamo-motions/Standing Torch Run Forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "torch_tcswing1": {
+      "clip": "mixamo-motions/Standing Torch Melee Attack 01",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "torch_tcswing2": {
+      "clip": "mixamo-motions/Standing Torch Melee Attack 02",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "torch_tcstab": {
+      "clip": "mixamo-motions/Standing Torch Melee Attack Stab",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "torch_tccombo5": {
+      "clip": "mixamo-motions/Standing Torch Melee Attack 05",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "torch_tccombo3": {
+      "clip": "mixamo-motions/Standing Torch Melee Attack 03",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "torch_tcdraw": {
+      "clip": "mixamo-motions/Unarmed Equip Torch 01",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Tall": 58,
+    "Cell": [
+     80,
+     80
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "torch": {
+      "item": "fantasy/mmo/weapons/torch_club",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.12,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "torch_tcidle",
+       "torch_tcwalk",
+       "torch_tcrun",
+       "torch_tcswing1",
+       "torch_tcswing2",
+       "torch_tcstab",
+       "torch_tccombo5",
+       "torch_tccombo3",
+       "torch_tcdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_side_staff": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "staff_mgidle": {
+      "clip": "Pro Magic Pack 30FPS/standing idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "staff_mgwalk": {
+      "clip": "Pro Magic Pack 30FPS/Standing Walk Forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "staff_mgrun": {
+      "clip": "Pro Magic Pack 30FPS/Standing Run Forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "staff_mgblock": {
+      "clip": "Pro Magic Pack 30FPS/Standing Block Idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "staff_mgbolt1": {
+      "clip": "Pro Magic Pack 30FPS/Standing 1H Magic Attack 01",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "staff_mgbolt2": {
+      "clip": "Pro Magic Pack 30FPS/Standing 1H Magic Attack 02",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "staff_mgbolt3": {
+      "clip": "Pro Magic Pack 30FPS/Standing 1H Magic Attack 03",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "staff_mgblast": {
+      "clip": "Pro Magic Pack 30FPS/Standing 2H Magic Attack 01",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "staff_mgnova": {
+      "clip": "Pro Magic Pack 30FPS/Standing 2H Magic Area Attack 02",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "staff_mgdraw": {
+      "clip": "mixamo-motions/Standing 1H Cast Spell 01",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Tall": 58,
+    "Cell": [
+     80,
+     80
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "staff": {
+      "item": "fantasy/rpg_weapons/staffs/crystal_staff",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -1.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "staff_mgidle",
+       "staff_mgwalk",
+       "staff_mgrun",
+       "staff_mgblock",
+       "staff_mgbolt1",
+       "staff_mgbolt2",
+       "staff_mgbolt3",
+       "staff_mgblast",
+       "staff_mgnova",
+       "staff_mgdraw"
+      ]
+     }
+    }
+   }
+  },
+  "dummy_side": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "mixamo/Skeletonzombie T Avelange",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "uahit": {
+      "clip": "Boxing/Head Hit",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uadeath": {
+      "clip": "mixamo-motions/Dying Backwards",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uagetup": {
+      "clip": "mixamo-motions/Getting Up (3)",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Tall": 58,
+    "Cell": [
+     80,
+     80
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {}
+   }
+  },
+  "hero_field_base": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "clip": "Male Locomotion Pack 30FPS/standard run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "jump": {
+      "clip": "mixamo-motions/Jumping Up (2)",
+      "frames": 4,
+      "loop": false,
+      "rise": "game"
+     },
+     "fall": {
+      "clip": "mixamo-motions/Falling Idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "game"
+     },
+     "uaroll": {
+      "clip": "mixamo-motions/Quick Roll To Run",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uastepback": {
+      "clip": "mixamo-motions/Step Backward (2)",
+      "frames": 7,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uahit": {
+      "clip": "Boxing/Head Hit",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uadeath": {
+      "clip": "mixamo-motions/Dying Backwards",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uagetup": {
+      "clip": "mixamo-motions/Getting Up (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uaguard": {
+      "clip": "mixamo-motions/Center Block",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "uajab": {
+      "clip": "mixamo-motions/Lead Jab (4)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uacross": {
+      "clip": "mixamo-motions/Cross Punch",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uahook": {
+      "clip": "mixamo-motions/Hook Punch",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uauppercut": {
+      "clip": "mixamo-motions/Uppercut",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uakick": {
+      "clip": "mixamo-motions/Roundhouse Kick",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uammakick": {
+      "clip": "mixamo-motions/Mma Kick",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uataunt": {
+      "clip": "mixamo-motions/Taunt",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     56
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "greatsword": {
+      "item": "fantasy/rpg_weapons/swords_2h/claymore",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "sword": {
+      "item": "fantasy/rpg_weapons/swords_1h/arming_sword",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "shield": {
+      "item": "fantasy/rpg_weapons/shields/heater_shield",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.4,
+       0.085,
+       -0.015
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "axe": {
+      "item": "fantasy/rpg_weapons/axes_2h/dane_axe",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.55,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "crossbow": {
+      "item": "fantasy/rpg_weapons/ranged/crossbow",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.13,
+       0.225,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "handbow": {
+      "item": "fantasy/rpg_weapons/ranged/hand_crossbow",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.06,
+       0.115,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "bow": {
+      "item": "fantasy/rpg_weapons/ranged/longbow",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.9,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "torch": {
+      "item": "fantasy/mmo/weapons/torch_club",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.12,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     },
+     "staff": {
+      "item": "fantasy/rpg_weapons/staffs/crystal_staff",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -1.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "jump",
+       "fall",
+       "uaroll",
+       "uastepback",
+       "uahit",
+       "uadeath",
+       "uagetup"
+      ]
+     }
+    }
+   }
+  },
+  "hero_field_yard": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "bracedjump": {
+      "clip": "mixamo-motions/Idle To Braced Hang",
+      "frames": 10,
+      "loop": false,
+      "rise": "game"
+     },
+     "bracedclimb": {
+      "clip": "mixamo-motions/Braced Hang To Crouch",
+      "frames": 9,
+      "loop": false,
+      "rise": "game"
+     },
+     "vaultone": {
+      "clip": "mixamo-motions/Jumping (2)",
+      "frames": 9,
+      "loop": false,
+      "rise": "game"
+     },
+     "sitdown": {
+      "clip": "mixamo-motions/Stand To Sit",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "seated": {
+      "clip": "mixamo-motions/Sitting Idle (2)",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "standup": {
+      "clip": "mixamo-motions/Sit To Stand",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     56
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {}
+   }
+  },
+  "hero_field_greatsword": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "greatsword_gsidle": {
+      "clip": "Great Sword Pack 30FPS/great sword idle (3)",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "greatsword_gswalk": {
+      "clip": "Great Sword Pack 30FPS/great sword walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "greatsword_gsrun": {
+      "clip": "Great Sword Pack 30FPS/great sword run (2)",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "greatsword_gsblock": {
+      "clip": "Great Sword Pack 30FPS/great sword blocking (2)",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "greatsword_gsslash1": {
+      "clip": "Great Sword Pack 30FPS/great sword slash (4)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "greatsword_gscombo": {
+      "clip": "Great Sword Pack 30FPS/great sword slash",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "greatsword_gsslash2": {
+      "clip": "Great Sword Pack 30FPS/great sword slash (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "greatsword_gsspin": {
+      "clip": "Great Sword Pack 30FPS/great sword high spin attack",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "greatsword_gsslash3": {
+      "clip": "Great Sword Pack 30FPS/great sword slash (2)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "greatsword_gskick": {
+      "clip": "Great Sword Pack 30FPS/great sword kick (2)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "greatsword_gsdraw": {
+      "clip": "Great Sword Pack 30FPS/draw a great sword 1",
+      "frames": 4,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     56
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "greatsword": {
+      "item": "fantasy/rpg_weapons/swords_2h/claymore",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "greatsword_gsidle",
+       "greatsword_gswalk",
+       "greatsword_gsrun",
+       "greatsword_gsblock",
+       "greatsword_gsslash1",
+       "greatsword_gscombo",
+       "greatsword_gsslash2",
+       "greatsword_gsspin",
+       "greatsword_gsslash3",
+       "greatsword_gskick",
+       "greatsword_gsdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_field_swordshield": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "swordshield_ssidle": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield idle (4)",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "swordshield_sswalk": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "swordshield_ssrun": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "swordshield_ssblock": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield block idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "swordshield_ssslash3": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield slash",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_ssslash4": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield slash (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_sscombo": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield slash (4)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_sshigh": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield attack",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_sskick": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield kick",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "swordshield_ssdraw": {
+      "clip": "Pro Sword and Shield Pack 30FPS/draw sword 1",
+      "frames": 4,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     72
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "sword": {
+      "item": "fantasy/rpg_weapons/swords_1h/arming_sword",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "swordshield_ssidle",
+       "swordshield_sswalk",
+       "swordshield_ssrun",
+       "swordshield_ssblock",
+       "swordshield_ssslash3",
+       "swordshield_ssslash4",
+       "swordshield_sscombo",
+       "swordshield_sshigh",
+       "swordshield_sskick",
+       "swordshield_ssdraw"
+      ]
+     },
+     "shield": {
+      "item": "fantasy/rpg_weapons/shields/heater_shield",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.4,
+       0.085,
+       -0.015
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "swordshield_ssidle",
+       "swordshield_sswalk",
+       "swordshield_ssrun",
+       "swordshield_ssblock",
+       "swordshield_ssslash3",
+       "swordshield_ssslash4",
+       "swordshield_sscombo",
+       "swordshield_sshigh",
+       "swordshield_sskick",
+       "swordshield_ssdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_field_sword": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "sword_ssidle": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield idle (4)",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "sword_sswalk": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "sword_osrun": {
+      "clip": "mixamo-motions/Run With Sword",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "sword_ssblock": {
+      "clip": "Pro Sword and Shield Pack 30FPS/sword and shield block idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "sword_osoutward": {
+      "clip": "mixamo-motions/Stable Sword Outward Slash",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "sword_osinward": {
+      "clip": "mixamo-motions/Stable Sword Inward Slash",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "sword_osthrust": {
+      "clip": "mixamo-motions/Thrust Slash",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "sword_oscombo": {
+      "clip": "mixamo-motions/One Hand Sword Combo",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "sword_osadvance": {
+      "clip": "mixamo-motions/Slash Advance",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "sword_osdraw": {
+      "clip": "mixamo-motions/Withdrawing Sword",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     56
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "sword": {
+      "item": "fantasy/rpg_weapons/swords_1h/arming_sword",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       0.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "sword_ssidle",
+       "sword_sswalk",
+       "sword_osrun",
+       "sword_ssblock",
+       "sword_osoutward",
+       "sword_osinward",
+       "sword_osthrust",
+       "sword_oscombo",
+       "sword_osadvance",
+       "sword_osdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_field_axe": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "axe_axidle": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "axe_axwalk": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing walk forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "axe_axrun": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing run forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "axe_axblock": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing block idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "axe_axhorizontal": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing melee attack horizontal",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "axe_axbackhand": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing melee attack backhand",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "axe_axdownward": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing melee attack downward",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "axe_axcombo": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing melee combo attack ver. 2",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "axe_axspinhigh": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing melee attack 360 high",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "axe_axkick": {
+      "clip": "Pro Melee Axe Pack 30FPS/standing melee attack kick ver. 1",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "axe_axdraw": {
+      "clip": "Pro Melee Axe Pack 30FPS/unarmed equip underarm",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     56
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "axe": {
+      "item": "fantasy/rpg_weapons/axes_2h/dane_axe",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.55,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "axe_axidle",
+       "axe_axwalk",
+       "axe_axrun",
+       "axe_axblock",
+       "axe_axhorizontal",
+       "axe_axbackhand",
+       "axe_axdownward",
+       "axe_axcombo",
+       "axe_axspinhigh",
+       "axe_axkick",
+       "axe_axdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_field_crossbow": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "crossbow_rfidle": {
+      "clip": "Rifle 8-Way Locomotion Pack 30FPS/idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "crossbow_riflewalk": {
+      "clip": "Rifle 8-Way Locomotion Pack 30FPS/walk forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "crossbow_rfsprint": {
+      "clip": "Rifle 8-Way Locomotion Pack 30FPS/sprint forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "crossbow_rifleidle": {
+      "clip": "Rifle 8-Way Locomotion Pack 30FPS/idle aiming",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "crossbow_rffire": {
+      "clip": "Basic Shooter Pack 30FPS/firing rifle",
+      "frames": 4,
+      "loop": false,
+      "rise": "picture"
+     },
+     "crossbow_rfreload": {
+      "clip": "Basic Shooter Pack 30FPS/reloading",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "crossbow_rfbutt": {
+      "clip": "mixamo-motions/Rifle Punch",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "crossbow_rfstab": {
+      "clip": "mixamo-motions/Bayonet Stab",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "crossbow_rifleout": {
+      "clip": "mixamo-motions/Rifle Pull Out",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     56
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "crossbow": {
+      "item": "fantasy/rpg_weapons/ranged/crossbow",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.13,
+       0.225,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "crossbow_rfidle",
+       "crossbow_riflewalk",
+       "crossbow_rfsprint",
+       "crossbow_rifleidle",
+       "crossbow_rffire",
+       "crossbow_rfreload",
+       "crossbow_rfbutt",
+       "crossbow_rfstab",
+       "crossbow_rifleout"
+      ]
+     }
+    }
+   }
+  },
+  "hero_field_handbow": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "handbow_ptidle": {
+      "clip": "Pistol-Handgun Locomotion Pack 30FPS/pistol idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "handbow_ptwalk": {
+      "clip": "Pistol-Handgun Locomotion Pack 30FPS/pistol walk",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "handbow_ptrun": {
+      "clip": "Pistol-Handgun Locomotion Pack 30FPS/pistol run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "handbow_ptaim": {
+      "clip": "mixamo-motions/Pistol Idle (3)",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "handbow_ptfire": {
+      "clip": "mixamo-motions/Shooting Gun",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "handbow_ptwhip": {
+      "clip": "mixamo-motions/Pistol Whip",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "handbow_ptdraw": {
+      "clip": "mixamo-motions/Drawing Gun",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     56
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "handbow": {
+      "item": "fantasy/rpg_weapons/ranged/hand_crossbow",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -0.06,
+       0.115,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "handbow_ptidle",
+       "handbow_ptwalk",
+       "handbow_ptrun",
+       "handbow_ptaim",
+       "handbow_ptfire",
+       "handbow_ptwhip",
+       "handbow_ptdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_field_bow": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "bow_bwidle": {
+      "clip": "Pro Longbow Pack 30FPS/standing idle 01",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "bow_bwwalk": {
+      "clip": "Pro Longbow Pack 30FPS/standing walk forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "bow_bwrun": {
+      "clip": "Pro Longbow Pack 30FPS/standing run forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "bow_bwaim": {
+      "clip": "mixamo-motions/Standing Aim Idle 01",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "bow_bwrecoil": {
+      "clip": "Pro Longbow Pack 30FPS/standing aim recoil",
+      "frames": 6,
+      "loop": false,
+      "rise": "picture"
+     },
+     "bow_bwnock": {
+      "clip": "Pro Longbow Pack 30FPS/standing draw arrow",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     },
+     "bow_bwpunch": {
+      "clip": "Pro Longbow Pack 30FPS/standing melee punch",
+      "frames": 8,
+      "loop": false,
+      "rise": "picture"
+     },
+     "bow_bwkick": {
+      "clip": "Pro Longbow Pack 30FPS/standing melee kick",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "bow_bwdraw": {
+      "clip": "Pro Longbow Pack 30FPS/standing equip bow",
+      "frames": 7,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     56
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "bow": {
+      "item": "fantasy/rpg_weapons/ranged/longbow",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.9,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       0.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "bow_bwidle",
+       "bow_bwwalk",
+       "bow_bwrun",
+       "bow_bwaim",
+       "bow_bwrecoil",
+       "bow_bwnock",
+       "bow_bwpunch",
+       "bow_bwkick",
+       "bow_bwdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_field_torch": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "torch_tcidle": {
+      "clip": "mixamo-motions/Standing Torch Idle 01",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "torch_tcwalk": {
+      "clip": "mixamo-motions/Standing Torch Walk Forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "torch_tcrun": {
+      "clip": "mixamo-motions/Standing Torch Run Forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "torch_tcswing1": {
+      "clip": "mixamo-motions/Standing Torch Melee Attack 01",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "torch_tcswing2": {
+      "clip": "mixamo-motions/Standing Torch Melee Attack 02",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "torch_tcstab": {
+      "clip": "mixamo-motions/Standing Torch Melee Attack Stab",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "torch_tccombo5": {
+      "clip": "mixamo-motions/Standing Torch Melee Attack 05",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "torch_tccombo3": {
+      "clip": "mixamo-motions/Standing Torch Melee Attack 03",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "torch_tcdraw": {
+      "clip": "mixamo-motions/Unarmed Equip Torch 01",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     56
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "torch": {
+      "item": "fantasy/mmo/weapons/torch_club",
+      "keys": {},
+      "bone": "LeftHand",
+      "at": [
+       0.12,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       90.0,
+       0.0,
+       90.0
+      ],
+      "clips": [
+       "torch_tcidle",
+       "torch_tcwalk",
+       "torch_tcrun",
+       "torch_tcswing1",
+       "torch_tcswing2",
+       "torch_tcstab",
+       "torch_tccombo5",
+       "torch_tccombo3",
+       "torch_tcdraw"
+      ]
+     }
+    }
+   }
+  },
+  "hero_field_staff": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "staff_mgidle": {
+      "clip": "Pro Magic Pack 30FPS/standing idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "staff_mgwalk": {
+      "clip": "Pro Magic Pack 30FPS/Standing Walk Forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "staff_mgrun": {
+      "clip": "Pro Magic Pack 30FPS/Standing Run Forward",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "staff_mgblock": {
+      "clip": "Pro Magic Pack 30FPS/Standing Block Idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "staff_mgbolt1": {
+      "clip": "Pro Magic Pack 30FPS/Standing 1H Magic Attack 01",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "staff_mgbolt2": {
+      "clip": "Pro Magic Pack 30FPS/Standing 1H Magic Attack 02",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "staff_mgbolt3": {
+      "clip": "Pro Magic Pack 30FPS/Standing 1H Magic Attack 03",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "staff_mgblast": {
+      "clip": "Pro Magic Pack 30FPS/Standing 2H Magic Attack 01",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "staff_mgnova": {
+      "clip": "Pro Magic Pack 30FPS/Standing 2H Magic Area Attack 02",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "staff_mgdraw": {
+      "clip": "mixamo-motions/Standing 1H Cast Spell 01",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     56
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {
+     "staff": {
+      "item": "fantasy/rpg_weapons/staffs/crystal_staff",
+      "keys": {},
+      "bone": "RightHand",
+      "at": [
+       -1.0,
+       0.085,
+       0.025
+      ],
+      "turn": [
+       -180.0,
+       0.0,
+       -90.0
+      ],
+      "clips": [
+       "staff_mgidle",
+       "staff_mgwalk",
+       "staff_mgrun",
+       "staff_mgblock",
+       "staff_mgbolt1",
+       "staff_mgbolt2",
+       "staff_mgbolt3",
+       "staff_mgblast",
+       "staff_mgnova",
+       "staff_mgdraw"
+      ]
+     }
+    }
+   }
+  },
+  "dummy_field": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "mixamo/Skeletonzombie T Avelange",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "uahit": {
+      "clip": "Boxing/Head Hit",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uadeath": {
+      "clip": "mixamo-motions/Dying Backwards",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     },
+     "uagetup": {
+      "clip": "mixamo-motions/Getting Up (3)",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     56
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {}
+   }
+  },
+  "hero_side_climb": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "ropeclimb": {
+      "clip": "mixamo-motions/Climbing A Rope (2)",
+      "frames": 8,
+      "loop": true,
+      "rise": "game"
+     },
+     "ladderclimb": {
+      "clip": "mixamo-motions/Climbing Ladder",
+      "frames": 8,
+      "loop": true,
+      "rise": "game"
+     },
+     "laddertop": {
+      "clip": "mixamo-motions/Climbing Ladder To Top",
+      "frames": 16,
+      "loop": false,
+      "rise": "game"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 4,
+    "Tall": 58,
+    "Cell": [
+     80,
+     80
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {}
+   }
+  },
+  "crate_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/crate",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 1,
+    "Facing": 270,
+    "Metre": 33.71,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "barrel_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/barrel",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 1,
+    "Facing": 270,
+    "Metre": 33.71,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "chair_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/chair",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 1,
+    "Facing": 0,
+    "Metre": 33.71,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "cart_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/cart",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 1,
+    "Facing": 270,
+    "Metre": 33.71,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "well_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/well",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 1,
+    "Facing": 270,
+    "Metre": 33.71,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "hay_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/hay",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 1,
+    "Facing": 270,
+    "Metre": 33.71,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "brazier_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/brazier",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 1,
+    "Facing": 270,
+    "Metre": 33.71,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "crate_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/crate",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "barrel_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/barrel",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "chair_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/chair",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "cart_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/cart",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "well_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/well",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "hay_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/hay",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "brazier_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/brazier",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 24,
+    "Shades": 4
+   }
+  },
+  "ladder_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/medieval/village/ladder",
+    "Keys": {
+     "Lean": 0,
+     "Length": 4.0
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Facing": 90,
+    "Metre": 33.71,
+    "Colours": 24,
+    "Shades": 4
+   }
+  }
+ }
+}

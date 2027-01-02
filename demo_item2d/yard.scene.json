@@ -1,0 +1,474 @@
+{
+  "world": {
+    "seed": 7,
+    "defs": "demo_item2d",
+    "loader": {
+      "assets": {
+        "demo_item2d": { "type": "json", "url": "/games/demo_item2d/assets/demo_item2d.json", "preload": true },
+        "people": { "type": "json", "url": "/games/demo_item2d/assets/people.motion2d.json", "preload": true },
+        "worker": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/worker.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "worker_moves": { "type": "json", "url": "/games/demo_item2d/assets/sheets/worker.moves.json", "preload": true },
+        "worker_wrench": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/worker_wrench.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "worker_torch": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/worker_torch.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "worker_sword": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/worker_sword.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "soldier": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/soldier.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "soldier_moves": { "type": "json", "url": "/games/demo_item2d/assets/sheets/soldier.moves.json", "preload": true },
+        "soldier_sword": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/soldier_sword.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "soldier_shield": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/soldier_shield.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "soldier_skullcap": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/soldier_skullcap.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "blacksmith": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/blacksmith.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "blacksmith_moves": { "type": "json", "url": "/games/demo_item2d/assets/sheets/blacksmith.moves.json", "preload": true },
+        "blacksmith_hammer": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/blacksmith_hammer.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "oldwoman": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/oldwoman.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "oldwoman_moves": { "type": "json", "url": "/games/demo_item2d/assets/sheets/oldwoman.moves.json", "preload": true },
+        "oldwoman_crook": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/oldwoman_crook.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "farmer": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/farmer.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "farmer_moves": { "type": "json", "url": "/games/demo_item2d/assets/sheets/farmer.moves.json", "preload": true },
+        "farmer_torch": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/farmer_torch.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.0, "step": 0.125, "mirror": false }
+        },
+        "cottage": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/cottage.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.25, "mirror": false }
+        },
+        "mushroom": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/mushroom.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.25, "mirror": false }
+        },
+        "airplane": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/airplane.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.125, "mirror": false }
+        },
+        "mailbox": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/mailbox.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.125, "mirror": false }
+        },
+        "wrench": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/wrench.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.125, "mirror": false }
+        },
+        "torch": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/torch.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0, "mirror": false }
+        },
+        "sword": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/sword.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.125, "mirror": false }
+        },
+        "signpost": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/signpost.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.125, "mirror": false }
+        },
+        "barrel": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/barrel.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0, "mirror": false }
+        },
+        "crate": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/crate.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.25, "mirror": false }
+        },
+        "anvil": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/anvil.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.125, "mirror": false }
+        },
+        "tree": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/tree.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0, "mirror": false }
+        },
+        "well": {
+          "type": "sheet",
+          "url": "/games/demo_item2d/assets/sheets/well.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": { "first": 0.875, "step": 0.25, "mirror": false }
+        },
+        "grass": { "type": "texture", "url": "/games/demo_item2d/assets/ground/grass-color-64.webp", "preload": true },
+        "stone": { "type": "texture", "url": "/games/demo_item2d/assets/ground/stone-color-64.webp", "preload": true },
+        "yard": { "type": "json", "url": "/games/demo_item2d/assets/yard.shapes2d.json", "preload": true }
+      }
+    },
+    "render2d": {
+      "ground": [[32, 16], [-32, 16]],
+      "up": [0, -39.2],
+      "zoom": 1,
+      "look": [0, 0, 0],
+      "layers": ["ground", "shadows", {"name": "things", "sort": true}],
+      "background": "#27303a",
+      "fit": "integer"
+    },
+    "sprite2d": {
+      "kinds": {
+        "player": { "layer": "things", "turn": 1, "near": 17, "shadow": {"layer": "shadows", "size": [14, 7], "alpha": 0.35, "fade": 0.1} },
+        "soldier": { "layer": "things", "turn": 1, "near": 17, "shadow": {"layer": "shadows", "size": [14, 7], "alpha": 0.35, "fade": 0.1} },
+        "blacksmith": { "layer": "things", "turn": 1, "near": 17, "shadow": {"layer": "shadows", "size": [14, 7], "alpha": 0.35, "fade": 0.1} },
+        "oldwoman": { "layer": "things", "turn": 1, "near": 17, "shadow": {"layer": "shadows", "size": [14, 7], "alpha": 0.35, "fade": 0.1} },
+        "farmer": { "layer": "things", "turn": 1, "near": 17, "shadow": {"layer": "shadows", "size": [14, 7], "alpha": 0.35, "fade": 0.1} }
+      },
+      "mods": { "kinds": ["item2d"], "over": ["item2d"] }
+    },
+    "item2d": {
+      "items": {
+        "cottage": { "sheet": "cottage" },
+        "mushroom": { "sheet": "mushroom" },
+        "airplane": { "sheet": "airplane" },
+        "mailbox": { "sheet": "mailbox" },
+        "wrench": { "sheet": "wrench", "held": {"worker": "worker_wrench"} },
+        "torch": { "sheet": "torch", "held": {"worker": "worker_torch", "farmer": "farmer_torch"} },
+        "sword": { "sheet": "sword", "held": {"worker": "worker_sword", "soldier": "soldier_sword"} },
+        "signpost": { "sheet": "signpost" },
+        "barrel": { "sheet": "barrel" },
+        "crate": { "sheet": "crate" },
+        "anvil": { "sheet": "anvil" },
+        "tree": { "sheet": "tree" },
+        "well": { "sheet": "well" },
+        "shield": { "held": {"soldier": "soldier_shield"} },
+        "skullcap": { "held": {"soldier": "soldier_skullcap"} },
+        "hammer": { "held": {"blacksmith": "blacksmith_hammer"} },
+        "crook": { "held": {"oldwoman": "oldwoman_crook"} }
+      },
+      "kinds": {
+        "cottage": { "item": "cottage", "layer": "things", "turn": 1, "near": 17 },
+        "mushroom": { "item": "mushroom", "layer": "things", "turn": 1, "near": 17 },
+        "airplane": { "item": "airplane", "layer": "things", "turn": 1, "near": 17 },
+        "mailbox": { "item": "mailbox", "layer": "things", "turn": 1, "near": 17 },
+        "wrench": { "item": "wrench", "layer": "things", "turn": 1, "near": 17 },
+        "torch": { "item": "torch", "layer": "things", "turn": 1, "near": 17 },
+        "sword": { "item": "sword", "layer": "things", "turn": 1, "near": 17 },
+        "signpost": { "item": "signpost", "layer": "things", "turn": 1, "near": 17 },
+        "barrel": { "item": "barrel", "layer": "things", "turn": 1, "near": 17 },
+        "crate": { "item": "crate", "layer": "things", "turn": 1, "near": 17 },
+        "anvil": { "item": "anvil", "layer": "things", "turn": 1, "near": 17 },
+        "tree": { "item": "tree", "layer": "things", "turn": 1, "near": 17 },
+        "well": { "item": "well", "layer": "things", "turn": 1, "near": 17 }
+      }
+    },
+    "motion2d": {
+      "kinds": {
+        "player": {
+          "motion": "people",
+          "anywhere": ["walk"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "worker": "worker_moves" },
+          "body": { "radius": 0.3, "height": 1.75, "step": 0.3 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 10,
+          "pace": 0.05
+        },
+        "soldier": {
+          "motion": "people",
+          "anywhere": ["walk"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "soldier": "soldier_moves" },
+          "body": { "radius": 0.3, "height": 1.75, "step": 0.3 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 10,
+          "pace": 0.05
+        },
+        "blacksmith": {
+          "motion": "people",
+          "anywhere": ["walk"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "blacksmith": "blacksmith_moves" },
+          "body": { "radius": 0.3, "height": 1.75, "step": 0.3 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 10,
+          "pace": 0.05
+        },
+        "oldwoman": {
+          "motion": "people",
+          "anywhere": ["walk"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "oldwoman": "oldwoman_moves" },
+          "body": { "radius": 0.3, "height": 1.75, "step": 0.3 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 10,
+          "pace": 0.05
+        },
+        "farmer": {
+          "motion": "people",
+          "anywhere": ["walk"],
+          "view": "field",
+          "turn": 1,
+          "sheets": { "farmer": "farmer_moves" },
+          "body": { "radius": 0.3, "height": 1.75, "step": 0.3 },
+          "fall": { "gravity": 22, "most": 14 },
+          "air": 10,
+          "pace": 0.05
+        }
+      },
+      "mods": { "behaviors": ["shapes2d"], "spaces": ["shapes2d"], "faces": ["shapes2d"] }
+    },
+    "shapes2d": {
+      "near": 17,
+      "kinds": {
+        "lawn": { "shape": {"block": {"size": [30, 30], "height": 0.5}}, "look": {"layer": "ground", "colour": "#ffffff", "picture": "grass", "metre": 45} },
+        "path": {
+          "shape": { "block": {"size": [1, 1], "height": 0.02} },
+          "look": { "layer": "ground", "colour": "#d8c8b0", "picture": "stone", "metre": 45 },
+          "activities": []
+        },
+        "edge": { "shape": {"block": {"size": [30, 0.5], "height": 3}} },
+        "side": { "shape": {"block": {"size": [0.5, 30], "height": 3}} },
+        "cottage": { "shape": {"cylinder": {"radius": 2.5, "height": 4}} },
+        "mushroom": { "shape": {"cylinder": {"radius": 1.6, "height": 4}} },
+        "airplane": { "shape": {"cylinder": {"radius": 1.3, "height": 2}} },
+        "mailbox": { "shape": {"cylinder": {"radius": 0.15, "height": 1.4}} },
+        "signpost": { "shape": {"cylinder": {"radius": 0.15, "height": 2}} },
+        "barrel": { "shape": {"cylinder": {"radius": 0.33, "height": 0.9}} },
+        "crate": { "shape": {"block": {"size": [0.8, 0.7], "height": 0.6}} },
+        "anvil": { "shape": {"cylinder": {"radius": 0.35, "height": 0.9}} },
+        "tree": { "shape": {"cylinder": {"radius": 0.35, "height": 3}} },
+        "well": { "shape": {"cylinder": {"radius": 0.85, "height": 1}} }
+      },
+      "shapes": ["yard"]
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "sprite2d", "shapes2d", "render2d", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": { "dt": 0.016666666666666666, "width": 640, "height": 360 },
+    "scenemanager": { "out": {} },
+    "loader": {},
+    "start": { "slot": 0, "pos": [0, 2.5, 0] },
+    "player": {
+      "seat": 0,
+      "stood": false,
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "holding": [],
+      "stick": [0, 0],
+      "run": false,
+      "taking": 0
+    },
+    "soldier": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "holding": [],
+      "path": [],
+      "to": 0,
+      "rest": 0
+    },
+    "blacksmith": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "holding": [],
+      "path": [],
+      "to": 0,
+      "rest": 0
+    },
+    "oldwoman": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "holding": [],
+      "path": [],
+      "to": 0,
+      "rest": 0
+    },
+    "farmer": {
+      "pos": [0, 0, 0],
+      "vel": [0, 0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "holding": [],
+      "path": [],
+      "to": 0,
+      "rest": 0
+    },
+    "cottage": { "pos": [0, 0, 0], "facing": 0 },
+    "mushroom": { "pos": [0, 0, 0], "facing": 0 },
+    "airplane": { "pos": [0, 0, 0], "facing": 0 },
+    "mailbox": { "pos": [0, 0, 0], "facing": 0 },
+    "wrench": { "pos": [0, 0, 0], "facing": 0 },
+    "torch": { "pos": [0, 0, 0], "facing": 0 },
+    "sword": { "pos": [0, 0, 0], "facing": 0 },
+    "signpost": { "pos": [0, 0, 0], "facing": 0 },
+    "barrel": { "pos": [0, 0, 0], "facing": 0 },
+    "crate": { "pos": [0, 0, 0], "facing": 0 },
+    "anvil": { "pos": [0, 0, 0], "facing": 0 },
+    "tree": { "pos": [0, 0, 0], "facing": 0 },
+    "well": { "pos": [0, 0, 0], "facing": 0 }
+  },
+  "actors": [
+    { "is": "scenemanager" },
+    { "is": "loader" },
+    { "is": "start", "pos": [0.5, 2.5, 0] },
+    { "is": "cottage", "pos": [-5, -8.5, 0], "facing": 0.75 },
+    { "is": "mushroom", "pos": [3, -7.5, 0], "facing": 0.75 },
+    { "is": "airplane", "pos": [8, 7.5, 0], "facing": 0.375 },
+    { "is": "mailbox", "pos": [-3.6, -0.4, 0], "facing": 0.875 },
+    { "is": "signpost", "pos": [1.2, -0.3, 0], "facing": 0.75 },
+    { "is": "well", "pos": [-9.5, -4, 0], "facing": 0.875 },
+    { "is": "tree", "pos": [-10, -10, 0] },
+    { "is": "tree", "pos": [9, -10, 0] },
+    { "is": "tree", "pos": [-11, 8, 0] },
+    { "is": "tree", "pos": [11, 0, 0] },
+    { "is": "barrel", "pos": [-1.6, -7.6, 0] },
+    { "is": "barrel", "pos": [-1.2, -6.9, 0] },
+    { "is": "crate", "pos": [5.6, -5.2, 0], "facing": 0.875 },
+    { "is": "crate", "pos": [6.5, -5.2, 0], "facing": 0.875 },
+    { "is": "crate", "pos": [6.0, -5.2, 0.6], "facing": 0.625 },
+    { "is": "anvil", "pos": [-8, 5, 0], "facing": 0.875 },
+    { "is": "wrench", "pos": [2.4, 3.2, 0], "facing": 0.1 },
+    { "is": "torch", "pos": [-1.5, 4.2, 0] },
+    { "is": "sword", "pos": [0.2, 5.4, 0], "facing": 0.3 },
+    { "is": "soldier", "pos": [-3, 1, 0], "holding": ["skullcap", "shield", "sword"], "path": [[-3, 1], [9, 1]] },
+    { "is": "blacksmith", "pos": [-7.1, 5.6, 0], "facing": 0.1, "holding": ["hammer"], "path": [[-7.1, 5.6], [-5, 7.5]] },
+    { "is": "oldwoman", "pos": [-5, -2, 0], "holding": ["crook"], "path": [[-5, -2], [-5, 0.8], [-8.5, 0.8]] },
+    { "is": "farmer", "pos": [3, -4, 0], "holding": ["torch"], "path": [[3, -4], [3, 0.9], [7, 2.8]] }
+  ]
+}

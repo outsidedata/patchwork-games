@@ -1,0 +1,106 @@
+{
+  "world": {
+    "defs": "demo_shapes2d",
+    "loader": {
+      "assets": {
+        "demo_shapes2d": { "type": "json", "url": "/games/demo_shapes2d/assets/demo_shapes2d.json", "preload": true },
+        "level": { "type": "tilemap", "url": "/games/demo_shapes2d/assets/level.tmj", "preload": true, "nearest": true },
+        "brick": { "type": "texture", "url": "/games/demo_shapes2d/assets/ground/brick-color-64.webp", "preload": true },
+        "stone": { "type": "texture", "url": "/games/demo_shapes2d/assets/ground/stone-color-64.webp", "preload": true },
+        "plank": { "type": "texture", "url": "/games/demo_shapes2d/assets/ground/plank-color-64.webp", "preload": true }
+      }
+    },
+    "render2d": {
+      "ground": [[32, 0], [0, 32]],
+      "up": [0, -32],
+      "zoom": 1,
+      "look": [8, 7],
+      "layers": ["zones", "level", "things", "bodies"],
+      "background": "#8fb8d8",
+      "fit": "integer"
+    },
+    "tilemap": { "file": "level" },
+    "shapes2d": {
+      "kinds": {
+        "kerb": { "shape": {"box": {"size": [2, 0.25]}}, "look": {"layer": "things", "colour": "#ffffff", "picture": "stone", "metre": 32, "edge": "#2a2430"} },
+        "pillar": {
+          "shape": { "box": {"size": [0.8, 2.2]} },
+          "look": { "layer": "things", "colour": "#ffffff", "picture": "brick", "metre": 32, "edge": "#2a2430" }
+        },
+        "ledge": {
+          "shape": { "platform": {"size": [3, 0.25]} },
+          "look": { "layer": "things", "colour": "#ffffff", "picture": "plank", "metre": 32, "edge": "#2a2430" }
+        },
+        "boulder": {
+          "shape": { "circle": {"radius": 0.8, "sides": 20} },
+          "look": { "layer": "things", "colour": "#c8bfb4", "picture": "stone", "metre": 32, "edge": "#2a2430" }
+        },
+        "ramp": {
+          "shape": { "polygon": {"points": [[-2, 0], [0, -1.2], [1.5, -1.2], [2.5, 0]]} },
+          "look": { "layer": "things", "colour": "#d8c8b0", "picture": "brick", "metre": 32, "edge": "#2a2430" }
+        },
+        "roof": {
+          "shape": { "polygon": {"points": [[-1.5, 0], [0, -0.7], [1.5, 0]], "top": true} },
+          "look": { "layer": "things", "colour": "#d09070", "picture": "plank", "metre": 32, "edge": "#2a2430" }
+        },
+        "lift": { "shape": {"box": {"size": [2, 0.35]}}, "look": {"layer": "things", "colour": "#ffd9a0", "picture": "plank", "metre": 32, "edge": "#2a2430"} },
+        "raft": {
+          "shape": { "box": {"size": [2.2, 0.35]} },
+          "look": { "layer": "things", "colour": "#a0d0ff", "picture": "plank", "metre": 32, "edge": "#2a2430" }
+        },
+        "crate": { "shape": {"box": {"size": [1, 1]}}, "look": {"layer": "things", "colour": "#ffffff", "picture": "plank", "metre": 32, "edge": "#2a2430"} },
+        "glade": { "shape": {"box": {"size": [3, 3]}}, "activities": ["rest"] }
+      },
+      "mods": { "solids": ["tilemap"], "placed": ["tilemap"] }
+    }
+  },
+  "plugins": ["loader", "scenemanager", "player", "tilemap", "shapes2d", "render2d", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": { "dt": 0.016666666666666666, "width": 480, "height": 270 },
+    "scenemanager": { "out": {} },
+    "loader": {},
+    "tilemap": { "edits": {} },
+    "start": { "slot": 0, "pos": [3, 10] },
+    "player": {
+      "seat": 0,
+      "view": "side",
+      "stood": false,
+      "pos": [3, 10],
+      "vel": [0, 0],
+      "on": null,
+      "grounded": false,
+      "through": false,
+      "stick": [0, 0],
+      "way": [1, 0],
+      "seen": null,
+      "within": []
+    },
+    "kerb": { "pos": [0, 0] },
+    "pillar": { "pos": [0, 0] },
+    "ledge": { "pos": [0, 0] },
+    "boulder": { "pos": [0, 0] },
+    "ramp": { "pos": [0, 0] },
+    "roof": { "pos": [0, 0] },
+    "crate": { "pos": [0, 0] },
+    "glade": { "pos": [0, 0] },
+    "lift": { "pos": [0, 0], "was": null, "path": [[0, 0], [0, 0]], "to": 1 },
+    "raft": { "pos": [0, 0], "was": null, "path": [[0, 0], [0, 0]], "to": 1 }
+  },
+  "actors": [
+    { "is": "scenemanager" },
+    { "is": "loader" },
+    { "is": "tilemap" },
+    { "is": "start" },
+    { "is": "kerb", "pos": [6, 10] },
+    { "is": "kerb", "pos": [6.5, 9.75] },
+    { "is": "ramp", "pos": [10.5, 10] },
+    { "is": "boulder", "pos": [14.5, 10] },
+    { "is": "pillar", "pos": [17, 10] },
+    { "is": "ledge", "pos": [19.5, 8.6] },
+    { "is": "ledge", "pos": [20.5, 7.1] },
+    { "is": "roof", "pos": [14.5, 6.6] },
+    { "is": "lift", "pos": [22.9, 10], "path": [[22.9, 10], [22.9, 5.2]] },
+    { "is": "raft", "pos": [25.1, 10.3], "path": [[25.1, 10.3], [29.9, 10.3]] }
+  ]
+}
