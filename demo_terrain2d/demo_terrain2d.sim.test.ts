@@ -1,6 +1,6 @@
 // demo_terrain2d's page, played in node on both lands: in the valley the hero goes up the ramp onto the high ground, along it and
 // off its edge, and wades the river; in the hills it walks over the hill, down into the pond and out, and into the cave. An
-// error in any look or plugin of the page fails this.
+// error in any look or plugin of the page fails this. On the land with no end the hero goes far off, and the page holds no more of it than it did.
 import { expect, test, vi } from 'vitest'
 import * as PIXI from 'pixi.js'
 import { boot, type Scene } from '#engine/engine.ts'
@@ -52,3 +52,21 @@ test('the hills', async () => {
   await run(3)
   expect(me.pos[1]).toBeCloseTo(2.6)
 })
+
+test('the land with no end', async () => {
+  const { run, me, keys, at, page } = await open('endless'), { render2d } = page.client!.plugins, squares = () => render2d.layer('under').children.length
+  // what a view and its margins take, and never the land behind
+  const few = () => { expect(squares()).toBeGreaterThan(10); expect(squares()).toBeLessThan(200) }
+  few()
+  for (const [x, y] of [[500, 0], [500, 900], [-3000, 900], [0, 0]]) {
+    at([x, y, 8])
+    await run(1.3)
+    expect(me.pos[2]).toBeGreaterThan(-3)
+    expect(me.grounded).toBe(true)
+    few()
+  }
+  const from = [...me.pos]
+  keys.move(1, 0)
+  await run(2)
+  expect(Math.hypot(me.pos[0] - from[0], me.pos[1] - from[1])).toBeGreaterThan(1.5)
+}, 30000)
