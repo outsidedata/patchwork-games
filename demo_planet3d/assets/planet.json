@@ -1,0 +1,1069 @@
+{
+  "program": {
+    "world": 1000,
+    "hscale": 1,
+    "sea": 0.5,
+    "flood": true,
+    "ball": {
+      "radius": 30000,
+      "margin": 5000,
+      "blend": 250
+    },
+    "out": "ground",
+    "nodes": [
+      {
+        "id": "map",
+        "op": "globe",
+        "picture": "globe",
+        "channel": "rg",
+        "lo": -400,
+        "hi": 1800
+      },
+      {
+        "id": "pushx0_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 0.5263,
+        "seed": 11,
+        "rotate": 1.07
+      },
+      {
+        "id": "pushx0_",
+        "op": "remap",
+        "input": "pushx0_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "pushx1_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 1.3158,
+        "seed": 12,
+        "rotate": 1.44
+      },
+      {
+        "id": "pushx1_",
+        "op": "remap",
+        "input": "pushx1_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "pushx2_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 3.3333,
+        "seed": 13,
+        "rotate": 1.81
+      },
+      {
+        "id": "pushx2_",
+        "op": "remap",
+        "input": "pushx2_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "pushx3_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 9.0909,
+        "seed": 14,
+        "rotate": 2.18
+      },
+      {
+        "id": "pushx3_",
+        "op": "remap",
+        "input": "pushx3_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "pushx_pushx0_",
+        "op": "scale",
+        "input": "pushx0_",
+        "by": 1
+      },
+      {
+        "id": "pushx_pushx1_",
+        "op": "scale",
+        "input": "pushx1_",
+        "by": 0.45
+      },
+      {
+        "id": "pushx1",
+        "op": "combine",
+        "a": "pushx_pushx0_",
+        "b": "pushx_pushx1_",
+        "mode": "add"
+      },
+      {
+        "id": "pushx_pushx2_",
+        "op": "scale",
+        "input": "pushx2_",
+        "by": 0.2
+      },
+      {
+        "id": "pushx2",
+        "op": "combine",
+        "a": "pushx1",
+        "b": "pushx_pushx2_",
+        "mode": "add"
+      },
+      {
+        "id": "pushx_pushx3_",
+        "op": "scale",
+        "input": "pushx3_",
+        "by": 0.08
+      },
+      {
+        "id": "pushx",
+        "op": "combine",
+        "a": "pushx2",
+        "b": "pushx_pushx3_",
+        "mode": "add"
+      },
+      {
+        "id": "pushz0_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 0.5263,
+        "seed": 31,
+        "rotate": 2.47
+      },
+      {
+        "id": "pushz0_",
+        "op": "remap",
+        "input": "pushz0_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "pushz1_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 1.3158,
+        "seed": 32,
+        "rotate": 2.84
+      },
+      {
+        "id": "pushz1_",
+        "op": "remap",
+        "input": "pushz1_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "pushz2_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 3.3333,
+        "seed": 33,
+        "rotate": 0.21
+      },
+      {
+        "id": "pushz2_",
+        "op": "remap",
+        "input": "pushz2_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "pushz3_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 9.0909,
+        "seed": 34,
+        "rotate": 0.58
+      },
+      {
+        "id": "pushz3_",
+        "op": "remap",
+        "input": "pushz3_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "pushz_pushz0_",
+        "op": "scale",
+        "input": "pushz0_",
+        "by": 1
+      },
+      {
+        "id": "pushz_pushz1_",
+        "op": "scale",
+        "input": "pushz1_",
+        "by": 0.45
+      },
+      {
+        "id": "pushz1",
+        "op": "combine",
+        "a": "pushz_pushz0_",
+        "b": "pushz_pushz1_",
+        "mode": "add"
+      },
+      {
+        "id": "pushz_pushz2_",
+        "op": "scale",
+        "input": "pushz2_",
+        "by": 0.2
+      },
+      {
+        "id": "pushz2",
+        "op": "combine",
+        "a": "pushz1",
+        "b": "pushz_pushz2_",
+        "mode": "add"
+      },
+      {
+        "id": "pushz_pushz3_",
+        "op": "scale",
+        "input": "pushz3_",
+        "by": 0.08
+      },
+      {
+        "id": "pushz",
+        "op": "combine",
+        "a": "pushz2",
+        "b": "pushz_pushz3_",
+        "mode": "add"
+      },
+      {
+        "id": "high",
+        "op": "warp",
+        "input": "map",
+        "x": "pushx",
+        "z": "pushz",
+        "amount": 190
+      },
+      {
+        "id": "hill0_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 0.7143,
+        "seed": 51,
+        "rotate": 0.87
+      },
+      {
+        "id": "hill0_",
+        "op": "remap",
+        "input": "hill0_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "hill1_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 1.7857,
+        "seed": 52,
+        "rotate": 1.24
+      },
+      {
+        "id": "hill1_",
+        "op": "remap",
+        "input": "hill1_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "hill2_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 4.5455,
+        "seed": 53,
+        "rotate": 1.61
+      },
+      {
+        "id": "hill2_",
+        "op": "remap",
+        "input": "hill2_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "hill3_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 11.7647,
+        "seed": 54,
+        "rotate": 1.98
+      },
+      {
+        "id": "hill3_",
+        "op": "remap",
+        "input": "hill3_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "hill4_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 31.25,
+        "seed": 55,
+        "rotate": 2.35
+      },
+      {
+        "id": "hill4_",
+        "op": "remap",
+        "input": "hill4_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "hill5_0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 90.9091,
+        "seed": 56,
+        "rotate": 2.72
+      },
+      {
+        "id": "hill5_",
+        "op": "remap",
+        "input": "hill5_0",
+        "inLo": 0,
+        "inHi": 1,
+        "outLo": -1,
+        "outHi": 1
+      },
+      {
+        "id": "plain_hill0_",
+        "op": "scale",
+        "input": "hill0_",
+        "by": 9
+      },
+      {
+        "id": "plain_hill1_",
+        "op": "scale",
+        "input": "hill1_",
+        "by": 5
+      },
+      {
+        "id": "plain1",
+        "op": "combine",
+        "a": "plain_hill0_",
+        "b": "plain_hill1_",
+        "mode": "add"
+      },
+      {
+        "id": "plain_hill2_",
+        "op": "scale",
+        "input": "hill2_",
+        "by": 2.2
+      },
+      {
+        "id": "plain2",
+        "op": "combine",
+        "a": "plain1",
+        "b": "plain_hill2_",
+        "mode": "add"
+      },
+      {
+        "id": "plain_hill3_",
+        "op": "scale",
+        "input": "hill3_",
+        "by": 0.8
+      },
+      {
+        "id": "plain3",
+        "op": "combine",
+        "a": "plain2",
+        "b": "plain_hill3_",
+        "mode": "add"
+      },
+      {
+        "id": "plain_hill4_",
+        "op": "scale",
+        "input": "hill4_",
+        "by": 0.25
+      },
+      {
+        "id": "plain4",
+        "op": "combine",
+        "a": "plain3",
+        "b": "plain_hill4_",
+        "mode": "add"
+      },
+      {
+        "id": "plain_hill5_",
+        "op": "scale",
+        "input": "hill5_",
+        "by": 0.05
+      },
+      {
+        "id": "plain",
+        "op": "combine",
+        "a": "plain4",
+        "b": "plain_hill5_",
+        "mode": "add"
+      },
+      {
+        "id": "dunes0",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 4.2,
+        "seed": 71,
+        "rotate": 0.6,
+        "stretch": [
+          1,
+          0.4
+        ]
+      },
+      {
+        "id": "dunes1",
+        "op": "fold",
+        "input": "dunes0",
+        "kind": "ridge"
+      },
+      {
+        "id": "dunes2",
+        "op": "scale",
+        "input": "dunes1",
+        "by": 13
+      },
+      {
+        "id": "duneslow",
+        "op": "scale",
+        "input": "plain",
+        "by": 0.5
+      },
+      {
+        "id": "dune",
+        "op": "combine",
+        "a": "dunes2",
+        "b": "duneslow",
+        "mode": "add"
+      },
+      {
+        "id": "wild",
+        "op": "scale",
+        "input": "plain",
+        "by": 1.7
+      },
+      {
+        "id": "crag0a",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 0.6667,
+        "seed": 81,
+        "rotate": 0.3
+      },
+      {
+        "id": "crag0b",
+        "op": "fold",
+        "input": "crag0a",
+        "kind": "ridge"
+      },
+      {
+        "id": "crag0",
+        "op": "scale",
+        "input": "crag0b",
+        "by": 170
+      },
+      {
+        "id": "crag1a",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 1.5625,
+        "seed": 82,
+        "rotate": 1.3
+      },
+      {
+        "id": "crag1b",
+        "op": "fold",
+        "input": "crag1a",
+        "kind": "ridge"
+      },
+      {
+        "id": "crag1",
+        "op": "scale",
+        "input": "crag1b",
+        "by": 80
+      },
+      {
+        "id": "crag2a",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 3.7037,
+        "seed": 83,
+        "rotate": 2.3
+      },
+      {
+        "id": "crag2b",
+        "op": "fold",
+        "input": "crag2a",
+        "kind": "ridge"
+      },
+      {
+        "id": "crag2",
+        "op": "scale",
+        "input": "crag2b",
+        "by": 30
+      },
+      {
+        "id": "crag3a",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 10.0,
+        "seed": 84,
+        "rotate": 3.3
+      },
+      {
+        "id": "crag3b",
+        "op": "fold",
+        "input": "crag3a",
+        "kind": "billow"
+      },
+      {
+        "id": "crag3",
+        "op": "scale",
+        "input": "crag3b",
+        "by": 9
+      },
+      {
+        "id": "crag4a",
+        "op": "noise",
+        "kind": "simplex",
+        "freq": 26.3158,
+        "seed": 85,
+        "rotate": 4.3
+      },
+      {
+        "id": "crag4b",
+        "op": "fold",
+        "input": "crag4a",
+        "kind": "billow"
+      },
+      {
+        "id": "crag4",
+        "op": "scale",
+        "input": "crag4b",
+        "by": 2.4
+      },
+      {
+        "id": "crags1",
+        "op": "combine",
+        "a": "crag0",
+        "b": "crag1",
+        "mode": "add"
+      },
+      {
+        "id": "crags2",
+        "op": "combine",
+        "a": "crags1",
+        "b": "crag2",
+        "mode": "add"
+      },
+      {
+        "id": "crags3",
+        "op": "combine",
+        "a": "crags2",
+        "b": "crag3",
+        "mode": "add"
+      },
+      {
+        "id": "crags4",
+        "op": "combine",
+        "a": "crags3",
+        "b": "crag4",
+        "mode": "add"
+      },
+      {
+        "id": "snowfield",
+        "op": "scale",
+        "input": "plain",
+        "by": 0.6
+      },
+      {
+        "id": "some",
+        "op": "const",
+        "value": 0.18
+      },
+      {
+        "id": "desertMuch",
+        "op": "globe",
+        "picture": "biomes",
+        "channel": "r",
+        "lo": 0,
+        "hi": 1
+      },
+      {
+        "id": "jungleMuch",
+        "op": "globe",
+        "picture": "biomes",
+        "channel": "g",
+        "lo": 0,
+        "hi": 1
+      },
+      {
+        "id": "mountainMuch",
+        "op": "globe",
+        "picture": "biomes",
+        "channel": "b",
+        "lo": 0,
+        "hi": 1
+      },
+      {
+        "id": "iceMuch",
+        "op": "globe",
+        "picture": "biomes",
+        "channel": "a",
+        "lo": 0,
+        "hi": 1
+      },
+      {
+        "id": "biome",
+        "op": "biomes",
+        "sharp": 1.3,
+        "list": [
+          {
+            "name": "grassland",
+            "strength": "some",
+            "height": "plain"
+          },
+          {
+            "name": "desert",
+            "strength": "desertMuch",
+            "height": "dune"
+          },
+          {
+            "name": "jungle",
+            "strength": "jungleMuch",
+            "height": "wild"
+          },
+          {
+            "name": "mountain",
+            "strength": "mountainMuch",
+            "height": "crags4"
+          },
+          {
+            "name": "ice",
+            "strength": "iceMuch",
+            "height": "snowfield"
+          }
+        ]
+      },
+      {
+        "id": "shore",
+        "op": "remap",
+        "input": "high",
+        "inLo": -4,
+        "inHi": 45,
+        "outLo": 0.03,
+        "outHi": 1,
+        "ease": "smooth"
+      },
+      {
+        "id": "bumps",
+        "op": "combine",
+        "a": "biome",
+        "b": "shore",
+        "mode": "mul"
+      },
+      {
+        "id": "ground",
+        "op": "combine",
+        "a": "high",
+        "b": "bumps",
+        "mode": "add"
+      }
+    ]
+  },
+  "analysis": {
+    "slopeStep": 2,
+    "curveStep": 8,
+    "positionRadius": 30,
+    "occlusionRadius": 60,
+    "occlusionSteps": 4,
+    "cliffProbe": 20,
+    "cliffSlope": 0.6,
+    "cliffDrop": 20,
+    "flatAngle": 0.03,
+    "records": 4000
+  },
+  "ground": {
+    "compose": "stack",
+    "roughness": 0.92,
+    "layers": [
+      {
+        "name": "grass",
+        "map": "grass-color",
+        "normal": "grass-normal",
+        "scale": 18,
+        "warp": [
+          {
+            "freq": 0.005,
+            "amp": 30,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 0
+          },
+          {
+            "freq": 0.035,
+            "amp": 3,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 0.7
+          },
+          {
+            "freq": 0.18,
+            "amp": 0.5,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 1.9
+          }
+        ]
+      },
+      {
+        "name": "jungle",
+        "map": "meadow-color",
+        "normal": "meadow-normal",
+        "scale": 14,
+        "warp": [
+          {
+            "freq": 0.005,
+            "amp": 30,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 1
+          },
+          {
+            "freq": 0.035,
+            "amp": 3,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 1.7
+          },
+          {
+            "freq": 0.18,
+            "amp": 0.5,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 2.9
+          }
+        ],
+        "where": [
+          {
+            "q": "biome:jungle",
+            "lo": 0.3,
+            "hi": 0.7
+          }
+        ],
+        "edge": 0.3
+      },
+      {
+        "name": "sand",
+        "map": "sand-color",
+        "normal": "sand-normal",
+        "scale": 26,
+        "warp": [
+          {
+            "freq": 0.005,
+            "amp": 30,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 2
+          },
+          {
+            "freq": 0.035,
+            "amp": 3,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 2.7
+          },
+          {
+            "freq": 0.18,
+            "amp": 0.5,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 3.9
+          }
+        ],
+        "where": [
+          {
+            "q": "biome:desert",
+            "lo": 0.3,
+            "hi": 0.65
+          }
+        ],
+        "edge": 0.3
+      },
+      {
+        "name": "shore",
+        "map": "sand-color",
+        "normal": "sand-normal",
+        "scale": 26,
+        "warp": [
+          {
+            "freq": 0.005,
+            "amp": 30,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 2
+          },
+          {
+            "freq": 0.035,
+            "amp": 3,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 2.7
+          },
+          {
+            "freq": 0.18,
+            "amp": 0.5,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 3.9
+          }
+        ],
+        "where": [
+          {
+            "q": "height",
+            "lo": 5,
+            "hi": 2
+          }
+        ],
+        "edge": 0.3
+      },
+      {
+        "name": "rock",
+        "map": "rock-color",
+        "normal": "rock-normal",
+        "scale": 16,
+        "warp": [
+          {
+            "freq": 0.005,
+            "amp": 30,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 3
+          },
+          {
+            "freq": 0.035,
+            "amp": 3,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 3.7
+          },
+          {
+            "freq": 0.18,
+            "amp": 0.5,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 4.9
+          }
+        ],
+        "where": [
+          {
+            "q": "slope",
+            "lo": 0.13,
+            "hi": 0.26
+          }
+        ],
+        "edge": 0.2
+      },
+      {
+        "name": "snow",
+        "map": "snow-color",
+        "normal": "snow-normal",
+        "scale": 8,
+        "warp": [
+          {
+            "freq": 0.005,
+            "amp": 30,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 4
+          },
+          {
+            "freq": 0.035,
+            "amp": 3,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 4.7
+          },
+          {
+            "freq": 0.18,
+            "amp": 0.5,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 5.9
+          }
+        ],
+        "where": [
+          {
+            "q": "height",
+            "lo": 560,
+            "hi": 640
+          },
+          {
+            "q": "slope",
+            "lo": 0.42,
+            "hi": 0.3
+          }
+        ],
+        "edge": 0.2
+      },
+      {
+        "name": "ice",
+        "map": "snow-color",
+        "normal": "snow-normal",
+        "scale": 8,
+        "warp": [
+          {
+            "freq": 0.005,
+            "amp": 30,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 4
+          },
+          {
+            "freq": 0.035,
+            "amp": 3,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 4.7
+          },
+          {
+            "freq": 0.18,
+            "amp": 0.5,
+            "stretch": [
+              1,
+              1,
+              1
+            ],
+            "rotate": 5.9
+          }
+        ],
+        "where": [
+          {
+            "q": "biome:ice",
+            "lo": 0.3,
+            "hi": 0.6
+          }
+        ],
+        "edge": 0.3
+      }
+    ]
+  },
+  "surfaces": {},
+  "layers": [
+    {
+      "at": [
+        -55486.7,
+        -15318.6
+      ],
+      "size": 480,
+      "px": 240,
+      "strokes": [
+        {
+          "verb": "flatten",
+          "radius": 190,
+          "hardness": 0.45,
+          "strength": 1,
+          "level": 9,
+          "surface": "",
+          "path": [
+            [
+              -55486.7,
+              -15318.6
+            ],
+            [
+              -55486.7,
+              -15318.6
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

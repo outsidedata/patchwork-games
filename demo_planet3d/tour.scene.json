@@ -1,0 +1,507 @@
+{
+  "world": {
+    "defs": "demo_planet3d",
+    "craft": "eye",
+    "loader": {
+      "mods": {
+        "shaders": "render3d",
+        "ready": "terrain3d"
+      },
+      "assets": {
+        "demo_planet3d": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/demo_planet3d.json",
+          "preload": true
+        },
+        "planet": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/planet.json",
+          "preload": true
+        },
+        "globe": {
+          "type": "pixels",
+          "url": "/games/demo_planet3d/assets/globe.png",
+          "preload": true
+        },
+        "biomes": {
+          "type": "pixels",
+          "url": "/games/demo_planet3d/assets/biomes.png",
+          "preload": true
+        },
+        "grass-color": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/grass-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "grass-normal": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/grass-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "meadow-color": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/meadow-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "meadow-normal": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/meadow-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "sand-color": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/sand-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "sand-normal": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/sand-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "rock-color": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/rock-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "rock-normal": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/rock-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "snow-color": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/snow-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "snow-normal": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/snow-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        }
+      }
+    },
+    "terrain3d": {
+      "field": "planet",
+      "rings": [
+        {
+          "reach": 64,
+          "seg": 128
+        },
+        {
+          "reach": 256,
+          "seg": 128
+        },
+        {
+          "reach": 1024,
+          "seg": 128
+        },
+        {
+          "reach": 2560,
+          "seg": 160
+        }
+      ],
+      "shadowReach": 256,
+      "budget": 6,
+      "seabed": true,
+      "preload": true
+    },
+    "planet3d": {
+      "day": 1800,
+      "tilt": 12,
+      "slack": 5,
+      "kinds": {
+        "player": "seat",
+        "eye": "eye"
+      },
+      "ahead": 7,
+      "bend": {
+        "from": 3750,
+        "to": 11000
+      },
+      "join": [
+        0.78,
+        0.97
+      ],
+      "fade": {
+        "from": 2600,
+        "to": 4600
+      },
+      "tiles": {
+        "cells": 32,
+        "split": 2.4,
+        "finest": 32,
+        "keep": 900
+      },
+      "sun": {
+        "colour": "#fff0d8",
+        "strength": 5.6,
+        "sky": "#a9bfdf",
+        "skyStrength": 1.5,
+        "night": 0.035
+      },
+      "shadow": {
+        "map": 2048,
+        "half": 90,
+        "near": 1,
+        "far": 700,
+        "bias": -0.0002,
+        "normalBias": 0.05
+      },
+      "air": {
+        "height": 1100,
+        "thick": 0.6,
+        "glow": 5.2
+      },
+      "stars": 1.1,
+      "mods": {
+        "ball": "terrain3d",
+        "land": "terrain3d",
+        "sea": "ocean3d",
+        "behaviors": [
+          "pilot"
+        ]
+      }
+    },
+    "ocean3d": {
+      "windSpeed": 7,
+      "windDeg": 30,
+      "fetchKm": 120,
+      "swellScale": 0.5,
+      "swellDeg": 200,
+      "amp": 1,
+      "chop": 0.9,
+      "foamRecovery": 0.35,
+      "seed": 731,
+      "patches": [
+        480,
+        64,
+        10
+      ],
+      "shoalDepth": 9,
+      "shoalFloor": 0,
+      "repeat": 200,
+      "weather": {
+        "windRef": 12,
+        "floor": 0.3
+      },
+      "deep": "#0a2c3a",
+      "scatter": "#1c6470",
+      "glow": 0.25,
+      "glowPower": 4,
+      "glint": 0.9,
+      "glintPower": 300,
+      "foamColour": "#e8f0f0",
+      "foamJ": [
+        0.38,
+        0.72
+      ],
+      "bubbles": 4,
+      "bubbleEdge": 0.15,
+      "alpha": 0.6,
+      "clearDepth": 8,
+      "rings": 110,
+      "segs": 160,
+      "far": 3600,
+      "depthHalf": 1500,
+      "depthMax": 32,
+      "depthRes": 160,
+      "depthRows": 2,
+      "mods": {
+        "land": "terrain3d",
+        "light": "planet3d",
+        "clouds": "planet3d"
+      }
+    },
+    "shipped": {
+      "plugins": [
+        "pilot"
+      ]
+    },
+    "player": {
+      "actions": {
+        "pitch": {
+          "label": "Pitch",
+          "keys": [
+            [
+              "ArrowUp",
+              "w",
+              "PadStickUp"
+            ],
+            [
+              "ArrowDown",
+              "s",
+              "PadStickDown"
+            ]
+          ]
+        },
+        "yaw": {
+          "label": "Yaw",
+          "keys": [
+            [
+              "ArrowLeft",
+              "a",
+              "PadStickLeft"
+            ],
+            [
+              "ArrowRight",
+              "d",
+              "PadStickRight"
+            ]
+          ]
+        },
+        "roll": {
+          "label": "Roll",
+          "keys": [
+            [
+              "q",
+              "Pad4"
+            ],
+            [
+              "e",
+              "Pad5"
+            ]
+          ]
+        },
+        "throttle": {
+          "label": "Throttle, or up and down",
+          "keys": [
+            [
+              "Control",
+              "Pad6"
+            ],
+            [
+              "Shift",
+              "Pad7"
+            ]
+          ]
+        },
+        "go": {
+          "label": "Launch, or climb to space",
+          "keys": [
+            " ",
+            "Pad0"
+          ]
+        },
+        "again": {
+          "label": "Start again",
+          "keys": [
+            "r",
+            "Pad8"
+          ]
+        },
+        "look": {
+          "label": "Look",
+          "keys": [
+            "Mouse0"
+          ]
+        }
+      },
+      "deadzone": 0.15,
+      "resolution": 64
+    },
+    "ui": {
+      "mods": {
+        "behaviors": [
+          "loader"
+        ]
+      },
+      "panels": {
+        "loading": {
+          "anchor": "center",
+          "size": [
+            1280,
+            720
+          ],
+          "layer": 100,
+          "modal": true,
+          "loading": {
+            "fill": {
+              "color": 329743
+            },
+            "bar": {
+              "at": [
+                340,
+                350
+              ],
+              "size": [
+                600,
+                10
+              ],
+              "edge": 2,
+              "frame": {
+                "color": 16777215
+              },
+              "track": {
+                "color": 2105376
+              },
+              "fill": {
+                "color": 16777215
+              }
+            },
+            "fade": 0.6
+          }
+        }
+      },
+      "keys": {
+        "up": [
+          "Pad12"
+        ],
+        "down": [
+          "Pad13"
+        ],
+        "left": [
+          "Pad14"
+        ],
+        "right": [
+          "Pad15"
+        ],
+        "press": [
+          "Enter"
+        ],
+        "back": [
+          "Escape"
+        ]
+      },
+      "styles": {
+        "hud.text": {
+          "fontFamily": "Menlo, Consolas, monospace",
+          "fontSize": 15,
+          "fill": 16777215,
+          "dropShadow": {
+            "color": 0,
+            "alpha": 0.6,
+            "blur": 3,
+            "distance": 1,
+            "angle": 1.57
+          }
+        }
+      }
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "terrain3d",
+    "planet3d",
+    "ocean3d",
+    "render3d",
+    "chasecamera3d",
+    "ui",
+    "stats"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "planet3d": {
+      "t": 430,
+      "hops": 0
+    },
+    "ocean3d": {
+      "t": 0
+    },
+    "start": {
+      "slot": 0,
+      "lat": 0,
+      "lon": 0,
+      "up": 0,
+      "heading": 0
+    },
+    "player": {
+      "seat": 0,
+      "held": null,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "lift": 0,
+      "look": {
+        "yaw": 0,
+        "pitch": 0,
+        "dist": 0.1
+      },
+      "jumps": 0
+    },
+    "eye": {
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "pitch": 0,
+      "yaw": 0,
+      "roll": 0,
+      "throttling": 0,
+      "climbing": 0
+    },
+    "render3d": {
+      "camera": {
+        "fov": 60,
+        "near": 0.3,
+        "far": 400000,
+        "at": [
+          0,
+          300,
+          0
+        ],
+        "look": [
+          0,
+          0,
+          -1000
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "shadows": "soft",
+      "ao": {
+        "on": true,
+        "radius": 0.8,
+        "thickness": 0.3,
+        "falloff": 1,
+        "scale": 1.5,
+        "intensity": 0.8,
+        "samples": 8
+      }
+    }
+  },
+  "actors": [
+    {
+      "is": "loader"
+    },
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "planet3d"
+    },
+    {
+      "is": "ocean3d"
+    },
+    {
+      "is": "eye"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "lat": 27.25,
+      "lon": 86.2,
+      "up": 2,
+      "heading": 0.3
+    }
+  ]
+}

@@ -1,0 +1,1261 @@
+{
+  "world": {
+    "defs": "demo_planet3d",
+    "craft": "rocket",
+    "loader": {
+      "mods": {
+        "shaders": "render3d",
+        "ready": "terrain3d"
+      },
+      "assets": {
+        "demo_planet3d": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/demo_planet3d.json",
+          "preload": true
+        },
+        "planet": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/planet.json",
+          "preload": true
+        },
+        "globe": {
+          "type": "pixels",
+          "url": "/games/demo_planet3d/assets/globe.png",
+          "preload": true
+        },
+        "biomes": {
+          "type": "pixels",
+          "url": "/games/demo_planet3d/assets/biomes.png",
+          "preload": true
+        },
+        "grass-color": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/grass-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "grass-normal": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/grass-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "meadow-color": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/meadow-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "meadow-normal": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/meadow-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "sand-color": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/sand-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "sand-normal": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/sand-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "rock-color": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/rock-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "rock-normal": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/rock-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "snow-color": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/snow-color-1024.webp",
+          "wrap": "repeat"
+        },
+        "snow-normal": {
+          "type": "texture",
+          "url": "/games/demo_planet3d/assets/ground/snow-normal-1024.webp",
+          "space": "linear",
+          "wrap": "repeat"
+        },
+        "large_engine-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_engine.glb"
+        },
+        "large_engine-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_engine.item.json",
+          "preload": true
+        },
+        "large_tail_section-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_tail_section.glb"
+        },
+        "large_tail_section-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_tail_section.item.json",
+          "preload": true
+        },
+        "large_tank_long-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_tank_long.glb"
+        },
+        "large_tank_long-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_tank_long.item.json",
+          "preload": true
+        },
+        "large_intertank-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_intertank.glb"
+        },
+        "large_intertank-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_intertank.item.json",
+          "preload": true
+        },
+        "large_tank_short-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_tank_short.glb"
+        },
+        "large_tank_short-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_tank_short.item.json",
+          "preload": true
+        },
+        "large_decoupler-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_decoupler.glb"
+        },
+        "large_decoupler-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_decoupler.item.json",
+          "preload": true
+        },
+        "large_interstage-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_interstage.glb"
+        },
+        "large_interstage-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_interstage.item.json",
+          "preload": true
+        },
+        "large_instrument_ring-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_instrument_ring.glb"
+        },
+        "large_instrument_ring-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_instrument_ring.item.json",
+          "preload": true
+        },
+        "large_payload_bay-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_payload_bay.glb"
+        },
+        "large_payload_bay-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_payload_bay.item.json",
+          "preload": true
+        },
+        "large_cabin-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_cabin.glb"
+        },
+        "large_cabin-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_cabin.item.json",
+          "preload": true
+        },
+        "large_nose_cone-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_nose_cone.glb"
+        },
+        "large_nose_cone-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_nose_cone.item.json",
+          "preload": true
+        },
+        "large_fin-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_fin.glb"
+        },
+        "large_fin-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_fin.item.json",
+          "preload": true
+        },
+        "large_canard-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_canard.glb"
+        },
+        "large_canard-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_canard.item.json",
+          "preload": true
+        },
+        "large_booster-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_booster.glb"
+        },
+        "large_booster-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_booster.item.json",
+          "preload": true
+        },
+        "large_booster_decoupler-glb": {
+          "type": "binary",
+          "url": "/games/demo_planet3d/assets/items/large_booster_decoupler.glb"
+        },
+        "large_booster_decoupler-item": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/items/large_booster_decoupler.item.json",
+          "preload": true
+        },
+        "rocket.looks": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/rocket.looks.json",
+          "preload": true
+        },
+        "effects": {
+          "type": "json",
+          "url": "/games/demo_planet3d/assets/effects/launch.effects.json",
+          "preload": true
+        }
+      }
+    },
+    "terrain3d": {
+      "field": "planet",
+      "rings": [
+        {
+          "reach": 64,
+          "seg": 128
+        },
+        {
+          "reach": 256,
+          "seg": 128
+        },
+        {
+          "reach": 1024,
+          "seg": 128
+        },
+        {
+          "reach": 2560,
+          "seg": 160
+        }
+      ],
+      "shadowReach": 256,
+      "budget": 6,
+      "seabed": true,
+      "preload": true
+    },
+    "planet3d": {
+      "day": 1800,
+      "tilt": 12,
+      "slack": 5,
+      "kinds": {
+        "player": "seat",
+        "rocket": "rocket"
+      },
+      "ahead": 7,
+      "bend": {
+        "from": 3750,
+        "to": 11000
+      },
+      "join": [
+        0.78,
+        0.97
+      ],
+      "fade": {
+        "from": 2600,
+        "to": 4600
+      },
+      "tiles": {
+        "cells": 32,
+        "split": 2.4,
+        "finest": 32,
+        "keep": 900
+      },
+      "sun": {
+        "colour": "#fff0d8",
+        "strength": 5.6,
+        "sky": "#a9bfdf",
+        "skyStrength": 1.5,
+        "night": 0.035
+      },
+      "shadow": {
+        "map": 2048,
+        "half": 90,
+        "near": 1,
+        "far": 700,
+        "bias": -0.0002,
+        "normalBias": 0.05
+      },
+      "air": {
+        "height": 1100,
+        "thick": 0.6,
+        "glow": 5.2
+      },
+      "stars": 1.1,
+      "mods": {
+        "ball": "terrain3d",
+        "land": "terrain3d",
+        "sea": "ocean3d",
+        "behaviors": [
+          "pilot",
+          "rocket3d"
+        ]
+      }
+    },
+    "ocean3d": {
+      "windSpeed": 7,
+      "windDeg": 30,
+      "fetchKm": 120,
+      "swellScale": 0.5,
+      "swellDeg": 200,
+      "amp": 1,
+      "chop": 0.9,
+      "foamRecovery": 0.35,
+      "seed": 731,
+      "patches": [
+        480,
+        64,
+        10
+      ],
+      "shoalDepth": 9,
+      "shoalFloor": 0,
+      "repeat": 200,
+      "weather": {
+        "windRef": 12,
+        "floor": 0.3
+      },
+      "deep": "#0a2c3a",
+      "scatter": "#1c6470",
+      "glow": 0.25,
+      "glowPower": 4,
+      "glint": 0.9,
+      "glintPower": 300,
+      "foamColour": "#e8f0f0",
+      "foamJ": [
+        0.38,
+        0.72
+      ],
+      "bubbles": 4,
+      "bubbleEdge": 0.15,
+      "alpha": 0.6,
+      "clearDepth": 8,
+      "rings": 110,
+      "segs": 160,
+      "far": 3600,
+      "depthHalf": 1500,
+      "depthMax": 32,
+      "depthRes": 160,
+      "depthRows": 2,
+      "mods": {
+        "land": "terrain3d",
+        "light": "planet3d",
+        "clouds": "planet3d"
+      }
+    },
+    "shipped": {
+      "plugins": [
+        "pilot"
+      ]
+    },
+    "player": {
+      "actions": {
+        "pitch": {
+          "label": "Pitch",
+          "keys": [
+            [
+              "ArrowUp",
+              "w",
+              "PadStickUp"
+            ],
+            [
+              "ArrowDown",
+              "s",
+              "PadStickDown"
+            ]
+          ]
+        },
+        "yaw": {
+          "label": "Yaw",
+          "keys": [
+            [
+              "ArrowLeft",
+              "a",
+              "PadStickLeft"
+            ],
+            [
+              "ArrowRight",
+              "d",
+              "PadStickRight"
+            ]
+          ]
+        },
+        "roll": {
+          "label": "Roll",
+          "keys": [
+            [
+              "q",
+              "Pad4"
+            ],
+            [
+              "e",
+              "Pad5"
+            ]
+          ]
+        },
+        "throttle": {
+          "label": "Throttle, or up and down",
+          "keys": [
+            [
+              "Control",
+              "Pad6"
+            ],
+            [
+              "Shift",
+              "Pad7"
+            ]
+          ]
+        },
+        "go": {
+          "label": "Launch, or climb to space",
+          "keys": [
+            " ",
+            "Pad0"
+          ]
+        },
+        "again": {
+          "label": "Start again",
+          "keys": [
+            "r",
+            "Pad8"
+          ]
+        },
+        "look": {
+          "label": "Look",
+          "keys": [
+            "Mouse0"
+          ]
+        }
+      },
+      "deadzone": 0.15,
+      "resolution": 64
+    },
+    "ui": {
+      "mods": {
+        "behaviors": [
+          "loader",
+          "rocket3d"
+        ]
+      },
+      "panels": {
+        "loading": {
+          "anchor": "center",
+          "size": [
+            1280,
+            720
+          ],
+          "layer": 100,
+          "modal": true,
+          "loading": {
+            "fill": {
+              "color": 329743
+            },
+            "bar": {
+              "at": [
+                340,
+                350
+              ],
+              "size": [
+                600,
+                10
+              ],
+              "edge": 2,
+              "frame": {
+                "color": 16777215
+              },
+              "track": {
+                "color": 2105376
+              },
+              "fill": {
+                "color": 16777215
+              }
+            },
+            "fade": 0.6
+          }
+        },
+        "hud": {
+          "anchor": "center",
+          "size": [
+            1280,
+            720
+          ],
+          "readouts": {
+            "style": "hud.text",
+            "line": 19,
+            "left": [
+              250,
+              690
+            ],
+            "right": [
+              930,
+              690
+            ],
+            "lines": {
+              "left": [
+                "THROTTLE {throttle}%"
+              ],
+              "right": [
+                "CLIMB {climb}"
+              ]
+            }
+          }
+        }
+      },
+      "keys": {
+        "up": [
+          "Pad12"
+        ],
+        "down": [
+          "Pad13"
+        ],
+        "left": [
+          "Pad14"
+        ],
+        "right": [
+          "Pad15"
+        ],
+        "press": [
+          "Enter"
+        ],
+        "back": [
+          "Escape"
+        ]
+      },
+      "styles": {
+        "hud.text": {
+          "fontFamily": "Menlo, Consolas, monospace",
+          "fontSize": 15,
+          "fill": 16777215,
+          "dropShadow": {
+            "color": 0,
+            "alpha": 0.6,
+            "blur": 3,
+            "distance": 1,
+            "angle": 1.57
+          }
+        }
+      }
+    },
+    "rocket3d": {
+      "gravity": 9.81,
+      "throttleRate": 0.5,
+      "grip": 1,
+      "steer": {
+        "answer": 3,
+        "turn": 1,
+        "roll": 0.4
+      },
+      "kinds": [
+        "rocket"
+      ],
+      "rockets": {
+        "MK2": {
+          "parts": [
+            {
+              "part": "large_engine",
+              "at": [
+                2.1,
+                0,
+                2.1
+              ]
+            },
+            {
+              "part": "large_engine",
+              "at": [
+                2.1,
+                0,
+                -2.1
+              ]
+            },
+            {
+              "part": "large_engine",
+              "at": [
+                -2.1,
+                0,
+                -2.1
+              ]
+            },
+            {
+              "part": "large_engine",
+              "at": [
+                -2.1,
+                0,
+                2.1
+              ]
+            },
+            {
+              "part": "large_tail_section",
+              "at": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "part": "large_tank_long",
+              "at": [
+                0,
+                5,
+                0
+              ]
+            },
+            {
+              "part": "large_intertank",
+              "at": [
+                0,
+                25,
+                0
+              ]
+            },
+            {
+              "part": "large_tank_short",
+              "at": [
+                0,
+                29,
+                0
+              ]
+            },
+            {
+              "part": "large_decoupler",
+              "at": [
+                0,
+                37,
+                0
+              ]
+            },
+            {
+              "part": "large_interstage",
+              "at": [
+                0,
+                38,
+                0
+              ]
+            },
+            {
+              "part": "large_instrument_ring",
+              "at": [
+                0,
+                43,
+                0
+              ]
+            },
+            {
+              "part": "large_payload_bay",
+              "at": [
+                0,
+                44.5,
+                0
+              ]
+            },
+            {
+              "part": "large_cabin",
+              "at": [
+                0,
+                56.5,
+                0
+              ]
+            },
+            {
+              "part": "large_nose_cone",
+              "at": [
+                0,
+                61.5,
+                0
+              ]
+            },
+            {
+              "part": "large_fin",
+              "at": [
+                0,
+                0,
+                -5
+              ],
+              "turn": 0
+            },
+            {
+              "part": "large_fin",
+              "at": [
+                -5,
+                0,
+                0
+              ],
+              "turn": 90
+            },
+            {
+              "part": "large_fin",
+              "at": [
+                0,
+                0,
+                5
+              ],
+              "turn": 180
+            },
+            {
+              "part": "large_fin",
+              "at": [
+                5,
+                0,
+                0
+              ],
+              "turn": 270
+            },
+            {
+              "part": "large_canard",
+              "at": [
+                0,
+                44.5,
+                -5
+              ],
+              "turn": 0
+            },
+            {
+              "part": "large_canard",
+              "at": [
+                -5,
+                44.5,
+                0
+              ],
+              "turn": 90
+            },
+            {
+              "part": "large_canard",
+              "at": [
+                0,
+                44.5,
+                5
+              ],
+              "turn": 180
+            },
+            {
+              "part": "large_canard",
+              "at": [
+                5,
+                44.5,
+                0
+              ],
+              "turn": 270
+            }
+          ]
+        },
+        "MK2-B2": {
+          "parts": [
+            {
+              "part": "large_engine",
+              "at": [
+                2.1,
+                0,
+                2.1
+              ]
+            },
+            {
+              "part": "large_engine",
+              "at": [
+                2.1,
+                0,
+                -2.1
+              ]
+            },
+            {
+              "part": "large_engine",
+              "at": [
+                -2.1,
+                0,
+                -2.1
+              ]
+            },
+            {
+              "part": "large_engine",
+              "at": [
+                -2.1,
+                0,
+                2.1
+              ]
+            },
+            {
+              "part": "large_tail_section",
+              "at": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "part": "large_tank_long",
+              "at": [
+                0,
+                5,
+                0
+              ]
+            },
+            {
+              "part": "large_intertank",
+              "at": [
+                0,
+                25,
+                0
+              ]
+            },
+            {
+              "part": "large_tank_short",
+              "at": [
+                0,
+                29,
+                0
+              ]
+            },
+            {
+              "part": "large_decoupler",
+              "at": [
+                0,
+                37,
+                0
+              ]
+            },
+            {
+              "part": "large_interstage",
+              "at": [
+                0,
+                38,
+                0
+              ]
+            },
+            {
+              "part": "large_instrument_ring",
+              "at": [
+                0,
+                43,
+                0
+              ]
+            },
+            {
+              "part": "large_payload_bay",
+              "at": [
+                0,
+                44.5,
+                0
+              ]
+            },
+            {
+              "part": "large_cabin",
+              "at": [
+                0,
+                56.5,
+                0
+              ]
+            },
+            {
+              "part": "large_nose_cone",
+              "at": [
+                0,
+                61.5,
+                0
+              ]
+            },
+            {
+              "part": "large_fin",
+              "at": [
+                0,
+                0,
+                -5
+              ],
+              "turn": 0
+            },
+            {
+              "part": "large_fin",
+              "at": [
+                -5,
+                0,
+                0
+              ],
+              "turn": 90
+            },
+            {
+              "part": "large_fin",
+              "at": [
+                0,
+                0,
+                5
+              ],
+              "turn": 180
+            },
+            {
+              "part": "large_fin",
+              "at": [
+                5,
+                0,
+                0
+              ],
+              "turn": 270
+            },
+            {
+              "part": "large_canard",
+              "at": [
+                0,
+                44.5,
+                -5
+              ],
+              "turn": 0
+            },
+            {
+              "part": "large_canard",
+              "at": [
+                -5,
+                44.5,
+                0
+              ],
+              "turn": 90
+            },
+            {
+              "part": "large_canard",
+              "at": [
+                0,
+                44.5,
+                5
+              ],
+              "turn": 180
+            },
+            {
+              "part": "large_canard",
+              "at": [
+                5,
+                44.5,
+                0
+              ],
+              "turn": 270
+            },
+            {
+              "part": "large_booster",
+              "at": [
+                -5.515,
+                0,
+                -5.515
+              ],
+              "turn": 45
+            },
+            {
+              "part": "large_booster_decoupler",
+              "at": [
+                -3.536,
+                3,
+                -3.536
+              ],
+              "turn": 45
+            },
+            {
+              "part": "large_booster_decoupler",
+              "at": [
+                -3.536,
+                15.4,
+                -3.536
+              ],
+              "turn": 45
+            },
+            {
+              "part": "large_booster",
+              "at": [
+                5.515,
+                0,
+                5.515
+              ],
+              "turn": 225
+            },
+            {
+              "part": "large_booster_decoupler",
+              "at": [
+                3.536,
+                3,
+                3.536
+              ],
+              "turn": 225
+            },
+            {
+              "part": "large_booster_decoupler",
+              "at": [
+                3.536,
+                15.4,
+                3.536
+              ],
+              "turn": 225
+            }
+          ]
+        }
+      }
+    },
+    "supershader3d": {
+      "looks": "rocket.looks"
+    },
+    "item3d": {
+      "items": {
+        "large_engine": {
+          "glb": "large_engine-glb",
+          "file": "large_engine-item"
+        },
+        "large_tail_section": {
+          "glb": "large_tail_section-glb",
+          "file": "large_tail_section-item"
+        },
+        "large_tank_long": {
+          "glb": "large_tank_long-glb",
+          "file": "large_tank_long-item"
+        },
+        "large_intertank": {
+          "glb": "large_intertank-glb",
+          "file": "large_intertank-item"
+        },
+        "large_tank_short": {
+          "glb": "large_tank_short-glb",
+          "file": "large_tank_short-item"
+        },
+        "large_decoupler": {
+          "glb": "large_decoupler-glb",
+          "file": "large_decoupler-item"
+        },
+        "large_interstage": {
+          "glb": "large_interstage-glb",
+          "file": "large_interstage-item"
+        },
+        "large_instrument_ring": {
+          "glb": "large_instrument_ring-glb",
+          "file": "large_instrument_ring-item"
+        },
+        "large_payload_bay": {
+          "glb": "large_payload_bay-glb",
+          "file": "large_payload_bay-item"
+        },
+        "large_cabin": {
+          "glb": "large_cabin-glb",
+          "file": "large_cabin-item"
+        },
+        "large_nose_cone": {
+          "glb": "large_nose_cone-glb",
+          "file": "large_nose_cone-item"
+        },
+        "large_fin": {
+          "glb": "large_fin-glb",
+          "file": "large_fin-item"
+        },
+        "large_canard": {
+          "glb": "large_canard-glb",
+          "file": "large_canard-item"
+        },
+        "large_booster": {
+          "glb": "large_booster-glb",
+          "file": "large_booster-item"
+        },
+        "large_booster_decoupler": {
+          "glb": "large_booster_decoupler-glb",
+          "file": "large_booster_decoupler-item"
+        }
+      }
+    },
+    "particle3d": {
+      "effects": "effects",
+      "mods": {
+        "sources": [
+          "rocket3d"
+        ],
+        "light": "planet3d",
+        "carried": "planet3d"
+      }
+    },
+    "mfd": {
+      "mods": {
+        "behaviors": [
+          "rocket3d"
+        ]
+      },
+      "screens": [
+        {
+          "anchor": "bottom-left",
+          "at": [
+            8,
+            -8
+          ],
+          "open": "navball"
+        },
+        {
+          "anchor": "bottom-right",
+          "at": [
+            -8,
+            -8
+          ],
+          "open": "altitude"
+        }
+      ]
+    }
+  },
+  "plugins": [
+    "loader",
+    "scenemanager",
+    "player",
+    "terrain3d",
+    "planet3d",
+    "ocean3d",
+    "rocket3d",
+    "particle3d",
+    "supershader3d",
+    "item3d",
+    "render3d",
+    "chasecamera3d",
+    "mfd",
+    "ui",
+    "stats"
+  ],
+  "seats": 1,
+  "prefabs": {
+    "engine": {
+      "dt": 0.016666666666666666,
+      "width": 1280,
+      "height": 720
+    },
+    "scenemanager": {
+      "out": {}
+    },
+    "loader": {},
+    "planet3d": {
+      "t": 1230,
+      "hops": 0
+    },
+    "ocean3d": {
+      "t": 0
+    },
+    "start": {
+      "slot": 0,
+      "lat": 0,
+      "lon": 0,
+      "up": 0,
+      "heading": 0
+    },
+    "player": {
+      "seat": 0,
+      "held": null,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "lift": 0,
+      "look": {
+        "yaw": -2.2,
+        "pitch": 0.08,
+        "dist": 170
+      },
+      "jumps": 0
+    },
+    "rocket": {
+      "type": "MK2",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "vel": [
+        0,
+        0,
+        0
+      ],
+      "spin": [
+        0,
+        0,
+        0
+      ],
+      "pitch": 0,
+      "roll": 0,
+      "yaw": 0,
+      "throttle": 0,
+      "throttling": 0,
+      "ignited": false,
+      "steer": [
+        0,
+        0,
+        0
+      ],
+      "ground": 0,
+      "fuel": {
+        "liquid": 0,
+        "solid": []
+      }
+    },
+    "render3d": {
+      "camera": {
+        "fov": 60,
+        "near": 0.3,
+        "far": 400000,
+        "at": [
+          0,
+          300,
+          0
+        ],
+        "look": [
+          0,
+          0,
+          -1000
+        ]
+      },
+      "pixelRatio": 1,
+      "tone": "neutral",
+      "exposure": 1,
+      "shadows": "soft",
+      "ao": {
+        "on": true,
+        "radius": 0.8,
+        "thickness": 0.3,
+        "falloff": 1,
+        "scale": 1.5,
+        "intensity": 0.8,
+        "samples": 8
+      }
+    }
+  },
+  "actors": [
+    {
+      "is": "loader"
+    },
+    {
+      "is": "scenemanager"
+    },
+    {
+      "is": "planet3d"
+    },
+    {
+      "is": "ocean3d"
+    },
+    {
+      "is": "rocket"
+    },
+    {
+      "is": "start",
+      "slot": 0,
+      "lat": 28.5,
+      "lon": -81.4,
+      "up": 0,
+      "heading": 1.57
+    }
+  ]
+}

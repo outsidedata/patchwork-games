@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>demo_planet3d dev</title>
+    <style>
+      body { margin: 0; background: #0b0b0e; display: grid; place-items: center; height: 100vh; overflow: hidden }
+      canvas { grid-area: 1 / 1 }
+      #labels { pointer-events: none; z-index: 2 }
+      .lil-gui.root { max-height: 100vh; overflow-y: auto }
+      #readout { position: fixed; left: 90px; top: 30px; color: #e8e8e8; font: 13px monospace; white-space: pre; background: #000a; padding: 6px 8px; pointer-events: none }
+    </style>
+  </head>
+  <body>
+    <div id="readout"></div>
+    <script type="module">
+      // The testbed of planet3d: index.html, the manager truth and the scene `?scene=` names in this tab (`tour`, `launch` or `flight`), one seat on
+      // it over a loopback, stepped on the page's clock. The truths are kept on `window.__scenes`, the page on `window.__page`. Nothing is written
+      // to disk.
+      //
+      // The panel: the scene; `view`, planet3d's (`land`, `grid` with its latitudes and longitudes named, `squares`, `who`); `visit`, the craft put at
+      // a place; `height`, the eye's over the ground; the hour, on the truth's planet3d row; and the numbers of `world.planet3d` that
+      // change the look, on the page's copy.
+      //
+      // For a probe, `window.__planet`: `put({ lat, lon, up, yaw, pitch, view, t })` sets any of them at once and holds the truth still, and `ready()` is whether
+      // every tile and the land round the camera are in since; `hold(false)` lets the truth run again, and `step(n)` runs it n steps at once and holds it there.
+      import { boot } from '#engine/engine.ts'
+      import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
+      import { loopback } from '#addons/loopback/loopback.addon.ts'
+      import { ballOf, placeAt, whereIs } from '#plugins/planet3d/planet3d.sim.ts'
+      import { stretch, wayOf } from '#plugins/math/ball.sim.ts'
+      import { heightAt } from '#plugins/terrain3d/terrain3d.sim.ts'
+      import GUI from 'lil-gui'
+      import { sim } from './demo_planet3d.sim.ts'
+      import file from './demo_planet3d.scene.json'
+
+      const PLACES = {
+        'foot of the Himalayas': [27.25, 86.2], Tibet: [32, 87], 'Tarim desert': [39, 83], 'Ganges plain': [26.6, 84.6], Netherlands: [52.2, 5.6], Alps: [45.5, 8], Gibraltar: [36.1, -5.6],
+        Sahara: [24, 12], Amazon: [-4, -62], Florida: [28.5, -81.4], Andes: [-20, -67], Greenland: [72, -40], 'an edge, in Arabia': [26, 44.6], 'a corner, by the Black Sea': [35.5, 44.6],
+      }
+      file.prefabs.scenemanager.entry = new URLSearchParams(location.search).get('scene') ?? file.prefabs.scenemanager.entry
+      const dt = file.prefabs.engine.dt
+      const truth = boot(file, sim)
+      window.__scenes = await load(truth, import.meta.url)
+      const labels = document.createElement('canvas')
+      labels.id = 'labels'
+      let client, scene
+      const page = view(link(loopback(accept(manager(truth)))), file, import.meta.url, (me, s) => {
+        client = me
+        scene = s
+        for (const surface of [me.plugins.render3d, me.plugins.ui]) {
+          const canvas = document.createElement('canvas')
+          canvas.width = s.prefabs.engine.width
+          canvas.height = s.prefabs.engine.height
+          document.body.appendChild(canvas)
+          surface.mount(canvas)
+        }
+        labels.width = s.prefabs.engine.width
+        labels.height = s.prefabs.engine.height
+        document.body.appendChild(labels)
+        me.plugins.stats?.mount(document.body)
+      })
+      window.__page = page
+      const entry = file.prefabs.scenemanager.entry, room = () => window.__scenes.get(entry)
+      const find = kind => room().rows.find(r => r.kind === kind)
+      const w = () => ({ world: room().world, find })
+
+      let held = false
+      const state = { scene: entry, view: 'land', visit: Object.keys(PLACES)[0], height: 2, hour: 0 }
+      const pilot = () => find('player'), craft = () => room().rows.find(r => r.id === pilot()?.data.held?.id)
+      function put({ lat, lon, up, yaw, pitch, view: v, t }) {
+        const p = pilot(), c = craft()
+        let [x, y, z] = c.data.pos
+        if (lat !== undefined) [x, z] = placeAt(w(), lat, lon)
+        const ground = heightAt(w(), x, z)
+        if (up !== undefined || lat !== undefined) c.data.pos = [x, ground + (up ?? 2), z]
+        p.data.pos = [...c.data.pos]
+        p.data.look = { ...p.data.look, yaw: yaw ?? p.data.look.yaw, pitch: pitch ?? p.data.look.pitch }
+        p.data.jumps++
+        if (v) client.plugins.planet3d.view(state.view = v)
+        if (t !== undefined) find('planet3d').data.t = t
+        fresh = 0
+      }
+      let fresh = 0
+      window.__planet = {
+        put(q) { held = true; put(q) }, hold(on) { held = on },
+        step(n) { held = false; for (let i = 0; i < n; i++) truth.step(dt); held = true; fresh = 0 },
+        ready: () => fresh > 3 && !client?.plugins.planet3d?.state().missing && !client.plugins.terrain3d.building() && !client.plugins.render3d.compiling?.(),
+        plugins: () => client.plugins, craft, pilot, where: () => whereIs(w(), craft().data.pos[0], craft().data.pos[2]),
+      }
+
+      const gui = new GUI({ title: 'demo_planet3d dev' })
+      for (const type of ['keydown', 'keyup', 'wheel', 'pointerdown', 'mousedown']) gui.domElement.addEventListener(type, e => e.stopPropagation())
+      gui.add(state, 'scene', ['tour', 'launch', 'flight']).onChange(s => { location.search = `?scene=${s}` })
+      gui.add(state, 'view', ['land', 'grid', 'squares', 'who']).onChange(v => client.plugins.planet3d.view(v)).listen()
+      gui.add(state, 'visit', Object.keys(PLACES)).onChange(n => client.plugins.player.visit(...PLACES[n]))
+      if (entry === 'tour') gui.add(state, 'height', 2, 100000).name('height, m').onChange(v => { const c = craft(), [x, , z] = c.data.pos; c.data.pos = [x, heightAt(w(), x, z) + v, z] })
+      gui.add(state, 'hour', 0, 24).onChange(v => { find('planet3d').data.t = v / 24 * room().world.planet3d.day }).listen()
+      let tuned = false
+      const tune = () => {
+        const p = scene?.world.planet3d
+        if (!p || tuned) return
+        tuned = true
+        const f = gui.addFolder('look').close()
+        f.add(p.air, 'height', 100, 4000); f.add(p.air, 'thick', 0, 3); f.add(p.air, 'glow', 0, 30)
+        f.add(p.sun, 'strength', 0, 10); f.add(p.sun, 'skyStrength', 0, 5); f.addColor(p.sun, 'colour'); f.addColor(p.sun, 'sky'); f.add(p, 'stars', 0, 4)
+        f.add({ copy: () => navigator.clipboard.writeText(JSON.stringify({ sun: p.sun, air: p.air, stars: p.stars }, null, 2)) }, 'copy').name('copy as JSON')
+      }
+
+      const readout = document.getElementById('readout'), g = labels.getContext('2d')
+      const km = m => (m < 1000 ? `${m.toFixed(0)} m` : `${(m / 1000).toFixed(1)} km`)
+      function draw() {
+        const c = craft()
+        if (!c || !client?.plugins.planet3d) return
+        tune()
+        const [x, y, z] = c.data.pos, [lat, lon] = whereIs(w(), x, z), s = client.plugins.planet3d.state(), row = find('planet3d').data
+        state.hour = row.t / room().world.planet3d.day * 24
+        readout.textContent = `${Math.abs(lat).toFixed(2)}${lat < 0 ? 'S' : 'N'} ${Math.abs(lon).toFixed(2)}${lon < 0 ? 'W' : 'E'}   ${km(y)} over the sea, ${km(y - heightAt(w(), x, z))} over the ground\n` +
+          `rows taken over an edge ${row.hops}   tiles ${s.drawn}${s.missing ? `, ${s.missing} to come` : ''}   stretch ${stretch(ballOf(w()), x, z).toFixed(2)}`
+        g.clearRect(0, 0, labels.width, labels.height)
+        if (state.view !== 'grid' || y < 3000) return
+        const cam = client.plugins.render3d.camera.position
+        g.font = '11px system-ui'; g.textAlign = 'center'; g.fillStyle = '#ffe680'; g.strokeStyle = '#000b'; g.lineWidth = 3
+        for (let a = -80; a <= 80; a += 20) for (let b = -180; b < 180; b += 20) {
+          const way = wayOf(a, b), at = client.plugins.planet3d.put(way, 0), up = client.plugins.planet3d.put(way, 1000)
+          if (!at || (up[0] - at[0]) * (cam.x - at[0]) + (up[1] - at[1]) * (cam.y - at[1]) + (up[2] - at[2]) * (cam.z - at[2]) < 150 * Math.hypot(cam.x - at[0], cam.y - at[1], cam.z - at[2])) continue
+          const q = client.plugins.render3d.project({ x: at[0], y: at[1], z: at[2] })
+          if (q.behind) continue
+          const t = `${Math.abs(a)}${a < 0 ? 'S' : 'N'} ${Math.abs(b)}${b < 0 ? 'W' : 'E'}`
+          g.strokeText(t, q.x, q.y - 4); g.fillText(t, q.x, q.y - 4)
+        }
+      }
+
+      let last = performance.now(), owed = 0
+      const loop = async now => {
+        owed += Math.min((now - last) / 1000, 0.25)
+        last = now
+        page.input()
+        const was = held && craft() ? { c: structuredClone(craft().data), p: structuredClone(pilot().data), t: find('planet3d').data.t } : undefined
+        while (owed >= dt) {
+          truth.step(dt)
+          owed -= dt
+          // held still: the craft, the look and the hour are put back as they were after each step
+          if (was) { Object.assign(craft().data, structuredClone(was.c)); Object.assign(pilot().data, structuredClone(was.p)); find('planet3d').data.t = was.t }
+        }
+        await page.frame(owed / dt)
+        fresh++
+        draw()
+        requestAnimationFrame(loop)
+      }
+      requestAnimationFrame(loop)
+    </script>
+  </body>
+</html>

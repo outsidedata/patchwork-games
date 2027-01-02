@@ -1,0 +1,2535 @@
+{
+ "item": "fa18c",
+ "kind": "lowpoly/aircraft/planes/fa18c/fa18c_flown",
+ "keys": {
+  "Paint": "ghost",
+  "Cockpit": true,
+  "structureMass": 15875,
+  "maxThrust": 740000,
+  "propSpeed": 0,
+  "throttleRate": 1,
+  "incidence": 0.008302,
+  "clAlpha": 5.7,
+  "clPostStall": 1.1,
+  "alphaStall": 0.35,
+  "stallBlend": 0.08,
+  "cd0": 0.06857,
+  "oswald": 0.8,
+  "cdFlatPlate": 1.2,
+  "brakeCd": 0.08,
+  "cyBeta": -0.8,
+  "clDeltaA": 0.04179,
+  "clP": -0.3,
+  "cm0": 0,
+  "cmAlpha": -2.2,
+  "cmQ": -30,
+  "cmDeltaE": 0.8081,
+  "cnBeta": 0.1,
+  "cnR": -0.25,
+  "cnDeltaR": 0.06,
+  "maxAileron": 0.43,
+  "maxElevator": 0.42,
+  "maxRudder": 0.52,
+  "aileronRate": 3,
+  "elevatorRate": 3,
+  "rudderRate": 3,
+  "engineTorque": 0,
+  "engineInertia": 0,
+  "engineSpin": 0,
+  "retract": 5.8,
+  "speed": 550,
+  "throttle": 1
+ },
+ "materials": [
+  "steel",
+  "leather_black",
+  "plastic_black",
+  "rubber_black",
+  "paint_black",
+  "fabric_wool",
+  "steel_brushed",
+  "glass_smoked",
+  "hazard_yellow_black",
+  "paint_charcoal",
+  "hud_glass",
+  "harness_webbing",
+  "ckpt_paint_fighter_grey",
+  "ckpt_paint_black",
+  "ckpt_legend_black",
+  "ckpt_cap_dark",
+  "ckpt_cap_green",
+  "ckpt_cap_amber",
+  "ckpt_cap_red",
+  "ckpt_dial",
+  "ckpt_needle",
+  "ckpt_needle_orange",
+  "ckpt_screen",
+  "ckpt_readout_white",
+  "ckpt_knob_grey",
+  "ckpt_knob_black",
+  "ckpt_grip_black",
+  "ckpt_metal_worn",
+  "ckpt_hazard",
+  "ckpt_red",
+  "ckpt_glare",
+  "ckpt_boot",
+  "lowpoly_aircraft_white",
+  "lowpoly_aircraft_grey_light",
+  "lowpoly_aircraft_grey",
+  "lowpoly_aircraft_grey_mid",
+  "lowpoly_aircraft_grey_dark",
+  "lowpoly_aircraft_black",
+  "lowpoly_aircraft_ghost",
+  "lowpoly_aircraft_strut",
+  "lowpoly_aircraft_steel",
+  "lowpoly_aircraft_metal_dark",
+  "lowpoly_aircraft_duct",
+  "lowpoly_aircraft_bay",
+  "lowpoly_aircraft_cockpit",
+  "lowpoly_aircraft_hub",
+  "lowpoly_aircraft_burner",
+  "lowpoly_aircraft_canopy_dark",
+  "lowpoly_aircraft_titanium",
+  "lowpoly_aircraft_liner",
+  "lowpoly_aircraft_rubber",
+  "lowpoly_aircraft_lamp_red",
+  "lowpoly_aircraft_lamp_green",
+  "lowpoly_aircraft_lamp_white"
+ ],
+ "clips": {
+  "about": "Each kit thing that moves: its clips as its kind wrote them (what it is and how a player meets it, whether it plays at the start, whether it loops, its seconds). A clip of tracks is the glb's animation named in its `animation`, moving the bones of the kit mesh's skin. A clip of poses moves the parts it names: each pose a time and its morph target on the glb's kit mesh, null where the pose is the thing as it stands, each corner going in a straight line between two poses. Each joint is a bone a game may pose with no clip: `joint` its node among the skin's joints, `axis` in that node's own space, `range` the degrees from rest it may turn, and `couple` (where it has one) the joint whose turn drives it, `ratio` times over, as the thing's own linkage does.",
+  "things": [
+   {
+    "thing": "fa18c",
+    "kind": "lowpoly/aircraft/planes/fa18c/fa18c_flown",
+    "row": 0,
+    "clips": {
+     "roll right": {
+      "about": "Its roll controls over to roll it right.",
+      "how": "Held as far over as the control is; flown by the stick.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.4,
+      "animation": "fa18c roll right"
+     },
+     "roll left": {
+      "about": "Its roll controls over to roll it left.",
+      "how": "Held as far over as the control is; flown by the stick.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.4,
+      "animation": "fa18c roll left"
+     },
+     "pitch up": {
+      "about": "Its pitch controls over to lift its nose.",
+      "how": "Held as far over as the control is; flown by the stick.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.4,
+      "animation": "fa18c pitch up"
+     },
+     "pitch down": {
+      "about": "Its pitch controls over to drop its nose.",
+      "how": "Held as far over as the control is; flown by the stick.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.4,
+      "animation": "fa18c pitch down"
+     },
+     "rudder right": {
+      "about": "Its rudder over to swing its nose right.",
+      "how": "Flown by the pedals.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.4,
+      "animation": "fa18c rudder right"
+     },
+     "rudder left": {
+      "about": "Its rudder over to swing its nose left.",
+      "how": "Flown by the pedals.",
+      "start": "off",
+      "loop": false,
+      "seconds": 0.4,
+      "animation": "fa18c rudder left"
+     },
+     "flaps down": {
+      "about": "Its flaps and slats out for landing.",
+      "how": "Set for take-off and landing.",
+      "start": "off",
+      "loop": false,
+      "seconds": 3,
+      "animation": "fa18c flaps down"
+     },
+     "canopy open": {
+      "about": "The canopy opening.",
+      "how": "Opened on the ground; backwards to shut it.",
+      "start": "off",
+      "loop": false,
+      "seconds": 2,
+      "animation": "fa18c canopy open"
+     },
+     "taxi": {
+      "about": "Every wheel rolling forward.",
+      "how": "Played while it moves on the ground.",
+      "start": "off",
+      "loop": true,
+      "seconds": 1,
+      "animation": "fa18c taxi"
+     },
+     "gear up": {
+      "about": "The gear coming up: every leg folding into its bay, then its doors shutting.",
+      "how": "Played after take-off; backwards to lower it.",
+      "start": "off",
+      "loop": false,
+      "seconds": 5,
+      "animation": "fa18c gear up"
+     }
+    }
+   },
+   {
+    "thing": "fa18c/body/cockpit",
+    "kind": "aircraft/cockpits/cockpit/cockpit",
+    "row": 2,
+    "clips": {
+     "control check": {
+      "about": "the pilot runs the controls to their stops and back: stick or yoke, pedals, throttles, flaps and gear lever",
+      "how": "played once when the crew does its check before take-off",
+      "start": false,
+      "loop": false,
+      "seconds": 14.2,
+      "animation": "fa18c/body/cockpit control check"
+     }
+    }
+   },
+   {
+    "thing": "fa18c/canopy",
+    "kind": "lowpoly/aircraft/parts/canopy",
+    "row": 51,
+    "clips": {
+     "open": {
+      "about": "The hood opening.",
+      "how": "Opened on the ground for the pilot to climb in; backwards to shut it.",
+      "start": "off",
+      "loop": false,
+      "seconds": 2,
+      "animation": "fa18c/canopy open"
+     }
+    }
+   },
+   {
+    "thing": "fa18c/nose gear",
+    "kind": "lowpoly/aircraft/parts/gear",
+    "row": 62,
+    "clips": {
+     "roll": {
+      "about": "Its wheels rolling forward.",
+      "how": "Played while it moves on the ground.",
+      "start": "off",
+      "loop": true,
+      "seconds": 1,
+      "animation": "fa18c/nose gear roll"
+     },
+     "retract": {
+      "about": "The gear folding into its bay and its doors shutting over it.",
+      "how": "Played after take-off; backwards to lower it.",
+      "start": "off",
+      "loop": false,
+      "seconds": 5,
+      "animation": "fa18c/nose gear retract"
+     }
+    }
+   },
+   {
+    "thing": "fa18c/main gear right",
+    "kind": "lowpoly/aircraft/parts/gear",
+    "row": 65,
+    "clips": {
+     "roll": {
+      "about": "Its wheels rolling forward.",
+      "how": "Played while it moves on the ground.",
+      "start": "off",
+      "loop": true,
+      "seconds": 1,
+      "animation": "fa18c/main gear right roll"
+     },
+     "retract": {
+      "about": "The gear folding into its bay and its doors shutting over it.",
+      "how": "Played after take-off; backwards to lower it.",
+      "start": "off",
+      "loop": false,
+      "seconds": 5,
+      "animation": "fa18c/main gear right retract"
+     }
+    }
+   },
+   {
+    "thing": "fa18c/main gear left",
+    "kind": "lowpoly/aircraft/parts/gear",
+    "row": 67,
+    "clips": {
+     "roll": {
+      "about": "Its wheels rolling forward.",
+      "how": "Played while it moves on the ground.",
+      "start": "off",
+      "loop": true,
+      "seconds": 1,
+      "animation": "fa18c/main gear left roll"
+     },
+     "retract": {
+      "about": "The gear folding into its bay and its doors shutting over it.",
+      "how": "Played after take-off; backwards to lower it.",
+      "start": "off",
+      "loop": false,
+      "seconds": 5,
+      "animation": "fa18c/main gear left retract"
+     }
+    }
+   }
+  ],
+  "joints": [
+   {
+    "thing": "fa18c",
+    "bone": "tailplane right",
+    "joint": 1,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "thing": "fa18c",
+    "bone": "tailplane left",
+    "joint": 2,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -20,
+     20
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 1",
+    "joint": 3,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 2",
+    "joint": 4,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 3",
+    "joint": 5,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 4",
+    "joint": 6,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 5",
+    "joint": 7,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 6",
+    "joint": 8,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 7",
+    "joint": 9,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 8",
+    "joint": 10,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 9",
+    "joint": 11,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 10",
+    "joint": 12,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 11",
+    "joint": 13,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 12",
+    "joint": 14,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 13",
+    "joint": 15,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 14",
+    "joint": 16,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 15",
+    "joint": 17,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 16",
+    "joint": 18,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 17",
+    "joint": 19,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 18",
+    "joint": 20,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 19",
+    "joint": 21,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/radar",
+    "bone": "button 20",
+    "joint": 22,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/switches",
+    "bone": "button 1.1",
+    "joint": 23,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.003
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/switches",
+    "bone": "button 1.2",
+    "joint": 24,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.003
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/switches",
+    "bone": "button 1.3",
+    "joint": 25,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.003
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/switches",
+    "bone": "button 1.4",
+    "joint": 26,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.003
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/horizon",
+    "bone": "roll",
+    "joint": 27,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -180,
+     180
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/horizon",
+    "bone": "pitch",
+    "joint": 28,
+    "slide": [
+     0,
+     1,
+     0
+    ],
+    "range": [
+     -0.00696,
+     0.00696
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/compass",
+    "bone": "card",
+    "joint": 29,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -360,
+     360
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/turn",
+    "bone": "needle",
+    "joint": 30,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/airspeed",
+    "bone": "needle",
+    "joint": 31,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -171.52,
+     148.48
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/accelerometer",
+    "bone": "needle",
+    "joint": 32,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -172.79999999999998,
+     127.20000000000002
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/altimeter",
+    "bone": "needle",
+    "joint": 33,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -1605.6000000000001,
+     1994.4
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/altimeter",
+    "bone": "short needle",
+    "joint": 34,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -160.56000000000003,
+     199.44000000000003
+    ],
+    "couple": {
+     "joint": 33,
+     "ratio": 0.1
+    }
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/vertical",
+    "bone": "needle",
+    "joint": 35,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -170,
+     170
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/switches 3",
+    "bone": "toggle 1.1",
+    "joint": 36,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/switches 3",
+    "bone": "knob 1.2",
+    "joint": 37,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -56.975590732278036,
+     223.02440926772198
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/switches 3",
+    "bone": "knob 1.3",
+    "joint": 38,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -100.07889763307101,
+     179.921102366929
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/switches 3",
+    "bone": "toggle 1.4",
+    "joint": 39,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/engine",
+    "bone": "needle",
+    "joint": 40,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -117.45,
+     152.54999999999998
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/small",
+    "bone": "needle",
+    "joint": 41,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -74.4,
+     165.6
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/engine 2",
+    "bone": "needle",
+    "joint": 42,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -102.33,
+     167.67
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/small 2",
+    "bone": "needle",
+    "joint": 43,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -163.44,
+     76.55999999999999
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/engine 3",
+    "bone": "needle",
+    "joint": 44,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -187.10999999999999,
+     82.89000000000001
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/small 3",
+    "bone": "needle",
+    "joint": 45,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -102.96,
+     137.04
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/engine 4",
+    "bone": "needle",
+    "joint": 46,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -130.95,
+     139.05
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/small 4",
+    "bone": "needle",
+    "joint": 47,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -127.68,
+     112.32
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/clock",
+    "bone": "needle",
+    "joint": 48,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -2851.2000000000003,
+     1468.8
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/clock",
+    "bone": "short needle",
+    "joint": 49,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -237.60000000000002,
+     122.39999999999999
+    ],
+    "couple": {
+     "joint": 48,
+     "ratio": 0.08333333333333333
+    }
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/small 5",
+    "bone": "needle",
+    "joint": 50,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -104.4,
+     135.6
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/small 6",
+    "bone": "needle",
+    "joint": 51,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -124.80000000000001,
+     115.19999999999999
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/emergency gear",
+    "bone": "pull",
+    "joint": 52,
+    "slide": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     0,
+     0.05
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/emergency brake",
+    "bone": "pull",
+    "joint": 53,
+    "slide": [
+     0,
+     0,
+     -1
+    ],
+    "range": [
+     0,
+     0.05
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/panel/landing gear",
+    "bone": "swing",
+    "joint": 54,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -2,
+     54
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches",
+    "bone": "knob 1.1",
+    "joint": 55,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -66.72349829505114,
+     213.27650170494886
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches",
+    "bone": "knob 1.3",
+    "joint": 56,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -156.84819455416337,
+     123.15180544583663
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches",
+    "bone": "toggle 2.1",
+    "joint": 57,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches",
+    "bone": "toggle 2.2",
+    "joint": 58,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches",
+    "bone": "toggle 2.3",
+    "joint": 59,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches",
+    "bone": "button 3.1",
+    "joint": 60,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.003
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches",
+    "bone": "button 3.2",
+    "joint": 61,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.003
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches",
+    "bone": "button 3.3",
+    "joint": 62,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.003
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/throttles/left throttle",
+    "bone": "swing",
+    "joint": 63,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -18,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/throttles/right throttle",
+    "bone": "swing",
+    "joint": 64,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -22,
+     32
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/throttles/flaps",
+    "bone": "swing",
+    "joint": 65,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     4
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 2",
+    "bone": "toggle 1.1",
+    "joint": 66,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 2",
+    "bone": "toggle 1.2",
+    "joint": 67,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 2",
+    "bone": "toggle 1.3",
+    "joint": 68,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 2",
+    "bone": "toggle 1.4",
+    "joint": 69,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 2",
+    "bone": "knob 2.1",
+    "joint": 70,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -49.454016379508616,
+     230.54598362049137
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 2",
+    "bone": "knob 2.2",
+    "joint": 71,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -153.3239002829915,
+     126.6760997170085
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 2",
+    "bone": "knob 2.3",
+    "joint": 72,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -32.0283391498255,
+     247.9716608501745
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 2",
+    "bone": "knob 2.4",
+    "joint": 73,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -156.64360069197926,
+     123.35639930802074
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 3",
+    "bone": "button 1.3",
+    "joint": 74,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.003
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 3",
+    "bone": "knob 2.1",
+    "joint": 75,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -208.20125396238114,
+     71.79874603761886
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 3",
+    "bone": "knob 2.2",
+    "joint": 76,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -217.0867873963781,
+     62.9132126036219
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 3",
+    "bone": "knob 2.3",
+    "joint": 77,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -59.6551103466896,
+     220.34488965331042
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 4",
+    "bone": "toggle 1.1",
+    "joint": 78,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 4",
+    "bone": "toggle 1.2",
+    "joint": 79,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 4",
+    "bone": "toggle 1.3",
+    "joint": 80,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 4",
+    "bone": "toggle 1.4",
+    "joint": 81,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 4",
+    "bone": "toggle 1.5",
+    "joint": 82,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 4",
+    "bone": "toggle 2.1",
+    "joint": 83,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 4",
+    "bone": "guard 2.1",
+    "joint": 84,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     105
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 4",
+    "bone": "toggle 2.2",
+    "joint": 85,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 4",
+    "bone": "toggle 2.3",
+    "joint": 86,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 4",
+    "bone": "toggle 2.4",
+    "joint": 87,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 4",
+    "bone": "toggle 2.5",
+    "joint": 88,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/left console/switches 4",
+    "bone": "guard 2.5",
+    "joint": 89,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     105
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches",
+    "bone": "toggle 1.1",
+    "joint": 90,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches",
+    "bone": "toggle 1.2",
+    "joint": 91,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches",
+    "bone": "toggle 1.3",
+    "joint": 92,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches",
+    "bone": "guard 1.3",
+    "joint": 93,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     105
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches",
+    "bone": "toggle 1.4",
+    "joint": 94,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 2",
+    "bone": "knob 1.1",
+    "joint": 95,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -173.01770946871594,
+     106.98229053128406
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 2",
+    "bone": "knob 1.2",
+    "joint": 96,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -131.87234382968512,
+     148.12765617031488
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 2",
+    "bone": "knob 1.3",
+    "joint": 97,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -133.7378878633641,
+     146.2621121366359
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 2",
+    "bone": "toggle 2.1",
+    "joint": 98,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 2",
+    "bone": "toggle 2.2",
+    "joint": 99,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 2",
+    "bone": "toggle 2.3",
+    "joint": 100,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 3",
+    "bone": "button 1.2",
+    "joint": 101,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.003
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 3",
+    "bone": "knob 2.1",
+    "joint": 102,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -82.12963611091666,
+     197.87036388908334
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 3",
+    "bone": "knob 2.2",
+    "joint": 103,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -47.74026779196623,
+     232.25973220803377
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 3",
+    "bone": "knob 2.3",
+    "joint": 104,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -79.50291491255263,
+     200.49708508744737
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 4",
+    "bone": "toggle 1.1",
+    "joint": 105,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 4",
+    "bone": "toggle 1.2",
+    "joint": 106,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 4",
+    "bone": "toggle 1.3",
+    "joint": 107,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 4",
+    "bone": "toggle 1.4",
+    "joint": 108,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 4",
+    "bone": "toggle 1.5",
+    "joint": 109,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 4",
+    "bone": "knob 2.1",
+    "joint": 110,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -89.91740247792566,
+     190.08259752207434
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 4",
+    "bone": "knob 2.2",
+    "joint": 111,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -239.40071797846065,
+     40.59928202153935
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 4",
+    "bone": "knob 2.3",
+    "joint": 112,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -61.261062168134956,
+     218.73893783186503
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 4",
+    "bone": "knob 2.4",
+    "joint": 113,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -162.57462276131716,
+     117.42537723868284
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 4",
+    "bone": "knob 2.5",
+    "joint": 114,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -112.27753167404977,
+     167.72246832595022
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 5",
+    "bone": "knob 1.1",
+    "joint": 115,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -118.3515494535164,
+     161.64845054648362
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 5",
+    "bone": "knob 1.3",
+    "joint": 116,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -180.0838974830755,
+     99.9161025169245
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 5",
+    "bone": "toggle 2.1",
+    "joint": 117,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 5",
+    "bone": "toggle 2.2",
+    "joint": 118,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 5",
+    "bone": "toggle 2.3",
+    "joint": 119,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 6",
+    "bone": "button 1.1",
+    "joint": 120,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.003
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 6",
+    "bone": "button 1.2",
+    "joint": 121,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.003
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 6",
+    "bone": "button 1.3",
+    "joint": 122,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.003
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 6",
+    "bone": "button 1.4",
+    "joint": 123,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     0,
+     0.003
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 6",
+    "bone": "toggle 2.1",
+    "joint": 124,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 6",
+    "bone": "toggle 2.2",
+    "joint": 125,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 6",
+    "bone": "toggle 2.3",
+    "joint": 126,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 6",
+    "bone": "toggle 2.4",
+    "joint": 127,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 7",
+    "bone": "knob 1.1",
+    "joint": 128,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -228.20305390838274,
+     51.79694609161726
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 7",
+    "bone": "knob 1.2",
+    "joint": 129,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -47.540073797786064,
+     232.45992620221392
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 7",
+    "bone": "knob 1.3",
+    "joint": 130,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -92.7091187264382,
+     187.2908812735618
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 7",
+    "bone": "toggle 2.1",
+    "joint": 131,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 7",
+    "bone": "toggle 2.2",
+    "joint": 132,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     36
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 7",
+    "bone": "guard 2.2",
+    "joint": 133,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     105
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/right console/switches 7",
+    "bone": "toggle 2.3",
+    "joint": 134,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -36,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/pedals",
+    "bone": "left",
+    "joint": 135,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -0.08,
+     0.08
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/pedals",
+    "bone": "right",
+    "joint": 136,
+    "slide": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -0.08,
+     0.08
+    ],
+    "couple": {
+     "joint": 135,
+     "ratio": -1
+    }
+   },
+   {
+    "thing": "fa18c/body/cockpit/pedals",
+    "bone": "left brake",
+    "joint": 137,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     20
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/pedals",
+    "bone": "right brake",
+    "joint": 138,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     20
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/stick",
+    "bone": "pitch",
+    "joint": 140,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -18,
+     14
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/stick",
+    "bone": "roll",
+    "joint": 141,
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "range": [
+     -18,
+     18
+    ]
+   },
+   {
+    "thing": "fa18c/body/cockpit/stick",
+    "bone": "trigger",
+    "joint": 142,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -14,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/canopy",
+    "bone": "hood",
+    "joint": 143,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     35
+    ]
+   },
+   {
+    "thing": "fa18c/wing right",
+    "bone": "flap",
+    "joint": 144,
+    "axis": [
+     0.9989472031593323,
+     -0.04520123079419136,
+     0.00782802700996399
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "fa18c/wing right",
+    "bone": "aileron",
+    "joint": 145,
+    "axis": [
+     0.9963762164115906,
+     -0.04508489370346069,
+     0.07212292402982712
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "fa18c/wing right",
+    "bone": "slat",
+    "joint": 146,
+    "axis": [
+     0.9027127027511597,
+     -0.040846727788448334,
+     0.4283006489276886
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "fa18c/wing left",
+    "bone": "flap",
+    "joint": 147,
+    "axis": [
+     -0.9989472031593323,
+     -0.04520123079419136,
+     0.00782802700996399
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "fa18c/wing left",
+    "bone": "aileron",
+    "joint": 148,
+    "axis": [
+     -0.9963762164115906,
+     -0.04508489370346069,
+     0.07212292402982712
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "fa18c/wing left",
+    "bone": "slat",
+    "joint": 149,
+    "axis": [
+     -0.9027127027511597,
+     -0.040846727788448334,
+     0.4283006489276886
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "fa18c/fin right",
+    "bone": "rudder",
+    "joint": 150,
+    "axis": [
+     0,
+     0.9400484561920166,
+     0.34104081988334656
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "fa18c/fin left",
+    "bone": "rudder",
+    "joint": 151,
+    "axis": [
+     0,
+     0.9400484561920166,
+     0.34104081988334656
+    ],
+    "range": [
+     -35,
+     35
+    ]
+   },
+   {
+    "thing": "fa18c/nose gear",
+    "bone": "leg",
+    "joint": 152,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     0,
+     90
+    ]
+   },
+   {
+    "thing": "fa18c/nose gear",
+    "bone": "door a",
+    "joint": 155,
+    "axis": [
+     0,
+     0.08591490983963013,
+     -0.9963025450706482
+    ],
+    "range": [
+     -62.18670022954599,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/nose gear",
+    "bone": "door b",
+    "joint": 156,
+    "axis": [
+     0,
+     0.0848231092095375,
+     -0.9963960647583008
+    ],
+    "range": [
+     0,
+     62.25116913152537
+    ]
+   },
+   {
+    "thing": "fa18c/main gear right",
+    "bone": "leg",
+    "joint": 157,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -90,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/main gear right",
+    "bone": "door a",
+    "joint": 160,
+    "axis": [
+     0,
+     0.011897576972842216,
+     0.9999292492866516
+    ],
+    "range": [
+     -49.758045702740745,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/main gear right",
+    "bone": "door b",
+    "joint": 161,
+    "axis": [
+     0,
+     0.015980951488018036,
+     0.9998722672462463
+    ],
+    "range": [
+     0,
+     100.49092717051734
+    ]
+   },
+   {
+    "thing": "fa18c/main gear left",
+    "bone": "leg",
+    "joint": 162,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "range": [
+     -90,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/main gear left",
+    "bone": "door a",
+    "joint": 165,
+    "axis": [
+     0,
+     0.01604006439447403,
+     0.9998713731765747
+    ],
+    "range": [
+     -100.28704661908947,
+     0
+    ]
+   },
+   {
+    "thing": "fa18c/main gear left",
+    "bone": "door b",
+    "joint": 166,
+    "axis": [
+     0,
+     0.011956699192523956,
+     0.9999285340309143
+    ],
+    "range": [
+     0,
+     49.70762371105894
+    ]
+   }
+  ]
+ },
+ "spawns": [],
+ "pictures": [],
+ "grows": [],
+ "wears": [],
+ "guns": null
+}
