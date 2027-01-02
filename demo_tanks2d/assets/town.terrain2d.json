@@ -1,0 +1,75 @@
+{
+  "at": [-90, -70],
+  "size": [180, 140],
+  "seed": 12,
+  "relief": 3,
+  "materials": {
+    "turf": {"sheet": "turf", "metre": 16.97, "rank": 6, "vary": {"size": 12, "by": 0.06}},
+    "pasture": {"sheet": "pasture", "metre": 16.97, "rank": 5, "vary": {"size": 12, "by": 0.06}},
+    "hay": {"sheet": "hay", "metre": 16.97, "rank": 4, "vary": {"size": 12, "by": 0.06}},
+    "mud": {"sheet": "mud", "metre": 16.97, "rank": 3, "vary": {"size": 12, "by": 0.06}},
+    "dirt": {"sheet": "dirt", "metre": 16.97, "rank": 2},
+    "gravel": {"sheet": "gravel", "metre": 16.97, "rank": 2},
+    "tarmac": {"sheet": "tarmac", "metre": 16.97, "rank": 1},
+    "rubble": {"sheet": "rubble", "metre": 16.97, "rank": 0}
+  },
+  "base": "turf",
+  "rise": [{"noise": {"size": 20, "by": 0.15}}, {"by": 0.9, "path": [[24, -16]], "radius": 9, "slope": 8}],
+  "paint": [
+    {"material": "pasture", "noise": {"size": 22, "above": 0.7}, "rough": 1},
+    {"material": "gravel", "path": [[-48, -70], [-48, 70]], "radius": 6.4, "rough": 0.5},
+    {"material": "gravel", "path": [[0, -70], [0, 70]], "radius": 6.4, "rough": 0.5},
+    {"material": "gravel", "path": [[48, -70], [48, 70]], "radius": 6.4, "rough": 0.5},
+    {"material": "gravel", "path": [[-90, -38], [90, -38]], "radius": 6.4, "rough": 0.5},
+    {"material": "gravel", "path": [[-90, 4], [90, 4]], "radius": 6.4, "rough": 0.5},
+    {"material": "gravel", "path": [[-90, 42], [90, 42]], "radius": 6.4, "rough": 0.5},
+    {"material": "tarmac", "path": [[-48, -70], [-48, 70]], "radius": 4.6, "rough": 0.3},
+    {"material": "tarmac", "path": [[0, -70], [0, 70]], "radius": 4.6, "rough": 0.3},
+    {"material": "tarmac", "path": [[48, -70], [48, 70]], "radius": 4.6, "rough": 0.3},
+    {"material": "tarmac", "path": [[-90, -38], [90, -38]], "radius": 4.6, "rough": 0.3},
+    {"material": "tarmac", "path": [[-90, 4], [90, 4]], "radius": 4.6, "rough": 0.3},
+    {"material": "tarmac", "path": [[-90, 42], [90, 42]], "radius": 4.6, "rough": 0.3},
+    {"material": "gravel", "box": [9, -31, 30, 28], "rough": 0.4},
+    {"material": "rubble", "path": [[-22, -16]], "radius": 5, "rough": 1.6},
+    {"material": "rubble", "path": [[-40, 20]], "radius": 4, "rough": 1.6},
+    {"material": "rubble", "path": [[70, 22]], "radius": 6, "rough": 1.6},
+    {"material": "rubble", "path": [[22, 60]], "radius": 5, "rough": 1.6},
+    {"material": "rubble", "path": [[-72, -10]], "radius": 5, "rough": 1.6},
+    {"material": "rubble", "path": [[4, -38]], "radius": 3, "rough": 1.6},
+    {"material": "mud", "path": [[-76, 52], [-62, 60]], "radius": 6, "rough": 1.4}
+  ],
+  "cliff": {"material": "rubble", "lip": 0.3, "right": 0.66, "left": 0.84},
+  "scatter": [
+    {
+      "item": "oak_t",
+      "ways": 3,
+      "on": ["turf"],
+      "every": 4.4,
+      "chance": 0.75,
+      "areas": [{"path": [[-87, -67], [87, -67], [87, 67], [-87, 67], [-87, -67]], "radius": 3.5, "fade": 4}],
+      "solid": {"radius": 0.55, "height": 5},
+      "shadow": {"radius": 2.1, "tall": 6}
+    },
+    {
+      "item": "pine_t",
+      "ways": 2,
+      "on": ["turf"],
+      "every": 5,
+      "chance": 0.6,
+      "areas": [{"path": [[-87, -67], [87, -67], [87, 67], [-87, 67], [-87, -67]], "radius": 3.5, "fade": 4}],
+      "solid": {"radius": 0.5, "height": 6},
+      "shadow": {"radius": 1.4, "tall": 7}
+    },
+    {
+      "item": "boulder_t",
+      "ways": 4,
+      "on": ["turf", "rubble"],
+      "every": 16,
+      "chance": 0.22,
+      "solid": {"radius": 0.8, "height": 1.2},
+      "shadow": {"radius": 0.9, "tall": 1}
+    },
+    {"item": "bush_t", "ways": 2, "on": ["turf"], "every": 6, "chance": 0.14, "shadow": {"radius": 0.8, "tall": 1}},
+    {"item": "tuft_t", "ways": 2, "on": ["turf", "pasture"], "every": 2.4, "chance": 0.16}
+  ]
+}

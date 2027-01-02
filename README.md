@@ -42,6 +42,8 @@ what it needs).
   balloons to bring down.
 - **demo_gpuparticle2d**: gpuparticle2d's particles: a storm that fills the screen, and demo_particle2d's three halls drawn on the GPU.
 - **demo_grass2d**: grass2d's grass: a meadow to walk through, a field to drive tracks through, and hills from the side.
+- **demo_tanks2d**: three tanks on tanks2d: a farm seen isometrically, with waves of tanks, a river to ford and trees that go down under the tracks, and a town seen from above, with tanks and fuel dumps
+  to clear against the clock.
 - **demo_item2d**: an isometric yard of kit items drawn as sprite sheets, houses, an airplane, a mailbox, and people
   holding and wearing them, with a wrench, a torch and a sword to pick up.
 - **demo_motion2d**: a hero on motion2d in a side-on yard and an isometric one: nine weapons with chained blows, a ledge, a
