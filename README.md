@@ -49,6 +49,8 @@ what it needs).
   nav3d's baked routes round a wall.
 - **demo_ocean3d**: the ocean3d sea alone, buoys and a boat riding it, every number of it on a
   panel in its `dev.html`.
+- **demo_ocean2d**: a sea on ocean2d, isometric round an island and side-on off a beach: a speedboat to drive, a sailor who walks the jetty and the decks and swims, boats, buoys, crates and
+  containers that ride the waves and are shoved about, breakers on the sand, and a storm to raise.
 - **demo_particle2d**: particle2d's effects running on their own in a flat hall: a row of exhibits
   on plinths, a kite with a trail and a ball that throws up dust where it lands.
 - **demo_particle3d**: particle3d's effects fired from a craft you fly over a yard at dusk: a blast,

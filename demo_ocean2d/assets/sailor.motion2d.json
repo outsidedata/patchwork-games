@@ -1,0 +1,26 @@
+{
+  "clips": {"jump": {"ms": 300}},
+  "buffer": {"hold": 0.3, "cancel": {"*": {"*": "80%"}}},
+  "activities": {
+    "walk": {
+      "motions": {
+        "stand": {"clips": ["idle"], "when": ["ground", "still", "!deep"]},
+        "walk": {"clips": ["walk"], "when": ["ground", "pushed", "!fast", "!deep"]},
+        "run": {"clips": ["run"], "when": ["ground", "pushed", "fast", "!deep"]},
+        "fall": {"clips": ["fall"], "when": ["!ground", "!deep"], "speed": 2.5}
+      }
+    },
+    "move": {
+      "motions": {
+        "jump": {"clips": ["jump"], "press": "jump", "when": ["ground", "!deep"], "speed": 2.5, "leap": 1.3, "until": ["ground"]},
+        "out": {"clips": ["jump"], "press": "jump", "when": ["deep"], "speed": 2.5, "leap": 1.9, "until": ["ground"]}
+      }
+    },
+    "swim": {
+      "motions": {
+        "tread": {"target": "surface", "clips": ["tread"], "when": ["deep", "still"]},
+        "stroke": {"target": "surface", "clips": ["swim"], "when": ["deep", "pushed"], "speed": 1.9}
+      }
+    }
+  }
+}

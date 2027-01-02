@@ -1,0 +1,115 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>demo_ocean2d dev</title>
+    <style>
+      body { margin: 0; background: #0b0b0e; display: grid; place-items: center; height: 100vh }
+      canvas { grid-area: 1 / 1 }
+      .lil-gui.root { max-height: 100vh; overflow-y: auto }
+      #readout { position: fixed; left: 8px; bottom: 8px; color: #e8e8e8; font: 13px monospace; white-space: pre; background: #000a; padding: 6px 8px; pointer-events: none }
+    </style>
+  </head>
+  <body>
+    <div id="readout"></div>
+    <script type="module">
+      // The testbed: index.html, the manager truth and the scenes its row names all in this tab, one
+      // seat on them over a loopback, stepped on the page's clock. `?scene=<scene>` enters that scene.
+      // The truths are kept on `window.__scenes` and the page on `window.__page` for the profilers
+      // (benchmarking-a-game). The frame rate is the stats plugin's panel at the top left. The readout
+      // shows the scene and the step, and the last five errors the page threw or wrote.
+      import { boot } from '#engine/engine.ts'
+      import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
+      import { loopback } from '#addons/loopback/loopback.addon.ts'
+      import GUI from 'lil-gui'
+      import { sim } from './demo_ocean2d.sim.ts'
+      import file from './demo_ocean2d.scene.json'
+
+      // Every error the page throws or writes, the last five, shown under the readout.
+      const errors = []
+      const caught = e => {
+        errors.push(String(e?.message ?? e))
+        if (errors.length > 5) errors.shift()
+      }
+      addEventListener('error', e => caught(e.error ?? e.message))
+      addEventListener('unhandledrejection', e => caught(e.reason))
+      const written = console.error.bind(console)
+      console.error = (...a) => { caught(a.map(x => x?.message ?? x).join(' ')); written(...a) }
+
+      file.prefabs.scenemanager.entry = new URLSearchParams(location.search).get('scene') ?? file.prefabs.scenemanager.entry
+
+      const dt = file.prefabs.engine.dt
+      const truth = boot(file, sim)
+      window.__scenes = await load(truth, import.meta.url)
+      const page = view(link(loopback(accept(manager(truth)))), file, import.meta.url, (me, scene) => {
+        for (const surface of [me.plugins.render3d ?? me.plugins.render2d, me.plugins.ui]) {
+          if (!surface) continue
+          const canvas = document.createElement('canvas')
+          canvas.width = scene.prefabs.engine.width
+          canvas.height = scene.prefabs.engine.height
+          document.body.appendChild(canvas)
+          surface.mount(canvas)
+        }
+        me.plugins.stats?.mount(document.body)
+      })
+      window.__page = page
+      const readout = document.getElementById('readout')
+
+      // The panel. A press on it stops at it, a release never does, and after a click the focus goes
+      // back to the page unless it went into a number to type or a list to pick from (section 5).
+      const gui = new GUI({ title: 'demo_ocean2d dev' })
+      for (const type of ['keydown', 'keyup', 'click', 'mousedown', 'contextmenu', 'wheel'])
+        gui.domElement.addEventListener(type, e => e.stopPropagation())
+      gui.domElement.addEventListener('pointerup', () => requestAnimationFrame(() => {
+        const at = document.activeElement
+        if (gui.domElement.contains(at) && at.tagName !== 'SELECT' && !(at.tagName === 'INPUT' && (at.type === 'text' || at.type === 'number'))) at.blur()
+      }))
+      addEventListener('change', e => { if (gui.domElement.contains(e.target)) e.target.blur() })
+
+      // The scene, chosen from the manager's table, the page loaded again on it.
+      const chosen = { scene: file.prefabs.scenemanager.entry }
+      const reload = (key, value) => { const url = new URL(location.href); url.searchParams.set(key, value); location.href = url.href }
+      gui.add(chosen, 'scene', Object.keys(file.prefabs.scenemanager.scenes)).onChange(s => reload('scene', s))
+      const room = () => window.__scenes.get(chosen.scene)
+
+      // The sea's numbers, in the page's own copy and the truth's together, so what floats rides the sea that is drawn: how high it stands, its waves, its breakers. And how
+      // it looks, which only the page reads. `copy` puts `world.ocean2d` as it stands now on the clipboard, for the scene file.
+      const seas = () => [page.client?.plugins.wire.scene?.world?.ocean2d, room()?.world.ocean2d].filter(Boolean)
+      const both = (folder, name, read, write, ...range) => folder.add({ get v() { return seas()[0] ? read(seas()[0]) : range[0] }, set v(x) { for (const s of new Set(seas())) write(s, x) } }, 'v', ...range).name(name).listen()
+      const sea = gui.addFolder('the sea')
+      sea.add({ get v() { return room()?.rows.find(r => r.kind === 'ocean2d')?.data.to ?? 1 }, set v(x) { Object.assign(room().rows.find(r => r.kind === 'ocean2d').data, { amp: x, to: x }) } }, 'v', 0, 4, 0.05).name('how high it stands').listen()
+      both(sea, 'chop', s => s.chop, (s, x) => { s.chop = x }, 0, 1, 0.05)
+      room().world.ocean2d.trains.forEach((_, i) => {
+        const train = sea.addFolder(i ? 'the swell' : 'the wind\u2019s waves')
+        both(train, 'wind, m/s', s => s.trains[i].wind, (s, x) => { s.trains[i].wind = x }, 2, 20, 0.5)
+        both(train, 'height', s => s.trains[i].height, (s, x) => { s.trains[i].height = x }, 0, 2, 0.02)
+        both(train, 'shortest, m', s => s.trains[i].lengths[0], (s, x) => { s.trains[i].lengths[0] = x }, 0.8, 20, 0.2)
+        both(train, 'longest, m', s => s.trains[i].lengths[1], (s, x) => { s.trains[i].lengths[1] = x }, 2, 80, 1)
+        both(train, 'seed', s => s.trains[i].seed, (s, x) => { s.trains[i].seed = x }, 0, 50, 1)
+      })
+      const given = room().world.ocean2d, surf = given.surf && sea.addFolder('the breakers')
+      if (surf) for (const [key, name, ...range] of [['height', 'height, m', 0, 1.5, 0.02], ['length', 'apart, m', 2, 15, 0.5], ['reach', 'from, m out', 2, 25, 0.5], ['run', 'run up, m', 0, 0.6, 0.02]])
+        both(surf, name, s => s.surf[key], (s, x) => { s.surf[key] = x }, ...range)
+      const look = gui.addFolder('its look')
+      for (const [name, at, key, ...range] of [['level water', 'tone', 'base', 0, 1, 0.01], ['by height', 'tone', 'high', 0, 1, 0.01], ['by the sun', 'tone', 'light', 0, 3, 0.05], ['ragged', 'tone', 'grain', 0, 2, 0.05], ['foam from', 'breaks', 'from', 0, 1, 0.01], ['all foam at', 'breaks', 'to', 0, 1.5, 0.01], ['glint from', 'glint', 'from', 0.9, 1, 0.001]])
+        if (given.look[at]) both(look, name, s => s.look[at][key], (s, x) => { s.look[at][key] = x }, ...range)
+      if (given.look.clear) both(look, 'clear, m', s => s.look.clear, (s, x) => { s.look.clear = x }, 0.1, 6, 0.1)
+      gui.add({ copy: () => navigator.clipboard.writeText(JSON.stringify(seas()[0], null, 2)) }, 'copy').name('copy world.ocean2d')
+
+      let last = performance.now(), owed = 0
+      const loop = async now => {
+        owed += Math.min((now - last) / 1000, 0.25)
+        last = now
+        // A frame that throws is shown, and the next frame goes on.
+        try {
+          page.input()
+          while (owed >= dt) { truth.step(dt); owed -= dt }
+          await page.frame(owed / dt)
+        } catch (e) { caught(e) }
+        readout.textContent = [`${chosen.scene}  step ${truth.n}  flecks ${page.client?.plugins.ocean2d?.flecks ?? 0}`, ...errors].join('\n')
+        requestAnimationFrame(loop)
+      }
+      requestAnimationFrame(loop)
+    </script>
+  </body>
+</html>

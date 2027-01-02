@@ -1,0 +1,15 @@
+{
+  "world": {"player": {"deadzone": 0.2}},
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666},
+    "scenemanager": {
+      "scenes": {"island": {"file": "island.scene.json", "suspend": true}, "coast": {"file": "coast.scene.json", "suspend": true}},
+      "dt": 0.016666666666666666,
+      "entry": "island",
+      "port": 9173
+    }
+  },
+  "actors": [{"is": "scenemanager"}],
+  "plugins": ["scenemanager"],
+  "seats": 1
+}

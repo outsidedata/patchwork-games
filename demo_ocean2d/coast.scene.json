@@ -1,0 +1,368 @@
+{
+  "world": {
+    "defs": "demo_ocean2d",
+    "loader": {
+      "assets": {
+        "demo_ocean2d": {"type": "json", "url": "/games/demo_ocean2d/assets/demo_ocean2d.json", "preload": true},
+        "sailor": {"type": "json", "url": "/games/demo_ocean2d/assets/sailor.motion2d.json", "preload": true},
+        "land": {"type": "json", "url": "/games/demo_ocean2d/assets/coast.terrain2d.json", "preload": true},
+        "effects": {"type": "json", "url": "/games/demo_ocean2d/assets/side.effects.json", "preload": true},
+        "speedboat_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/speedboat_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.5, "mirror": false}
+        },
+        "rowing_boat_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/rowing_boat_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.5, "mirror": false}
+        },
+        "pontoon_boat_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/pontoon_boat_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.5, "mirror": false}
+        },
+        "sloop_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/sloop_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.5, "mirror": false}
+        },
+        "trawler_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/trawler_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.5, "mirror": false}
+        },
+        "buoy_red_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/buoy_red_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0, "mirror": false}
+        },
+        "buoy_green_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/buoy_green_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0, "mirror": false}
+        },
+        "container_red_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/container_red_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.5, "mirror": false}
+        },
+        "container_blue_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/container_blue_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.5, "mirror": false}
+        },
+        "crate_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/crate_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0, "mirror": false}
+        },
+        "barrel_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/barrel_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0, "mirror": false}
+        },
+        "palm_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/palm_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.5, "mirror": false}
+        },
+        "boulder_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/boulder_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.5, "mirror": false}
+        },
+        "ring_post_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/ring_post_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.5, "mirror": false}
+        },
+        "jetty_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/jetty_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.5, "mirror": false}
+        },
+        "lighthouse_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/lighthouse_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0.0, "step": 0.5, "mirror": false}
+        },
+        "sailor_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/sailor_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0, "mirror": true}
+        },
+        "sand_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/sand_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0, "mirror": false}
+        },
+        "turf_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/turf_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0, "mirror": false}
+        },
+        "rubble_side": {
+          "type": "sheet",
+          "url": "/games/demo_ocean2d/assets/sheets/rubble_side.sheet.json",
+          "preload": true,
+          "nearest": true,
+          "facing": {"first": 0, "step": 0, "mirror": false}
+        },
+        "sailor_side_moves": {"type": "json", "url": "/games/demo_ocean2d/assets/sheets/sailor_side.moves.json", "preload": true},
+        "sky": {"type": "json", "url": "/games/demo_ocean2d/assets/sky.shapes2d.json", "preload": true}
+      }
+    },
+    "render2d": {
+      "ground": [[26, 0], [0, 26]],
+      "up": [0, -26],
+      "zoom": 1,
+      "look": [0, 0],
+      "layers": [{"name": "clouds", "parallax": [0.12, 0.5]}, "back", "backs", "shore", "moored", "bodies", "front", "lands", "spray"],
+      "background": "#a9d9ec",
+      "fit": "integer"
+    },
+    "terrain2d": {"field": "land", "layers": {"backs": "backs", "lands": "lands", "water": "lands"}, "every": 1, "budget": 12},
+    "ocean2d": {
+      "view": "side",
+      "level": 0,
+      "depth": 9,
+      "trains": [
+        {"wind": 7, "fetch": 60, "way": [-1], "spread": 0, "lengths": [1.8, 11], "waves": 14, "height": 0.75, "seed": 3},
+        {"wind": 9, "fetch": 300, "way": [-1], "spread": 0, "lengths": [16, 48], "waves": 6, "height": 0.42, "seed": 8}
+      ],
+      "chop": 0.75,
+      "repeat": 120,
+      "shoal": {"depth": 2.4, "floor": 0.08},
+      "ease": 3,
+      "gravity": 9.8,
+      "hulls": {
+        "speedboat": {
+          "draft": 0.4,
+          "damp": 4,
+          "steady": 3,
+          "drag": {"along": 0.35, "across": 1, "turn": 1},
+          "ride": 0.5,
+          "bounce": 0.2,
+          "rub": 0.2,
+          "cg": -0.05,
+          "engine": {"thrust": 6.5, "astern": 1, "turn": 0, "bite": 3, "swing": 4, "squat": 0.55, "bank": 0},
+          "splash": {"effect": "splash", "speed": 1.0}
+        },
+        "rowing_boat": {"draft": 0.2, "damp": 4, "steady": 3, "drag": {"along": 0.8, "across": 1, "turn": 1}, "ride": 0.5, "bounce": 0.2, "rub": 0.2, "cg": -0.05},
+        "pontoon_boat": {"draft": 0.3, "damp": 4, "steady": 4, "drag": {"along": 0.7, "across": 1, "turn": 1}, "ride": 0.4, "bounce": 0.2, "rub": 0.2, "cg": 0},
+        "sloop": {"draft": 0.55, "damp": 3, "steady": 2.5, "drag": {"along": 0.4, "across": 1, "turn": 1}, "ride": 0.4, "bounce": 0.2, "rub": 0.2, "cg": -0.6},
+        "trawler": {"draft": 2, "damp": 2, "steady": 2.5, "drag": {"along": 0.2, "across": 1, "turn": 1}, "ride": 0.3, "bounce": 0.2, "rub": 0.2, "cg": -0.3},
+        "buoy_red": {"draft": 0.9, "damp": 3, "steady": 2, "drag": {"along": 1, "across": 1, "turn": 1}, "ride": 0.4, "bounce": 0.2, "rub": 0.2, "cg": -0.75},
+        "buoy_green": {"draft": 0.9, "damp": 3, "steady": 2, "drag": {"along": 1, "across": 1, "turn": 1}, "ride": 0.4, "bounce": 0.2, "rub": 0.2, "cg": -0.75},
+        "container_red": {"draft": 1.4, "damp": 2.5, "steady": 2, "drag": {"along": 0.5, "across": 1, "turn": 1}, "ride": 0.5, "bounce": 0.2, "rub": 0.2, "cg": 0.9},
+        "container_blue": {"draft": 1.6, "damp": 2.5, "steady": 2, "drag": {"along": 0.5, "across": 1, "turn": 1}, "ride": 0.5, "bounce": 0.2, "rub": 0.2, "cg": 0.9},
+        "crate": {"draft": 0.55, "damp": 4, "steady": 3, "drag": {"along": 1, "across": 1, "turn": 1}, "ride": 0.6, "bounce": 0.2, "rub": 0.2, "cg": 0.45},
+        "barrel": {"draft": 0.45, "damp": 4, "steady": 3, "drag": {"along": 1, "across": 1, "turn": 1}, "ride": 0.6, "bounce": 0.2, "rub": 0.2, "cg": 0.4}
+      },
+      "mods": {"land": "terrain2d", "hulls": "shapes2d", "things": ["shapes2d"], "effect": "particle2d"},
+      "layers": {"back": "back", "front": "front"},
+      "look": {
+        "colours": ["#0e2c52", "#134068", "#185882", "#1f749c", "#3593b4", "#62b7cb"],
+        "foam": "#ffffff",
+        "shade": "#c5ecf1",
+        "alpha": 0.62,
+        "deep": 9,
+        "breaks": {"from": 0.22, "to": 0.6, "edge": 0.1},
+        "rows": [
+          {"up": 44, "tall": 1, "slow": 0.92, "speed": 0.4, "colour": "#7fc0d6"},
+          {"up": 31, "tall": 1.6, "slow": 0.8, "speed": 0.6, "colour": "#62aecb"},
+          {"up": 17, "tall": 2.4, "slow": 0.6, "speed": 0.8, "colour": "#4499bb"}
+        ]
+      },
+      "foam": {
+        "size": 192,
+        "cell": 0.25,
+        "most": 700,
+        "wake": {"rate": 4, "life": 1.6, "size": 0.9, "much": 0.55},
+        "churn": {"rate": 7, "life": 2.6, "size": 1.1, "much": 0.5},
+        "lap": {"rate": 1.2, "life": 1.2, "size": 0.6, "much": 0.35}
+      }
+    },
+    "shapes2d": {
+      "kinds": {
+        "speedboat": {"shape": {"polygon": {"points": [[-3.05, -0.5], [3.05, -0.5], [2.15, 0.2], [1.5199999999999998, 0.4], [-2.2399999999999998, 0.4], [-2.8249999999999997, 0.2]]}}},
+        "rowing_boat": {"shape": {"polygon": {"points": [[-1.85, -0.35], [1.85, -0.35], [1.35, 0.1], [1.0, 0.2], [-1.4000000000000001, 0.2], [-1.725, 0.1]], "top": true}}},
+        "pontoon_boat": {"shape": {"polygon": {"points": [[-3.6, -0.55], [3.6, -0.55], [3.3000000000000003, 0.15], [3.09, 0.3], [-3.33, 0.3], [-3.525, 0.15]], "top": true}}},
+        "sloop": {"shape": {"polygon": {"points": [[-5.0, -1.0], [5.0, -1.0], [3.6, 0.275], [2.62, 0.55], [-3.74, 0.55], [-4.65, 0.275]], "top": true}}},
+        "trawler": {"shape": {"polygon": {"points": [[-9.5, -1.5], [9.5, -1.5], [7.5, 1.0], [6.1, 2], [-7.7, 2], [-9.0, 1.0]], "top": true}}},
+        "buoy_red": {"shape": {"polygon": {"points": [[-1.05, -0.5], [1.05, -0.5], [1.05, 0.3], [0.5, 0.9], [-0.5, 0.9], [-1.05, 0.3]], "top": true}}},
+        "container_red": {"shape": {"box": {"size": [6.06, 2.59]}}},
+        "container_blue": {"shape": {"box": {"size": [6.06, 2.59]}}},
+        "crate": {"shape": {"box": {"size": [1, 1]}}},
+        "barrel": {"shape": {"box": {"size": [0.62, 0.9]}}},
+        "jetty": {"shape": {"polygon": {"points": [[0, -1.6], [14, -1.6], [14, -1.35], [0, -1.35]], "top": true}}},
+        "boulder": {"shape": {"polygon": {"points": [[-0.95, 0], [-0.6, -1.5], [0.3, -1.75], [0.95, -0.9], [1, 0]]}}},
+        "buoy_green": {"shape": {"polygon": {"points": [[-1.05, -0.5], [1.05, -0.5], [1.05, 0.3], [0.5, 0.9], [-0.5, 0.9], [-1.05, 0.3]], "top": true}}}
+      },
+      "shapes": ["sky"],
+      "mods": {"solids": ["terrain2d"]}
+    },
+    "sprite2d": {
+      "kinds": {
+        "player": {"layer": "bodies", "turn": 1},
+        "speedboat": {"layer": "bodies", "turn": 1, "sheet": "speedboat_side", "clip": "still"},
+        "rowing_boat": {"layer": "moored", "turn": 1, "sheet": "rowing_boat_side", "clip": "still", "facing": 0},
+        "pontoon_boat": {"layer": "moored", "turn": 1, "sheet": "pontoon_boat_side", "clip": "still", "facing": 0},
+        "sloop": {"layer": "moored", "turn": 1, "sheet": "sloop_side", "clip": "still", "facing": 0},
+        "trawler": {"layer": "moored", "turn": 1, "sheet": "trawler_side", "clip": "still", "facing": 0},
+        "buoy_red": {"layer": "moored", "turn": 1, "sheet": "buoy_red_side", "clip": "still", "facing": 0},
+        "buoy_green": {"layer": "moored", "turn": 1, "sheet": "buoy_green_side", "clip": "still", "facing": 0},
+        "container_red": {"layer": "bodies", "turn": 1, "sheet": "container_red_side", "clip": "still", "facing": 0},
+        "container_blue": {"layer": "bodies", "turn": 1, "sheet": "container_blue_side", "clip": "still", "facing": 0},
+        "crate": {"layer": "bodies", "turn": 1, "sheet": "crate_side", "clip": "still", "facing": 0},
+        "barrel": {"layer": "bodies", "turn": 1, "sheet": "barrel_side", "clip": "still", "facing": 0},
+        "jetty": {"layer": "shore", "turn": 1, "sheet": "jetty_side", "clip": "still", "facing": 0},
+        "boulder": {"layer": "shore", "turn": 1, "sheet": "boulder_side", "clip": "still", "facing": 0},
+        "palm": {"layer": "shore", "turn": 1, "sheet": "palm_side", "clip": "still", "facing": 0},
+        "lighthouse": {"layer": "shore", "turn": 1, "sheet": "lighthouse_side", "clip": "still", "facing": 0},
+        "ring_post": {"layer": "shore", "turn": 1, "sheet": "ring_post_side", "clip": "still", "facing": 0}
+      }
+    },
+    "motion2d": {
+      "kinds": {
+        "player": {
+          "motion": "sailor",
+          "anywhere": ["walk", "move", "swim"],
+          "view": "side",
+          "turn": 1,
+          "sheets": {"sailor_side": "sailor_side_moves"},
+          "body": {"width": 0.5, "height": 1.7, "step": 0.4},
+          "fall": {"gravity": 22, "most": 14},
+          "air": 14,
+          "pace": 0.05,
+          "swim": {"deep": 1.15, "hips": -0.25}
+        }
+      },
+      "mods": {"behaviors": ["shapes2d"], "spaces": ["shapes2d"], "faces": ["shapes2d"], "surface": "ocean2d"}
+    },
+    "particle2d": {"effects": "effects", "hold": 0.2}
+  },
+  "plugins": ["loader", "scenemanager", "player", "shapes2d", "terrain2d", "sprite2d", "ocean2d", "particle2d", "render2d", "stats"],
+  "seats": 1,
+  "prefabs": {
+    "engine": {"dt": 0.016666666666666666, "width": 640, "height": 360},
+    "scenemanager": {"out": {}},
+    "loader": {},
+    "ocean2d": {"t": 0, "amp": 1, "to": 1},
+    "particle2d": {"next": 1, "live": []},
+    "start": {"slot": 0, "pos": [0, 0]},
+    "player": {
+      "seat": 0,
+      "view": "side",
+      "stood": false,
+      "pos": [0, 0],
+      "vel": [0, 0],
+      "facing": 0,
+      "on": null,
+      "grounded": true,
+      "play": null,
+      "queued": [],
+      "markers": [],
+      "windows": [],
+      "stick": [0, 0],
+      "keys": [0, 0],
+      "run": false,
+      "helm": null
+    },
+    "jetty": {"pos": [0, 0]},
+    "palm": {"pos": [0, 0]},
+    "boulder": {"pos": [0, 0]},
+    "lighthouse": {"pos": [0, 0]},
+    "ring_post": {"pos": [0, 0]},
+    "speedboat": {
+      "pos": [0, 0],
+      "vel": [0, 0],
+      "rot": [1, 0],
+      "spin": 0,
+      "was": null,
+      "wet": 0,
+      "slammed": false,
+      "facing": 0,
+      "helm": {"throttle": 0, "steer": 0},
+      "by": null,
+      "moor": null
+    },
+    "rowing_boat": {"pos": [0, 0], "vel": [0, 0], "rot": [1, 0], "spin": 0, "was": null, "wet": 0, "slammed": false, "moor": null},
+    "pontoon_boat": {"pos": [0, 0], "vel": [0, 0], "rot": [1, 0], "spin": 0, "was": null, "wet": 0, "slammed": false, "moor": null},
+    "sloop": {"pos": [0, 0], "vel": [0, 0], "rot": [1, 0], "spin": 0, "was": null, "wet": 0, "slammed": false, "moor": null},
+    "trawler": {"pos": [0, 0], "vel": [0, 0], "rot": [1, 0], "spin": 0, "was": null, "wet": 0, "slammed": false, "moor": null},
+    "buoy_red": {"pos": [0, 0], "vel": [0, 0], "rot": [1, 0], "spin": 0, "was": null, "wet": 0, "slammed": false, "moor": null},
+    "buoy_green": {"pos": [0, 0], "vel": [0, 0], "rot": [1, 0], "spin": 0, "was": null, "wet": 0, "slammed": false, "moor": null},
+    "container_red": {"pos": [0, 0], "vel": [0, 0], "rot": [1, 0], "spin": 0, "was": null, "wet": 0, "slammed": false, "moor": null},
+    "container_blue": {"pos": [0, 0], "vel": [0, 0], "rot": [1, 0], "spin": 0, "was": null, "wet": 0, "slammed": false, "moor": null},
+    "crate": {"pos": [0, 0], "vel": [0, 0], "rot": [1, 0], "spin": 0, "was": null, "wet": 0, "slammed": false, "moor": null},
+    "barrel": {"pos": [0, 0], "vel": [0, 0], "rot": [1, 0], "spin": 0, "was": null, "wet": 0, "slammed": false, "moor": null}
+  },
+  "actors": [
+    {"is": "scenemanager"},
+    {"is": "loader"},
+    {"is": "ocean2d"},
+    {"is": "particle2d"},
+    {"is": "start", "pos": [6.5, -1.9]},
+    {"is": "jetty", "pos": [-1, 0]},
+    {"is": "lighthouse", "pos": [-19, -2.4]},
+    {"is": "ring_post", "pos": [-2, -1.62]},
+    {"is": "palm", "pos": [-7, -1.72]},
+    {"is": "palm", "pos": [-10.5, -1.95]},
+    {"is": "boulder", "pos": [1.2, 1.2]},
+    {"is": "speedboat", "pos": [16.9, 0]},
+    {"is": "rowing_boat", "pos": [24, 0], "moor": [24]},
+    {"is": "buoy_red", "pos": [31, 0], "moor": [31]},
+    {"is": "crate", "pos": [36, 0.55]},
+    {"is": "barrel", "pos": [38.5, 0.45]},
+    {"is": "crate", "pos": [40, 0.55]},
+    {"is": "pontoon_boat", "pos": [47, 0], "moor": [47]},
+    {"is": "sloop", "pos": [62, 0], "moor": [62]},
+    {"is": "container_red", "pos": [75, 1.4]},
+    {"is": "barrel", "pos": [81, 0.45]},
+    {"is": "container_blue", "pos": [86, 1.6]},
+    {"is": "buoy_green", "pos": [95, 0], "moor": [95]},
+    {"is": "trawler", "pos": [112, 0], "moor": [112]},
+    {"is": "crate", "pos": [126, 0.55]},
+    {"is": "buoy_red", "pos": [135, 0], "moor": [135]}
+  ]
+}

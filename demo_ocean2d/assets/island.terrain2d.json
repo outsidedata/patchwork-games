@@ -1,0 +1,28 @@
+{
+  "view": "field",
+  "at": [-40, -40],
+  "size": [80, 80],
+  "seed": 7,
+  "materials": {
+    "sand": {"sheet": "sand_field", "metre": 22.67, "rank": 1, "vary": {"size": 3, "by": 0.05}},
+    "turf": {"sheet": "turf_field", "metre": 22.67, "rank": 3, "vary": {"size": 3.5, "by": 0.07}},
+    "rubble": {"sheet": "rubble_field", "metre": 22.67, "rank": 0}
+  },
+  "base": "sand",
+  "rise": [
+    {"by": -5, "box": [-40, -40, 80, 80]},
+    {"by": 6.4, "path": [[-9, -9], [-7, -5], [-10, -2]], "radius": 5, "slope": 13},
+    {"by": 1, "path": [[-13, -13]], "radius": 3.5, "slope": 3},
+    {"by": 0.3, "path": [[-2, -5.2], [-0.8, -5.2]], "radius": 1.4, "slope": 1.6},
+    {"by": 3.7, "path": [[10, 16], [16, 13]], "radius": 1, "slope": 6},
+    {"noise": {"size": 6, "by": 0.18}}
+  ],
+  "paint": [
+    {"material": "rubble", "noise": {"size": 5, "above": 0.72}, "rough": 0.4},
+    {"material": "sand", "path": [[-9, -9], [-7, -5], [-10, -2]], "radius": 11, "rough": 0.4},
+    {"material": "turf", "path": [[-9, -9], [-7, -5], [-10, -2]], "radius": 5.4, "rough": 0.8},
+    {"material": "turf", "path": [[-13, -13]], "radius": 4.5, "rough": 0.6},
+    {"material": "sand", "path": [[-6.5, -4.8], [0, -5.2]], "radius": 0.9, "rough": 0.3}
+  ],
+  "cliff": {"material": "rubble", "lip": 0.1, "right": 0.6, "left": 0.8}
+}
