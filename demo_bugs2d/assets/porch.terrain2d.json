@@ -1,0 +1,22 @@
+{
+  "seed": 9,
+  "materials": {
+    "turf": {"sheet": "turf_side", "metre": 33.71, "rank": 3},
+    "soil": {"sheet": "soil_side", "metre": 33.71, "rank": 2},
+    "rubble": {"sheet": "rubble_side", "metre": 33.71, "rank": 1}
+  },
+  "lands": [
+    {
+      "top": [[-20, 0], [-6, 0], [-3, -0.6], [2, -0.6], [5, 0], [24, 0]],
+      "bottom": 7,
+      "layers": [{"material": "turf", "deep": 0}, {"material": "soil", "deep": 0.22, "rough": 0.12}, {"material": "rubble", "deep": 1.7, "rough": 0.6}],
+      "blades": {"material": "turf", "high": 0.16}
+    }
+  ],
+  "backs": [],
+  "scatter": [
+    {"item": "tree_side", "on": ["turf"], "every": 6, "chance": 0.6, "areas": [{"box": [-20, -9, 12, 18]}, {"box": [13, -9, 12, 18]}]},
+    {"item": "flowers_side", "ways": 2, "on": ["turf"], "every": 1, "chance": 0.7},
+    {"item": "tuft_side", "ways": 2, "on": ["turf"], "every": 0.8, "chance": 0.4}
+  ]
+}

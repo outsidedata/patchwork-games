@@ -1,0 +1,127 @@
+{
+  "looks": {
+    "monarch": {
+      "colours": {"a": "#f08a24", "b": "#f7c04a", "k": "#2a1a14"},
+      "fps": 11,
+      "ways": 2,
+      "frames": [
+        ["aa.aa", "abkba", ".bkb.", "ab.ba"],
+        [".a.a.", ".bkb.", ".bkb.", ".a.a."],
+        ["..a..", "..k..", "..k..", "....."],
+        [".a.a.", ".bkb.", ".bkb.", ".a.a."]
+      ]
+    },
+    "monarch_rest": {
+      "colours": {"a": "#f08a24", "b": "#f7c04a", "k": "#2a1a14"},
+      "fps": 1.2,
+      "ways": 1,
+      "frames": [["aa.aa", "abkba", ".bkb.", "ab.ba"], ["..a..", "..k..", "..k..", "....."], ["..a..", "..k..", "..k..", "....."]]
+    },
+    "blue": {
+      "colours": {"a": "#4f8fe8", "b": "#a9d4ff", "k": "#2a1a14"},
+      "fps": 11,
+      "ways": 2,
+      "frames": [
+        ["aa.aa", "abkba", ".bkb.", "ab.ba"],
+        [".a.a.", ".bkb.", ".bkb.", ".a.a."],
+        ["..a..", "..k..", "..k..", "....."],
+        [".a.a.", ".bkb.", ".bkb.", ".a.a."]
+      ]
+    },
+    "blue_rest": {
+      "colours": {"a": "#4f8fe8", "b": "#a9d4ff", "k": "#2a1a14"},
+      "fps": 1.2,
+      "ways": 1,
+      "frames": [["aa.aa", "abkba", ".bkb.", "ab.ba"], ["..a..", "..k..", "..k..", "....."], ["..a..", "..k..", "..k..", "....."]]
+    },
+    "white": {
+      "colours": {"a": "#f4f1e4", "b": "#d9d2ba", "k": "#2a1a14"},
+      "fps": 11,
+      "ways": 2,
+      "frames": [
+        ["aa.aa", "abkba", ".bkb.", "ab.ba"],
+        [".a.a.", ".bkb.", ".bkb.", ".a.a."],
+        ["..a..", "..k..", "..k..", "....."],
+        [".a.a.", ".bkb.", ".bkb.", ".a.a."]
+      ]
+    },
+    "white_rest": {
+      "colours": {"a": "#f4f1e4", "b": "#d9d2ba", "k": "#2a1a14"},
+      "fps": 1.2,
+      "ways": 1,
+      "frames": [["aa.aa", "abkba", ".bkb.", "ab.ba"], ["..a..", "..k..", "..k..", "....."], ["..a..", "..k..", "..k..", "....."]]
+    },
+    "dragonfly": {
+      "colours": {"w": "#cfe8f2", "t": "#2fa39a", "d": "#1c5f66"},
+      "fps": 24,
+      "ways": 2,
+      "frames": [["...w.w.", "tttttdd", "...w.w."], ["....w..", "tttttdd", "..w...."]]
+    },
+    "bee": {"colours": {"y": "#f2c230", "k": "#2a1f14", "w": "#e8f0f4"}, "fps": 20, "ways": 2, "frames": [[".w.", "yky"], ["...", "yky"]]},
+    "bee_rest": {"colours": {"y": "#f2c230", "k": "#2a1f14", "w": "#e8f0f4"}, "fps": 0, "ways": 2, "frames": [["yky"]]},
+    "gnat": {"colours": {"k": "#1f2430"}, "fps": 0, "ways": 1, "frames": [["k"]]},
+    "ant": {"colours": {"k": "#1a120e", "r": "#4a2418"}, "fps": 0, "ways": 8, "frames": [["krk"]]},
+    "ant_laden": {"colours": {"k": "#1a120e", "r": "#4a2418", "g": "#8fd04f", "h": "#b7e86f"}, "fps": 0, "ways": 8, "frames": [["..gh", "krkg"]]},
+    "spider": {
+      "colours": {"k": "#1b1420", "b": "#3d2b45", "r": "#b8362f"},
+      "fps": 6,
+      "ways": 1,
+      "frames": [["k.k.k", ".kbk.", "kbrbk", ".kbk.", "k.k.k"], [".k.k.", "kkbkk", ".brb.", "kkbkk", ".k.k."]]
+    }
+  },
+  "bugs": {
+    "monarch": {
+      "looks": {"fly": "monarch", "perch": "monarch_rest", "caught": "monarch_rest"},
+      "flight": {"speed": 1.5, "turn": 2.4, "near": 0.4, "range": 6, "height": [0.6, 3], "flutter": 26},
+      "perch": {"every": [3, 9], "stay": [2, 6], "tries": 4},
+      "scare": {"reach": 1.3}
+    },
+    "blue": {
+      "looks": {"fly": "blue", "perch": "blue_rest", "caught": "blue_rest"},
+      "flight": {"speed": 1.5, "turn": 2.4, "near": 0.4, "range": 6, "height": [0.6, 3], "flutter": 26},
+      "perch": {"every": [3, 9], "stay": [2, 6], "tries": 4},
+      "scare": {"reach": 1.3}
+    },
+    "white": {
+      "looks": {"fly": "white", "perch": "white_rest", "caught": "white_rest"},
+      "flight": {"speed": 1.5, "turn": 2.4, "near": 0.4, "range": 6, "height": [0.6, 3], "flutter": 26},
+      "perch": {"every": [3, 9], "stay": [2, 6], "tries": 4},
+      "scare": {"reach": 1.3}
+    },
+    "dragonfly": {
+      "looks": {"fly": "dragonfly"},
+      "flight": {"speed": 5, "turn": 7, "near": 0.5, "range": 8, "height": [0.6, 3], "flutter": 8},
+      "perch": {"every": [4, 8], "stay": [1, 3], "tries": 4},
+      "scare": {"reach": 1.8}
+    }
+  },
+  "swarms": {
+    "bees": {
+      "looks": {"fly": "bee", "perch": "bee_rest"},
+      "move": {"flock": {"speed": 3.2, "pull": 4, "spread": 2.2, "buzz": 4.5, "clear": 0.12}},
+      "flight": {"speed": 1.1, "turn": 1.2, "near": 0.6, "range": 3.2, "height": [0.6, 3], "flutter": 1},
+      "perch": {"every": [9, 14], "stay": [5, 8], "tries": 6},
+      "scare": {"reach": 1.6}
+    },
+    "gnats": {
+      "looks": {"fly": "gnat"},
+      "move": {"flock": {"speed": 1.6, "pull": 3, "spread": 1.6, "buzz": 3, "clear": 0.15}},
+      "flight": {"speed": 0.4, "turn": 1, "near": 0.3, "range": 1.2, "height": [1, 1.8], "flutter": 0.2}
+    },
+    "ants": {"looks": {"go": "ant", "back": "ant_laden"}, "move": {"trail": {"speed": 0.55, "wide": 0.22, "clear": 0.05}}}
+  },
+  "webs": {
+    "orb": {
+      "radii": 18,
+      "hub": 0.08,
+      "rings": 14,
+      "gap": 0.075,
+      "reach": 2.6,
+      "pace": 5,
+      "sticks": 0.35,
+      "silk": "#eef4ff",
+      "alpha": 0.6,
+      "spider": "spider"
+    }
+  }
+}

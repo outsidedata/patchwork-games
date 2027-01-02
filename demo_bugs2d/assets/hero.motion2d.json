@@ -1,0 +1,16 @@
+{
+  "clips": { "uaroll": {"ms": 700} },
+  "buffer": { "hold": 0.3, "cancel": {"*": {"*": "80%"}} },
+  "activities": {
+    "walk": {
+      "motions": {
+        "stand": { "clips": ["idle"], "when": ["ground", "still"] },
+        "walk": { "clips": ["walk"], "when": ["ground", "pushed", "!fast"] },
+        "run": { "clips": ["run"], "when": ["ground", "pushed", "fast"] },
+        "fall": { "clips": ["fall"], "when": ["!ground"], "speed": 2.5 },
+        "jump": { "clips": ["jump"], "press": "jump", "when": ["ground"], "from": ["stand", "walk", "run"], "speed": 2, "leap": 1.3, "until": ["ground"] },
+        "roll": { "clips": ["uaroll"], "press": "roll", "when": ["ground", "pushed"], "from": ["stand", "walk", "run"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "at": [-20, -20],
+  "size": [40, 40],
+  "seed": 6,
+  "materials": {
+    "turf": {"sheet": "turf", "metre": 22.67, "rank": 3, "vary": {"size": 3, "by": 0.05}},
+    "cobbles": {"sheet": "cobbles", "metre": 22.67, "rank": 2, "vary": {"size": 3, "by": 0.05}},
+    "earth": {"sheet": "earth", "metre": 22.67, "rank": 1, "vary": {"size": 3, "by": 0.05}},
+    "rubble": {"sheet": "rubble", "metre": 22.67, "rank": 0, "vary": {"size": 3, "by": 0.05}}
+  },
+  "base": "turf",
+  "rise": [{"noise": {"size": 10, "by": 0.1}}],
+  "paint": [
+    {"material": "earth", "path": [[-9, 4], [-5, 5.2], [-1, 3.4], [2, 4.6], [6, 3.2]], "radius": 0.5, "rough": 0.3},
+    {"material": "cobbles", "path": [[2, -3]], "radius": 2.6, "rough": 0.4}
+  ],
+  "cliff": {"material": "rubble", "lip": 0.2, "right": 0.66, "left": 0.84},
+  "scatter": [
+    {
+      "name": "trees",
+      "item": "tree_field",
+      "solid": {"radius": 0.3, "height": 3},
+      "on": ["turf"],
+      "every": 6,
+      "chance": 0.45,
+      "areas": [{"box": [-20, -20, 40, 12]}, {"box": [-20, 8, 40, 12]}]
+    },
+    {"item": "flowers_field", "ways": 2, "on": ["turf"], "every": 1, "chance": 0.5, "rules": [{"q": "noise", "size": 5, "lo": 0.45, "hi": 0.65}]},
+    {"item": "tuft_field", "ways": 2, "on": ["turf"], "every": 1, "chance": 0.25}
+  ]
+}

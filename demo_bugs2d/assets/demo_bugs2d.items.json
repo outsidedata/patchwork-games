@@ -1,0 +1,280 @@
+{
+ "items": {
+  "hero_field": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "clip": "Male Locomotion Pack 30FPS/standard run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "jump": {
+      "clip": "mixamo-motions/Jumping Up (2)",
+      "frames": 4,
+      "loop": false,
+      "rise": "game"
+     },
+     "fall": {
+      "clip": "mixamo-motions/Falling Idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "game"
+     },
+     "uaroll": {
+      "clip": "mixamo-motions/Quick Roll To Run",
+      "frames": 10,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 30,
+    "Directions": 8,
+    "Tall": 39,
+    "Cell": [
+     56,
+     56
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {}
+   }
+  },
+  "turf": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "gd_turf",
+    "Across": 6,
+    "Wall": false,
+    "Metre": 22.67,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "cobbles": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "mv_cobbles",
+    "Across": 6,
+    "Wall": false,
+    "Metre": 22.67,
+    "Colours": 10,
+    "Seam": 1.0
+   }
+  },
+  "earth": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "packed_earth",
+    "Across": 6,
+    "Wall": false,
+    "Metre": 22.67,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "rubble": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "rubble",
+    "Across": 6,
+    "Wall": true,
+    "Metre": 22.67,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "tree_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/ground/round_tree",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 1,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "flowers_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/ground/flower_patch",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "tuft_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/ground/grass_tuft",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 2,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "boulder_field": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/ground/rounded_boulder",
+    "Keys": {},
+    "Elevation": 30,
+    "Directions": 4,
+    "Facing": 315,
+    "Metre": 22.67,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "hero_side": {
+   "kind": "sprites/character",
+   "keys": {
+    "Character": "patchwork-official/castle_walker",
+    "Clips": {
+     "idle": {
+      "clip": "Male Locomotion Pack 30FPS/idle",
+      "frames": 6,
+      "loop": true,
+      "rise": "picture"
+     },
+     "walk": {
+      "clip": "Male Locomotion Pack 30FPS/walking",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "run": {
+      "clip": "Male Locomotion Pack 30FPS/standard run",
+      "frames": 8,
+      "loop": true,
+      "rise": "picture"
+     },
+     "jump": {
+      "clip": "mixamo-motions/Jumping Up (2)",
+      "frames": 4,
+      "loop": false,
+      "rise": "game"
+     },
+     "fall": {
+      "clip": "mixamo-motions/Falling Idle",
+      "frames": 8,
+      "loop": true,
+      "rise": "game"
+     },
+     "uaroll": {
+      "clip": "mixamo-motions/Quick Roll To Run",
+      "frames": 16,
+      "loop": false,
+      "rise": "picture"
+     }
+    },
+    "Elevation": 0,
+    "Directions": 1,
+    "Tall": 58,
+    "Cell": [
+     80,
+     80
+    ],
+    "Colours": 24,
+    "Shades": 3,
+    "Holds": {}
+   }
+  },
+  "turf_side": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "gd_turf",
+    "Across": 4,
+    "Wall": false,
+    "Metre": 33.71,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "soil_side": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "dug_earth",
+    "Across": 6,
+    "Wall": true,
+    "Metre": 33.71,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "rubble_side": {
+   "kind": "sprites/ground",
+   "keys": {
+    "Material": "rubble",
+    "Across": 6,
+    "Wall": true,
+    "Metre": 33.71,
+    "Colours": 8,
+    "Seam": 1.0
+   }
+  },
+  "tree_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/ground/round_tree",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 1,
+    "Facing": 270,
+    "Metre": 33.71,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "flowers_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/ground/flower_patch",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 33.71,
+    "Colours": 16,
+    "Shades": 4
+   }
+  },
+  "tuft_side": {
+   "kind": "sprites/item",
+   "keys": {
+    "Item": "fantasy/mushroomtown/ground/grass_tuft",
+    "Keys": {},
+    "Elevation": 0,
+    "Directions": 2,
+    "Facing": 270,
+    "Metre": 33.71,
+    "Colours": 16,
+    "Shades": 4
+   }
+  }
+ }
+}
