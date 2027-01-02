@@ -65,6 +65,8 @@ what it needs).
 - **demo_walker**: an X Bot on walker over a checkerboard course of stairs, ramps, a pond, a ladder
   and a parkour yard, and the game's own plugins that extend walker with climbing, sitting, cover,
   vaults, wall runs, rolls, slides and flips.
+- **demo_world2d**: the library's light lab as an isometric pixel-art place on world2d: roofs that lift as the hero walks in, baked shadows, a hearth, a
+  torch to carry, doors and a lever, day and night.
 - **demo_world3d**: pro-ng's castle town and a village, each a place world3d draws and hands to the
   plugins that walk, route and shade it, with people going about it and torches at night; and a bridge.
 

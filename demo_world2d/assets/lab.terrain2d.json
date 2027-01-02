@@ -1,0 +1,278 @@
+{
+ "view": "field",
+ "at": [
+  -6,
+  -34
+ ],
+ "size": [
+  114,
+  44
+ ],
+ "seed": 33,
+ "materials": {
+  "turf": {
+   "sheet": "turf",
+   "metre": 22.67,
+   "rank": 3,
+   "vary": {
+    "size": 3.5,
+    "by": 0.07
+   }
+  },
+  "earth": {
+   "sheet": "earth",
+   "metre": 22.67,
+   "rank": 1,
+   "vary": {
+    "size": 2,
+    "by": 0.06
+   }
+  },
+  "cobbles": {
+   "sheet": "cobbles",
+   "metre": 22.67,
+   "rank": 2
+  }
+ },
+ "base": "turf",
+ "rise": [],
+ "paint": [
+  {
+   "material": "earth",
+   "noise": {
+    "size": 5,
+    "above": 0.74
+   },
+   "rough": 0.3
+  },
+  {
+   "material": "earth",
+   "path": [
+    [
+     -6,
+     -3
+    ],
+    [
+     20,
+     -2.8
+    ],
+    [
+     50,
+     -3.3
+    ],
+    [
+     80,
+     -2.8
+    ],
+    [
+     108,
+     -3
+    ]
+   ],
+   "radius": 1.1,
+   "rough": 0.3
+  },
+  {
+   "material": "cobbles",
+   "path": [
+    [
+     9.08,
+     -5.9
+    ],
+    [
+     9.08,
+     -3
+    ]
+   ],
+   "radius": 0.75,
+   "rough": 0.25
+  },
+  {
+   "material": "cobbles",
+   "path": [
+    [
+     18.11,
+     -5.9
+    ],
+    [
+     18.11,
+     -3
+    ]
+   ],
+   "radius": 0.75,
+   "rough": 0.25
+  },
+  {
+   "material": "cobbles",
+   "path": [
+    [
+     34.67,
+     -5.9
+    ],
+    [
+     34.67,
+     -3
+    ]
+   ],
+   "radius": 0.75,
+   "rough": 0.25
+  },
+  {
+   "material": "cobbles",
+   "path": [
+    [
+     44.38,
+     -5.9
+    ],
+    [
+     44.38,
+     -3
+    ]
+   ],
+   "radius": 0.75,
+   "rough": 0.25
+  },
+  {
+   "material": "cobbles",
+   "path": [
+    [
+     53.18,
+     -5.9
+    ],
+    [
+     53.18,
+     -3
+    ]
+   ],
+   "radius": 0.75,
+   "rough": 0.25
+  },
+  {
+   "material": "cobbles",
+   "path": [
+    [
+     64.84,
+     -5.9
+    ],
+    [
+     64.84,
+     -3
+    ]
+   ],
+   "radius": 0.75,
+   "rough": 0.25
+  },
+  {
+   "material": "cobbles",
+   "path": [
+    [
+     74.72,
+     -5.9
+    ],
+    [
+     74.72,
+     -3
+    ]
+   ],
+   "radius": 0.75,
+   "rough": 0.25
+  },
+  {
+   "material": "cobbles",
+   "path": [
+    [
+     81.55,
+     -5.9
+    ],
+    [
+     81.55,
+     -3
+    ]
+   ],
+   "radius": 0.75,
+   "rough": 0.25
+  },
+  {
+   "material": "cobbles",
+   "path": [
+    [
+     85.17,
+     -5.9
+    ],
+    [
+     85.17,
+     -3
+    ]
+   ],
+   "radius": 0.75,
+   "rough": 0.25
+  },
+  {
+   "material": "cobbles",
+   "path": [
+    [
+     95.08,
+     -5.9
+    ],
+    [
+     95.08,
+     -3
+    ]
+   ],
+   "radius": 0.75,
+   "rough": 0.25
+  }
+ ],
+ "cliff": {
+  "material": "earth",
+  "lip": 0.2,
+  "right": 0.7,
+  "left": 0.85
+ },
+ "scatter": [
+  {
+   "item": "juniper",
+   "on": [
+    "turf"
+   ],
+   "every": 6,
+   "chance": 0.16,
+   "ways": 2,
+   "solid": {
+    "radius": 0.25,
+    "height": 3
+   }
+  },
+  {
+   "item": "pinyon",
+   "on": [
+    "turf"
+   ],
+   "every": 7,
+   "chance": 0.12,
+   "ways": 2,
+   "solid": {
+    "radius": 0.25,
+    "height": 3
+   }
+  },
+  {
+   "item": "sagebrush",
+   "on": [
+    "turf"
+   ],
+   "every": 3,
+   "chance": 0.14,
+   "ways": 2
+  },
+  {
+   "item": "rabbitbrush",
+   "on": [
+    "turf"
+   ],
+   "every": 3,
+   "chance": 0.1,
+   "ways": 2
+  }
+ ]
+}

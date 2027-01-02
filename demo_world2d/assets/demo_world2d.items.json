@@ -1,0 +1,262 @@
+{
+  "items": {
+    "hero": {
+      "kind": "sprites/character",
+      "keys": {
+        "Character": "patchwork-official/castle_walker",
+        "Clips": {
+          "idle": {
+            "clip": "Male Locomotion Pack 30FPS/idle",
+            "frames": 6,
+            "loop": true,
+            "rise": "picture"
+          },
+          "walk": {
+            "clip": "Male Locomotion Pack 30FPS/walking",
+            "frames": 8,
+            "loop": true,
+            "rise": "picture"
+          },
+          "run": {
+            "clip": "Male Locomotion Pack 30FPS/standard run",
+            "frames": 8,
+            "loop": true,
+            "rise": "picture"
+          }
+        },
+        "Elevation": 30,
+        "Directions": 8,
+        "Tall": 39,
+        "Cell": [
+          64,
+          64
+        ],
+        "Colours": 24,
+        "Shades": 1,
+        "Holds": {
+          "torch": {
+            "item": "fantasy/mmo/weapons/torch_club",
+            "keys": {},
+            "bone": "LeftHand",
+            "at": [
+              0.12,
+              0.085,
+              0.025
+            ],
+            "turn": [
+              90.0,
+              0.0,
+              90.0
+            ],
+            "clips": [
+              "idle",
+              "walk",
+              "run"
+            ]
+          }
+        }
+      },
+      "faces": true
+    },
+    "farmer": {
+      "kind": "sprites/character",
+      "keys": {
+        "Character": "patchwork-official/farmer_man",
+        "Clips": {
+          "idle": {
+            "clip": "Male Locomotion Pack 30FPS/idle",
+            "frames": 6,
+            "loop": true,
+            "rise": "picture"
+          },
+          "walk": {
+            "clip": "Male Locomotion Pack 30FPS/walking",
+            "frames": 8,
+            "loop": true,
+            "rise": "picture"
+          },
+          "talk": {
+            "clip": "mixamo-motions/Talking",
+            "frames": 10,
+            "loop": true,
+            "rise": "picture"
+          }
+        },
+        "Elevation": 30,
+        "Directions": 8,
+        "Tall": 41,
+        "Cell": [
+          64,
+          64
+        ],
+        "Colours": 24,
+        "Shades": 1,
+        "Holds": {}
+      },
+      "faces": true
+    },
+    "oldwoman": {
+      "kind": "sprites/character",
+      "keys": {
+        "Character": "patchwork-official/old_woman_quest_mixamo",
+        "Clips": {
+          "idle": {
+            "clip": "Male Locomotion Pack 30FPS/idle",
+            "frames": 6,
+            "loop": true,
+            "rise": "picture"
+          },
+          "walk": {
+            "clip": "Male Locomotion Pack 30FPS/walking",
+            "frames": 8,
+            "loop": true,
+            "rise": "picture"
+          },
+          "talk": {
+            "clip": "mixamo-motions/Talking",
+            "frames": 10,
+            "loop": true,
+            "rise": "picture"
+          }
+        },
+        "Elevation": 30,
+        "Directions": 8,
+        "Tall": 40,
+        "Cell": [
+          64,
+          64
+        ],
+        "Colours": 24,
+        "Shades": 1,
+        "Holds": {}
+      },
+      "faces": true
+    },
+    "blacksmith": {
+      "kind": "sprites/character",
+      "keys": {
+        "Character": "patchwork-official/Blacksmith",
+        "Clips": {
+          "idle": {
+            "clip": "Male Locomotion Pack 30FPS/idle",
+            "frames": 6,
+            "loop": true,
+            "rise": "picture"
+          },
+          "walk": {
+            "clip": "Male Locomotion Pack 30FPS/walking",
+            "frames": 8,
+            "loop": true,
+            "rise": "picture"
+          },
+          "talk": {
+            "clip": "mixamo-motions/Talking",
+            "frames": 10,
+            "loop": true,
+            "rise": "picture"
+          }
+        },
+        "Elevation": 30,
+        "Directions": 8,
+        "Tall": 41,
+        "Cell": [
+          64,
+          64
+        ],
+        "Colours": 24,
+        "Shades": 1,
+        "Holds": {}
+      },
+      "faces": true
+    },
+    "juniper": {
+      "kind": "sprites/item",
+      "keys": {
+        "Item": "nature/moab/plants/common_juniper",
+        "Keys": {},
+        "Elevation": 30,
+        "Directions": 2,
+        "Facing": 315,
+        "Metre": 22.627,
+        "Colours": 16,
+        "Shades": 1
+      },
+      "faces": true
+    },
+    "pinyon": {
+      "kind": "sprites/item",
+      "keys": {
+        "Item": "nature/moab/plants/pinyon",
+        "Keys": {},
+        "Elevation": 30,
+        "Directions": 2,
+        "Facing": 315,
+        "Metre": 22.627,
+        "Colours": 16,
+        "Shades": 1
+      },
+      "faces": true
+    },
+    "sagebrush": {
+      "kind": "sprites/item",
+      "keys": {
+        "Item": "nature/moab/plants/sagebrush",
+        "Keys": {},
+        "Elevation": 30,
+        "Directions": 2,
+        "Facing": 315,
+        "Metre": 22.627,
+        "Colours": 16,
+        "Shades": 1
+      },
+      "faces": true
+    },
+    "rabbitbrush": {
+      "kind": "sprites/item",
+      "keys": {
+        "Item": "nature/moab/plants/rabbitbrush",
+        "Keys": {},
+        "Elevation": 30,
+        "Directions": 2,
+        "Facing": 315,
+        "Metre": 22.627,
+        "Colours": 16,
+        "Shades": 1
+      },
+      "faces": true
+    },
+    "turf": {
+      "kind": "sprites/ground",
+      "keys": {
+        "Material": "gd_turf",
+        "Across": 6,
+        "Wall": false,
+        "Metre": 22.67,
+        "Colours": 8,
+        "Seam": 1.0
+      }
+    },
+    "earth": {
+      "kind": "sprites/ground",
+      "keys": {
+        "Material": "packed_earth",
+        "Across": 6,
+        "Wall": false,
+        "Metre": 22.67,
+        "Colours": 8,
+        "Seam": 1.0
+      }
+    },
+    "cobbles": {
+      "kind": "sprites/ground",
+      "keys": {
+        "Material": "mv_cobbles",
+        "Across": 6,
+        "Wall": false,
+        "Metre": 22.67,
+        "Colours": 10,
+        "Seam": 1.0
+      }
+    }
+  }
+}

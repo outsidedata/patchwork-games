@@ -1,0 +1,13 @@
+{
+  "clips": {},
+  "buffer": { "hold": 0.2, "cancel": {} },
+  "activities": {
+    "walk": {
+      "motions": {
+        "stand": { "clips": ["idle"], "when": ["still"] },
+        "walk": { "clips": ["walk"], "when": ["pushed", "!fast"] },
+        "run": { "clips": ["run"], "when": ["pushed", "fast"] }
+      }
+    }
+  }
+}

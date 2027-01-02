@@ -43,6 +43,7 @@
 !/demo_postprocess3d/
 !/demo_pose/
 !/demo_puppet3d/
+!/demo_world2d/
 !/demo_world3d/
 !/demo_cutscene/
 !/demo_environment3d/
@@ -69,6 +70,12 @@
 /demo_world3d/assets/mall/*
 !/demo_world3d/assets/*/*.field.json
 !/demo_world3d/assets/*/*.overrides.json
+# demo_world2d's place in 3D, which only its bake opens, baked again by `yarn bake demo_world2d`; its scene, its field and its overrides are kept
+/demo_world2d/assets/lab3d/*
+!/demo_world2d/assets/lab3d/*.sim.ts
+!/demo_world2d/assets/lab3d/*.scene.json
+!/demo_world2d/assets/lab3d/*.field.json
+!/demo_world2d/assets/lab3d/*.overrides.json
 # demo_closeup3d's tavern, baked again by `yarn bake demo_closeup3d`; only its field and overrides file are kept
 /demo_closeup3d/assets/tavern/*
 !/demo_closeup3d/assets/tavern/*.field.json

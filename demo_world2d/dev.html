@@ -1,0 +1,120 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>demo_world2d dev</title>
+    <style>
+      body { margin: 0; background: #0b0b0e; display: grid; place-items: center; height: 100vh }
+      canvas { grid-area: 1 / 1 }
+      .lil-gui.root { max-height: 100vh; overflow-y: auto }
+      #readout { position: fixed; left: 8px; bottom: 8px; color: #e8e8e8; font: 13px monospace; white-space: pre; background: #000a; padding: 6px 8px; pointer-events: none }
+    </style>
+  </head>
+  <body>
+    <div id="readout"></div>
+    <script type="module">
+      // The testbed: index.html, the manager truth and the scenes its row names all in this tab, one
+      // seat on them over a loopback, stepped on the page's clock. `?scene=<scene>` enters that scene.
+      // The truths are kept on `window.__scenes` and the page on `window.__page` for the profilers
+      // (benchmarking-a-game). The frame rate is the stats plugin's panel at the top left. The readout
+      // shows the scene and the step, and the last five errors the page threw or wrote.
+      import { boot } from '#engine/engine.ts'
+      import { accept, load, manager, link, view } from '#addons/scenemanager/scenemanager.addon.ts'
+      import { loopback } from '#addons/loopback/loopback.addon.ts'
+      import GUI from 'lil-gui'
+      import { sim } from './demo_world2d.sim.ts'
+      import file from './demo_world2d.scene.json'
+
+      // Every error the page throws or writes, the last five, shown under the readout.
+      const errors = []
+      const caught = e => {
+        errors.push(String(e?.message ?? e))
+        if (errors.length > 5) errors.shift()
+      }
+      addEventListener('error', e => caught(e.error ?? e.message))
+      addEventListener('unhandledrejection', e => caught(e.reason))
+      const written = console.error.bind(console)
+      console.error = (...a) => { caught(a.map(x => x?.message ?? x).join(' ')); written(...a) }
+
+      file.prefabs.scenemanager.entry = new URLSearchParams(location.search).get('scene') ?? file.prefabs.scenemanager.entry
+
+      const dt = file.prefabs.engine.dt
+      const truth = boot(file, sim)
+      window.__scenes = await load(truth, import.meta.url)
+      const page = view(link(loopback(accept(manager(truth)))), file, import.meta.url, (me, scene) => {
+        for (const surface of [me.plugins.render3d ?? me.plugins.render2d, me.plugins.ui]) {
+          if (!surface) continue
+          const canvas = document.createElement('canvas')
+          canvas.width = scene.prefabs.engine.width
+          canvas.height = scene.prefabs.engine.height
+          document.body.appendChild(canvas)
+          surface.mount(canvas)
+        }
+        me.plugins.stats?.mount(document.body)
+      })
+      window.__page = page
+      const readout = document.getElementById('readout')
+
+      // The panel. A press on it stops at it, a release never does, and after a click the focus goes
+      // back to the page unless it went into a number to type or a list to pick from (section 5).
+      const gui = new GUI({ title: 'demo_world2d dev' })
+      for (const type of ['keydown', 'keyup', 'click', 'mousedown', 'contextmenu', 'wheel'])
+        gui.domElement.addEventListener(type, e => e.stopPropagation())
+      gui.domElement.addEventListener('pointerup', () => requestAnimationFrame(() => {
+        const at = document.activeElement
+        if (gui.domElement.contains(at) && at.tagName !== 'SELECT' && !(at.tagName === 'INPUT' && (at.type === 'text' || at.type === 'number'))) at.blur()
+      }))
+      addEventListener('change', e => { if (gui.domElement.contains(e.target)) e.target.blur() })
+
+      // The scene, chosen from the manager's table, the page loaded again on it.
+      const chosen = { scene: file.prefabs.scenemanager.entry }
+      const reload = (key, value) => { const url = new URL(location.href); url.searchParams.set(key, value); location.href = url.href }
+      gui.add(chosen, 'scene', Object.keys(file.prefabs.scenemanager.scenes)).onChange(s => reload('scene', s))
+      const room = () => window.__scenes.get(chosen.scene)
+
+      // What world2d draws: which of its pictures, which layers are left out of every room, what becomes of an open room's roof and near walls and of what
+      // stands before the hero, and the light. All of it is the page's own copy but the night, which is the truth's row.
+      const world = () => page.client?.plugins.wire.scene?.world?.world2d
+      const draw = { show: 'lit', roof: 'hide', near: 'hide', behind: 'window', radius: 30, keep: 0.25, night: 0 }
+      const numbers = word => (word === 'window' ? { radius: draw.radius, rim: 8 } : word === 'thin' ? { keep: draw.keep } : {})
+      const lay = () => {
+        const w = world()
+        if (!w) return
+        for (const layer of ['roof', 'near']) w.open[layer] = draw[layer] === 'nothing' ? {} : { [draw[layer]]: numbers(draw[layer]) }
+        w.behind = draw.behind === 'nothing' ? {} : { [draw.behind]: numbers(draw.behind) }
+      }
+      const pictures = gui.addFolder('pictures')
+      pictures.add(draw, 'show', ['lit', 'colour', 'facing', 'light']).name('the shader shows')
+      const off = {}
+      for (const layer of ['floor', 'far', 'inside', 'near', 'low', 'roof']) { off[layer] = false; pictures.add(off, layer).name(`leave out ${layer}`) }
+      const open = gui.addFolder('effects')
+      for (const [key, name] of [['roof', 'an open roof'], ['near', 'open near walls'], ['behind', 'before the hero']]) open.add(draw, key, ['hide', 'thin', 'window', 'nothing']).name(name).onChange(lay)
+      open.add(draw, 'radius', 5, 90, 1).name('window radius').onChange(lay)
+      open.add(draw, 'keep', 0, 1, 0.05).name('thin keeps').onChange(lay)
+      const light = gui.addFolder('light')
+      light.add(draw, 'night', 0, 1, 0.01).onChange(v => { room().rows.find(r => r.kind === 'world2d').data.night = v })
+      const lit = { get exposure() { return world()?.light.exposure ?? 1 }, set exposure(v) { world().light.exposure = v }, get steps() { return world()?.light.steps ?? 16 }, set steps(v) { world().light.steps = v }, get grain() { return world()?.light.dither ?? 0 }, set grain(v) { world().light.dither = v } }
+      light.add(lit, 'exposure', 0.1, 2, 0.01).listen()
+      light.add(lit, 'steps', 2, 32, 1).listen()
+      light.add(lit, 'grain', 0, 1, 0.05).listen()
+
+
+      let last = performance.now(), owed = 0
+      const loop = async now => {
+        owed += Math.min((now - last) / 1000, 0.25)
+        last = now
+        // A frame that throws is shown, and the next frame goes on.
+        try {
+          page.input()
+          const place = page.client?.plugins.world2d
+          if (place) { place.show = draw.show; Object.assign(place.off, off) }
+          while (owed >= dt) { truth.step(dt); owed -= dt }
+          await page.frame(owed / dt)
+        } catch (e) { caught(e) }
+        readout.textContent = [`${chosen.scene}  step ${truth.n}`, ...errors].join('\n')
+        requestAnimationFrame(loop)
+      }
+      requestAnimationFrame(loop)
+    </script>
+  </body>
+</html>
